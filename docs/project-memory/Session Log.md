@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ตรวจรับ Local MVP ใน PR #11
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11) เทียบกับ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ครบทั้งการเปรียบเทียบแบบไม่ต้องมีบัญชี รายละเอียดสถานะและ ESM การเก็บ Snapshot เมื่อรีเฟรชไม่สำเร็จ การทดสอบ `/health` และ [[Measurement Baseline]] สำหรับ Issue #8
+
+**หลักฐาน** `python -m pytest -q` ผ่าน 34 กรณี และ `python -m pip check` ผ่าน ทดสอบ Uvicorn กับ SQLite ชุดใหม่ เห็นสถานะรอข้อมูลก่อนรัน `python -m support_tracker.updater` จากนั้นตรวจผลเปรียบเทียบหนึ่งคำขอและ `/health` ที่รายงาน `fresh` ครบทั้งสามผลิตภัณฑ์ ดูสถานะการ Merge และการปิด Issue จากลิงก์ GitHub
+
+**รับช่วงต่อ** งานถัดไปคือ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) สำหรับ Docker Image, Docker Compose และการคงข้อมูล SQLite
+
 ## 2026-12-26 · ทำ Local MVP สำหรับ Issue #3
 
 **สิ่งที่ทำเสร็จ** หน้าเปรียบเทียบภาษาไทยแบบไม่ต้องมีบัญชี ใช้ FastAPI/Jinja2 อ่าน Lifecycle Snapshot จาก SQLite และเรียงตามสถานะที่ควรตรวจอัปเกรด Updater ตรวจ JSON และเก็บ Snapshot แยกตามผลิตภัณฑ์ รุ่นที่พบใน API แต่ยังไม่มีข้อมูลทางการที่ตรวจแล้วแสดง **ยังยืนยันไม่ได้**

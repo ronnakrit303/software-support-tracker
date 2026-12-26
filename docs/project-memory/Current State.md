@@ -11,7 +11,7 @@
 - Issues #1–#8 และ PR #9 ใช้หัวข้อภาษาอังกฤษและเนื้อหาภาษาไทยตามแนวทางใน [[Knowledge Base]]
 - [[Lifecycle Rules]] และ Test Fixtures ผ่านเกณฑ์รับ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) ดูผลตรวจและ Merge ที่ [PR #10](https://github.com/ronnakrit303/software-support-tracker/pull/10)
 - เจ้าของโปรเจกต์อนุมัติให้เตือนเมื่อเหลือไม่เกิน 90 วัน และแสดงว่าข้อมูลล้าสมัยเมื่อ Snapshot อายุครบ 48 ชั่วโมง ดู [[Decision Log]]
-- Local MVP ของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) พร้อมตรวจใน Branch `feat/local-comparison-mvp` มีหน้าเปรียบเทียบ FastAPI/Jinja2, updater แยกตามผลิตภัณฑ์, SQLite และ `/health` รัน pytest ผ่าน 34 กรณีและเปิดเว็บด้วยข้อมูลจาก API จริงในเครื่องแล้ว
+- Local MVP ผ่านเกณฑ์รับทั้ง 5 ข้อของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ดูผลตรวจและ Merge ใน [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11) รัน pytest ผ่าน 34 กรณี ตรวจ `/health` และหน้าเปรียบเทียบกับ SQLite ใหม่ตั้งแต่ยังไม่มี Snapshot จนดึงข้อมูลจริงครบสามผลิตภัณฑ์
 - บันทึก [[Measurement Baseline]] สำหรับการเปิดเอกสารทางการสามแหล่ง ค่ามัธยฐานจากการวัดแบบสคริปต์ 2.787 วินาที
 
 ## รอตัดสินใจ
@@ -21,4 +21,4 @@
 
 ## ขั้นถัดไป
 
-ตรวจและ Merge งาน [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) หลังเจ้าของโปรเจกต์อนุมัติ แล้วใช้คำสั่งรันเว็บและ updater จาก README สำหรับงาน Docker ใน [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ตาม [[Architecture]]
+[Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) เป็นงานถัดไป ใช้คำสั่งรันเว็บและ updater จาก README ทำ Docker Image ตาม [[Architecture]] แล้วตรวจว่าข้อมูล SQLite คงอยู่เมื่อสร้าง Container ใหม่
