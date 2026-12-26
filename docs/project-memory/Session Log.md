@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · เตรียม Terraform Plan สำหรับ Issue #7
+
+**สิ่งที่ทำเสร็จ** เพิ่ม Terraform root สำหรับ EC2, VPC, EBS, S3 และ IAM ของ Staging ใช้ Security Group Module เดิม เจ้าของเลือกใช้ `staging.example.com` เป็นค่าทดสอบ แยกงาน Infrastructure, Mock Tests และ Project Memory เป็นคนละ Commit
+
+**หลักฐาน** Terraform validate ผ่านทั้งสอง Root, Mock Plan แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0, Terraform Mock Tests ผ่าน 6 กรณีในสองชุด และ pytest ผ่าน 35 กรณี ดูรายละเอียดและวิธีรันใน [[Terraform Plan Review]]
+
+**รับช่วงต่อ** ยืนยัน AWS CLI Profile ของ Staging แล้วตรวจ Saved Plan จากบัญชีจริงก่อนขออนุมัติ Apply งานทดสอบ SSM, HTTPS, Deploy, Rollback และ Restore อยู่ต่อใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+
 ## 2026-12-27 · ตรวจรับแผน Staging ใน PR #15
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) เทียบเกณฑ์ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ครบทั้งแผนที่เจ้าของอนุมัติ การวาง Jenkins ต้นทุนและผู้อนุมัติ Deploy และขอบเขตสิทธิ์ Terraform, S3 Release, S3 Backup กับ SSM เจ้าของยืนยันรอบซ้อม AWS Thailand 48 ชั่วโมง งบ US$5 ก่อนเครดิต และใช้ DNS ของโดเมนที่ควบคุมได้
