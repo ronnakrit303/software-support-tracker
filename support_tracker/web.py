@@ -1,0 +1,160 @@
+import sqlite3
+from collections.abc import Callable
+from contextlib import asynccontextmanager
+from datetime import datetime
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+from support_tracker.catalog import PRODUCTS
+from support_tracker.lifecycle import BANGKOK, STATUS_PRIORITY, assess
+from support_tracker.storage import Snapshot, database_path, initialize, read_snapshots, utc_now
+
+ROOT = Path(__file__).parent
+EMPTY_SNAPSHOT = Snapshot({}, None, False)
+MONTHS = (
+    "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+    "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม",
+)
+STATUS_LABELS = {
+    "supported": "ยังได้รับการสนับสนุน",
+    "near_eol": "ใกล้หมดการสนับสนุน",
+    "expired": "หมดการสนับสนุน",
+    "unknown": "ยังยืนยันไม่ได้",
+}
+
+
+def thai_date(raw: str) -> str:
+    year, month, *day = raw.split("-")
+    label = f"{MONTHS[int(month) - 1]} {year}"
+    return f"{int(day[0])} {label}" if day else label
+
+
+def thai_timestamp(value: datetime) -> str:
+    local = value.astimezone(BANGKOK)
+    return f"{thai_date(local.date().isoformat())} · {local:%H:%M} น."
+
+
+def version_picker(snapshots: dict[str, Snapshot]) -> list[dict]:
+    return [
+        {
+            "slug": slug,
+            "name": product.name,
+            "reviewed": list(product.releases),
+            "unreviewed": [
+                cycle for cycle in snapshots.get(slug, EMPTY_SNAPSHOT).releases
+                if cycle not in product.releases
+            ],
+        }
+        for slug, product in PRODUCTS.items()
+    ]
+
+
+def compare_release(slug: str, cycle: str, snapshot: Snapshot, now: datetime) -> dict:
+    product = PRODUCTS[slug]
+    official = product.releases.get(cycle) if snapshot.last_success_at else None
+    cutoff = official.standard if official else None
+    extended = official.extended if official else None
+    as_of = now.astimezone(BANGKOK).date()
+    return {
+        "slug": slug,
+        "cycle": cycle,
+        "name": product.name,
+        "official_url": cutoff.source_url if cutoff else product.source_url,
+        "standard": assess(cutoff, as_of),
+        "extended": extended,
+        "freshness": snapshot.freshness(now),
+        "snapshot": snapshot,
+    }
+
+
+def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now) -> FastAPI:
+    db = (path or database_path()).resolve()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        initialize(db)
+        yield
+
+    app = FastAPI(title="Software Support Tracker", lifespan=lifespan, openapi_url=None)
+    app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+    templates = Jinja2Templates(directory=ROOT / "templates")
+    templates.env.filters.update(thai_date=thai_date, thai_timestamp=thai_timestamp)
+
+    @app.get("/", response_class=HTMLResponse)
+    def index(request: Request) -> HTMLResponse:
+        return render_page(request, comparing=False)
+
+    @app.get("/compare", response_class=HTMLResponse)
+    def compare(request: Request) -> HTMLResponse:
+        return render_page(request, comparing=True)
+
+    @app.get("/health")
+    def health() -> JSONResponse:
+        try:
+            snapshots = read_snapshots(db)
+        except (sqlite3.Error, ValueError):
+            return JSONResponse({"status": "unavailable", "database": "unavailable"}, status_code=503)
+        now = clock()
+        return JSONResponse({
+            "status": "ok",
+            "database": "readable",
+            "snapshots": {
+                slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in PRODUCTS
+            },
+        })
+
+    def render_page(request: Request, comparing: bool) -> HTMLResponse:
+        try:
+            snapshots = read_snapshots(db)
+        except (sqlite3.Error, ValueError):
+            return templates.TemplateResponse(
+                request=request,
+                name="index.html",
+                context={"error": "เปิดข้อมูลไม่ได้ในขณะนี้ ลองโหลดหน้าใหม่อีกครั้ง"},
+                status_code=503,
+            )
+
+        choices = version_picker(snapshots)
+        selected = {
+            slug: request.query_params.get(slug, "") if comparing else product.default_cycle
+            for slug, product in PRODUCTS.items()
+        }
+        rows = []
+        error = None
+        now = clock()
+        if comparing:
+            for choice in choices:
+                slug = choice["slug"]
+                cycle = selected[slug]
+                if not cycle:
+                    continue
+                if cycle not in choice["reviewed"] and cycle not in choice["unreviewed"]:
+                    error = f"เลือกเวอร์ชัน {choice['name']} จากรายการแล้วลองอีกครั้ง"
+                    break
+                rows.append(compare_release(slug, cycle, snapshots.get(slug, EMPTY_SNAPSHOT), now))
+            if not rows and not error:
+                error = "เลือกอย่างน้อยหนึ่งเวอร์ชันเพื่อเปรียบเทียบ"
+            rows.sort(key=lambda item: STATUS_PRIORITY[item["standard"].status])
+
+        return templates.TemplateResponse(
+            request=request,
+            name="index.html",
+            context={
+                "choices": choices,
+                "selected": selected,
+                "rows": rows if not error else [],
+                "labels": STATUS_LABELS,
+                "error": error,
+                "as_of": now.astimezone(BANGKOK).date().isoformat(),
+            },
+            status_code=400 if error else 200,
+        )
+
+    return app
+
+
+app = create_app()

@@ -11,7 +11,8 @@
 - Issues #1–#8 และ PR #9 ใช้หัวข้อภาษาอังกฤษและเนื้อหาภาษาไทยตามแนวทางใน [[Knowledge Base]]
 - [[Lifecycle Rules]] และ Test Fixtures ผ่านเกณฑ์รับ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) ดูผลตรวจและ Merge ที่ [PR #10](https://github.com/ronnakrit303/software-support-tracker/pull/10)
 - เจ้าของโปรเจกต์อนุมัติให้เตือนเมื่อเหลือไม่เกิน 90 วัน และแสดงว่าข้อมูลล้าสมัยเมื่อ Snapshot อายุครบ 48 ชั่วโมง ดู [[Decision Log]]
-- การพัฒนาแอป, Jenkins Pipeline และ Terraform อยู่ในแผน ยังไม่มีการรัน Test ของแอปหรือยืนยันการ Deploy สำหรับโปรเจกต์นี้
+- Local MVP ผ่านเกณฑ์รับทั้ง 5 ข้อของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ดูผลตรวจและ Merge ใน [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11) รัน pytest ผ่าน 34 กรณี ตรวจ `/health` และหน้าเปรียบเทียบกับ SQLite ใหม่ตั้งแต่ยังไม่มี Snapshot จนดึงข้อมูลจริงครบสามผลิตภัณฑ์
+- บันทึก [[Measurement Baseline]] สำหรับการเปิดเอกสารทางการสามแหล่ง ค่ามัธยฐานจากการวัดแบบสคริปต์ 2.787 วินาที
 
 ## รอตัดสินใจ
 
@@ -20,4 +21,4 @@
 
 ## ขั้นถัดไป
 
-[Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) เป็นงานถัดไปของ Local MVP ใช้ [[Lifecycle Rules]] และ Test Fixtures ทำ classifier, updater และหน้าเปรียบเทียบตาม [[Requirements]]
+[Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) เป็นงานถัดไป ใช้คำสั่งรันเว็บและ updater จาก README ทำ Docker Image ตาม [[Architecture]] แล้วตรวจว่าข้อมูล SQLite คงอยู่เมื่อสร้าง Container ใหม่

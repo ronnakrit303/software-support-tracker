@@ -10,9 +10,9 @@
 
 - [x] **T03 · เตรียมข้อมูลสำหรับ Local MVP** ตรวจ [[Lifecycle Rules]] และ Fixtures ครบตาม [GitHub Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) บันทึกการอนุมัติเกณฑ์ 90 วันและ 48 ชั่วโมงใน [PR #10](https://github.com/ronnakrit303/software-support-tracker/pull/10)
 
-## คิวงาน
+- [x] **T04 · พัฒนาและตรวจ Local MVP** ผ่านเกณฑ์ทั้ง 5 ข้อของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ทดสอบหน้าเปรียบเทียบและ updater ผ่าน 34 กรณี ตรวจ `/health` ด้วยข้อมูลจริงและบันทึก [[Measurement Baseline]] ดูผลตรวจใน [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11)
 
-- [ ] **T04 · พัฒนาและตรวจ Local MVP** หลัง T03 ทำ FastAPI, Jinja2, SQLite และ updater ตาม [[Requirements]] ต่อ Test จาก Fixtures และวัดเวลาที่ใช้เปิดเอกสารทีละแหล่งเป็น Baseline [GitHub Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3)
+## คิวงาน
 - [ ] **T05 · ทดสอบ Docker** Build Image เดียวสำหรับเว็บและ updater ทดสอบ Bind Mount, ข้อมูลคงอยู่หลังสร้าง Container ใหม่ และบันทึกขนาด Image กับพื้นที่จริง [GitHub Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4)
 - [ ] **T06 · ทดสอบ Jenkins PR CI** ต่อ Ruff, pytest, pip-audit, Gitleaks และ Terraform Mock Tests ให้ส่งผลกลับ GitHub และยืนยัน Merge Gate กับ PR ทดสอบ [GitHub Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5)
 - [ ] **T07 · เลือกโฮสต์และงบ** ยืนยันตำแหน่ง Jenkins Controller และ Agents, DNS และงบ AWS ก่อนวางทรัพยากรจริง [GitHub Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
