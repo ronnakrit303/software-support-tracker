@@ -2,6 +2,22 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ตรวจ PR #10 และยืนยันเกณฑ์เวลา
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #10](https://github.com/ronnakrit303/software-support-tracker/pull/10) ตามเกณฑ์ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) เจ้าของโปรเจกต์อนุมัติการเตือนล่วงหน้า 90 วันและเกณฑ์ข้อมูลล้าสมัย 48 ชั่วโมง
+
+**หลักฐาน** ตรวจข้อมูลทางการครบทั้งสาม release cycles ตรวจ Fixtures แบบออฟไลน์สำหรับสถานะ 19 กรณีและการอัปเดต Snapshot 5 กรณี ครอบคลุมทั้งกรณีเก็บ Snapshot เดิมและกรณีต้องแสดงว่ารอข้อมูล ดูผลการ Merge และการปิด Issue จาก PR ที่เชื่อมไว้
+
+**รับช่วงต่อ** เริ่มงาน Local MVP จาก [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) และใช้ [[Lifecycle Rules]] เป็นเกณฑ์ตรวจ classifier กับ updater
+
+## 2026-12-26 · กำหนด Lifecycle Rules และเตรียม Test Fixtures
+
+**สิ่งที่ทำเสร็จ** ตรวจเอกสารทางการของ Ubuntu 22.04 LTS, Python 3.11 และ PostgreSQL 15 เทียบกับ JSON จาก endoflife.date API v1 เขียน [[Lifecycle Rules]] และทำ Fixtures สำหรับวันขอบเขต วันที่ไม่ทราบ ESM และ snapshot ตอนรีเฟรชล้มเหลวใน `tests/fixtures/lifecycle/`
+
+**หลักฐาน** ลิงก์และวันที่ที่ตรวจอยู่ใน [[Lifecycle Rules]] และ `vendor-releases.json` ตรวจ JSON, วันขอบเขต, ผลที่คาดไว้ของ Lifecycle 19 กรณีและ Refresh 5 กรณี รวมถึง Wiki Links 49 จุดด้วย Python แบบออฟไลน์
+
+**รับช่วงต่อ** ตรวจ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) รวมข้อเสนอ 90 วันและ 48 ชั่วโมง จากนั้นใช้ Fixtures ตรวจ classifier, updater และผลบนเว็บใน [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3)
+
 ## 2026-12-26 · ตรวจความครบถ้วนของ Project Memory
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) เทียบกับเกณฑ์ของ [Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1) รวมแนวทางเขียน Issue และ PR ที่ตกลงกันไว้ใน Memory
