@@ -1,6 +1,6 @@
 # Lifecycle Rules
 
-กฎสำหรับ Local MVP ตาม [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) ตรวจเอกสารและตัวอย่าง API เมื่อ 2026-12-26 เขตเวลา Asia/Bangkok ค่าเตือน 90 วันและเกณฑ์ข้อมูลล้าสมัย 48 ชั่วโมงเป็นข้อเสนอของโปรเจกต์ตาม [[Decision Log]]
+กฎสำหรับ Local MVP ตาม [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) ตรวจเอกสารและตัวอย่าง API เมื่อ 2026-12-26 เขตเวลา Asia/Bangkok เจ้าของโปรเจกต์อนุมัติค่าเตือน 90 วันและเกณฑ์ข้อมูลล้าสมัย 48 ชั่วโมงตาม [[Decision Log]]
 
 ## ข้อมูลที่ยืนยันจากเอกสารทางการ
 
