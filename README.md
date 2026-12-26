@@ -48,3 +48,7 @@ python -m venv .venv
 ```
 
 Fixtures จำลองวันที่และผลจาก API จึงรัน Tests ได้โดยไม่ต้องเชื่อมต่อ endoflife.date ดู [Lifecycle Rules](docs/project-memory/Lifecycle%20Rules.md), [Measurement Baseline](docs/project-memory/Measurement%20Baseline.md) และ [GitHub Issues](https://github.com/ronnakrit303/software-support-tracker/issues) สำหรับรายละเอียดของโครงการ
+
+## Jenkins PR CI
+
+ดูวิธีเปิด Jenkins Controller, รัน PR Agent และตรวจ Required Checks ใน [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md)

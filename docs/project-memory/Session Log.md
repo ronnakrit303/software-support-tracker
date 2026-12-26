@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ตั้ง Jenkins PR CI และทดสอบ Merge Gate
+
+**สิ่งที่ทำเสร็จ** ตั้ง Jenkins Controller, PR Agent และตัวรับงานบน Host แยกกัน ส่ง Ruff, pytest, pip-audit, Gitleaks และ Terraform Validate/Mock Tests เป็น Commit Status ไป GitHub ตั้ง pip-audit และ Gitleaks เป็น Required Checks บน `main` รวมถึงสำหรับผู้ดูแล Repo
+
+**หลักฐาน** PR ทดสอบ #13 สถานะ `CLEAN` เมื่อทั้งห้าขั้นผ่าน และเป็น `BLOCKED` เมื่อทำให้ pip-audit หรือ Gitleaks ล้มเหลวทีละตัว Terraform Mock Tests ผ่าน 3 กรณีและ pytest ผ่าน 34 กรณี บันทึก Commit กับ Jenkins Build IDs ใน [[Jenkins PR CI]]
+
+**รับช่วงต่อ** ตรวจ PR ของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ก่อน Merge รูปแบบโฮสต์สำหรับ Jenkins และ Deploy Agent เป็นงาน Issue #6
+
 ## 2026-12-26 · ตรวจรับ Docker Compose ใน PR #12
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) เทียบ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ครบทั้งการใช้ Image เดียว การคง Snapshot วิธีรันซ้ำใน README และการบันทึก Image ID กับขนาดจาก Docker

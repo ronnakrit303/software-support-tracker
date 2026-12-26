@@ -15,6 +15,8 @@
 - บันทึก [[Measurement Baseline]] สำหรับการเปิดเอกสารทางการสามแหล่ง ค่ามัธยฐานจากการวัดแบบสคริปต์ 2.787 วินาที
 - Docker Compose ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ดูผลตรวจและ Merge ที่ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) ใช้ Image ขนาด 50.74 MB ร่วมกัน และตรวจซ้ำว่า SQLite คงอยู่เมื่อสร้าง Web Container ใหม่ ดูหลักฐานใน [[Container Verification]]
 
+- [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) พร้อมตรวจใน Branch `ci/jenkins-pr-checks` Jenkins ส่งผลครบห้าขั้น และ GitHub บล็อก PR ทดสอบเมื่อ pip-audit หรือ Gitleaks ล้มเหลวทีละตัว ดูผลและวิธีรันใน [[Jenkins PR CI]]
+
 ## รอตัดสินใจ
 
 - ตำแหน่ง Jenkins Controller, CI Agent และ Deploy Agent สำหรับ Pipeline ที่จะใช้จริง
@@ -22,4 +24,4 @@
 
 ## ขั้นถัดไป
 
-[Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) เป็นงานถัดไป ใช้ Docker Build และ Compose ที่ผ่านการทดสอบเป็นฐานสำหรับ Jenkins PR CI ตาม [[Architecture]]
+ตรวจ PR ของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ก่อน Merge แล้วตัดสินใจโฮสต์ Jenkins และงบสำหรับ Staging ใน [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
