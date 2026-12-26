@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ตรวจรับ Jenkins PR CI ใน PR #14
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) เทียบเกณฑ์ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ทั้งผลที่ส่งกลับ GitHub, Merge Gate, Terraform Mock Tests และการแยก Deploy credentials
+
+**หลักฐาน** Jenkins Build 6 ผูกกับ Commit `1a3d14f` ของ PR #14 และผ่านครบห้าขั้น ตรวจประวัติ Commit Status ของ PR #13 เทียบกับ Build 3–5 และหลักฐาน `CLEAN` กับ `BLOCKED` ทั้งสองกรณี GitHub ยืนยันว่า pip-audit และ Gitleaks เป็น Required Checks โดยใช้กับผู้ดูแล Repo ด้วย ตรวจจาก Agent จริงว่าไม่มี Host Bind Mount, AWS credential files หรือ Docker Socket ดู [[Jenkins PR CI]] และสถานะล่าสุดจาก PR #14
+
+**รับช่วงต่อ** [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เป็นงานเลือกโฮสต์ Jenkins, DNS และงบ AWS สำหรับ Staging
+
 ## 2026-12-26 · ตั้ง Jenkins PR CI และทดสอบ Merge Gate
 
 **สิ่งที่ทำเสร็จ** ตั้ง Jenkins Controller, PR Agent และตัวรับงานบน Host แยกกัน ส่ง Ruff, pytest, pip-audit, Gitleaks และ Terraform Validate/Mock Tests เป็น Commit Status ไป GitHub ตั้ง pip-audit และ Gitleaks เป็น Required Checks บน `main` รวมถึงสำหรับผู้ดูแล Repo

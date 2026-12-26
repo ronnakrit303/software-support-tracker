@@ -52,3 +52,9 @@ Terraform module ทดสอบว่าอนุญาตเฉพาะ TCP 8
 Terraform Validate ผ่านและ Mock Tests ผ่าน 3 กรณี รวมการปฏิเสธ Public SSH ทั้ง IPv4 และ IPv6 ตรวจ Controller มี Executor 0 ตัว ขณะที่ PR Agent มี Executor 1 ตัว Agent ผ่านการตรวจว่าไม่มี AWS Deploy credential และไม่มี Host Bind Mount ส่วน PR สำหรับตรวจ Gate ปิดหลังบันทึกผล
 
 รอบแรก pip-audit พบ `PYSEC-2026-1845` ใน pytest 9.0.2 จึงอัปเดตเป็น 9.0.3 และทดสอบผ่าน 34 กรณี [PyPA advisory](https://github.com/pypa/advisory-database/blob/main/vulns/pytest/PYSEC-2026-1845.yaml)
+
+## ตรวจรับ PR #14
+
+[Jenkins Build 6](http://127.0.0.1:8095/job/pull-request-ci/6/) ตรวจ PR `14` ที่ Commit `1a3d14f257dfbd4dd364e37327dcb5c28f8488b2` ผ่าน Ruff, pip-audit, Gitleaks, pytest 34 กรณี และ Terraform Mock Tests 3 กรณี ตรวจประวัติ Commit Status บน GitHub แล้วตรงกับผลของ Builds 3–5 สำหรับ Merge Gate ทั้งสองกรณี
+
+ดู SHA และ Required Checks ที่ใช้ก่อน Merge จาก [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14)
