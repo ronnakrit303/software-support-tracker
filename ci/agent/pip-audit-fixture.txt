@@ -1,0 +1,2 @@
+# Metadata-only fixture for the negative Merge Gate test. Never installed.
+urllib3==1.26.5

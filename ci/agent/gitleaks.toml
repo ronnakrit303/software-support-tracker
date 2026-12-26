@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "ci-gate-fixture"
+description = "Synthetic CI gate acceptance marker"
+regex = '''CI_GATE_FIXTURE_[0-9]{16}'''

@@ -1,0 +1,27 @@
+name: sst-pr-ci
+
+services:
+  controller:
+    build: ./controller
+    image: software-support-tracker-ci-controller:local
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+      PR_CI_JENKINS_URL: http://127.0.0.1:${PR_CI_PORT:-8095}/
+    ports:
+      - "127.0.0.1:${PR_CI_PORT:-8095}:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ../data/jenkins-pr:/run/pr-ci-local
+      - ../Jenkinsfile:/run/pr-ci-pipeline/Jenkinsfile:ro
+      - ./controller/init.groovy:/var/jenkins_home/init.groovy.d/pr-ci.groovy:ro
+    depends_on:
+      - agent
+
+  agent:
+    build: ./agent
+    image: software-support-tracker-ci-agent:local
+    environment:
+      JENKINS_AGENT_SSH_PUBKEY: ${PR_CI_AGENT_PUBKEY:?Run ci/start.py to generate the agent key}
+
+volumes:
+  jenkins_home:
