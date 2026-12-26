@@ -2,6 +2,22 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ตรวจความครบถ้วนของ Project Memory
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) เทียบกับเกณฑ์ของ [Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1) รวมแนวทางเขียน Issue และ PR ที่ตกลงกันไว้ใน Memory
+
+**หลักฐาน** ตรวจต้นไม้ไฟล์ใน PR เทียบกับ `main` ตรวจลิงก์ Markdown และ Wiki Links เทียบกับไฟล์ใน Git ตรวจว่าภาพ Architecture ตรงกับต้นฉบับทุกไบต์ และยืนยันว่า `.obsidian/` ถูก Git ignore ก่อนหน้านี้เปิด Vault และลองตามลิงก์จาก Project Index ไป Current State ใน Obsidian สำเร็จ
+
+**รับช่วงต่อ** ดูผล Merge จาก PR #9 เมื่อผู้ใช้ให้เริ่มพัฒนาให้เปิด [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) และอ่าน [[Requirements]]
+
+## 2026-12-26 · เกลาคำอธิบาย Issue และ PR
+
+**สิ่งที่ทำเสร็จ** อ่านแนวทางจาก GitHub และ Google Engineering Practices แล้วปรับ Issues #1–#8 ให้มีเหตุผล ขอบเขต และเกณฑ์ตรวจรับที่เจาะจงกับแต่ละงาน ปรับ [Draft PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) ให้ชี้ไฟล์ที่ควรตรวจและระบุผลตรวจจริง ใช้หัวข้อภาษาอังกฤษและอธิบายเนื้อหาเป็นภาษาไทย
+
+**หลักฐาน** อ่านข้อมูลกลับจาก GitHub และเทียบข้อความทั้งเก้ารายการกับฉบับที่ส่ง ตรวจว่า Issue อยู่ในสถานะเดิม PR ยังเป็น Draft, commit ปลายทางเดิม และยังเชื่อมกับ Issue #1
+
+**งานค้าง** ตรวจ PR เอกสารตามเดิม เมื่อผู้ใช้ให้เริ่มพัฒนา งานแรกคือ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) ดูหลักการเขียนงานต่อใน [[Knowledge Base]]
+
 ## 2026-12-26 · ตั้งต้นการติดตามงานบน GitHub
 
 **สิ่งที่ทำเสร็จ** เพิ่ม README เป็น Commit ฐาน `06a1299` บน `main` เปิด Issues #1–#8 ตามขอบเขต MVP สร้าง [GitHub Project แบบ Board](https://github.com/users/ronnakrit303/projects/3) และเปิด [Draft PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) สำหรับ Project Memory

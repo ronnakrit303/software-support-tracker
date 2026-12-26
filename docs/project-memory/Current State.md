@@ -5,9 +5,10 @@
 ## ยืนยันแล้ว
 
 - Clone [GitHub Repository](https://github.com/ronnakrit303/software-support-tracker) ลง Workspace ของโปรเจกต์แล้ว และยืนยันว่า `origin` ตรงกัน ตอนตั้งต้น `main` ยังไม่มี Commit แรก
-- `main` มี Commit ตั้งต้น `06a1299` สำหรับ README แล้ว ส่วนเอกสาร Memory อยู่ใน [Draft PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) บน branch `docs/project-memory`
+- เอกสาร Project Memory ผ่านการตรวจตาม [Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1) ดูสถานะการนำเข้า `main` ได้ที่ [PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9)
 - ผู้ใช้อนุมัติ [[Architecture]] ฉบับละเอียด และเลือกเก็บ Project Memory เป็น Obsidian Vault ใน Repo
-- [GitHub Project](https://github.com/users/ronnakrit303/projects/3) เชื่อมกับ Repo แล้ว มี Issue #1 สำหรับตรวจเอกสารอยู่ใน In Progress และ Issue #2–#8 อยู่ใน Todo ดูลิงก์ของแต่ละงานใน [[Task and Progress]]
+- [GitHub Project](https://github.com/users/ronnakrit303/projects/3) เชื่อมกับ Repo แล้ว ใช้บอร์ดตรวจสถานะของ Issue ล่าสุด และค้นลิงก์ของแต่ละงานใน [[Task and Progress]]
+- Issues #1–#8 และ PR #9 ใช้หัวข้อภาษาอังกฤษและเนื้อหาภาษาไทยตามแนวทางใน [[Knowledge Base]]
 - ระยะปัจจุบันคือเตรียมเอกสารและ Workflow สำหรับรับช่วงงาน รายการส่งมอบและหลักฐานอยู่ใน [[Task and Progress]] และ [[Session Log]]
 - การพัฒนาแอป, Jenkins Pipeline และ Terraform อยู่ในแผน ยังไม่มีการรัน Test ของแอปหรือยืนยันการ Deploy สำหรับโปรเจกต์นี้
 

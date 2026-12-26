@@ -6,9 +6,7 @@
 
 - [x] **T01** อนุมัติ Architecture และ Clone Repo ตรวจ `git remote get-url origin` และ `git status --short --branch`
 
-## รอตรวจ
-
-- [ ] **T02** Obsidian Project Memory และ `AGENTS.md` พร้อมให้ตรวจใน [Draft PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) ซึ่งเชื่อมกับ [GitHub Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1)
+- [x] **T02** จัดทำ Obsidian Project Memory และ `AGENTS.md` และตรวจครบตาม [GitHub Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1) ติดตามการ Merge ได้จาก [PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9)
 
 ## คิวงาน
 

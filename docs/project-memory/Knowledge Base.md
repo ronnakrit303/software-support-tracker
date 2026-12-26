@@ -15,6 +15,12 @@
 - [Terraform Provider Mocking](https://developer.hashicorp.com/terraform/language/tests/mocking) และ [Terraform S3 State Locking](https://developer.hashicorp.com/terraform/language/backend/s3#state-locking) สำหรับ CI และการจัดการ State
 - [AWS IAM Roles for EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) สำหรับสิทธิ์ชั่วคราวบน EC2
 
+## การเขียน Issue และ Pull Request
+
+- ใน Issue ให้ระบุโจทย์ เหตุผล สิ่งที่ต้องส่งมอบ และเกณฑ์ที่ผู้ตรวจทำตามได้ เชื่อมงานที่ต้องทำก่อน หากเป็น Bug ให้เพิ่มขั้นตอนทำซ้ำ พฤติกรรมที่พบ และผลที่คาดไว้ [GitHub Issue Manager](https://docs.github.com/en/copilot/tutorials/customization-library/custom-instructions/issue-manager)
+- ใน PR ให้อธิบายว่าเปลี่ยนอะไร เพราะอะไร ตรวจอย่างไร และผู้ตรวจควรเริ่มดูที่ไหน ระบุเฉพาะการทดสอบที่ทำจริง [GitHub PR Review Guide](https://docs.github.com/en/pull-requests/concepts/helping-others-review-your-changes) · [Google Engineering Practices](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)
+- ใช้ `Closes #N` เมื่อ Merge PR แล้วงานใน Issue นั้นเสร็จครบ สำหรับงานที่ยังทำต่อให้ใช้การอ้างถึง Issue ตามขอบเขตที่ทำ [GitHub Issue Linking](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+
 ## การใช้ Vault
 
 - [เปิดโฟลเดอร์เป็น Obsidian Vault](https://obsidian.md/help/manage-vaults) และ [Obsidian Wiki Links](https://obsidian.md/help/links) สำหรับเปิดและเชื่อมโน้ต
