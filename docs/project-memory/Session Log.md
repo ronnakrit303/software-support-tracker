@@ -4,7 +4,9 @@
 
 ## 2026-12-26 · ตั้งต้นการติดตามงานบน GitHub
 
-**สิ่งที่ทำเสร็จ** เพิ่ม README เป็น Commit ฐาน `06a1299` บน `main` เปิด GitHub Issues #1–#8 ตามขอบเขต MVP แล้วเชื่อมลิงก์เข้ากับ [[Task and Progress]]
+**สิ่งที่ทำเสร็จ** เพิ่ม README เป็น Commit ฐาน `06a1299` บน `main` เปิด Issues #1–#8 ตามขอบเขต MVP สร้าง [GitHub Project แบบ Board](https://github.com/users/ronnakrit303/projects/3) และเปิด [Draft PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) สำหรับ Project Memory
+
+**หลักฐาน** ตรวจว่า Project แสดงในแท็บ Projects ของ Repo และบอร์ดมี Issue #1–#8 ครบ โดย Issue #1 อยู่ใน In Progress และแสดงลิงก์ไปยัง Draft PR #9
 
 **งานค้าง** ตรวจงานเอกสารผ่าน Draft PR ที่ผูกกับ [Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1) เมื่อเจ้าของโปรเจกต์ให้เริ่มพัฒนา ให้ทำ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) ตาม [[Requirements]]
 

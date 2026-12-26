@@ -1,11 +1,14 @@
 # Task and Progress
 
-ใช้หน้านี้ติดตามงานรายข้อ ดู [[Current State]] สำหรับลำดับรับช่วงงาน และ [[Session Log]] สำหรับหลักฐานของแต่ละ Session
+ใช้หน้านี้อ้างอิงงานรายข้อและดูสถานะร่วมกันบน [GitHub Project](https://github.com/users/ronnakrit303/projects/3) ดู [[Current State]] สำหรับลำดับรับช่วงงาน และ [[Session Log]] สำหรับหลักฐานของแต่ละ Session
 
 ## เสร็จแล้ว
 
 - [x] **T01** อนุมัติ Architecture และ Clone Repo ตรวจ `git remote get-url origin` และ `git status --short --branch`
-- [x] **T02** เตรียม Obsidian Project Memory และจุดเริ่มต้นใน `AGENTS.md` [GitHub Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1)
+
+## รอตรวจ
+
+- [ ] **T02** Obsidian Project Memory และ `AGENTS.md` พร้อมให้ตรวจใน [Draft PR #9](https://github.com/ronnakrit303/software-support-tracker/pull/9) ซึ่งเชื่อมกับ [GitHub Issue #1](https://github.com/ronnakrit303/software-support-tracker/issues/1)
 
 ## คิวงาน
 
