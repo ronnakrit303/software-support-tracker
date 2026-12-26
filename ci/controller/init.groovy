@@ -72,7 +72,7 @@ if (job.getProperty(ParametersDefinitionProperty) == null) {
     job.addProperty(new ParametersDefinitionProperty(
         new StringParameterDefinition('PR_NUMBER', ''),
         new StringParameterDefinition('HEAD_SHA', ''),
-        new ChoiceParameterDefinition('GATE_FIXTURE', ['none', 'pip-audit', 'gitleaks'], 'Negative acceptance test'),
+        new ChoiceParameterDefinition('GATE_FIXTURE', 'none\npip-audit\ngitleaks', 'Negative acceptance test'),
     ))
 }
 job.save()
