@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ตรวจรับแผน Staging ใน PR #15
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) เทียบเกณฑ์ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ครบทั้งแผนที่เจ้าของอนุมัติ การวาง Jenkins ต้นทุนและผู้อนุมัติ Deploy และขอบเขตสิทธิ์ Terraform, S3 Release, S3 Backup กับ SSM เจ้าของยืนยันรอบซ้อม AWS Thailand 48 ชั่วโมง งบ US$5 ก่อนเครดิต และใช้ DNS ของโดเมนที่ควบคุมได้
+
+**หลักฐาน** ก่อนอัปเดตสถานะแผน GitHub รายงาน Jenkins ผ่านครบห้ารายการบน Commit `6b618257a19d7828c94aa06b2b57dddbefdc87ea` และยืนยันว่า `jenkins/pr/pip-audit` กับ `jenkins/pr/gitleaks` เป็น Required Checks บน `main` ดูผลของ Commit สุดท้ายจากหน้า Checks ของ PR
+
+**รับช่วงต่อ** ระบุ Subdomain จริงและตรวจบัญชี AWS ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ทดสอบการเชื่อม Deploy VM แล้วส่ง Terraform Plan ให้เจ้าของอนุมัติก่อน Apply ดู [[AWS Staging Plan]]
+
 ## 2026-12-26 · เตรียมแผน Staging สำหรับ Issue #6
 
 **สิ่งที่ทำเสร็จ** จัดทำ [[AWS Staging Plan]] เสนอ Jenkins ในเครื่องพร้อม Deploy VM ที่แยกสิทธิ์, EC2 ใน AWS Thailand, DNS ของโดเมนที่ควบคุมได้ และขั้นตอนยืนยันงบกับ IAM ก่อนสร้างทรัพยากร

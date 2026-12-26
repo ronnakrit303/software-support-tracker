@@ -1,6 +1,6 @@
 # Current State
 
-อัปเดต 2026-12-26 เขตเวลา Asia/Bangkok
+อัปเดต 2026-12-27 เขตเวลา Asia/Bangkok
 
 ## ยืนยันแล้ว
 
@@ -16,13 +16,12 @@
 - Docker Compose ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ดูผลตรวจและ Merge ที่ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) ใช้ Image ขนาด 50.74 MB ร่วมกัน และตรวจซ้ำว่า SQLite คงอยู่เมื่อสร้าง Web Container ใหม่ ดูหลักฐานใน [[Container Verification]]
 - Jenkins PR CI ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ดูสถานะ Checks และ Merge ที่ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) ยืนยันว่า Required Checks บน `main` ใช้กับผู้ดูแล Repo และ GitHub บล็อก PR เมื่อ pip-audit หรือ Gitleaks ล้มเหลวแยกกัน ดูผลและวิธีรันใน [[Jenkins PR CI]]
 
-- จัดทำ [[AWS Staging Plan]] สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เสนอใช้ Jenkins ในเครื่องและ AWS Thailand สำหรับ Staging ประมาณการก่อนเครดิตคือ US$1.50 สำหรับ 48 ชั่วโมงเมื่อคืนทรัพยากรหลังซ้อม หรือ US$22.78 ต่อ 730 ชั่วโมง
+- เจ้าของอนุมัติ [[AWS Staging Plan]] สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ในขอบเขตแผนของ [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) ใช้ AWS Thailand 48 ชั่วโมง งบ US$5 ก่อนเครดิต ใช้ Jenkins ในเครื่องและ Deploy Agent บน Linux VM รวมถึง A record ใน DNS ของโดเมนที่เจ้าของควบคุม ประมาณการรอบซ้อมคือ US$1.50 เมื่อเลิกใช้ทรัพยากรหลังซ้อม
 
 ## รอตัดสินใจ
 
-- เจ้าของโปรเจกต์ยืนยัน Region, ตำแหน่ง Jenkins และ Deploy Agent, รอบซ้อม, งบ และ Subdomain ที่จะใช้ตาม [[AWS Staging Plan]]
-- ยืนยันสถานะ AWS Account Plan และเครดิตที่บัญชีจริงผ่านเจ้าของโปรเจกต์ก่อนเริ่ม Issue #7
+- ใน Issue #7 เจ้าของระบุ Subdomain จริงและผู้ดูแล DNS Zone ตรวจสถานะ AWS Account Plan, เครดิต และสิทธิ์ใช้ Region กับ Instance Type ก่อนสร้างทรัพยากร
 
 ## ขั้นถัดไป
 
-ตรวจและยืนยัน [[AWS Staging Plan]] ใน [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) แล้วเริ่ม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) โดยส่ง Terraform Plan ให้เจ้าของตรวจก่อน Apply
+ตาม [[AWS Staging Plan]] ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ตรวจเส้นทางจาก Deploy VM ถึง Jenkins Controller และส่ง Terraform Plan ให้เจ้าของตรวจและอนุมัติก่อน Apply

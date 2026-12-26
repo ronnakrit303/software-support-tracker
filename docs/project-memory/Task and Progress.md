@@ -15,11 +15,11 @@
 - [x] **T05 · ทดสอบ Docker** ตรวจครบทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ยืนยัน Image เดียวสำหรับเว็บและ updater, SQLite คงอยู่เมื่อสร้าง Container ใหม่ และมีคำสั่งทำซ้ำ ดูผลตรวจใน [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) และ Image ID กับขนาดที่วัดใน [[Container Verification]]
 
 - [x] **T06 · ทดสอบ Jenkins PR CI** ตรวจครบ 4 ข้อของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ยืนยัน Required Checks ทั้งสองบน Commit ของ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) และตรวจหลักฐานว่าทั้งสองสามารถบล็อก Merge ได้เมื่อทดสอบทีละตัว ดู [[Jenkins PR CI]]
+- [x] **T07 · เลือกโฮสต์และงบ** เจ้าของอนุมัติ Region, งบรอบซ้อม, ตำแหน่ง Jenkins และวิธีจัดการ DNS ใน [[AWS Staging Plan]] ตรวจแผนและขอบเขตสิทธิ์ใน [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ชื่อ Subdomain จริงอยู่ใน Issue #7
 
 ## คิวงาน
 
-- [ ] **T07 · เลือกโฮสต์และงบ · รอเจ้าของยืนยัน** มี [[AWS Staging Plan]] พร้อมข้อเสนอ Jenkins, Region, DNS, สิทธิ์ และประมาณการ Thailand เทียบ Singapore [GitHub Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
 - [ ] **T08 · ตรวจ Staging และ Recovery** ทดสอบ API Timeout, Deploy, Rollback, Infrastructure Drift และกู้ SQLite วัดเวลาที่ใช้จริง [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
 - [ ] **T09 · เปิดเว็บและเก็บผล** เปิดใช้งานสาธารณะหลังอนุมัติ Hosting และผ่าน Health Check บันทึกการใช้งานจริงตามวิธีวัดใน [[Requirements]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
-งานที่แตะ AWS จริงผูกกับผลจาก T07
+เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

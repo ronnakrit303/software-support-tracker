@@ -1,6 +1,6 @@
 # AWS Staging Plan
 
-ข้อเสนอสำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ตรวจราคาเมื่อ 2026-12-26 เขตเวลา Asia/Bangkok รอเจ้าของโปรเจกต์ยืนยันก่อนเริ่มสร้างทรัพยากรใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+เจ้าของโปรเจกต์อนุมัติแผนรอบแรกของ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เมื่อ 2026-12-27 ตามเวลาไทย ใช้ AWS Thailand 48 ชั่วโมง กรอบ US$5 ก่อนเครดิต ใช้ Jenkins ในเครื่องและ Deploy Agent บน Linux VM ใช้ A record ใน DNS ของโดเมนที่เจ้าของควบคุม และระบุ Subdomain จริงใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ตรวจราคาเมื่อ 2026-12-26
 
 ## ข้อเสนอสำหรับรอบแรก
 
@@ -63,14 +63,14 @@
 
 ตรวจเรตจาก AWS Price List วันที่มีผล 2026-12-01 Thailand ใช้ SKU `TZVPSNQWQ6G9Q857` สำหรับ EC2, `S5JPCZ5JXER72VNP` สำหรับ gp3 และ `PZHU7CXM7SDZK3GS` สำหรับ S3 Standard ส่วน Singapore ใช้ `XRPWTR8AKRN468DK`, `X8SY8CJFS8WV7VQN` และ `M6MTARCQFUQBQ2V3` ตามลำดับ AWS คิด PUT/List กับ GET แยกตามชนิด Request [EC2/EBS Thailand](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-southeast-7/index.csv) · [EC2/EBS Singapore](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-southeast-1/index.csv) · [S3 Thailand](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-southeast-7/index.json) · [S3 Singapore](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-southeast-1/index.json)
 
-## แผนบัญชีและงบที่จะขออนุมัติ
+## แผนบัญชีและกรอบงบ
 
-- เสนอกรอบ **US$5 ก่อนเครดิต** สำหรับรอบ 48 ชั่วโมง หรือ **US$30 ต่อเดือน** หากเจ้าของต้องการเปิดต่อ ใช้ AWS Budgets แจ้งเตือนตามกรอบที่เลือกและตรวจ Billing หลังซ้อม การแจ้งเตือนอาจมาถึงหลังค่าใช้จ่ายเกิดขึ้นแล้ว [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- เจ้าของอนุมัติกรอบ **US$5 ก่อนเครดิต** สำหรับรอบ 48 ชั่วโมง ส่วน **US$30 ต่อเดือน** เป็นข้อเสนอหากเปิดต่อ ใช้ AWS Budgets แจ้งเตือนตามกรอบที่เลือกและตรวจ Billing หลังซ้อม การแจ้งเตือนอาจมาถึงหลังค่าใช้จ่ายเกิดขึ้นแล้ว [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - ก่อนเริ่ม ให้เจ้าของตรวจวันหมด Free plan, เครดิตที่ใช้ได้ และการเข้าถึง Region/Instance Type จาก Billing และ EC2 Console ของบัญชีจริง ถ้าใช้ Free plan ให้ซ้อมและนำสำเนา SQLite กับหลักฐานออกมาก่อนวันหมดอายุ หากจะรันต่อหลังหมด Free plan ให้เจ้าของอนุมัติ Paid plan แยกต่างหาก AWS คิดตามการใช้จริง เครดิตที่ยังมีสิทธิ์ใช้จะถูกหักจนหมดหรือหมดอายุ [AWS account plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) · [AWS Free Tier FAQ](https://aws.amazon.com/free/free-tier-faqs/)
 
 ## ขั้นถัดไปสำหรับ Issue #7
 
-1. ยืนยัน **Region**, **รอบซ้อมและกรอบงบ**, **ชื่อ Subdomain/DNS Provider** และการใช้ Jenkins ในเครื่องโดยเจ้าของโปรเจกต์ ข้อมูล Billing และ Credential ของบัญชีเก็บแยกจาก Repo และ Issue สาธารณะ
-2. หลังได้รับอนุมัติ ให้ตรวจว่า Deploy VM เชื่อม Controller ผ่านเครือข่ายส่วนตัวได้ ตรวจ Region, Ubuntu AMI `amd64` และสิทธิ์ STS ตรวจเส้นทาง HTTPS ไปยัง S3, SSM และแหล่งอัปเดตแพ็กเกจ จากนั้นจัดทำ Terraform Plan สำหรับ EC2, EBS, S3, IAM และ SSM เพื่อให้เจ้าของตรวจและอนุมัติ `apply` เป็นอีกขั้น
+1. ให้เจ้าของระบุ **Subdomain จริงและผู้ดูแล DNS Zone** ตรวจสถานะ Free plan, เครดิต และสิทธิ์ใช้ Region กับ Instance Type ในบัญชีจริงก่อนสร้างทรัพยากร ข้อมูล Billing และ Credential ของบัญชีเก็บแยกจาก Repo และ Issue สาธารณะ
+2. ตรวจว่า Deploy VM เชื่อม Controller ผ่านเครือข่ายส่วนตัวได้ ปัจจุบัน Controller ผูกกับ Loopback จึงต้องกำหนดและทดสอบเส้นทางสำหรับ VM ก่อนรัน Deploy Job จากนั้นตรวจ Ubuntu AMI `amd64`, สิทธิ์ STS และ HTTPS ไปยัง S3, SSM และแหล่งอัปเดตแพ็กเกจ จัดทำ Terraform Plan สำหรับ EC2, EBS, S3, IAM และ SSM เพื่อให้เจ้าของตรวจและอนุมัติ `apply` เป็นอีกขั้น
 3. ซ้อม Release, ตรวจ HTTPS/Health, จำลอง updater ล้มเหลวและ Rollback แล้วซ้อม Restore SQLite จาก S3 แยกเวลาที่วัดสำหรับ Deploy กับ Recovery
 4. ก่อนจบรอบซ้อม เก็บหลักฐานและสำเนาที่จำเป็นในเครื่อง ให้เจ้าของตรวจว่าอะไรต้องเก็บ แล้วถอด DNS record ที่ชี้มา Staging ก่อน Release IP หากอนุมัติให้รื้อถอน ตรวจ EBS, S3 และ Billing หลังจบ
