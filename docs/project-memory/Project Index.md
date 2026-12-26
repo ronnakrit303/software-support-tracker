@@ -11,6 +11,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[Requirements]] | ต้องการตรวจขอบเขต MVP และเงื่อนไขรับงาน |
 | [[Lifecycle Rules]] | ต้องการดูกฎ Lifecycle, แหล่งทางการ, เกณฑ์เวลาที่อนุมัติ และ Test Fixtures |
 | [[Measurement Baseline]] | ต้องการดูวิธีและผลจับเวลาเปิดเอกสารทางการสำหรับ Issue #8 |
+| [[Container Verification]] | ต้องการดู Image ID ขนาด และผลทดสอบ SQLite เมื่อสร้าง Container ใหม่ |
 | [[Architecture]] | ต้องการดูโครงสร้างระบบและภาพฉบับที่อนุมัติ |
 | [[Decision Log]] | ต้องการทราบเหตุผลของการเลือกเครื่องมือหรือทบทวนแนวทางเดิม |
 | [[Task and Progress]] | ต้องการตามสถานะงานและเกณฑ์การส่งมอบแต่ละช่วง |

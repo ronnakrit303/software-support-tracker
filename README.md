@@ -20,6 +20,8 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 - สร้าง Web Container ใหม่ด้วย `docker compose up -d --no-build --force-recreate --wait web` แล้วตรวจ `/health` และเวลาอัปเดตสำเร็จบนหน้าเปรียบเทียบอีกครั้ง ข้อมูลคงอยู่ที่ Bind Mount
 - ใช้ `docker compose down` เพื่อหยุดเว็บและลบ Container ของ Compose ไฟล์ SQLite ยังคงอยู่ในไดเรกทอรีบน Host
 
+ดูผลวัดขนาด Image และหลักฐานทดสอบการคงข้อมูลใน [Container Verification](docs/project-memory/Container%20Verification.md)
+
 
 ## รัน Local MVP บน Windows
 
