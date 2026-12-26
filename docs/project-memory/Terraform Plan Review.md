@@ -18,9 +18,15 @@ Public Ingress เปิด TCP 80/443 จาก IPv4 และใช้ Systems
 
 ใช้ Terraform 1.14.3 และ AWS Provider 6.75.0 ตาม Lock File ตรวจ `terraform validate` และรัน `terraform -chdir=infra/staging test -verbose -filter=tests/staging.tftest.hcl` ใน Container ที่ปิดเครือข่าย Mock Tests ผ่าน 3 กรณี ได้แก่ แผนพร้อมชื่อทดสอบ แผนที่เว้นชื่อไว้ และการปฏิเสธ URL ที่มี Scheme หรือ Path แนวทางรันอยู่ใน [คู่มือ Terraform](../../infra/staging/README.md)
 
-## สิ่งที่ต้องตรวจจากบัญชีจริงก่อน Apply
+## ผล Saved Plan จากบัญชีจริง
 
-1. ให้เจ้าของระบุ AWS CLI Profile ของ Staging และตรวจ Account Plan, เครดิต, AMI และสิทธิ์ใช้ EC2 ใน Thailand จากบัญชีจริง
+ตรวจเมื่อ 2026-12-27 ตามเวลาไทย ด้วย AWS CLI Profile ของ Staging ยืนยัน Caller Identity, การเปิดใช้ AWS Thailand และการอ่านสถานะ Billing สำเร็จ การค้นหาด้วย Tag โปรเจกต์และ Staging ไม่พบทรัพยากรเดิม และตรวจชื่อ S3 Bucket กับ IAM Role ตามแผนแล้ว
+
+รัน `terraform plan -input=false -out` จาก Local Backend ที่ยังไม่มี State และเว้นชื่อ Subdomain ไว้ ได้ **เพิ่ม 31 เปลี่ยน 0 ลบ 0** ตรวจจาก `terraform show` ว่ารายการทรัพยากรตรงกับ Mock Plan ทั้ง 31 รายการ EC2 ถูกวางใน `ap-southeast-7a` และตรวจจาก EC2 API ว่า Ubuntu AMI เป็น `x86_64` กำหนด Root Volume ไว้ 8 GiB จึงอยู่ในขนาด Root Disk 12 GiB ที่วางแผนไว้ เก็บไฟล์ Plan แบบ Binary และฉบับอ่านใน `data/staging-plan/` ที่ Git ไม่ติดตาม
+
+## สิ่งที่ต้องทำก่อน Apply
+
+1. ให้เจ้าของตรวจรายการจาก Saved Plan และยืนยันกรอบงบกับสถานะ Billing ก่อนเริ่มรอบซ้อม
 2. ตรวจ State ว่ารอบแรกเป็นชุดใหม่หรือมีทรัพยากรเดิม ตรวจ State Bucket แยกและใช้ S3 Locking ก่อนสร้าง Saved Plan ฉบับที่จะใช้ Apply ส่งสรุปการเพิ่ม เปลี่ยน และลบให้เจ้าของอนุมัติ [Terraform Plan](https://developer.hashicorp.com/terraform/cli/commands/plan) · [S3 Backend](https://developer.hashicorp.com/terraform/language/backend/s3)
 3. ระบุ Subdomain จริงและผู้ดูแล DNS Zone ก่อนซ้อม HTTPS การเพิ่ม A record และตั้ง Caddy เป็นขั้น Deploy
 4. ยืนยันต้นทุนตามสมมติฐานเดิมใน [[AWS Staging Plan]] ซึ่งประเมิน US$1.50 ก่อนเครดิตสำหรับ 48 ชั่วโมงเมื่อเลิกใช้ทรัพยากรหลังซ้อม ค่าใช้จ่ายจริงขึ้นกับ Billing และเวลาที่เก็บ Volume, Elastic IP และ S3 Object Versions

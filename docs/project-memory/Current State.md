@@ -20,11 +20,12 @@
 
 - เตรียม Terraform root ที่ `infra/staging/` สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) แล้ว ดูรายการทรัพยากร ผล Mock Plan และขั้นตรวจซ้ำใน [[Terraform Plan Review]]
 - เจ้าของอนุมัติ Mock Plan แล้ว สร้าง AWS CLI Profile เฉพาะ Staging โดยตั้ง Region เป็น AWS Thailand และตรวจ Terraform บน Windows ผ่าน
+- ยืนยันตัวตนและอ่านข้อมูลจากบัญชี Staging ได้แล้ว Saved Plan บน AWS Thailand แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0 ตรงกับ Mock Plan ดู [[Terraform Plan Review]] สำหรับการตรวจใน [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16)
 
 ## รอตัดสินใจ
 
-- รอเจ้าของลงชื่อเข้าใช้ AWS CLI Profile ของ Staging แล้วตรวจ Billing กับสิทธิ์ใช้ Region จากบัญชีจริงก่อนส่ง Saved Plan ส่วน Subdomain จริงและ DNS Zone ใช้ก่อนซ้อม HTTPS
+- รอเจ้าของตรวจรายการใน Saved Plan จากบัญชีจริง ยืนยัน State Backend สำหรับขั้น Apply อีกครั้ง ส่วน Subdomain จริงและ DNS Zone ใช้ก่อนซ้อม HTTPS
 
 ## ขั้นถัดไป
 
-ตาม [[Terraform Plan Review]] ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ส่ง Saved Plan ของบัญชีจริงให้เจ้าของตรวจและอนุมัติก่อน Apply แล้วทดสอบเส้นทางจาก Deploy VM ถึง Jenkins Controller และซ้อม Deploy กับ Recovery ตามเกณฑ์ Issue
+ตาม [[Terraform Plan Review]] ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) สร้างแผนจาก State Backend ที่จะใช้จริงเพื่อให้เจ้าของอนุมัติ Apply จากนั้นทดสอบเส้นทางจาก Deploy VM ถึง Jenkins Controller และซ้อม Deploy กับ Recovery ตามเกณฑ์ Issue

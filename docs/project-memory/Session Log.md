@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · สร้าง Saved Plan จาก AWS Staging
+
+**สิ่งที่ทำเสร็จ** AWS CLI Login รอบแรกหมดอายุและปิด Loopback Callback เปิดรอบใหม่แล้วลงชื่อเข้าใช้สำเร็จ ตรวจบัญชี Staging, Region, Billing และทรัพยากรที่มีอยู่ด้วยคำสั่งอ่าน จากนั้นสร้าง Saved Plan โดยเว้น Subdomain จริงตามที่ตกลง
+
+**หลักฐาน** AWS Thailand อยู่ในสถานะ Opted-in และ Ubuntu AMI แบบ x86_64 กำหนด Root Volume ไว้ 8 GiB Saved Plan แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0 ตรงกับ Mock Plan ทั้ง 31 รายการ เก็บไฟล์ Plan และผลตรวจในเครื่อง ดู [[Terraform Plan Review]]
+
+**รับช่วงต่อ** ให้เจ้าของตรวจรายการในแผนและยืนยัน State Backend ก่อนอนุมัติ Apply ขั้นถัดไปจึงตรวจ SSM และซ้อม Deploy กับ Recovery ตาม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+
 ## 2026-12-27 · อนุมัติ Mock Plan และตั้ง AWS CLI Profile
 
 **สิ่งที่ทำเสร็จ** เจ้าของอนุมัติ [[Terraform Plan Review]] สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) สร้าง AWS CLI Profile เฉพาะ Staging และตั้ง Region เป็น AWS Thailand เปิดหน้า AWS สำหรับให้เจ้าของเลือกบัญชีและยืนยันตัวตน
