@@ -1,6 +1,6 @@
 import json
 from dataclasses import replace
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -213,7 +213,7 @@ def test_database_failure_returns_unavailable(tmp_path):
 def test_older_refresh_cannot_overwrite_new_snapshot(tmp_path):
     db = tmp_path / "mvp.sqlite"
     initialize(db)
-    newer = datetime(2026, 12, 26, tzinfo=timezone.utc)
+    newer = datetime(2026, 12, 26, tzinfo=UTC)
     releases = {"15": {"eolFrom": "2027-11-11"}}
     record_refresh(db, "postgresql", newer, newer, releases)
     record_refresh(db, "postgresql", newer - timedelta(seconds=5), newer, None)

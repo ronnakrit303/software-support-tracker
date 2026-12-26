@@ -14,6 +14,7 @@
 - Local MVP ผ่านเกณฑ์รับทั้ง 5 ข้อของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ดูผลตรวจและ Merge ใน [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11) รัน pytest ผ่าน 34 กรณี ตรวจ `/health` และหน้าเปรียบเทียบกับ SQLite ใหม่ตั้งแต่ยังไม่มี Snapshot จนดึงข้อมูลจริงครบสามผลิตภัณฑ์
 - บันทึก [[Measurement Baseline]] สำหรับการเปิดเอกสารทางการสามแหล่ง ค่ามัธยฐานจากการวัดแบบสคริปต์ 2.787 วินาที
 - Docker Compose ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ดูผลตรวจและ Merge ที่ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) ใช้ Image ขนาด 50.74 MB ร่วมกัน และตรวจซ้ำว่า SQLite คงอยู่เมื่อสร้าง Web Container ใหม่ ดูหลักฐานใน [[Container Verification]]
+- Jenkins PR CI ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ดูสถานะ Checks และ Merge ที่ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) ยืนยันว่า Required Checks บน `main` ใช้กับผู้ดูแล Repo และ GitHub บล็อก PR เมื่อ pip-audit หรือ Gitleaks ล้มเหลวแยกกัน ดูผลและวิธีรันใน [[Jenkins PR CI]]
 
 ## รอตัดสินใจ
 
@@ -22,4 +23,4 @@
 
 ## ขั้นถัดไป
 
-[Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) เป็นงานถัดไป ใช้ Docker Build และ Compose ที่ผ่านการทดสอบเป็นฐานสำหรับ Jenkins PR CI ตาม [[Architecture]]
+[Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เป็นงานถัดไป สำหรับยืนยันโฮสต์ Jenkins Controller และ Agents, DNS และงบ AWS ก่อน Staging

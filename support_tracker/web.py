@@ -11,7 +11,13 @@ from fastapi.templating import Jinja2Templates
 
 from support_tracker.catalog import PRODUCTS
 from support_tracker.lifecycle import BANGKOK, STATUS_PRIORITY, assess
-from support_tracker.storage import Snapshot, database_path, initialize, read_snapshots, utc_now
+from support_tracker.storage import (
+    Snapshot,
+    database_path,
+    initialize,
+    read_snapshots,
+    utc_now,
+)
 
 ROOT = Path(__file__).parent
 EMPTY_SNAPSHOT = Snapshot({}, None, False)
