@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · เตรียมแผน Staging สำหรับ Issue #6
+
+**สิ่งที่ทำเสร็จ** จัดทำ [[AWS Staging Plan]] เสนอ Jenkins ในเครื่องพร้อม Deploy VM ที่แยกสิทธิ์, EC2 ใน AWS Thailand, DNS ของโดเมนที่ควบคุมได้ และขั้นตอนยืนยันงบกับ IAM ก่อนสร้างทรัพยากร
+
+**หลักฐาน** อ่าน AWS Price List สำหรับ EC2, gp3 และ S3 Standard เทียบ Thailand กับ Singapore และตรวจราคาของ Elastic IP, DNS, SSM กับเงื่อนไข Free plan คำนวณซ้ำด้วย Decimal ได้ Thailand US$1.50 สำหรับ 48 ชั่วโมง, US$6.54 เมื่อเก็บ Storage กับ IP ตลอดเดือน และ US$22.78 ที่ 730 ชั่วโมง รายละเอียดบัญชีที่เจ้าของแจ้งเก็บแยกจาก Repo สาธารณะ
+
+**รับช่วงต่อ** เจ้าของตรวจข้อเสนอใน [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) และยืนยัน Region, งบ, DNS และโฮสต์ก่อนเริ่ม Terraform Plan ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+
 ## 2026-12-26 · ตรวจรับ Jenkins PR CI ใน PR #14
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) เทียบเกณฑ์ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ทั้งผลที่ส่งกลับ GitHub, Merge Gate, Terraform Mock Tests และการแยก Deploy credentials

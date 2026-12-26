@@ -18,7 +18,7 @@
 
 ## คิวงาน
 
-- [ ] **T07 · เลือกโฮสต์และงบ** ยืนยันตำแหน่ง Jenkins Controller และ Agents, DNS และงบ AWS ก่อนวางทรัพยากรจริง [GitHub Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
+- [ ] **T07 · เลือกโฮสต์และงบ · รอเจ้าของยืนยัน** มี [[AWS Staging Plan]] พร้อมข้อเสนอ Jenkins, Region, DNS, สิทธิ์ และประมาณการ Thailand เทียบ Singapore [GitHub Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
 - [ ] **T08 · ตรวจ Staging และ Recovery** ทดสอบ API Timeout, Deploy, Rollback, Infrastructure Drift และกู้ SQLite วัดเวลาที่ใช้จริง [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
 - [ ] **T09 · เปิดเว็บและเก็บผล** เปิดใช้งานสาธารณะหลังอนุมัติ Hosting และผ่าน Health Check บันทึกการใช้งานจริงตามวิธีวัดใน [[Requirements]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 

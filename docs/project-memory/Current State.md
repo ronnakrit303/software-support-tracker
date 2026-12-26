@@ -16,11 +16,13 @@
 - Docker Compose ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ดูผลตรวจและ Merge ที่ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) ใช้ Image ขนาด 50.74 MB ร่วมกัน และตรวจซ้ำว่า SQLite คงอยู่เมื่อสร้าง Web Container ใหม่ ดูหลักฐานใน [[Container Verification]]
 - Jenkins PR CI ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ดูสถานะ Checks และ Merge ที่ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) ยืนยันว่า Required Checks บน `main` ใช้กับผู้ดูแล Repo และ GitHub บล็อก PR เมื่อ pip-audit หรือ Gitleaks ล้มเหลวแยกกัน ดูผลและวิธีรันใน [[Jenkins PR CI]]
 
+- จัดทำ [[AWS Staging Plan]] สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เสนอใช้ Jenkins ในเครื่องและ AWS Thailand สำหรับ Staging ประมาณการก่อนเครดิตคือ US$1.50 สำหรับ 48 ชั่วโมงเมื่อคืนทรัพยากรหลังซ้อม หรือ US$22.78 ต่อ 730 ชั่วโมง
+
 ## รอตัดสินใจ
 
-- ตำแหน่ง Jenkins Controller, CI Agent และ Deploy Agent สำหรับ Pipeline ที่จะใช้จริง
-- งบและ DNS สำหรับการเปิดเว็บบน AWS ให้ดำเนินการตอนเจ้าของโปรเจกต์อนุมัติการเปิดใช้ Cloud
+- เจ้าของโปรเจกต์ยืนยัน Region, ตำแหน่ง Jenkins และ Deploy Agent, รอบซ้อม, งบ และ Subdomain ที่จะใช้ตาม [[AWS Staging Plan]]
+- ยืนยันสถานะ AWS Account Plan และเครดิตที่บัญชีจริงผ่านเจ้าของโปรเจกต์ก่อนเริ่ม Issue #7
 
 ## ขั้นถัดไป
 
-[Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เป็นงานถัดไป สำหรับยืนยันโฮสต์ Jenkins Controller และ Agents, DNS และงบ AWS ก่อน Staging
+ตรวจและยืนยัน [[AWS Staging Plan]] ใน [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) แล้วเริ่ม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) โดยส่ง Terraform Plan ให้เจ้าของตรวจก่อน Apply

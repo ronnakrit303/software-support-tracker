@@ -13,6 +13,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[Measurement Baseline]] | ต้องการดูวิธีและผลจับเวลาเปิดเอกสารทางการสำหรับ Issue #8 |
 | [[Container Verification]] | ต้องการดู Image ID ขนาด และผลทดสอบ SQLite เมื่อสร้าง Container ใหม่ |
 | [[Jenkins PR CI]] | ต้องการดูวิธีเปิด Jenkins ตรวจสถานะ GitHub และผลทดสอบ Merge Gate |
+| [[AWS Staging Plan]] | ต้องการตรวจข้อเสนอ Region, Jenkins, DNS, IAM และค่าใช้จ่ายก่อนสร้าง Staging |
 | [[Architecture]] | ต้องการดูโครงสร้างระบบและภาพฉบับที่อนุมัติ |
 | [[Decision Log]] | ต้องการทราบเหตุผลของการเลือกเครื่องมือหรือทบทวนแนวทางเดิม |
 | [[Task and Progress]] | ต้องการตามสถานะงานและเกณฑ์การส่งมอบแต่ละช่วง |
