@@ -9,7 +9,10 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from start import LOCAL, ROOT
+if __package__:
+    from .start import LOCAL, ROOT
+else:
+    from start import LOCAL, ROOT
 
 REPOSITORY = "ronnakrit303/software-support-tracker"
 JOB = "/job/pull-request-ci"
