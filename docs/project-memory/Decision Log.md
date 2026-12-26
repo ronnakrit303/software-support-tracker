@@ -15,5 +15,6 @@
 | D09 · Obsidian Vault อยู่ใน Repo | อนุมัติ | ใช้พาธ `docs/project-memory/` ร่วมกันได้ระหว่าง Agent และอยู่ภายใต้ประวัติ Git คัดเฉพาะข้อมูลที่เหมาะกับ Repo สาธารณะ |
 | D10 · เตือนใกล้หมดการสนับสนุนที่ 90 วัน และข้อมูลล้าสมัยที่ 48 ชั่วโมง | เจ้าของโปรเจกต์อนุมัติ | เตือนให้มีเวลาตรวจอัปเกรด และแจ้งเมื่อ Snapshot อายุครบ 48 ชั่วโมงโดยยังแสดงข้อมูลล่าสุดที่ตรวจผ่าน รักษาความละเอียดวันที่จากผู้ดูแลตาม [[Lifecycle Rules]] ทบทวนใน [PR #10](https://github.com/ronnakrit303/software-support-tracker/pull/10) |
 | D11 · ใช้ Jenkins แบบ Local และส่งสถานะจาก Host สำหรับ Issue #5 | ใช้ตรวจรับในเครื่อง | แยก Controller กับ PR Agent และให้ Host อ่านผล Jenkins แล้วส่ง Commit Status ผ่าน GitHub CLI จึงไม่ต้องให้สิทธิ์ GitHub หรือ AWS Deploy กับ Agent โฮสต์ระยะยาวอยู่ใน Issue #6 ดู [[Jenkins PR CI]] |
+| D12 · Jenkins ในเครื่องและ EC2 ใน AWS Thailand สำหรับ Staging | เจ้าของอนุมัติใน Issue #6 | ใช้ PR CI ที่ทดสอบแล้ว แยก Deploy Agent เป็น VM ที่ใช้ STS Session ของงานที่อนุมัติ ซ้อม 48 ชั่วโมงในงบ US$5 ก่อนเครดิต และใช้ DNS ของโดเมนที่ควบคุมได้ผ่าน A record ชื่อจริงและการอนุมัติ Apply อยู่ใน Issue #7 ดู [[AWS Staging Plan]] |
 
 Lambda เป็นทางเลือกที่พิจารณาได้เมื่อทบทวนต้นทุนการโฮสต์ทั้งเว็บ ส่วน Kubernetes อยู่นอกขอบเขต MVP ที่อนุมัติ รายละเอียดการทำงานอยู่ใน [[Architecture]]
