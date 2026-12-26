@@ -8,6 +8,8 @@
 
 **หลักฐาน** Jenkins Build 6 ผูกกับ Commit `1a3d14f` ของ PR #14 และผ่านครบห้าขั้น ตรวจประวัติ Commit Status ของ PR #13 เทียบกับ Build 3–5 และหลักฐาน `CLEAN` กับ `BLOCKED` ทั้งสองกรณี GitHub ยืนยันว่า pip-audit และ Gitleaks เป็น Required Checks โดยใช้กับผู้ดูแล Repo ด้วย ตรวจจาก Agent จริงว่าไม่มี Host Bind Mount, AWS credential files หรือ Docker Socket ดู [[Jenkins PR CI]] และสถานะล่าสุดจาก PR #14
 
+**แก้ระหว่างตรวจ** Jenkins Build 7 ผ่านแต่ตัวส่งสถานะอ่าน Queue Record ไม่สำเร็จ เพิ่มการกู้ Build ตาม Queue ID และ Regression Test รัน Ruff และ pytest ผ่าน 35 กรณี
+
 **รับช่วงต่อ** [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) เป็นงานเลือกโฮสต์ Jenkins, DNS และงบ AWS สำหรับ Staging
 
 ## 2026-12-26 · ตั้ง Jenkins PR CI และทดสอบ Merge Gate

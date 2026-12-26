@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import time
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -57,15 +58,24 @@ class Jenkins:
             JOB + "/buildWithParameters",
             {"PR_NUMBER": number, "HEAD_SHA": sha, "GATE_FIXTURE": fixture},
         )
-        queue_path = urlsplit(queued).path
-        if not re.fullmatch(r"/queue/item/\d+/?", queue_path):
+        match = re.fullmatch(r"/queue/item/(\d+)/?", urlsplit(queued).path)
+        if not match:
             raise RuntimeError("Unexpected Jenkins queue location")
+        queue_id = int(match[1])
         expires = time.monotonic() + 900
         while time.monotonic() < expires:
-            item = self.request(queue_path.rstrip("/") + "/api/json")
-            if item.get("cancelled"):
-                raise RuntimeError("Jenkins cancelled the queued build")
-            if executable := item.get("executable"):
+            try:
+                item = self.request(f"/queue/item/{queue_id}/api/json")
+            except HTTPError as error:
+                if error.code != 404:
+                    raise
+                builds = self.request(JOB + "/api/json?tree=builds[number,queueId]")["builds"]
+                executable = next((build for build in builds if build["queueId"] == queue_id), None)
+            else:
+                if item.get("cancelled"):
+                    raise RuntimeError("Jenkins cancelled the queued build")
+                executable = item.get("executable")
+            if executable:
                 number = int(executable["number"])
                 break
             time.sleep(3)
@@ -142,7 +152,11 @@ def watch(jenkins):
                 if sha in checked:
                     continue
                 existing = github(f"commits/{sha}/status")
-                names = {entry["context"] for entry in existing["statuses"] if entry["state"] != "pending"}
+                names = {
+                    entry["context"]
+                    for entry in existing["statuses"]
+                    if entry["state"] in {"success", "failure"}
+                }
                 if not set(CONTEXTS.values()) <= names:
                     report(pr, jenkins, "none")
                 checked.add(sha)

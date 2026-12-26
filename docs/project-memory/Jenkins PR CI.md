@@ -58,3 +58,5 @@ Terraform Validate ผ่านและ Mock Tests ผ่าน 3 กรณี 
 [Jenkins Build 6](http://127.0.0.1:8095/job/pull-request-ci/6/) ตรวจ PR `14` ที่ Commit `1a3d14f257dfbd4dd364e37327dcb5c28f8488b2` ผ่าน Ruff, pip-audit, Gitleaks, pytest 34 กรณี และ Terraform Mock Tests 3 กรณี ตรวจประวัติ Commit Status บน GitHub แล้วตรงกับผลของ Builds 3–5 สำหรับ Merge Gate ทั้งสองกรณี
 
 ดู SHA และ Required Checks ที่ใช้ก่อน Merge จาก [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14)
+
+Build 7 ผ่านบน Commit `7085815` แต่ตัวส่งสถานะได้รับ HTTP error ระหว่างอ้างถึงคิว Jenkins จึงกู้ Build จาก Queue ID เมื่อรายการคิวตอบ 404 และให้ตัวรับงานลองใหม่เมื่อผลเดิมเป็น `ERROR` ทดสอบว่าตัวส่งผลเลือก Build ของ Queue ID เดิมแม้มี Build ใหม่กว่าอยู่ในรายการ
