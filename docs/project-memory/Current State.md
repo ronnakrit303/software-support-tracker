@@ -13,7 +13,7 @@
 - เจ้าของโปรเจกต์อนุมัติให้เตือนเมื่อเหลือไม่เกิน 90 วัน และแสดงว่าข้อมูลล้าสมัยเมื่อ Snapshot อายุครบ 48 ชั่วโมง ดู [[Decision Log]]
 - Local MVP ผ่านเกณฑ์รับทั้ง 5 ข้อของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ดูผลตรวจและ Merge ใน [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11) รัน pytest ผ่าน 34 กรณี ตรวจ `/health` และหน้าเปรียบเทียบกับ SQLite ใหม่ตั้งแต่ยังไม่มี Snapshot จนดึงข้อมูลจริงครบสามผลิตภัณฑ์
 - บันทึก [[Measurement Baseline]] สำหรับการเปิดเอกสารทางการสามแหล่ง ค่ามัธยฐานจากการวัดแบบสคริปต์ 2.787 วินาที
-- [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) พร้อมตรวจใน Branch `build/compose-image` ทดสอบเว็บและ updater จาก Image เดียวกัน และยืนยันว่า SQLite คงอยู่เมื่อสร้าง Web Container ใหม่ ขนาด Image ที่วัดจริง 50.74 MB ดูหลักฐานใน [[Container Verification]]
+- Docker Compose ผ่านเกณฑ์ทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ดูผลตรวจและ Merge ที่ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) ใช้ Image ขนาด 50.74 MB ร่วมกัน และตรวจซ้ำว่า SQLite คงอยู่เมื่อสร้าง Web Container ใหม่ ดูหลักฐานใน [[Container Verification]]
 
 ## รอตัดสินใจ
 
@@ -22,4 +22,4 @@
 
 ## ขั้นถัดไป
 
-ตรวจ PR ของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ก่อน Merge แล้วใช้ Docker Build และ Compose ที่ผ่านการทดสอบเพื่อทำ Jenkins PR CI ใน [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ตาม [[Architecture]]
+[Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) เป็นงานถัดไป ใช้ Docker Build และ Compose ที่ผ่านการทดสอบเป็นฐานสำหรับ Jenkins PR CI ตาม [[Architecture]]

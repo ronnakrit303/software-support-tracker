@@ -24,6 +24,8 @@
 4. บันทึกเวลาอัปเดตสำเร็จทั้งสามรายการจากหน้าเปรียบเทียบและ SHA-256 ของ SQLite บน Host จากนั้นรัน `docker compose up -d --no-build --force-recreate --wait web`
 5. Web Container ใหม่ใช้ ID `25acb5a6e4ef` หน้าเปรียบเทียบยังแสดงผลทั้งสามรายการพร้อมเวลาอัปเดตเดิม และ `/health` รายงาน `fresh` ครบ ค่า SHA-256 ของ SQLite ก่อนและหลังตรงกันที่ `51c387c0d7df1bd379e748b7752d41a3eb1fcb33eb2bf44385540190521f63ca`
 
+ตรวจซ้ำใน [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) ด้วยไดเรกทอรี SQLite ใหม่และ Image ID เดิม Web Container เปลี่ยนจาก `b660c3a86f05` เป็น `28fe139c3a18` โดยยังอ่านเวลาอัปเดตและ Snapshot ชุดเดิมได้ ค่า SHA-256 ของไฟล์ตรงกันก่อนและหลังการสร้างใหม่
+
 คำสั่งรันปกติรวมอยู่ใน [README](../../README.md) สำหรับตรวจขนาดและยืนยัน Snapshot ในรอบอื่น ใช้ `docker image inspect <tag> --format '{{.Id}} {{.Size}}'`, `docker compose ps -q web` และ `Get-FileHash <path-to-sqlite>` ก่อนและหลังสร้าง Container ใหม่
 
 [Docker Compose services](https://docs.docker.com/reference/compose-file/services/) · [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
