@@ -5,7 +5,6 @@ import os
 import re
 import subprocess
 import time
-from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -122,12 +121,12 @@ def report(pr, jenkins, fixture):
         raise
     stages = {stage["name"]: stage["status"] for stage in result["stages"]}
     states = {}
-    for name in CONTEXTS:
+    for name, context in CONTEXTS.items():
         stage = stages.get(name, "NOT_EXECUTED")
         state = {"SUCCESS": "success", "FAILED": "failure"}.get(stage, "error")
         publish(sha, name, state, target, f"Jenkins stage {name}: {stage}")
         states[name] = state
-        print(f"{CONTEXTS[name]} {state}", flush=True)
+        print(f"{context} {state}", flush=True)
     return all(state == "success" for state in states.values())
 
 

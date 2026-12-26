@@ -3,7 +3,7 @@ import os
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from support_tracker.lifecycle import STALE_AFTER
@@ -26,7 +26,7 @@ def database_path() -> Path:
 
 
 def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def initialize(path: Path) -> None:
@@ -67,8 +67,8 @@ def record_refresh(
     finished_at: datetime,
     releases: dict[str, dict[str, str | None]] | None,
 ) -> None:
-    attempt = started_at.astimezone(timezone.utc).isoformat(timespec="microseconds")
-    saved_at = finished_at.astimezone(timezone.utc).isoformat() if releases is not None else None
+    attempt = started_at.astimezone(UTC).isoformat(timespec="microseconds")
+    saved_at = finished_at.astimezone(UTC).isoformat() if releases is not None else None
     payload = json.dumps(releases) if releases is not None else None
 
     # A failed refresh never clears the last good snapshot. An overlapping older

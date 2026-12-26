@@ -16,7 +16,7 @@ LOG = logging.getLogger(__name__)
 
 def parse_releases(payload: object, slug: str) -> dict[str, dict[str, str | None]]:
     if not isinstance(payload, dict):
-        raise ValueError("Expected an API object")
+        raise ValueError("Expected an API object")  # noqa: TRY004
     schema = payload.get("schema_version")
     result = payload.get("result")
     if not isinstance(schema, str) or not schema.startswith("1."):
