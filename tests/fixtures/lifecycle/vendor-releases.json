@@ -1,0 +1,65 @@
+{
+  "checked_on": "2026-12-26",
+  "description": "Relevant fields observed in API v1 and the corresponding official dates.",
+  "releases": {
+    "ubuntu-22.04": {
+      "product": "ubuntu",
+      "feed_url": "https://endoflife.date/api/v1/products/ubuntu/",
+      "feed_release": {
+        "name": "22.04",
+        "eoasFrom": "2024-09-30",
+        "eolFrom": "2027-06-01",
+        "eoesFrom": "2032-04-21"
+      },
+      "official": {
+        "standard": {
+          "ends_on": "2027-05",
+          "precision": "month",
+          "source_url": "https://ubuntu.com/about/release-cycle"
+        },
+        "extended": {
+          "ends_on": "2032-05",
+          "precision": "month",
+          "condition": "ubuntu_pro_esm",
+          "source_url": "https://ubuntu.com/about/release-cycle",
+          "condition_url": "https://ubuntu.com/security/esm"
+        }
+      }
+    },
+    "python-3.11": {
+      "product": "python",
+      "feed_url": "https://endoflife.date/api/v1/products/python/",
+      "feed_release": {
+        "name": "3.11",
+        "eoasFrom": "2024-04-01",
+        "eolFrom": "2027-10-31"
+      },
+      "official": {
+        "standard": {
+          "ends_on": "2027-10",
+          "precision": "month",
+          "source_url": "https://devguide.python.org/versions/",
+          "phase": "security",
+          "phase_url": "https://peps.python.org/pep-0664/"
+        },
+        "extended": null
+      }
+    },
+    "postgresql-15": {
+      "product": "postgresql",
+      "feed_url": "https://endoflife.date/api/v1/products/postgresql/",
+      "feed_release": {
+        "name": "15",
+        "eolFrom": "2027-11-11"
+      },
+      "official": {
+        "standard": {
+          "ends_on": "2027-11-11",
+          "precision": "day",
+          "source_url": "https://www.postgresql.org/support/versioning/"
+        },
+        "extended": null
+      }
+    }
+  }
+}

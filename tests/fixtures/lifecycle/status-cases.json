@@ -1,0 +1,128 @@
+{
+  "warning_days": 90,
+  "timezone": "Asia/Bangkok",
+  "cases": [
+    {
+      "id": "ubuntu-standard-at-research-date",
+      "release": "ubuntu-22.04",
+      "as_of": "2026-12-26",
+      "expected": {"status": "supported", "ends_on": "2027-05", "days_to_cutoff": null}
+    },
+    {
+      "id": "python-security-phase-at-research-date",
+      "release": "python-3.11",
+      "as_of": "2026-12-26",
+      "expected": {"status": "supported", "ends_on": "2027-10", "days_to_cutoff": null}
+    },
+    {
+      "id": "postgresql-at-research-date",
+      "release": "postgresql-15",
+      "as_of": "2026-12-26",
+      "expected": {"status": "supported", "ends_on": "2027-11-11", "days_to_cutoff": 320}
+    },
+    {
+      "id": "postgresql-91-days-before",
+      "release": "postgresql-15",
+      "as_of": "2027-08-12",
+      "expected": {"status": "supported", "ends_on": "2027-11-11", "days_to_cutoff": 91}
+    },
+    {
+      "id": "postgresql-90-days-before",
+      "release": "postgresql-15",
+      "as_of": "2027-08-13",
+      "expected": {"status": "near_eol", "ends_on": "2027-11-11", "days_to_cutoff": 90}
+    },
+    {
+      "id": "postgresql-one-day-before",
+      "release": "postgresql-15",
+      "as_of": "2027-11-10",
+      "expected": {"status": "near_eol", "ends_on": "2027-11-11", "days_to_cutoff": 1}
+    },
+    {
+      "id": "postgresql-on-final-release-date",
+      "release": "postgresql-15",
+      "as_of": "2027-11-11",
+      "expected": {"status": "near_eol", "ends_on": "2027-11-11", "days_to_cutoff": 0}
+    },
+    {
+      "id": "postgresql-one-day-after",
+      "release": "postgresql-15",
+      "as_of": "2027-11-12",
+      "expected": {"status": "expired", "ends_on": "2027-11-11", "days_to_cutoff": -1}
+    },
+    {
+      "id": "ubuntu-month-91-days-before",
+      "release": "ubuntu-22.04",
+      "as_of": "2027-01-30",
+      "expected": {"status": "supported", "ends_on": "2027-05", "days_to_cutoff": null}
+    },
+    {
+      "id": "ubuntu-month-90-days-before",
+      "release": "ubuntu-22.04",
+      "as_of": "2027-01-31",
+      "expected": {"status": "near_eol", "ends_on": "2027-05", "days_to_cutoff": null}
+    },
+    {
+      "id": "ubuntu-last-day-before-cutoff-month",
+      "release": "ubuntu-22.04",
+      "as_of": "2027-04-30",
+      "expected": {"status": "near_eol", "ends_on": "2027-05", "days_to_cutoff": null}
+    },
+    {
+      "id": "ubuntu-first-day-of-cutoff-month",
+      "release": "ubuntu-22.04",
+      "as_of": "2027-05-01",
+      "expected": {"status": "unknown", "ends_on": "2027-05", "days_to_cutoff": null}
+    },
+    {
+      "id": "ubuntu-last-day-of-cutoff-month",
+      "release": "ubuntu-22.04",
+      "as_of": "2027-05-31",
+      "expected": {"status": "unknown", "ends_on": "2027-05", "days_to_cutoff": null}
+    },
+    {
+      "id": "ubuntu-standard-ended-conditional-esm",
+      "release": "ubuntu-22.04",
+      "as_of": "2027-06-01",
+      "expected": {
+        "status": "expired",
+        "ends_on": "2027-05",
+        "days_to_cutoff": null,
+        "extended": {"ends_on": "2032-05", "condition": "ubuntu_pro_esm"}
+      }
+    },
+    {
+      "id": "python-official-month-takes-precedence-over-feed-day",
+      "release": "python-3.11",
+      "as_of": "2027-10-15",
+      "expected": {"status": "unknown", "ends_on": "2027-10", "days_to_cutoff": null}
+    },
+    {
+      "id": "python-after-official-cutoff-month",
+      "release": "python-3.11",
+      "as_of": "2027-11-01",
+      "expected": {"status": "expired", "ends_on": "2027-10", "days_to_cutoff": null}
+    },
+    {
+      "id": "simulation-no-date-in-either-source",
+      "release": "python-3.11",
+      "as_of": "2026-12-26",
+      "override": {"official_standard": null, "feed_eol_from": null},
+      "expected": {"status": "unknown", "ends_on": null, "days_to_cutoff": null}
+    },
+    {
+      "id": "simulation-feed-date-without-verified-official-date",
+      "release": "python-3.11",
+      "as_of": "2026-12-26",
+      "override": {"official_standard": null},
+      "expected": {"status": "unknown", "ends_on": null, "days_to_cutoff": null}
+    },
+    {
+      "id": "simulation-official-date-without-feed-date",
+      "release": "postgresql-15",
+      "as_of": "2027-11-11",
+      "override": {"feed_eol_from": null},
+      "expected": {"status": "near_eol", "ends_on": "2027-11-11", "days_to_cutoff": 0}
+    }
+  ]
+}

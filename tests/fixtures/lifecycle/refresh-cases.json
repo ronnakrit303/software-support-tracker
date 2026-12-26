@@ -1,0 +1,77 @@
+{
+  "stale_after_hours": 48,
+  "description": "All timestamps and refresh outcomes here are simulated.",
+  "cases": [
+    {
+      "id": "timeout-keeps-snapshot-one-second-before-stale",
+      "release": "postgresql-15",
+      "now": "2027-11-12T07:59:59+07:00",
+      "previous_last_success_at": "2027-11-10T01:00:00Z",
+      "refresh": "timeout",
+      "expected": {
+        "snapshot": "previous",
+        "last_success_at": "2027-11-10T01:00:00Z",
+        "freshness": "fresh",
+        "support_status": "expired",
+        "display": ["show_snapshot", "show_last_success", "show_refresh_failed"]
+      }
+    },
+    {
+      "id": "http-error-keeps-snapshot-at-stale-boundary",
+      "release": "postgresql-15",
+      "now": "2027-11-12T08:00:00+07:00",
+      "previous_last_success_at": "2027-11-10T01:00:00Z",
+      "refresh": "http_error",
+      "expected": {
+        "snapshot": "previous",
+        "last_success_at": "2027-11-10T01:00:00Z",
+        "freshness": "stale",
+        "support_status": "expired",
+        "display": ["show_snapshot", "show_last_success", "show_refresh_failed", "show_stale"]
+      }
+    },
+    {
+      "id": "invalid-date-keeps-stale-snapshot",
+      "release": "ubuntu-22.04",
+      "now": "2026-12-26T08:00:01+07:00",
+      "previous_last_success_at": "2026-12-24T01:00:00Z",
+      "refresh": "invalid_payload",
+      "feed_override": {"eolFrom": "2027-02-30"},
+      "expected": {
+        "snapshot": "previous",
+        "last_success_at": "2026-12-24T01:00:00Z",
+        "freshness": "stale",
+        "support_status": "supported",
+        "display": ["show_snapshot", "show_last_success", "show_refresh_failed", "show_stale"]
+      }
+    },
+    {
+      "id": "timeout-before-first-snapshot",
+      "release": "python-3.11",
+      "now": "2026-12-26T08:00:00+07:00",
+      "previous_last_success_at": null,
+      "refresh": "timeout",
+      "expected": {
+        "snapshot": "none",
+        "last_success_at": null,
+        "freshness": "unavailable",
+        "support_status": "unknown",
+        "display": ["show_waiting_for_data", "show_refresh_failed"]
+      }
+    },
+    {
+      "id": "successful-refresh-replaces-snapshot-and-clears-stale",
+      "release": "python-3.11",
+      "now": "2026-12-26T08:00:00+07:00",
+      "previous_last_success_at": "2026-12-23T01:00:00Z",
+      "refresh": "success",
+      "expected": {
+        "snapshot": "new",
+        "last_success_at": "2026-12-26T01:00:00Z",
+        "freshness": "fresh",
+        "support_status": "supported",
+        "display": ["show_snapshot", "show_last_success"]
+      }
+    }
+  ]
+}

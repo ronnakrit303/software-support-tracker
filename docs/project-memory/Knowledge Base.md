@@ -6,6 +6,7 @@
 
 - [endoflife.date API v1](https://endoflife.date/docs/api/v1/) สำหรับรูปแบบข้อมูลต้นทาง
 - [Python Release Status](https://devguide.python.org/versions/), [Ubuntu Release Cycle](https://ubuntu.com/about/release-cycle) และ [PostgreSQL Versioning Policy](https://www.postgresql.org/support/versioning/) ใช้ยืนยันความหมายของ support และวันที่ที่แสดงในเว็บ
+- ดู [[Lifecycle Rules]] สำหรับผลเทียบวันที่กับ API และข้อมูลเฉพาะกรณี ได้แก่ security fixes แบบ source-only ของ Python 3.11 และเงื่อนไข ESM ของ Ubuntu Pro [PEP 664](https://peps.python.org/pep-0664/) · [Ubuntu ESM](https://ubuntu.com/security/esm)
 
 ## Delivery และ Recovery
 

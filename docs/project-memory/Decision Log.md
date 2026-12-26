@@ -13,5 +13,6 @@
 | D07 · Terraform สำหรับ IaC | อนุมัติ | ผู้ใช้เลือกฝึก Terraform โดยตรง รักษา Workflow แบบ Mock Tests, Plan Review และ Apply พร้อม S3 State และ Lock |
 | D08 · บังคับผ่าน pip-audit และ Gitleaks ก่อน Merge | อนุมัติ | ตรวจ Known Vulnerabilities ของ Python Dependencies และ Secret ใน PR ให้ Jenkins รายงานผลกลับ GitHub เพื่อบังคับใช้ |
 | D09 · Obsidian Vault อยู่ใน Repo | อนุมัติ | ใช้พาธ `docs/project-memory/` ร่วมกันได้ระหว่าง Agent และอยู่ภายใต้ประวัติ Git คัดเฉพาะข้อมูลที่เหมาะกับ Repo สาธารณะ |
+| D10 · ใช้ความละเอียดจากแหล่งทางการและแยกสถานะจากความสดของ Snapshot | ข้อเสนอใน Issue #2 | รักษาเดือนที่ผู้ดูแลระบุ ให้เวลาตรวจอัปเกรดล่วงหน้า 90 วัน และเตือนเมื่อข้อมูลมีอายุ 48 ชั่วโมงโดยยังแสดง snapshot ล่าสุดที่ตรวจผ่าน ดูกฎและวันขอบเขตใน [[Lifecycle Rules]] |
 
 Lambda เป็นทางเลือกที่พิจารณาได้เมื่อทบทวนต้นทุนการโฮสต์ทั้งเว็บ ส่วน Kubernetes อยู่นอกขอบเขต MVP ที่อนุมัติ รายละเอียดการทำงานอยู่ใน [[Architecture]]
