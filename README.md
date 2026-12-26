@@ -2,6 +2,25 @@
 
 เว็บภาษาไทยสำหรับเปรียบเทียบระยะเวลาการสนับสนุนด้านความปลอดภัยของ Ubuntu, Python และ PostgreSQL ในหน้าเดียว
 
+## รันด้วย Docker Compose
+
+เปิด Docker Desktop ในโหมด Linux Containers แล้วรันจากราก Repo
+
+```powershell
+New-Item -ItemType Directory -Force -Path .\data\compose | Out-Null
+docker compose build web
+docker compose up -d --no-build --wait web
+docker compose run --rm -T --no-deps updater
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
+
+เปิด [หน้าเปรียบเทียบ](http://127.0.0.1:8000/) หลัง updater ทำงานเสร็จ ทั้งสองบริการใช้ Image `software-support-tracker:local` และอ่านหรือเขียน SQLite ที่ `data/compose/lifecycle.sqlite3` บน Host ตั้ง `SUPPORT_TRACKER_PORT` ก่อนรันหากต้องใช้พอร์ตอื่น และเปลี่ยนไดเรกทอรีได้ด้วย `SUPPORT_TRACKER_DATA_DIR`
+
+- บน Linux ให้สร้างไดเรกทอรีของ Bind Mount ล่วงหน้าและให้ UID/GID `10001:10001` เขียนไดเรกทอรีและไฟล์ SQLite ที่มีอยู่ได้
+- สร้าง Web Container ใหม่ด้วย `docker compose up -d --no-build --force-recreate --wait web` แล้วตรวจ `/health` และเวลาอัปเดตสำเร็จบนหน้าเปรียบเทียบอีกครั้ง ข้อมูลคงอยู่ที่ Bind Mount
+- ใช้ `docker compose down` เพื่อหยุดเว็บและลบ Container ของ Compose ไฟล์ SQLite ยังคงอยู่ในไดเรกทอรีบน Host
+
+
 ## รัน Local MVP บน Windows
 
 ใช้ Python 3.13 เปิด PowerShell ที่ราก Repo แล้วรัน
