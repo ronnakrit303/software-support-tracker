@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ทำ Local MVP สำหรับ Issue #3
+
+**สิ่งที่ทำเสร็จ** หน้าเปรียบเทียบภาษาไทยแบบไม่ต้องมีบัญชี ใช้ FastAPI/Jinja2 อ่าน Lifecycle Snapshot จาก SQLite และเรียงตามสถานะที่ควรตรวจอัปเกรด Updater ตรวจ JSON และเก็บ Snapshot แยกตามผลิตภัณฑ์ รุ่นที่พบใน API แต่ยังไม่มีข้อมูลทางการที่ตรวจแล้วแสดง **ยังยืนยันไม่ได้**
+
+**หลักฐาน** pytest ผ่าน 34 กรณี ครอบคลุม Fixtures จาก Issue #2 และ `/health` ดึงข้อมูลจริงจาก API ได้ Ubuntu 45, Python 23 และ PostgreSQL 33 release cycles ตรวจ `/health` และเปิดหน้าเปรียบเทียบจริงที่ความกว้าง 1260 และ 390 พิกเซล เก็บ [[Measurement Baseline]] ไว้สำหรับ Issue #8
+
+**รับช่วงต่อ** ตรวจ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ใน Branch `feat/local-comparison-mvp` หลัง Merge ใช้ขั้นตอนจาก README เป็นจุดเริ่มงาน Docker ใน Issue #4
+
 ## 2026-12-26 · ตรวจ PR #10 และยืนยันเกณฑ์เวลา
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #10](https://github.com/ronnakrit303/software-support-tracker/pull/10) ตามเกณฑ์ [Issue #2](https://github.com/ronnakrit303/software-support-tracker/issues/2) เจ้าของโปรเจกต์อนุมัติการเตือนล่วงหน้า 90 วันและเกณฑ์ข้อมูลล้าสมัย 48 ชั่วโมง

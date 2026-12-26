@@ -12,7 +12,7 @@
 
 ## คิวงาน
 
-- [ ] **T04 · พัฒนาและตรวจ Local MVP** หลัง T03 ทำ FastAPI, Jinja2, SQLite และ updater ตาม [[Requirements]] ต่อ Test จาก Fixtures และวัดเวลาที่ใช้เปิดเอกสารทีละแหล่งเป็น Baseline [GitHub Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3)
+- [ ] **T04 · พัฒนาและตรวจ Local MVP · รอตรวจ PR** เปรียบเทียบได้ในเครื่องจาก Snapshot ของจริง ตรวจ Fixtures ด้วย pytest 34 กรณี และบันทึก [[Measurement Baseline]] แล้ว [GitHub Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3)
 - [ ] **T05 · ทดสอบ Docker** Build Image เดียวสำหรับเว็บและ updater ทดสอบ Bind Mount, ข้อมูลคงอยู่หลังสร้าง Container ใหม่ และบันทึกขนาด Image กับพื้นที่จริง [GitHub Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4)
 - [ ] **T06 · ทดสอบ Jenkins PR CI** ต่อ Ruff, pytest, pip-audit, Gitleaks และ Terraform Mock Tests ให้ส่งผลกลับ GitHub และยืนยัน Merge Gate กับ PR ทดสอบ [GitHub Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5)
 - [ ] **T07 · เลือกโฮสต์และงบ** ยืนยันตำแหน่ง Jenkins Controller และ Agents, DNS และงบ AWS ก่อนวางทรัพยากรจริง [GitHub Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)

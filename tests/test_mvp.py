@@ -1,0 +1,231 @@
+import json
+from dataclasses import replace
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from support_tracker.catalog import PRODUCTS
+from support_tracker.lifecycle import assess
+from support_tracker.storage import initialize, read_snapshots, record_refresh
+from support_tracker.updater import refresh_product
+from support_tracker.web import create_app
+
+FIXTURES = Path(__file__).parent / "fixtures" / "lifecycle"
+
+
+def fixture(name):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+VENDORS = fixture("vendor-releases.json")["releases"]
+STATUS_CASES = fixture("status-cases.json")["cases"]
+REFRESH_CASES = fixture("refresh-cases.json")["cases"]
+
+
+def payload(slug, releases):
+    return {"schema_version": "1.2.1", "result": {"name": slug, "releases": releases}}
+
+
+def refresh(path, slug, clock, rows, mode="success"):
+    def upstream(request):
+        assert request.url == f"https://endoflife.date/api/v1/products/{slug}/"
+        if mode == "timeout":
+            raise httpx.ReadTimeout("API timeout", request=request)
+        if mode == "http_error":
+            return httpx.Response(503)
+        return httpx.Response(200, json=payload(slug, rows))
+
+    with httpx.Client(transport=httpx.MockTransport(upstream)) as client:
+        return refresh_product(path, client, slug, clock)
+
+
+def seed_all(path, stamp):
+    initialize(path)
+    for vendor in VENDORS.values():
+        assert refresh(path, vendor["product"], lambda: stamp, [vendor["feed_release"]])
+
+
+def test_comparison_with_three_products_and_no_account(tmp_path):
+    db = tmp_path / "mvp.sqlite"
+    now = datetime.fromisoformat("2027-06-01T02:00:00Z")
+    seed_all(db, now)
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        picker = client.get("/")
+        assert picker.status_code == 200
+        assert 'lang="th"' in picker.text
+        assert 'name="ubuntu"' in picker.text
+        assert client.get("/static/site.css").status_code == 200
+        result = client.get("/compare?ubuntu=22.04&python=3.11&postgresql=15")
+        assert result.status_code == 200 and "set-cookie" not in result.headers
+        assert result.text.count('class="release"') == 3
+        assert result.text.index('data-product="ubuntu"') < result.text.index('data-product="python"')
+        assert 'data-support-status="expired"' in result.text
+        assert 'data-support="extended"' in result.text
+        for vendor in VENDORS.values():
+            standard = vendor["official"]["standard"]
+            assert f'datetime="{standard["ends_on"]}"' in result.text
+            assert standard["source_url"] in result.text
+        assert result.text.count('datetime="2027-06-01T02:00:00+00:00"') == 3
+        assert client.get("/health").json() == {
+            "status": "ok",
+            "database": "readable",
+            "snapshots": {slug: "fresh" for slug in PRODUCTS},
+        }
+
+
+@pytest.mark.parametrize("case", STATUS_CASES, ids=lambda case: case["id"])
+def test_lifecycle_fixtures_through_updater_and_comparison(case, tmp_path, monkeypatch):
+    vendor = VENDORS[case["release"]]
+    slug = vendor["product"]
+    feed = vendor["feed_release"].copy()
+    cycle = feed["name"]
+    product = PRODUCTS[slug]
+    official = product.releases[cycle]
+    override = case.get("override", {})
+    if "feed_eol_from" in override:
+        feed["eolFrom"] = override["feed_eol_from"]
+    if "official_standard" in override:
+        official = replace(official, standard=override["official_standard"])
+        monkeypatch.setitem(PRODUCTS, slug, replace(product, releases={cycle: official}))
+
+    db = tmp_path / "mvp.sqlite"
+    as_of = date.fromisoformat(case["as_of"])
+    now = datetime.fromisoformat(f"{as_of}T08:00:00+07:00")
+    expected = case["expected"]
+    assessment = assess(official.standard, as_of)
+    assert (assessment.status, assessment.ends_on, assessment.days_to_cutoff) == (
+        expected["status"], expected["ends_on"], expected["days_to_cutoff"],
+    )
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        assert refresh(db, slug, lambda: now, [feed])
+        saved = read_snapshots(db)[slug].releases[cycle]
+        assert saved["eolFrom"] == feed.get("eolFrom")
+        result = client.get("/compare", params={slug: cycle})
+        assert result.status_code == 200
+        assert f'data-support-status="{expected["status"]}"' in result.text
+        if expected["ends_on"]:
+            assert f'datetime="{expected["ends_on"]}"' in result.text
+        else:
+            assert "ยังไม่มีวันที่ที่ยืนยันได้" in result.text
+        if expected["days_to_cutoff"] == 0:
+            assert "วันสุดท้าย" in result.text
+        if "extended" in expected:
+            assert f'datetime="{expected["extended"]["ends_on"]}"' in result.text
+            assert "การเปิดใช้ Ubuntu Pro" in result.text
+
+
+@pytest.mark.parametrize("case", REFRESH_CASES, ids=lambda case: case["id"])
+def test_refresh_fixtures_through_updater_and_comparison(case, tmp_path):
+    vendor = VENDORS[case["release"]]
+    slug = vendor["product"]
+    feed = vendor["feed_release"]
+    db = tmp_path / "mvp.sqlite"
+    now = datetime.fromisoformat(case["now"])
+    expected = case["expected"]
+    success = case["refresh"] == "success"
+
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        if case["previous_last_success_at"]:
+            stamp = datetime.fromisoformat(case["previous_last_success_at"])
+            assert refresh(db, slug, lambda: stamp, [feed])
+        old = read_snapshots(db).get(slug)
+        after = feed | case.get("feed_override", {})
+        if success:
+            after["eolFrom"] = None  # Detect replacement independently of the curated cutoff.
+        assert refresh(db, slug, lambda: now, [after], mode=case["refresh"]) is success
+        snapshot = read_snapshots(db)[slug]
+        if expected["snapshot"] == "previous":
+            assert snapshot.releases == old.releases
+        elif expected["snapshot"] == "new":
+            assert snapshot.releases != old.releases
+            assert snapshot.releases[feed["name"]]["eolFrom"] is None
+        else:
+            assert not snapshot.releases
+        timestamp = expected["last_success_at"]
+        assert snapshot.last_success_at == (datetime.fromisoformat(timestamp) if timestamp else None)
+
+        result = client.get("/compare", params={slug: feed["name"]})
+        assert result.status_code == 200
+        assert f'data-support-status="{expected["support_status"]}"' in result.text
+        assert f'data-freshness="{expected["freshness"]}"' in result.text
+        for flag, content in {
+            "show_snapshot": 'datetime="' + vendor["official"]["standard"]["ends_on"] + '"',
+            "show_last_success": "อัปเดตสำเร็จล่าสุด",
+            "show_waiting_for_data": 'data-notice="waiting"',
+            "show_refresh_failed": 'data-notice="refresh-failed"',
+            "show_stale": 'data-notice="stale"',
+        }.items():
+            assert (content in result.text) == (flag in expected["display"])
+        health = client.get("/health")
+        assert health.status_code == 200
+        assert health.json()["snapshots"][slug] == expected["freshness"]
+
+
+def test_empty_start_unreviewed_versions_and_invalid_input(tmp_path):
+    db = tmp_path / "mvp.sqlite"
+    now = datetime.fromisoformat("2027-06-01T01:00:00Z")
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        result = client.get("/compare?ubuntu=22.04&python=3.11&postgresql=15")
+        assert result.status_code == 200
+        assert result.text.count('data-notice="waiting"') == 3
+        assert "อัปเดตสำเร็จล่าสุด" not in result.text
+        assert client.get("/compare").status_code == 400
+        assert client.get("/compare?python=99.99").status_code == 400
+        assert refresh(db, "python", lambda: now, [
+            VENDORS["python-3.11"]["feed_release"],
+            {"name": "3.12", "eolFrom": "2028-10-31"},
+        ])
+        assert 'value="3.12"' in client.get("/").text
+        result = client.get("/compare?python=3.12")
+        assert result.status_code == 200
+        assert 'data-support-status="unknown"' in result.text
+        assert "2028-10-31" not in result.text
+
+
+@pytest.mark.parametrize("rows", [
+    [],
+    [{"name": "3.11"}, {"name": "3.11"}],
+    [{"name": "3.12"}],
+    [{"name": "3.11", "eoasFrom": True}],
+    [{"name": "3.11", "eolFrom": "20271031"}],
+])
+def test_invalid_api_rows_dont_replace_snapshot(tmp_path, rows):
+    db = tmp_path / "mvp.sqlite"
+    original = datetime.fromisoformat("2026-12-26T08:00:00+07:00")
+    seed_all(db, original)
+    assert not refresh(db, "python", lambda: original + timedelta(days=1), rows)
+    assert read_snapshots(db)["python"].last_success_at == original
+
+
+def test_database_failure_returns_unavailable(tmp_path):
+    db = tmp_path / "mvp.sqlite"
+    with TestClient(create_app(db)) as client:
+        db.unlink()
+        assert client.get("/health").status_code == 503
+        page = client.get("/")
+        assert page.status_code == 503
+        assert "เปิดข้อมูลไม่ได้" in page.text
+
+
+def test_older_refresh_cannot_overwrite_new_snapshot(tmp_path):
+    db = tmp_path / "mvp.sqlite"
+    initialize(db)
+    newer = datetime(2026, 12, 26, tzinfo=timezone.utc)
+    releases = {"15": {"eolFrom": "2027-11-11"}}
+    record_refresh(db, "postgresql", newer, newer, releases)
+    record_refresh(db, "postgresql", newer - timedelta(seconds=5), newer, None)
+    saved = read_snapshots(db)["postgresql"]
+    assert not saved.refresh_failed
+    assert saved.releases == releases
+
+
+def test_comparison_uses_bangkok_date_at_midnight(tmp_path):
+    db = tmp_path / "mvp.sqlite"
+    now = datetime.fromisoformat("2027-11-11T17:00:00Z")
+    seed_all(db, now)
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        result = client.get("/compare?postgresql=15")
+        assert 'data-support-status="expired"' in result.text
