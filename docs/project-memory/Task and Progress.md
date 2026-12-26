@@ -12,8 +12,10 @@
 
 - [x] **T04 · พัฒนาและตรวจ Local MVP** ผ่านเกณฑ์ทั้ง 5 ข้อของ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ทดสอบหน้าเปรียบเทียบและ updater ผ่าน 34 กรณี ตรวจ `/health` ด้วยข้อมูลจริงและบันทึก [[Measurement Baseline]] ดูผลตรวจใน [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11)
 
+- [x] **T05 · ทดสอบ Docker** ตรวจครบทั้ง 4 ข้อของ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ยืนยัน Image เดียวสำหรับเว็บและ updater, SQLite คงอยู่เมื่อสร้าง Container ใหม่ และมีคำสั่งทำซ้ำ ดูผลตรวจใน [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) และ Image ID กับขนาดที่วัดใน [[Container Verification]]
+
 ## คิวงาน
-- [ ] **T05 · ทดสอบ Docker** Build Image เดียวสำหรับเว็บและ updater ทดสอบ Bind Mount, ข้อมูลคงอยู่หลังสร้าง Container ใหม่ และบันทึกขนาด Image กับพื้นที่จริง [GitHub Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4)
+
 - [ ] **T06 · ทดสอบ Jenkins PR CI** ต่อ Ruff, pytest, pip-audit, Gitleaks และ Terraform Mock Tests ให้ส่งผลกลับ GitHub และยืนยัน Merge Gate กับ PR ทดสอบ [GitHub Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5)
 - [ ] **T07 · เลือกโฮสต์และงบ** ยืนยันตำแหน่ง Jenkins Controller และ Agents, DNS และงบ AWS ก่อนวางทรัพยากรจริง [GitHub Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
 - [ ] **T08 · ตรวจ Staging และ Recovery** ทดสอบ API Timeout, Deploy, Rollback, Infrastructure Drift และกู้ SQLite วัดเวลาที่ใช้จริง [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)

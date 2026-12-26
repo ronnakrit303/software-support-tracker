@@ -2,6 +2,22 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-26 · ตรวจรับ Docker Compose ใน PR #12
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #12](https://github.com/ronnakrit303/software-support-tracker/pull/12) เทียบ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) ครบทั้งการใช้ Image เดียว การคง Snapshot วิธีรันซ้ำใน README และการบันทึก Image ID กับขนาดจาก Docker
+
+**หลักฐาน** ทดสอบจาก SQLite ว่างด้วย Image ที่ตรวจแล้วใน [[Container Verification]] Updater ดึงข้อมูลจริงและจบด้วย exit code 0 หลังสร้าง Web Container ใหม่ ตรวจว่าเวลาอัปเดตทั้งสามรายการกับ SHA-256 ของ SQLite ตรงกับก่อนสร้างใหม่ และ `/health` รายงาน `fresh` ครบทั้งสามผลิตภัณฑ์ รัน pytest ซ้ำผ่าน 34 กรณี
+
+**รับช่วงต่อ** งานถัดไปคือ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) สำหรับ Jenkins PR CI ตาม [[Architecture]]
+
+## 2026-12-26 · ทดสอบ Docker Compose สำหรับ Issue #4
+
+**สิ่งที่ทำเสร็จ** Commit `9db752d` เพิ่ม Runtime Image เดียว และ Commit `4ae2a27` เพิ่ม Compose สำหรับเว็บกับ updater แบบ one-shot ทั้งสองใช้ Bind Mount ของ SQLite ร่วมกัน แบ่ง Commit ตามส่วนงานที่ตรวจได้ตามที่เจ้าของโปรเจกต์ขอ
+
+**หลักฐาน** Build และรันบน Docker Desktop Linux Engine จริง Updater บันทึกข้อมูลครบสามผลิตภัณฑ์ สร้าง Web Container ใหม่โดยใช้ Image เดิมและตรวจว่า SHA-256 ของ SQLite กับเวลาอัปเดตสำเร็จตรงกันทั้งก่อนและหลัง รัน pytest ผ่าน 34 กรณี ขนาด Image ที่วัดได้ 50.74 MB เก็บ Image ID และขั้นตอนใน [[Container Verification]]
+
+**รับช่วงต่อ** ตรวจ [Issue #4](https://github.com/ronnakrit303/software-support-tracker/issues/4) จาก Branch `build/compose-image` ก่อน Merge แล้วทำ Jenkins PR CI ใน Issue #5
+
 ## 2026-12-26 · ตรวจรับ Local MVP ใน PR #11
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #11](https://github.com/ronnakrit303/software-support-tracker/pull/11) เทียบกับ [Issue #3](https://github.com/ronnakrit303/software-support-tracker/issues/3) ครบทั้งการเปรียบเทียบแบบไม่ต้องมีบัญชี รายละเอียดสถานะและ ESM การเก็บ Snapshot เมื่อรีเฟรชไม่สำเร็จ การทดสอบ `/health` และ [[Measurement Baseline]] สำหรับ Issue #8

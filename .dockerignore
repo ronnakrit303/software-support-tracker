@@ -1,0 +1,7 @@
+# The build context contains runtime dependencies and application files only.
+**
+!requirements.txt
+!support_tracker/
+!support_tracker/**
+support_tracker/**/__pycache__/
+support_tracker/**/*.py[cod]

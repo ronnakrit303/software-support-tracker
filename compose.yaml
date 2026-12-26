@@ -1,0 +1,28 @@
+x-runtime: &runtime
+  image: ${SUPPORT_TRACKER_IMAGE:-software-support-tracker:local}
+  pull_policy: never
+  volumes:
+    - type: bind
+      source: ${SUPPORT_TRACKER_DATA_DIR:-./data/compose}
+      target: /data
+      bind:
+        create_host_path: false
+
+services:
+  web:
+    <<: *runtime
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:${SUPPORT_TRACKER_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+      start_period: 5s
+
+  updater:
+    <<: *runtime
+    profiles: ["maintenance"]
+    command: ["python", "-m", "support_tracker.updater"]
