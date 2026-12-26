@@ -19,10 +19,11 @@
 - เจ้าของอนุมัติ [[AWS Staging Plan]] สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ในขอบเขตแผนของ [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) ใช้ AWS Thailand 48 ชั่วโมง งบ US$5 ก่อนเครดิต ใช้ Jenkins ในเครื่องและ Deploy Agent บน Linux VM รวมถึง A record ใน DNS ของโดเมนที่เจ้าของควบคุม ประมาณการรอบซ้อมคือ US$1.50 เมื่อเลิกใช้ทรัพยากรหลังซ้อม
 
 - เตรียม Terraform root ที่ `infra/staging/` สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) แล้ว ดูรายการทรัพยากร ผล Mock Plan และขั้นตรวจซ้ำใน [[Terraform Plan Review]]
+- เจ้าของอนุมัติ Mock Plan แล้ว สร้าง AWS CLI Profile เฉพาะ Staging โดยตั้ง Region เป็น AWS Thailand และตรวจ Terraform บน Windows ผ่าน
 
 ## รอตัดสินใจ
 
-- เจ้าของเลือกตรวจ Mock Plan ด้วยชื่อทดสอบก่อนตั้ง AWS CLI Profile สำหรับ Staging ต้องตรวจ Billing กับสิทธิ์ใช้ Region จากบัญชีจริงก่อนสร้าง Saved Plan ส่วน Subdomain จริงและ DNS Zone ใช้ก่อนซ้อม HTTPS
+- รอเจ้าของลงชื่อเข้าใช้ AWS CLI Profile ของ Staging แล้วตรวจ Billing กับสิทธิ์ใช้ Region จากบัญชีจริงก่อนส่ง Saved Plan ส่วน Subdomain จริงและ DNS Zone ใช้ก่อนซ้อม HTTPS
 
 ## ขั้นถัดไป
 

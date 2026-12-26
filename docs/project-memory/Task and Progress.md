@@ -19,7 +19,7 @@
 
 ## คิวงาน
 
-- [ ] **T08 · ตรวจ Staging และ Recovery · อยู่ระหว่างตรวจแผน** เตรียม Terraform และ Mock Plan แล้ว ดู [[Terraform Plan Review]] รอ Plan ของบัญชีจริงและอนุมัติ Apply ก่อนตรวจ SSM, EBS, S3 และซ้อม Deploy, API Timeout, Rollback กับ Restore SQLite [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+- [ ] **T08 · ตรวจ Staging และ Recovery · อยู่ระหว่างตรวจแผน** เจ้าของอนุมัติ Mock Plan ใน [[Terraform Plan Review]] และมี AWS CLI Profile ของ Staging แล้ว รอการลงชื่อเข้าใช้และ Plan ของบัญชีจริงก่อนขออนุมัติ Apply งานตรวจ SSM, EBS, S3 และการซ้อม Deploy, API Timeout, Rollback กับ Restore SQLite อยู่ใน [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
 - [ ] **T09 · เปิดเว็บและเก็บผล** เปิดใช้งานสาธารณะหลังอนุมัติ Hosting และผ่าน Health Check บันทึกการใช้งานจริงตามวิธีวัดใน [[Requirements]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

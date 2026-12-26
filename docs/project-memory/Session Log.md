@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · อนุมัติ Mock Plan และตั้ง AWS CLI Profile
+
+**สิ่งที่ทำเสร็จ** เจ้าของอนุมัติ [[Terraform Plan Review]] สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) สร้าง AWS CLI Profile เฉพาะ Staging และตั้ง Region เป็น AWS Thailand เปิดหน้า AWS สำหรับให้เจ้าของเลือกบัญชีและยืนยันตัวตน
+
+**หลักฐาน** ตรวจ SHA-256 ของ Terraform 1.14.3 สำหรับ Windows ตาม HashiCorp Release เพิ่ม Checksum ของ AWS Provider 6.75.0 สำหรับ Windows ใน Lock File เดิม แล้วรัน Terraform Validate ผ่านด้วย Provider ที่ HashiCorp ลงนาม
+
+**รับช่วงต่อ** รอการลงชื่อเข้าใช้เสร็จ จากนั้นตรวจบัญชี, State, Region และ Billing ก่อนสร้าง Saved Plan ให้เจ้าของตรวจและอนุมัติ Apply แยกอีกขั้น
+
 ## 2026-12-27 · เตรียม Terraform Plan สำหรับ Issue #7
 
 **สิ่งที่ทำเสร็จ** เพิ่ม Terraform root สำหรับ EC2, VPC, EBS, S3 และ IAM ของ Staging ใช้ Security Group Module เดิม เจ้าของเลือกใช้ `staging.example.com` เป็นค่าทดสอบ แยกงาน Infrastructure, Mock Tests และ Project Memory เป็นคนละ Commit
