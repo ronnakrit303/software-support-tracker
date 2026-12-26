@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · Apply และตรวจ AWS Staging
+
+**สิ่งที่ทำเสร็จ** เจ้าของอนุมัติแผนจากบัญชีจริง สร้าง S3 State Backend แยกพร้อม Versioning และ Native Lockfile เทียบค่าจากแผนบน S3 Backend กับแผนที่อนุมัติ แล้ว Apply ได้เพิ่ม 31 เปลี่ยน 0 ลบ 0
+
+**หลักฐาน** S3 เก็บ State ครบ 31 รายการและพบประวัติการล็อก EC2 ขึ้น SSM Online, Run Command ผ่าน, EBS gp3 เข้ารหัส 12 และ 8 GiB และทดสอบ SQLite บน Volume 8 GiB ด้วย UID 10001 ผ่าน ตรวจ S3 ทั้งสาม Bucket เป็น Private, SSE-S3, Versioned และ TLS-only เวลา 04:28 น. ตามเวลาไทย ดู [[Terraform Plan Review]]
+
+**รับช่วงต่อ** ใช้ State Backend ของ Staging สำหรับแผนถัดไป ระบุ Subdomain แล้วซ้อม Deploy, API Timeout, Rollback และ Restore ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ติดตามกรอบซ้อม 48 ชั่วโมงตาม [[AWS Staging Plan]]
+
 ## 2026-12-27 · สร้าง Saved Plan จาก AWS Staging
 
 **สิ่งที่ทำเสร็จ** AWS CLI Login รอบแรกหมดอายุและปิด Loopback Callback เปิดรอบใหม่แล้วลงชื่อเข้าใช้สำเร็จ ตรวจบัญชี Staging, Region, Billing และทรัพยากรที่มีอยู่ด้วยคำสั่งอ่าน จากนั้นสร้าง Saved Plan โดยเว้น Subdomain จริงตามที่ตกลง

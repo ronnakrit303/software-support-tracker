@@ -21,11 +21,13 @@
 - เตรียม Terraform root ที่ `infra/staging/` สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) แล้ว ดูรายการทรัพยากร ผล Mock Plan และขั้นตรวจซ้ำใน [[Terraform Plan Review]]
 - เจ้าของอนุมัติ Mock Plan แล้ว สร้าง AWS CLI Profile เฉพาะ Staging โดยตั้ง Region เป็น AWS Thailand และตรวจ Terraform บน Windows ผ่าน
 - ยืนยันตัวตนและอ่านข้อมูลจากบัญชี Staging ได้แล้ว Saved Plan บน AWS Thailand แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0 ตรงกับ Mock Plan ดู [[Terraform Plan Review]] สำหรับการตรวจใน [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16)
+- เจ้าของอนุมัติ Apply และ Terraform สร้าง Staging ครบ 31 รายการใน AWS Thailand จากแผนบน S3 Backend ที่ตรวจตรงกับแผนอนุมัติ ตรวจ State Object ที่เข้ารหัส มี Version และมีประวัติ S3 Lock แล้ว
+- EC2 Ubuntu อยู่ใน SSM สถานะ Online และ Run Command ผ่าน EBS แบบ gp3 เข้ารหัสทั้ง Root 12 GiB และ Data 8 GiB ทดสอบเขียน อ่าน และตรวจ Integrity ของ SQLite บน Data Volume ด้วย UID 10001 แล้ว S3 ทั้ง State, Release และ Backup เป็น Private พร้อม SSE-S3, Versioning และบังคับ TLS ดู [[Terraform Plan Review]]
 
 ## รอตัดสินใจ
 
-- รอเจ้าของตรวจรายการใน Saved Plan จากบัญชีจริง ยืนยัน State Backend สำหรับขั้น Apply อีกครั้ง ส่วน Subdomain จริงและ DNS Zone ใช้ก่อนซ้อม HTTPS
+- ระบุ Subdomain จริงและผู้ดูแล DNS Zone ก่อนซ้อม HTTPS
 
 ## ขั้นถัดไป
 
-ตาม [[Terraform Plan Review]] ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) สร้างแผนจาก State Backend ที่จะใช้จริงเพื่อให้เจ้าของอนุมัติ Apply จากนั้นทดสอบเส้นทางจาก Deploy VM ถึง Jenkins Controller และซ้อม Deploy กับ Recovery ตามเกณฑ์ Issue
+ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ตรวจเส้นทางจาก Deploy VM ถึง Jenkins Controller แล้วซ้อม Release ทาง S3 และ SSM, HTTPS Smoke Test, API Timeout, Rollback และ Restore จาก Backup ตาม [[AWS Staging Plan]] ติดตามช่วงซ้อม 48 ชั่วโมงก่อนให้เจ้าของทบทวนการเก็บหรือยุติทรัพยากร

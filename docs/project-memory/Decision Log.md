@@ -17,5 +17,6 @@
 | D11 · ใช้ Jenkins แบบ Local และส่งสถานะจาก Host สำหรับ Issue #5 | ใช้ตรวจรับในเครื่อง | แยก Controller กับ PR Agent และให้ Host อ่านผล Jenkins แล้วส่ง Commit Status ผ่าน GitHub CLI จึงไม่ต้องให้สิทธิ์ GitHub หรือ AWS Deploy กับ Agent โฮสต์ระยะยาวอยู่ใน Issue #6 ดู [[Jenkins PR CI]] |
 | D12 · Jenkins ในเครื่องและ EC2 ใน AWS Thailand สำหรับ Staging | เจ้าของอนุมัติใน Issue #6 | ใช้ PR CI ที่ทดสอบแล้ว แยก Deploy Agent เป็น VM ที่ใช้ STS Session ของงานที่อนุมัติ ซ้อม 48 ชั่วโมงในงบ US$5 ก่อนเครดิต และใช้ DNS ของโดเมนที่ควบคุมได้ผ่าน A record ชื่อจริงและการอนุมัติ Apply อยู่ใน Issue #7 ดู [[AWS Staging Plan]] |
 | D13 · ตรวจ Staging ด้วย Terraform Mock ก่อน Plan จากบัญชีจริง | ใช้ใน Issue #7 | ให้เจ้าของตรวจโครงสร้างและค่าใช้จ่ายประมาณการได้ก่อนมี Subdomain หรือสิทธิ์บัญชีจริง แยก Data EBS ออกจาก EC2 เพื่อให้ใช้ Volume เดิมได้เมื่อเปลี่ยน Host และยืนยัน Saved Plan ก่อน Apply ดู [[Terraform Plan Review]] |
+| D14 · S3 State แยกสำหรับ Staging พร้อม Native Lockfile | อนุมัติและตรวจแล้ว | สร้าง State Bucket แยกจาก Release และ Backup ใช้ `.tflock` สำหรับล็อก Terraform State และเปิด Versioning สำหรับกู้ State ก่อน Apply ตรวจว่าแผนบน Backend ตรงกับ Saved Plan ที่เจ้าของอนุมัติ ดู [[Terraform Plan Review]] |
 
 Lambda เป็นทางเลือกที่พิจารณาได้เมื่อทบทวนต้นทุนการโฮสต์ทั้งเว็บ ส่วน Kubernetes อยู่นอกขอบเขต MVP ที่อนุมัติ รายละเอียดการทำงานอยู่ใน [[Architecture]]

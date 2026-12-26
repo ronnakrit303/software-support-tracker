@@ -13,5 +13,4 @@ Local MVP ผ่านการทดสอบการเก็บ Snapshot เ
 | Feed ระบุวันละเอียดกว่าข้อมูลทางการ หรือระบุคนละช่วง | มีตัวอย่าง Ubuntu 22.04 และ Python 3.11 ใน [[Lifecycle Rules]] ใช้ Fixtures ตรวจว่า classifier ใช้ความละเอียดจากผู้ดูแล |
 | แหล่งข้อมูลภายนอกอาจล่มหรือเปลี่ยน schema | ทดสอบการคง Snapshot และข้อความบนเว็บในเครื่องแล้ว ซ้อม Timeout บน Staging ใน Issue #7 |
 | EC2 เครื่องเดียวมีช่วงหยุดเมื่อโฮสต์ล้ม | ซ้อมสร้างเครื่องทดแทนและ Restore จาก S3 ใน Staging แล้ววัดเวลา |
-| ค่าตั้งจริงของ Staging ที่ต้องตรวจใน Issue #7 | ระบุ Subdomain และผู้ดูแล DNS Zone ตรวจสิทธิ์ของบัญชี AWS และทดสอบการเชื่อม Deploy VM กับ Controller ที่ปัจจุบันฟังบน Loopback ตาม [[AWS Staging Plan]] |
-| Saved Plan รอบตรวจจากบัญชีจริงใช้ Local Backend | ใช้ State Backend ที่จะใช้จริงในการสร้างแผนให้เจ้าของอนุมัติ Apply ดู [[Terraform Plan Review]] |
+| ค่าตั้ง Release ของ Staging ที่ต้องตรวจใน Issue #7 | ระบุ Subdomain และผู้ดูแล DNS Zone ทดสอบการเชื่อม Deploy VM กับ Controller ที่ปัจจุบันฟังบน Loopback และตรวจสิทธิ์ Deploy Session ตาม [[AWS Staging Plan]] |

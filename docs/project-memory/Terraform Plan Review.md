@@ -32,3 +32,17 @@ Public Ingress เปิด TCP 80/443 จาก IPv4 และใช้ Systems
 4. ยืนยันต้นทุนตามสมมติฐานเดิมใน [[AWS Staging Plan]] ซึ่งประเมิน US$1.50 ก่อนเครดิตสำหรับ 48 ชั่วโมงเมื่อเลิกใช้ทรัพยากรหลังซ้อม ค่าใช้จ่ายจริงขึ้นกับ Billing และเวลาที่เก็บ Volume, Elastic IP และ S3 Object Versions
 
 หลังเจ้าของอนุมัติ Apply จึงตรวจ SSM, การ Mount EBS และ S3 บนเครื่องจริง งาน Deploy, Rollback และ Restore ผ่าน Jenkins กับ SSM Documents และการวัดเวลายังค้างใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+
+## ผล Apply และตรวจหลังสร้าง
+
+เจ้าของอนุมัติ Saved Plan จากบัญชีจริงเมื่อ 2026-12-27 ตามเวลาไทย สร้าง State Bucket แยกใน AWS Thailand เปิด S3 Versioning และรอให้ครบ 15 นาทีก่อนเขียนออบเจ็กต์ตามคำแนะนำ AWS จากนั้นใช้ Backend ที่เปิด SSE-S3 และ `use_lockfile` เทียบ Action และค่าของทรัพยากรทั้ง 31 รายการ รวม Inputs และ Outputs กับแผนที่อนุมัติแล้ว Apply Saved Plan ฉบับที่ตรงกัน ผลคือ **เพิ่ม 31 เปลี่ยน 0 ลบ 0** [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html) · [Terraform S3 Backend](https://developer.hashicorp.com/terraform/language/backend/s3)
+
+| ส่วนที่ตรวจ | ผลที่สังเกตได้ |
+| --- | --- |
+| State Backend | S3 State Object มี Version และเข้ารหัส SSE-S3 พบทั้ง Version ของ `.tflock` และหลักฐานการปลด Lock หลัง Apply State มี 31 Managed Resource Instances |
+| SSM | EC2 Ubuntu ขึ้น Online และ AWS-RunShellScript สำหรับตรวจ EBS จบสำเร็จ |
+| EBS | Root gp3 12 GiB และ Data gp3 8 GiB เข้ารหัสและ Attach กับ EC2 เครื่องเดียว Data Volume ตรงกับ NVMe Device ที่ Mount ที่ `/var/lib/software-support-tracker` เป็น ext4 พร้อม `nosuid,nodev` |
+| SQLite บน EBS | ไดเรกทอรี `/var/lib/software-support-tracker/sqlite` ใช้ UID/GID 10001 และ Mode 0750 ทดสอบเขียน เปิดอ่านซ้ำ และ `PRAGMA integrity_check` ผ่านด้วย UID 10001 |
+| S3 | State, Release และ Backup เปิด Block Public Access ทั้งสี่ค่า, Bucket Owner Enforced, SSE-S3 และ Versioning มี Bucket Policy บังคับ TLS และตรวจว่า Policy ไม่ Public |
+
+ไฟล์ `infra/staging/backend.tf` และหลักฐานใน `data/staging-plan/` เก็บไว้ในเครื่องและ Git ไม่ติดตาม เกณฑ์ตรวจ Infrastructure ของ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ผ่านแล้ว ส่วนการปล่อย Image จริง, HTTPS และการซ้อมกู้ระบบยังเป็นงานถัดไป

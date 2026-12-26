@@ -19,7 +19,7 @@
 
 ## คิวงาน
 
-- [ ] **T08 · ตรวจ Staging และ Recovery · รอตรวจ Saved Plan** เจ้าของอนุมัติ Mock Plan และมี Saved Plan จากบัญชีจริงแล้ว ดู [[Terraform Plan Review]] ขั้นถัดไปคือให้เจ้าของตรวจแผนกับ State Backend ก่อนอนุมัติ Apply และซ้อม Deploy, API Timeout, Rollback กับ Restore SQLite ตาม [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+- [ ] **T08 · ตรวจ Staging และ Recovery · โครงสร้างพื้นฐานผ่านแล้ว** Apply ผ่าน 31 รายการ พร้อมตรวจ S3 State, SSM Online และ Run Command, EBS เข้ารหัสและ SQLite บน Data Volume, และ S3 Release/Backup แบบ Private ตาม [[Terraform Plan Review]] เหลืองานซ้อม Deploy, API Timeout, Rollback และ Restore SQLite ใน [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
 - [ ] **T09 · เปิดเว็บและเก็บผล** เปิดใช้งานสาธารณะหลังอนุมัติ Hosting และผ่าน Health Check บันทึกการใช้งานจริงตามวิธีวัดใน [[Requirements]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
