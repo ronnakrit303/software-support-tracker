@@ -66,9 +66,11 @@ run "staging_review" {
       aws_ebs_volume.sqlite.type == "gp3" &&
       aws_ebs_volume.sqlite.availability_zone == aws_subnet.web.availability_zone &&
       aws_volume_attachment.sqlite.volume_id == aws_ebs_volume.sqlite.id &&
-      strcontains(aws_instance.web.user_data, aws_ebs_volume.sqlite.id)
+      strcontains(aws_instance.web.user_data, aws_ebs_volume.sqlite.id) &&
+      !strcontains(file("${path.module}/files/mount-data.sh"), "\r") &&
+      !strcontains(file("${path.module}/files/sst-data.service.tftpl"), "\r")
     )
-    error_message = "The encrypted SQLite volume must be separate from the 12 GiB root and mounted by volume ID."
+    error_message = "The encrypted SQLite volume must be separate from the 12 GiB root and mounted by volume ID with LF-formatted bootstrap files."
   }
 
   assert {

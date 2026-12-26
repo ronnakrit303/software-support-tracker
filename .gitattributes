@@ -1,1 +1,2 @@
 ci/agent/*.sh text eol=lf
+infra/staging/files/* text eol=lf
