@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ซ้อม Release ของ Upgrade Planner บน Staging
+
+- เปิด [Issue #22](https://github.com/ronnakrit303/software-support-tracker/issues/22) Jenkins Release Build #5 ทดสอบแอป สร้าง Image และ Archive จาก `46da15b` ผ่าน ตรวจ SHA-256 จาก Archive ตรงกับ Manifest และ Image บน Release Agent ตรงกับ Image ID ที่ Jenkins บันทึก
+- ทดสอบ HTTP กับ Image เดียวกันใน Container แยกบน WSL2 ใช้ SQLite สำหรับทดสอบ ยอดเริ่ม 0 เป็น 1 หลัง `/compare` ที่ถูกต้อง และคง 1 หลังเปิด `/upgrade-plan`, ตัวเลือกผิด, Host อื่น และ `/health` ผลดิบอยู่ใน `data/staging-rehearsal/upgrade-planner/local-image-verification.json`
+- เจ้าของลงชื่อ AWS CLI ใหม่แล้ว ส่ง Archive ผ่าน S3 แบบมี Version และ Deploy ผ่าน SSM ใช้ 10 วินาทีจน Healthy คำสั่งตัวนับรอบแรกเจอ shell เริ่มต้นของ SSM ไม่รองรับ `pipefail` จึงเรียก Bash โดยตรงและยืนยัน Image ที่รันอยู่ก่อนทดสอบต่อโดยไม่ Deploy ซ้ำ
+- ตรวจ HTTPS ด้วย Caddy Internal CA, `/health` และ Snapshot ทั้งสามเป็น `fresh` ตรวจ `/compare` และ `/upgrade-plan` ได้ `200` ตรวจกราฟกับตารางจาก HTML จริงที่ 400 พิกเซล และตัวนับแยกบน EC2 ได้ผล 0 → 1 → 1 Jenkins Release Build #5 จบ `SUCCESS` ดู [[Staging Rehearsal]]
+- รอเจ้าของตรวจผลก่อนเปิด Public ให้เก็บผล Issue #8 แยกตาม [[Paired Timing Study]]
+
 ## 2026-12-27 · ตรวจรับและ Merge Upgrade Planner เฟส A
 
 - ตรวจครบ 5 เกณฑ์ของ [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) บน `7ee3c5e` เทียบลิงก์จากหน้า Compare, Stack Timeline กับผลตรวจ Responsive ที่ 400 พิกเซล, ลำดับและเงื่อนไขซัพพอร์ต, การอ่าน SQLite Snapshot และ Regression Test ของเส้นทางกับตัวนับ Issue #8
