@@ -18,6 +18,8 @@
 - [x] **T07 · เลือกโฮสต์และงบ** เจ้าของอนุมัติ Region, งบรอบซ้อม, ตำแหน่ง Jenkins และวิธีจัดการ DNS ใน [[AWS Staging Plan]] ตรวจแผนและขอบเขตสิทธิ์ใน [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
 - [x] **T08 · ตรวจ Staging และ Recovery** ตรวจรับครบ 5 เกณฑ์ของ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ใน [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ผล Infrastructure อยู่ใน [[Terraform Plan Review]] และ Jenkins Release Build #3 ยืนยัน HTTPS, API Timeout, Rollback และ Restore ตาม [[Staging Rehearsal]]
 - [x] **T10 · Upgrade Planner เฟส A** ตรวจครบ 5 เกณฑ์ของ [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) และ Merge [PR #20](https://github.com/ronnakrit303/software-support-tracker/pull/20) เข้า `main` แล้ว ดูหลักฐานใน [[Session Log]] และขั้นตรวจ Staging ก่อน Release ใน [[Upgrade Planner Plan]]
+- [x] **T11 · ซ้อม Release ของ Upgrade Planner** ทำตาม [Issue #22](https://github.com/ronnakrit303/software-support-tracker/issues/22) ครบจาก Jenkins Build #5 ตรวจผล HTTPS, มือถือ และตัวนับแยกบน EC2 แล้ว ดู [[Staging Rehearsal]]
+- [x] **T12 · เปิด Upgrade Planner บน Public** ทำตาม [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) ส่ง Image เดียวกับ Staging ผ่าน S3 และ SSM ตรวจจากภายนอกและยืนยัน Smoke Test ไม่เพิ่มยอด ดู [[Public Launch and Measurement]]
 
 ## คิวงาน
 

@@ -47,3 +47,18 @@ Jenkins จะจบ Stage `Staging verification` เมื่อ Host ยืน
 Image หลัก `sha256:5b849253e4b8edfba69302df49ffea3d6f64f332725b685d5b49af75f1a83cd0` และ SHA-256 ของ Archive `7cabad8a8d78a21bc46c7bcddb7d850d71ee320d489ac5ea3c782bf8a2dbc392` ผลตรวจดิบอยู่ที่ `data/staging-rehearsal/rehearsal-result.json`
 
 เวลาข้างต้นเป็นเวลาที่วัดได้ในรอบซ้อมนี้ 12 วินาทีรวมเวลาโหลด Release จาก S3 ส่วน 6 วินาทีวัดช่วงเว็บหยุดหลังดาวน์โหลดและตรวจ Backup เสร็จแล้ว
+
+## Upgrade Planner เฟส A · 2026-12-27
+
+[Issue #22](https://github.com/ronnakrit303/software-support-tracker/issues/22) ใช้ [Jenkins Release Build #5](http://127.0.0.1:8095/job/staging-release/5/) จาก Commit `46da15b5c59c546a1948c744c3dbe7a12bff4b79` จบ `SUCCESS` ส่งเฉพาะ Image ที่ตรวจแล้วผ่าน S3 แบบมี Version ตรวจ SHA-256 และ Image ID จาก Manifest จนถึง Container ที่รันบน EC2
+
+| การตรวจ | ผลที่สังเกตได้ |
+| --- | --- |
+| SSM Deploy | **10 วินาที** จากเริ่มสคริปต์โหลด Release จาก S3 ถึง Healthy |
+| HTTPS และ `/health` | ตอบ `200` ผ่านการตรวจ CA และชื่อ `staging.sst.test` ฐานข้อมูลอ่านได้และ Snapshot เป็น `fresh` ทั้งสาม |
+| `/compare` และ `/upgrade-plan` | ตอบ `200` ด้วย Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 ลิงก์จาก Compare พาชุดเดิมไปหน้าแผนและแสดงกำหนดตรงกับ [[Lifecycle Rules]] |
+| มือถือ | เปิด HTML และ CSS ที่ดึงผ่าน HTTPS จาก Staging ใน Chrome ที่ 400 พิกเซล ตรวจเส้นวันนี้ ช่วง 90 วัน แท่ง Support ตารางเหตุผล และเงื่อนไข Ubuntu Pro ESM โดยไม่ใช้ JavaScript |
+| ตัวนับ | Container ทดสอบใช้ Image เดียวกับ Staging และ SQLite แยกบน EC2 ทดสอบ HTTP จริง ยอด **0 → 1** หลัง `/compare` ที่ถูกต้อง และคง **1** หลัง `/upgrade-plan`, ตัวเลือกผิด, Host อื่น และ `/health` |
+| Public pilot | ทดสอบกับ Staging เท่านั้น และยืนยันว่า Public web Container เดิมยังรันอยู่ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดรอผลจากผู้ใช้จริง |
+
+SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817bf673186980ec72fc6ce4` ผลตรวจและพรีวิวอยู่ใน `data/staging-rehearsal/upgrade-planner/` ผลหลังเจ้าของอนุมัติเปิด Public อยู่ใน [[Public Launch and Measurement]]
