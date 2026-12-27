@@ -21,5 +21,6 @@
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว เปิดตัวนับและ Export ยอดช่วงแรกไว้ใน [[Public Launch and Measurement]] เตรียม [[Paired Timing Study]] แล้ว รอทดลองกับผู้ใช้และตัดยอดตามรอบ [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+- [ ] **T10 · Upgrade Planner เฟส A** [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) อยู่ In Progress มี Stack Timeline และตารางลำดับพร้อมเหตุผลอยู่ใน Branch `feat/stack-upgrade-planner` ตรวจในเครื่องแล้ว รอตรวจ Draft PR และ Required Checks ตาม [[Upgrade Planner Plan]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
