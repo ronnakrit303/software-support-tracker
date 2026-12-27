@@ -1,6 +1,14 @@
 # Public Launch and Measurement
 
-แผนสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของโปรเจกต์ขอให้เตรียมระบบวัดผลและแผนเปิดเว็บก่อน เพราะยังไม่มี Subdomain สำหรับ Public HTTPS
+แผนสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของเลือก Duck DNS และอนุมัติให้ตั้งชื่อสำหรับตรวจ HTTPS ก่อนเปิด Public pilot
+
+## ผลตรวจ HTTPS ก่อนเปิดเว็บ
+
+วันที่ 2026-12-27 ตามเวลาไทย ตั้ง `software-support-tracker.duckdns.org` ให้ชี้ไปยัง Elastic IP ของ EC2 ใน AWS Thailand แล้วตรวจ A record จาก `1.1.1.1` และ `8.8.8.8` ทั้งสองแห่งคืน IP ที่ตั้งไว้
+
+เพิ่ม Site Block ของ Caddy ผ่าน SSM ให้ตอบข้อความตรวจที่ `/__https-check` สำรอง Config เดิม ตรวจ `caddy validate` แล้ว Reload และตรวจ Health ของ Staging ก่อนและหลัง จากภายนอก AWS พบว่า HTTP ตอบ `308` ไปยัง HTTPS ส่วน [หน้า HTTPS probe](https://software-support-tracker.duckdns.org/__https-check) ตอบ `200` ด้วย TLS 1.3 ใบรับรองของ Let's Encrypt ตรงกับชื่อและผ่านการตรวจด้วย Trust Store ปกติ โดยใบรับรองที่ตรวจมีวันหมดอายุ 2027-03-27 เวลา UTC
+
+ขณะนี้ Public hostname มีเพียงหน้า Probe เส้นทาง `/`, `/compare` และ `/health` ตอบ `404` การเปิดแอปต้องผ่านการอนุมัติงบและโฮสต์ แล้วแทน Site Block ของ Probe ด้วย Reverse Proxy และตรวจเส้นทางของแอปจากภายนอกอีกครั้ง
 
 ## ก่อนเปิดเว็บ
 
@@ -46,7 +54,7 @@
 
 | หลักฐาน | สถานะ |
 | --- | --- |
-| การอนุมัติ Public URL และงบ พร้อมหลักฐาน HTTPS, Health และการเปรียบเทียบจากภายนอก | รอชื่อจริงและการอนุมัติ |
+| การอนุมัติ Public URL และงบ พร้อมหลักฐาน HTTPS, Health และการเปรียบเทียบจากภายนอก | HTTPS ผ่านบน Probe รออนุมัติเปิดเว็บและตรวจ Health กับการเปรียบเทียบของแอป |
 | ช่วงเวลาและผลการจับเวลา พร้อม Baseline และจำนวนตัวอย่าง | ยังไม่เริ่มจับเวลาผู้ใช้ |
 | วันเวลาเริ่มและตัดยอด พร้อมจำนวนการเปรียบเทียบที่สำเร็จ | ยังไม่เปิดนับบน Public |
 | Portfolio Evidence และ Issue ติดตามปัญหาที่พบจากการใช้งาน | รอหลักฐานจริง |
