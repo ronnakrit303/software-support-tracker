@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · เตรียม Public pilot และการวัดผลสำหรับ Issue #8
+
+- เจ้าของแจ้งว่ายังไม่มี Subdomain และขอให้เตรียมแผนพร้อมระบบวัดผลก่อน
+- เพิ่มตัวนับ SQLite รายวันแบบเปิดใช้ตาม Host, Public Compose overlay, ตัวอย่าง Caddy และตัวสรุปผลจับเวลาแบบจับคู่ใน `ops/public/`
+- รัน pytest ผ่าน 41 กรณี ตรวจ Compose config แล้วพบว่า Public web รับที่ Loopback `8001` และปิด Uvicorn Access Log ตามค่าในแผน
+- ซ้อมบน Loopback ด้วย Docker Image ที่ Build ในเครื่อง ตรวจว่า `/health` ไม่เพิ่มยอด ส่งคำขอเปรียบเทียบตัวอย่างหนึ่งครั้ง แล้ว Export ได้หนึ่งครั้งอยู่หลังสร้าง web Container ใหม่ ผลนี้ใช้ยืนยันการเก็บข้อมูลบน Bind Mount
+- รับช่วงจาก [[Public Launch and Measurement]] หลังมี Subdomain และการอนุมัติจากเจ้าของ ตรวจ HTTPS จากภายนอกก่อนเริ่มนับ จากนั้นจึงเก็บตัวเลขและหลักฐานตาม [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+
 ## 2026-12-27 · ตรวจรับ PR #16 สำหรับ AWS Staging
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) เทียบเกณฑ์ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ครบทั้ง 5 ข้อ ยืนยัน Infrastructure จากผล Apply, ตรงกันระหว่าง Jenkins Manifest กับ Checksum ของ Versioned S3 Objects และผล Deploy, Timeout, Rollback กับ Restore จาก SSM

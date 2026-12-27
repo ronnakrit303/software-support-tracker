@@ -15,3 +15,5 @@
 ค่ามัธยฐาน **2.787 วินาที** วัดเฉพาะเวลาดึง HTML และตรวจแถวด้วยสคริปต์ ผลขึ้นกับเครือข่ายและเวลาที่เซิร์ฟเวอร์ตอบกลับ สำหรับการวัดเวลาที่คนใช้จริง ให้จับเวลาตั้งแต่เริ่มเปิดเอกสารหรือเปิดเว็บจนบอกสถานะและกำหนดสิ้นสุดของสามเวอร์ชันได้ครบ แล้วรายงานผลจากการทดลองนั้นแยกกัน
 
 [Ubuntu Release Cycle](https://ubuntu.com/about/release-cycle) · [Python Release Status](https://devguide.python.org/versions/) · [PostgreSQL Versioning Policy](https://www.postgresql.org/support/versioning/)
+
+ขั้นตอนจับเวลาแบบจับคู่และรูปแบบรายงานอยู่ใน [[Public Launch and Measurement]]

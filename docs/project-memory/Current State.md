@@ -25,11 +25,12 @@
 - EC2 Ubuntu อยู่ใน SSM สถานะ Online และ Run Command ผ่าน EBS แบบ gp3 เข้ารหัสทั้ง Root 12 GiB และ Data 8 GiB ทดสอบเขียน อ่าน และตรวจ Integrity ของ SQLite บน Data Volume ด้วย UID 10001 แล้ว S3 ทั้ง State, Release และ Backup เป็น Private พร้อม SSE-S3, Versioning และบังคับ TLS ดู [[Terraform Plan Review]]
 - ซ้อม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ครบแล้วด้วย Jenkins Release Build #3 ใช้ Image ที่ตรวจแล้วผ่าน S3 และ SSM ตรวจ HTTPS ด้วย Caddy Internal CA และผ่าน API Timeout, Rollback กับ Restore วัด Deploy ครั้งแรก 12 วินาที, Rollback 7 วินาที และ Restore 6 วินาที ดู [[Staging Rehearsal]]
 - ตรวจรับ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ครบ 5 เกณฑ์ โดยเทียบ Terraform State และผลตรวจ Infrastructure, Jenkins Release Manifest, Versioned S3 Objects และผล SSM ของการซ้อมจริง
+- เตรียมตัวนับผลเปรียบเทียบรายวันและวิธีจับเวลาผู้ใช้สำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) แล้ว pytest ผ่าน 41 กรณี ดูขั้นตอนเปิดและวัดผลใน [[Public Launch and Measurement]]
 
 ## รอตัดสินใจ
 
-- ระบุ Subdomain จริงและผู้ดูแล DNS Zone สำหรับการเปิดเว็บด้วยใบรับรองสาธารณะใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+- เจ้าของขอให้เตรียมระบบก่อน เพราะยังไม่มี Subdomain รอชื่อจริง ผู้ดูแล DNS แผนค่าใช้จ่าย และการอนุมัติ Public pilot ยังไม่มีข้อมูลการใช้งาน Public
 
 ## ขั้นถัดไป
 
-ใช้ผลใน [[Staging Rehearsal]] ประกอบการเปิดเว็บและการวัดผลใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ติดตามช่วงซ้อม 48 ชั่วโมงตาม [[AWS Staging Plan]]
+ตรวจงานเตรียมการตาม [[Public Launch and Measurement]] เมื่อได้รับชื่อจริงและอนุมัติการเปิดเว็บ ให้ตรวจสถานะและงบของโฮสต์อีกครั้ง แล้วจึงเปิดและเริ่มเก็บผลใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ติดตามช่วงซ้อม Staging 48 ชั่วโมงตาม [[AWS Staging Plan]]

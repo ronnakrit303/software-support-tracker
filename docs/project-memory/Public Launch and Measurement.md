@@ -1,0 +1,54 @@
+# Public Launch and Measurement
+
+แผนสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของโปรเจกต์ขอให้เตรียมระบบวัดผลและแผนเปิดเว็บก่อน เพราะยังไม่มี Subdomain สำหรับ Public HTTPS
+
+## ก่อนเปิดเว็บ
+
+1. ให้เจ้าของโปรเจกต์ระบุ Subdomain, ผู้ดูแล DNS, ระยะเวลาเปิดทดลอง และงบก่อนเครดิต ตรวจสถานะ AWS Account Plan และค่าใช้จ่ายในช่วงดังกล่าวอีกครั้ง แผน 48 ชั่วโมงและ US$5 ใน [[AWS Staging Plan]] ใช้กับรอบซ้อม หาก Free account plan หมดอายุ การเข้าถึงทรัพยากรจะถูกระงับตามเงื่อนไขบัญชี [AWS Account Plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
+2. ข้อเสนอสำหรับ Public pilot คือใช้ EC2 เดิมเมื่อเจ้าของอนุมัติ และตรวจพื้นที่ EBS, RAM และ CPU ก่อนเปิดพร้อมกับ Staging ใช้ Compose project `sst-public` บน `127.0.0.1:8001` และแยกโฟลเดอร์ `/var/lib/software-support-tracker/public-sqlite` บน EBS ที่ Mount แล้ว ให้ UID/GID `10001` เขียนได้ แยก Image ที่กำลังรัน, Updater Timer, Backup และการ Rollback จาก Staging ทั้งสองเว็บยังอาศัย EC2 และ EBS ชุดเดียวกัน
+3. ใช้ Image จาก Release ที่ Jenkins ตรวจบน `main` และทำตามขั้นตอน S3/SSM ใน [[Staging Rehearsal]] เพื่อตรวจ checksum และ Image ID ก่อนใช้งาน ใช้ `compose.yaml` คู่กับ `compose.public.yaml` จาก Commit เดียวกัน ตั้ง `SUPPORT_TRACKER_IMAGE`, `SUPPORT_TRACKER_DATA_DIR` และ `SUPPORT_TRACKER_PORT=8001` ตาม Public pilot ตั้ง `SUPPORT_TRACKER_USAGE_HOST` เป็นค่าว่างสำหรับรอบ Smoke Test ก่อนนับยอด
+4. รันคำสั่งด้านล่างจากโฟลเดอร์ Release บน EC2 หลัง Mount EBS และ Load Image คำสั่งชุดนี้เป็นขั้นตอนหลังอนุมัติ ให้ตั้ง Public systemd Service และ Timer ที่อ้างพาธและ Image ของ Public โดยเฉพาะ ให้เริ่มหลัง Data Mount และ Docker พร้อม ตรวจว่าบริการกลับมาได้หลัง Host Restart และ Timer ดึงข้อมูลตามรอบ
+
+   ```bash
+   docker compose -p sst-public -f compose.yaml -f compose.public.yaml config
+   docker compose -p sst-public -f compose.yaml -f compose.public.yaml up -d --no-build --wait web
+   docker compose -p sst-public -f compose.yaml -f compose.public.yaml run --rm --no-deps updater
+   ```
+
+5. ตั้ง A record ให้ชี้ Elastic IP ตรวจ AAAA ให้ตรงกับเส้นทางที่รองรับ ใช้ `ops/public/public.Caddyfile.example` เป็นตัวอย่าง Site Block โดยแทน `tracker.example.com` ด้วยชื่อที่อนุมัติและเก็บ Site Block ของ Staging ไว้ ตรวจ Caddy config ก่อน reload และให้ Caddy ออกใบรับรองสาธารณะ เว็บรับ HTTPS ที่ Caddy ส่วน Uvicorn รับจาก Loopback [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https)
+6. จากเครือข่ายภายนอก ตรวจ Certificate ด้วย Trust Store ปกติ, HTTP Redirect, HTTPS `/health` อ่านฐานข้อมูลได้และ Snapshots ครบและเป็น `fresh` และ `/compare?ubuntu=22.04&python=3.11&postgresql=15` แสดงสถานะและกำหนดตาม [[Lifecycle Rules]] ตรวจว่า Caddy ไม่เปิด Access Log สำหรับ Site นี้ และ Public Overlay ใช้ `--no-access-log` สำหรับ Uvicorn [Caddy log](https://caddyserver.com/docs/caddyfile/directives/log) · [Docker Compose merge](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/)
+7. เมื่อ Smoke Test ผ่าน ให้ตั้ง `SUPPORT_TRACKER_USAGE_HOST` เป็นชื่อจริง สร้าง Public web Container ใหม่ด้วย Compose ชุดเดิม แล้วบันทึกเวลาเริ่มสังเกตตาม `Asia/Bangkok` จากนั้นส่ง URL ให้กลุ่มทดลอง เมื่อจบรอบ ให้ Export ยอดและบันทึกเวลาตัดยอด สำรองไฟล์ข้อมูลของ Public ตามแผน แล้วหยุดหรือเปิดต่อภายในขอบเขตที่เจ้าของอนุมัติ
+
+ถ้า Release มีปัญหา ให้ใช้ Image ก่อนหน้าของ `sst-public` บนฐานข้อมูล Public เดิมแล้วตรวจ HTTPS ซ้ำ หากต้องหยุดเปิดเว็บ ให้ถอดเฉพาะ Public Site Block ออกจาก Caddy ตรวจ Config และ Reload แล้วหยุด Public web และ Timer ตามแผน เก็บผลวัดและหลักฐานไว้สำหรับตรวจสอบ
+
+## ยอดการเปรียบเทียบ
+
+- นับหนึ่งครั้งเมื่อ FastAPI สร้างผล `/compare` สถานะ 200 จากตัวเลือกเวอร์ชันที่ผ่านการตรวจอย่างน้อยหนึ่งรายการ และ Host ตรงกับชื่อ Public ที่ตั้งไว้ ผลที่ยังรอข้อมูลหรือมี Snapshot เก่านับได้เมื่อสร้างหน้าผลลัพธ์สำเร็จ
+- เก็บเฉพาะวันที่ตามเวลาไทยและยอดรวมใน `lifecycle.comparisons.sqlite3` บน EBS เว็บไม่บันทึก IP, User-Agent, เวอร์ชันที่เลือก หรือรหัสผู้ใช้ลงตัวนับ เมื่อ SQLite เขียนไม่ได้ เว็บยังตอบผลเปรียบเทียบและลง Warning โดยไม่เก็บรายละเอียดคำขอ
+- การโหลดซ้ำ, Bot และการเปิดลิงก์ตรงอาจเพิ่มยอดได้ การเขียนที่ล้มเหลวอาจทำให้ยอดต่ำกว่าจริง รายงานเป็นจำนวนครั้งที่แสดงผลสำเร็จ ใช้ `/health` สำหรับการเฝ้าดูระหว่างเก็บผล และทดสอบ `/compare` แบบอัตโนมัติบน Staging หลังเริ่มนับ
+- คำสั่ง Export บน EC2 ใช้ Public Compose project และ Environment ชุดเดียวกับเว็บ แทนวันตัวอย่างด้วยวันเริ่มและวันสิ้นสุดจริง ระบุเวลาเริ่มและเวลาตัดยอดด้วยหากวันแรกหรือวันสุดท้ายเก็บไม่ครบวัน หากมีการศึกษาจับเวลาบน Public URL ให้นับคำขอเหล่านั้นในยอดรวมและระบุไว้ในรายงาน
+
+  ```bash
+  docker compose -p sst-public -f compose.yaml -f compose.public.yaml exec -T web \
+    python -m support_tracker.usage --from 2027-01-01 --through 2027-01-02
+  ```
+
+## จับเวลาผู้ใช้จริง
+
+1. ให้ผู้ร่วมทดลองแต่ละคนใช้ทั้งสองวิธีบนเครื่องและเครือข่ายเดียวกัน สลับลำดับ `docs-first` กับ `tracker-first` ให้ใกล้เคียงกัน เริ่มจากหน้าเปล่าและใช้ลิงก์ต้นทางชุดเดียวกันสำหรับแต่ละวิธี
+2. โจทย์เดียวกันทั้งสองวิธีคือระบุสถานะและกำหนดสิ้นสุดการสนับสนุนมาตรฐานของ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 ให้ครบ ใช้วันประเมินเดียวกันและให้กติกา 90 วันก่อนเริ่ม จับเวลาตั้งแต่เริ่มเปิดเอกสารทางการหรือเว็บจนผู้ร่วมทดลองตอบครบ ตรวจคำตอบกับ [[Lifecycle Rules]] โดยแยก Ubuntu Pro ESM และรักษาความละเอียดวันที่ตามผู้ดูแลผลิตภัณฑ์
+3. คัดลอก `ops/public/study.csv` ไปยัง `data/public/paired-results.csv` หนึ่งแถวต่อผู้ร่วมทดลอง บันทึกวัน ลำดับ เวลา และ `true` หรือ `false` แยกตามวิธี เก็บผลผิดและผลที่ทำไม่เสร็จ เวลาฝั่งที่ทำไม่เสร็จเว้นว่างได้ ไม่บันทึกชื่อหรือช่องทางติดต่อในไฟล์
+4. รัน `python -m ops.public.summarize_study data/public/paired-results.csv` รายงานช่วงวันที่ จำนวนผู้ร่วมทดลองทั้งหมด จำนวนคู่ที่ตอบถูกทั้งสองวิธี จำนวนที่ผิดหรือทำไม่เสร็จแยกตามวิธี ค่ามัธยฐานของทั้งสองวิธีจากคู่ที่ถูก และมัธยฐานของเปอร์เซ็นต์ที่ลดลงรายคู่ ค่าติดลบหมายถึงวิธีใช้เว็บช้าลง ระบุผลของขนาดตัวอย่างและการจำคำตอบข้ามรอบ
+
+[[Measurement Baseline]] บันทึกการวัดแบบสคริปต์ 3 รอบ มัธยฐาน **2.787 วินาที** สำหรับดึงและตรวจ HTML เอกสารทางการ ถ้าจะเปรียบเทียบผลแบบสคริปต์ ให้รันสองเส้นทางในช่วงเวลาและเครื่องเดียวกัน ตรวจคำตอบแบบเดียวกันทั้งสองเส้นทาง และแสดง Baseline จาก Issue #3 แยกตามวันที่ เปอร์เซ็นต์เวลาของผู้ใช้คำนวณจากเวลาของแต่ละคนที่ใช้ทั้งสองวิธีเท่านั้น
+
+## หลักฐานที่จะเก็บหลังเปิดเว็บ
+
+| หลักฐาน | สถานะ |
+| --- | --- |
+| การอนุมัติ Public URL และงบ พร้อมหลักฐาน HTTPS, Health และการเปรียบเทียบจากภายนอก | รอชื่อจริงและการอนุมัติ |
+| ช่วงเวลาและผลการจับเวลา พร้อม Baseline และจำนวนตัวอย่าง | ยังไม่เริ่มจับเวลาผู้ใช้ |
+| วันเวลาเริ่มและตัดยอด พร้อมจำนวนการเปรียบเทียบที่สำเร็จ | ยังไม่เปิดนับบน Public |
+| Portfolio Evidence และ Issue ติดตามปัญหาที่พบจากการใช้งาน | รอหลักฐานจริง |
+
+ใช้ประโยคใน Portfolio เมื่อมีหลักฐานครบ เช่น “ลดเวลามัธยฐานรายคู่ในการตรวจสถานะซอฟต์แวร์สามเวอร์ชันลง X% จากผู้ร่วมทดลองที่ตอบถูกด้วยทั้งสองวิธี N คน และบันทึกการเปรียบเทียบสำเร็จ Y ครั้งในช่วงวันที่ A ถึง B” ถ้าผลวัดไม่พบว่าลดลง ให้รายงานตัวเลขที่ได้ตามจริง
