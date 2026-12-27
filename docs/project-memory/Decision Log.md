@@ -21,5 +21,6 @@
 | D15 · ใช้ Caddy Internal CA และส่ง Release ผ่าน Windows Host ในรอบซ้อม | เจ้าของอนุมัติสำหรับรอบซ้อม Issue #7 | ใช้ Release Agent แยกใน WSL2 สำหรับ Build และทดสอบ Image ส่วน Windows Host ถือ AWS Session และส่ง Artifact ที่ตรวจแล้วไป S3 กับ SSM เพราะยังไม่มี IAM Operator สำหรับ STS ของโปรเจกต์ การใช้ Public DNS และ Deploy Role ตาม D12 อยู่ในแผนระยะถัดไป ดู [[Staging Rehearsal]] |
 | D16 · เก็บยอดรายวันและวัดเวลาผู้ใช้แบบจับคู่ | เตรียมใน Issue #8 | ต้องการวัดปริมาณการใช้งานโดยเก็บเพียงวันและยอดรวม และใช้ผู้ร่วมทดลองคนเดียวกันเทียบทั้งสองวิธี ผลการจับเวลาคนใช้รายงานแยกจาก Baseline แบบสคริปต์ ดู [[Public Launch and Measurement]] |
 | D17 · แยก Public pilot และ Staging บน EC2 เดิม | ข้อเสนอ รออนุมัติ | แยก Compose project, Loopback port, ข้อมูล และ Timer เพื่อลดผลกระทบจากการ Deploy ข้ามเว็บ ใช้ Host และ EBS ร่วมกันจึงต้องตรวจความจุและงบก่อนเปิด ดู [[Public Launch and Measurement]] |
+| D18 · จัดลำดับอัปเกรดจาก Security Support มาตรฐาน | ใช้ใน Issue #19 | ให้เหตุผลที่ตรวจย้อนกลับถึงประกาศผู้ผลิต แสดง Extended เป็นเงื่อนไขแยกและส่งข้อมูลที่เก่าหรือคลุมเครือไปกลุ่มยืนยันข้อมูล หน้า `/upgrade-plan` ใช้ชุดเวอร์ชันเดียวกับ `/compare` และไม่เพิ่มยอดเปรียบเทียบของ Issue #8 ดู [[Upgrade Planner Plan]] |
 
 Lambda เป็นทางเลือกที่พิจารณาได้เมื่อทบทวนต้นทุนการโฮสต์ทั้งเว็บ ส่วน Kubernetes อยู่นอกขอบเขต MVP ที่อนุมัติ รายละเอียดการทำงานอยู่ใน [[Architecture]]

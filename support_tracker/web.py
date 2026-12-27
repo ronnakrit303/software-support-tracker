@@ -5,6 +5,7 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlencode
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -20,6 +21,7 @@ from support_tracker.storage import (
     read_snapshots,
     utc_now,
 )
+from support_tracker.upgrade_plan import build_upgrade_plan
 from support_tracker.usage import (
     counter_path,
     initialize_counter,
@@ -79,6 +81,8 @@ def compare_release(slug: str, cycle: str, snapshot: Snapshot, now: datetime) ->
         "cycle": cycle,
         "name": product.name,
         "official_url": cutoff.source_url if cutoff else product.source_url,
+        "upgrade_url": product.upgrade_url,
+        "official": official,
         "standard": assess(cutoff, as_of),
         "extended": extended,
         "freshness": snapshot.freshness(now),
@@ -109,11 +113,15 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request) -> HTMLResponse:
-        return render_page(request, comparing=False)
+        return render_page(request, view="index")
 
     @app.get("/compare", response_class=HTMLResponse)
     def compare(request: Request) -> HTMLResponse:
-        return render_page(request, comparing=True)
+        return render_page(request, view="compare")
+
+    @app.get("/upgrade-plan", response_class=HTMLResponse)
+    def upgrade_plan(request: Request) -> HTMLResponse:
+        return render_page(request, view="planner")
 
     @app.get("/health")
     def health() -> JSONResponse:
@@ -130,26 +138,30 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             },
         })
 
-    def render_page(request: Request, comparing: bool) -> HTMLResponse:
+    def render_page(request: Request, view: str) -> HTMLResponse:
+        planner = view == "planner"
+        template = "upgrade_plan.html" if planner else "index.html"
         try:
             snapshots = read_snapshots(db)
         except (sqlite3.Error, ValueError):
             return templates.TemplateResponse(
                 request=request,
-                name="index.html",
+                name=template,
                 context={"error": "เปิดข้อมูลไม่ได้ในขณะนี้ ลองโหลดหน้าใหม่อีกครั้ง"},
                 status_code=503,
             )
 
         choices = version_picker(snapshots)
+        requesting_results = view != "index"
         selected = {
-            slug: request.query_params.get(slug, "") if comparing else product.default_cycle
+            slug: request.query_params.get(slug, "") if requesting_results else product.default_cycle
             for slug, product in PRODUCTS.items()
         }
         rows = []
         error = None
         now = clock()
-        if comparing:
+        as_of = now.astimezone(BANGKOK).date()
+        if requesting_results:
             for choice in choices:
                 slug = choice["slug"]
                 cycle = selected[slug]
@@ -161,24 +173,35 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 rows.append(compare_release(slug, cycle, snapshots.get(slug, EMPTY_SNAPSHOT), now))
             if not rows and not error:
                 error = "เลือกอย่างน้อยหนึ่งเวอร์ชันเพื่อเปรียบเทียบ"
+        if error:
+            rows = []
+        query = urlencode({slug: cycle for slug, cycle in selected.items() if cycle}) if rows else ""
+        if view == "compare":
             rows.sort(key=lambda item: STATUS_PRIORITY[item["standard"].status])
 
         response = templates.TemplateResponse(
             request=request,
-            name="index.html",
+            name=template,
             context={
                 "choices": choices,
                 "selected": selected,
-                "rows": rows if not error else [],
+                "rows": rows,
+                "selected_query": query,
+                "plan": build_upgrade_plan(rows, as_of) if planner and rows else None,
                 "labels": STATUS_LABELS,
                 "error": error,
-                "as_of": now.astimezone(BANGKOK).date().isoformat(),
+                "as_of": as_of.isoformat(),
             },
             status_code=400 if error else 200,
         )
-        if comparing and error is None and usage_db is not None and request.headers.get("host", "").lower() in public_hosts:
+        if (
+            view == "compare"
+            and error is None
+            and usage_db is not None
+            and request.headers.get("host", "").lower() in public_hosts
+        ):
             try:
-                record_comparison(usage_db, now.astimezone(BANGKOK).date())
+                record_comparison(usage_db, as_of)
             except sqlite3.Error as metric_error:
                 LOG.warning("Comparison count skipped (%s)", type(metric_error).__name__)
         return response
