@@ -17,10 +17,10 @@
 - [x] **T06 · ทดสอบ Jenkins PR CI** ตรวจครบ 4 ข้อของ [Issue #5](https://github.com/ronnakrit303/software-support-tracker/issues/5) ยืนยัน Required Checks ทั้งสองบน Commit ของ [PR #14](https://github.com/ronnakrit303/software-support-tracker/pull/14) และตรวจหลักฐานว่าทั้งสองสามารถบล็อก Merge ได้เมื่อทดสอบทีละตัว ดู [[Jenkins PR CI]]
 - [x] **T07 · เลือกโฮสต์และงบ** เจ้าของอนุมัติ Region, งบรอบซ้อม, ตำแหน่ง Jenkins และวิธีจัดการ DNS ใน [[AWS Staging Plan]] ตรวจแผนและขอบเขตสิทธิ์ใน [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6)
 - [x] **T08 · ตรวจ Staging และ Recovery** ตรวจรับครบ 5 เกณฑ์ของ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ใน [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ผล Infrastructure อยู่ใน [[Terraform Plan Review]] และ Jenkins Release Build #3 ยืนยัน HTTPS, API Timeout, Rollback และ Restore ตาม [[Staging Rehearsal]]
+- [x] **T10 · Upgrade Planner เฟส A** ตรวจครบ 5 เกณฑ์ของ [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) และ Merge [PR #20](https://github.com/ronnakrit303/software-support-tracker/pull/20) เข้า `main` แล้ว ดูหลักฐานใน [[Session Log]] และขั้นตรวจ Staging ก่อน Release ใน [[Upgrade Planner Plan]]
 
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว เปิดตัวนับและ Export ยอดช่วงแรกไว้ใน [[Public Launch and Measurement]] เตรียม [[Paired Timing Study]] แล้ว รอทดลองกับผู้ใช้และตัดยอดตามรอบ [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
-- [ ] **T10 · Upgrade Planner เฟส A** [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) อยู่ In Progress มี Stack Timeline และตารางลำดับพร้อมเหตุผลอยู่ใน Branch `feat/stack-upgrade-planner` ตรวจในเครื่องแล้ว รอตรวจ Draft PR และ Required Checks ตาม [[Upgrade Planner Plan]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

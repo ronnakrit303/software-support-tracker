@@ -1,6 +1,6 @@
 # Upgrade Planner
 
-Status: Phase A implemented - review pending
+Status: Phase A merged - staging and release pending
 Created: 2026-12-27
 Approval: เจ้าของอนุมัติเฟส A สำหรับผลิตภัณฑ์เดิมและให้ใช้โจทย์ของ Issue #8 ต่อได้
 
@@ -64,7 +64,7 @@ Approval: เจ้าของอนุมัติเฟส A สำหรั�
 
 ## Build From Plan
 
-- Ready to build: เฟส A เสร็จใน Branch `feat/stack-upgrade-planner` รอตรวจ PR
+- เฟส A ผ่านการตรวจใน [PR #20](https://github.com/ronnakrit303/software-support-tracker/pull/20) และ Merge เข้า `main` ที่ `6714232` แล้ว
 - Selected todos: ทำเฉพาะ A ใน Issue #19 เฟส B, C และ D ยังอยู่ในแผน
 - Execution notes: ทดสอบบน Local และ Staging ก่อน ใช้ข้อมูลทดสอบจำลองเพื่อตรวจกรณีขอบเขต เปิดผ่าน Jenkins และขั้น Release ที่มีอยู่เมื่อเจ้าของอนุมัติ ผลเดิมและลิงก์ที่ผู้ใช้ใช้ใน [[Paired Timing Study]] ต้องเปิดได้ตลอดรอบเก็บผล
 
@@ -85,4 +85,4 @@ Approval: เจ้าของอนุมัติเฟส A สำหรั�
 ## Approval
 
 - Status: Phase A approved
-- ตรวจ PR และ Staging ก่อนพิจารณา Release สาธารณะ ใช้ [[Paired Timing Study]] เก็บผล Issue #8 ด้วยโจทย์เดิม
+- ตรวจ Staging ก่อนพิจารณา Release สาธารณะ ใช้ [[Paired Timing Study]] เก็บผล Issue #8 ด้วยโจทย์เดิม
