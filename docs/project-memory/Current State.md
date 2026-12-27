@@ -1,6 +1,6 @@
 # Current State
 
-อัปเดต 2026-12-27 เขตเวลา Asia/Bangkok
+อัปเดต 2026-12-28 เขตเวลา Asia/Bangkok
 
 ## ยืนยันแล้ว
 
@@ -32,6 +32,7 @@
 - เฟส A ของ [[Upgrade Planner Plan]] สำหรับ Ubuntu, Python และ PostgreSQL อยู่บน `main` แล้วผ่าน [PR #20](https://github.com/ronnakrit303/software-support-tracker/pull/20) ที่ Merge Commit `6714232` ตรวจครบ 5 เกณฑ์และยืนยันว่า [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) ปิดแล้ว Jenkins ผ่านทั้ง 5 Checks บน `7ee3c5e` และ pytest ในเครื่องผ่าน 49 กรณี การตรวจ URL กับตัวนับยืนยันว่า Issue #8 ใช้โจทย์เดิมได้
 - [Issue #22](https://github.com/ronnakrit303/software-support-tracker/issues/22) ซ้อม Upgrade Planner บน Staging ผ่าน Jenkins Release Build #5 ที่ `46da15b` ส่ง Archive ผ่าน S3 และติดตั้งด้วย SSM ใช้ 10 วินาทีจน Healthy ตรวจ HTTPS, ตัวนับแบบแยกข้อมูลบน EC2 และหน้าจอ 400 พิกเซลแล้ว ดู [[Staging Rehearsal]]
 - เจ้าของอนุมัติ Public Release สำหรับ [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) ใช้ Image เดียวกับ Staging จาก Jenkins Build #5 ผ่าน S3 และ SSM สลับ Public web จน Healthy ใน 7 วินาที ตรวจ HTTPS, `/health`, `/compare` และ `/upgrade-plan` จากภายนอกผ่าน ตัวนับอ่านได้ 1 ก่อนและหลัง Smoke Test ดู [[Public Launch and Measurement]]
+- ปรับหน้าเลือกเวอร์ชัน ผลเปรียบเทียบ และ Planner ใน Branch `feat/catalog-interface-refresh` ตาม [Issue #25](https://github.com/ronnakrit303/software-support-tracker/issues/25) มีรายการซอฟต์แวร์ตามหมวดและช่องค้นหาในเครื่อง หน้าเปรียบเทียบแสดงผลและทางไปแผนก่อนฟอร์มแก้เวอร์ชัน
 
 ## รอตัดสินใจ
 
@@ -40,3 +41,5 @@
 ## ขั้นถัดไป
 
 เก็บเวลาผู้ใช้ตาม [[Paired Timing Study]] และ Export ยอดการเปรียบเทียบจริงตาม [[Public Launch and Measurement]] แล้วตรวจเกณฑ์ที่เหลือของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ใช้ `/health` สำหรับตรวจระหว่างช่วงเก็บยอด
+
+ตรวจทานพรีวิวและ Draft PR ของ Issue #25 ก่อนวางแผนปล่อย UI ใหม่ หากรอบจับเวลาคร่อมการปล่อย ให้บันทึกเวอร์ชัน UI ที่ผู้เข้าร่วมแต่ละรอบใช้กำกับผล
