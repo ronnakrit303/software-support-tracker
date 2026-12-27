@@ -21,7 +21,7 @@ def now():
 
 
 def timestamp(value):
-    return datetime.fromisoformat(value)
+    return datetime.fromisoformat(value).astimezone(UTC)
 
 
 def public_healthy():
