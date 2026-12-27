@@ -227,7 +227,14 @@ def jenkins_download(jenkins: Jenkins, number: int, flavor: str, output: Path) -
 
 
 def finish_jenkins(jenkins: Jenkins, number: int) -> None:
-    path = f"{JOB}/{number}/input/staging-result/proceedEmpty"
+    input_steps = jenkins.request(f"{JOB}/{number}/wfapi/pendingInputActions")
+    matching = [
+        step["id"] for step in input_steps
+        if step["id"].lower() == "staging-result" and not step["inputs"]
+    ]
+    if len(matching) != 1:
+        raise RuntimeError("Jenkins did not expose the expected staging verification step")
+    path = f"{JOB}/{number}/input/{quote(matching[0], safe='')}/proceedEmpty"
     request = Request(jenkins.url + path, data=b"", headers=jenkins.headers)
     try:
         with jenkins.opener.open(request, timeout=20):
@@ -331,7 +338,6 @@ def main() -> None:
             raise RuntimeError("The HTTPS service did not recover the expected SQLite snapshot")
         staging.external_smoke(certificate)
         staging.command(["systemctl enable --now sst-updater.timer", "systemctl is-active sst-updater.timer"])
-        finish_jenkins(jenkins, number)
         evidence = {
             "jenkins_build": number, "release_commit": args.sha, "tls": "internal CA; CA and hostname verified",
             "image_id": deployed["DEPLOYED_IMAGE"], "archive_sha256": images["good"]["sha256"],
@@ -340,9 +346,13 @@ def main() -> None:
             "deploy_healthy_seconds": int(deployed["DEPLOY_SECONDS"]),
             "rollback_rehearsal_seconds": int(rolled["ROLLBACK_SECONDS"]),
             "restore_healthy_seconds": int(restored["RESTORE_SECONDS"]), "restored_snapshot_verified": True,
-            "daily_updater_timer": "active",
+            "daily_updater_timer": "active", "jenkins_result": "pending",
         }
-        (WORK / "rehearsal-result.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+        evidence_path = WORK / "rehearsal-result.json"
+        evidence_path.write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+        finish_jenkins(jenkins, number)
+        evidence["jenkins_result"] = "SUCCESS"
+        evidence_path.write_text(json.dumps(evidence, indent=2), encoding="utf-8")
         print(json.dumps(evidence, indent=2), flush=True)
 
 
