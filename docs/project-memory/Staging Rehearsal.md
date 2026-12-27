@@ -76,4 +76,4 @@ SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817
 | ตัวนับ | Image เดียวกันใน Container และ SQLite แยกบน EC2 นับ 0 → 1 หลัง `/compare` ที่ถูกต้อง คง 1 เมื่อเปิด Planner ส่งตัวเลือกผิด ใช้ Host อื่น หรือเรียก `/health` |
 | Public pilot | Public web Container ยังตรงกับก่อนซ้อม และ Issue #8 ยังเปิดรอผลจากผู้ใช้จริง |
 
-ผลตัวเลขอยู่ใน `data/staging-rehearsal/catalog-interface/result.json` พรีวิว `127.0.0.1:18135` ส่งคำขอไปยัง Staging ผ่านการตรวจ CA และชื่อโฮสต์ รออนุมัติ Public Release
+ผลตัวเลขอยู่ใน `data/staging-rehearsal/catalog-interface/result.json` พรีวิว `127.0.0.1:18135` ส่งคำขอไปยัง Staging ผ่านการตรวจ CA และชื่อโฮสต์ ดูผลหลังเจ้าของอนุมัติปล่อยใน [[Public Launch and Measurement]]

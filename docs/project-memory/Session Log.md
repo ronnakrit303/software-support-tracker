@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · เปิด UI ใหม่จาก PR #26 บน Public
+
+- เจ้าของอนุมัติ Public Release ใน [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) ใช้ Image จาก Jenkins Release Build #6 ที่ผ่าน Staging ตรวจ SHA-256 และ S3 Object Version แล้วสลับผ่าน SSM ใช้ 7 วินาทีจน Healthy
+- ตรวจ HTTP `308`, HTTPS TLS 1.3, `/health`, `/compare` และ Planner จากภายนอก ตรวจ Chrome ที่ 390 พิกเซล ค้นและเข้าถึงตัวเลือกครบทั้งสามผลิตภัณฑ์ ทดสอบกรณีไม่พบผลและเปิด Planner จากผลเปรียบเทียบได้ครบ
+- ยืนยัน Host สำหรับ Smoke Test ก่อนส่ง `/compare` การอ่านยอดจริงแบบ read-only ได้ 5 ทั้งก่อนตรวจ หลัง HTTP Smoke Test และหลังตรวจมือถือ ใช้ SQLite เดิมและ Public updater timer ยัง Active ผลอยู่ใน [[Public Launch and Measurement]] ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดรอผลผู้ใช้จริง
+
 ## 2026-12-28 · ซ้อม Deploy UI จาก PR #26 บน Staging
 
 - เปิด [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) ใช้ Jenkins Release Build #6 จาก `8a0ef66` ตรวจ S3 Object Version และ SHA-256 แล้ว Deploy ผ่าน SSM ใช้ 9 วินาทีจน Healthy ตรวจ HTTPS จาก Windows ด้วย Caddy Internal CA และชื่อ Staging

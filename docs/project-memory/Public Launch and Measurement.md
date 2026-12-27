@@ -2,6 +2,13 @@
 
 หลักฐานและแผนวัดผลสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของอนุมัติเปิดเว็บไซต์บน EC2 เดิมแล้ว [Software Support Tracker](https://software-support-tracker.duckdns.org/)
 
+## Public Release ของ UI จาก PR #26 · 2026-12-28
+
+- ใช้ Image เดียวกับที่ผ่าน [[Staging Rehearsal]] จาก Jenkins Release Build #6 ที่ `8a0ef66` ตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) SSM โหลด S3 Object Version ที่ตรวจ SHA-256 `1904036b85e24cae01f66c27f9ce0ed82c6e65dde4b5b47a373edea7c0dba34c` แล้วตรวจ Image ID ใช้ **7 วินาที** ตั้งแต่สลับ Public web จน Healthy
+- ตรวจจากภายนอกว่า HTTP ตอบ `308` ไป HTTPS ใบรับรองผ่าน Trust Store ปกติบน TLS 1.3 `/health` อ่านฐานข้อมูลได้และ Snapshot ทั้งสามเป็น `fresh` หน้าแรก `/compare` และ `/upgrade-plan` ตอบ `200`
+- ตรวจ Chrome ที่ 390 พิกเซลผ่าน Local Proxy ที่ยืนยัน TLS ของ Public และใช้ Host สำหรับ Smoke Test ค้น Ubuntu, Python และ PostgreSQL ได้ครบ มีสถานะเมื่อไม่พบผล และส่ง Ubuntu 22.04, Python 3.11, PostgreSQL 15 จาก `/compare` ไป Planner โดยไม่ล้นแนวนอน
+- ยืนยัน Host จาก URL ในแบบฟอร์มก่อนทดสอบ `/compare` ใช้ SQLite เดิมและเปิดตัวนับสำหรับ Host จริงตลอดรอบตรวจ ยอดสะสมแบบ read-only เท่ากับ **5 ก่อนตรวจ, 5 หลัง HTTP Smoke Test และ 5 หลังตรวจมือถือ** ตัวเลขนี้ใช้ยืนยันการปล่อยและยังไม่ใช่ผลจับเวลา Public updater timer ยัง Active และ Staging Container ยังเป็นตัวเดิม ผลดิบอยู่ใน `data/public-launch/catalog-interface-result.json`
+
 ## Public Release ของ Upgrade Planner · 2026-12-27
 
 - ปล่อยตาม [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) ใช้ Image ที่ผ่าน [[Staging Rehearsal]] จาก Jenkins Release Build #5 ที่ `46da15b` ดึง S3 Object Version ที่ตรวจแล้วผ่าน SSM ตรวจ SHA-256 กับ Image ID และสลับ Public web จน Healthy ใน **7 วินาที**
