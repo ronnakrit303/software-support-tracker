@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แผนอัปเกรด | Software Support Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap"><a href="{{ url_for('index') }}">Software Support Tracker</a></div>
+  </header>
+  <main class="wrap planner">
+    <nav class="planner-nav" aria-label="การนำทาง">
+      {% if plan %}
+      <a href="{{ url_for('compare') }}?{{ selected_query }}">กลับไปยังผลเปรียบเทียบ</a>
+      {% else %}
+      <a href="{{ url_for('index') }}">กลับไปเลือกเวอร์ชัน</a>
+      {% endif %}
+    </nav>
+    <div class="planner-title">
+      <h1>แผนอัปเกรดของ Stack</h1>
+      {% if as_of %}<p>ประเมินวันที่ <time datetime="{{ as_of }}">{{ as_of | thai_date }}</time> ตามเวลาไทย</p>{% endif %}
+    </div>
+
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    {% if plan %}
+    <section class="planner-section" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">กำหนดซัพพอร์ตบนไทม์ไลน์</h2>
+      <div class="timeline" style="--today:{{ plan.today }}%;--warning-width:{{ plan.warning_width }}%">
+        <div class="timeline-row timeline-axis" aria-hidden="true">
+          <span>ซอฟต์แวร์ที่เลือก</span>
+          <div class="timeline-scale">
+            <span class="timeline-today-label">วันนี้</span>
+            {% for tick in plan.ticks %}
+            <span class="timeline-tick" style="--left:{{ tick.left }}%">{{ tick.year }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% for item in plan['items'] %}
+        <div class="timeline-row" data-action="{{ item.action }}">
+          <div class="timeline-product">
+            <a href="#plan-{{ item.slug }}">{{ item.name }} <span>{{ item.cycle }}</span></a>
+            <span class="planner-status">{{ item.action_label }}</span>
+          </div>
+          <div class="timeline-track">
+            <div class="timeline-marks" aria-hidden="true">
+              <div class="timeline-warning"></div>
+              {% for tick in plan.ticks %}
+              <i class="timeline-gridline" style="--left:{{ tick.left }}%"></i>
+              {% endfor %}
+              {% for segment in item.segments %}
+              <i class="timeline-bar {{ segment.kind }}"
+                style="--left:{{ segment.left }}%;--width:{{ segment.width }}%"></i>
+              {% endfor %}
+              <i class="timeline-today"></i>
+            </div>
+            {% if not item.segments %}<span class="timeline-empty">รอช่วงซัพพอร์ตที่ยืนยันได้</span>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+        <ul class="timeline-key" aria-label="คำอธิบายไทม์ไลน์">
+          <li><span class="standard" aria-hidden="true"></span> Standard / Active</li>
+          <li><span class="security" aria-hidden="true"></span> Security-only</li>
+          <li><span class="extended" aria-hidden="true"></span> Extended ตามเงื่อนไข</li>
+          <li><span class="month" aria-hidden="true"></span> กำหนดระดับเดือน</li>
+          <li><span class="warning" aria-hidden="true"></span> {{ plan.warning_days }} วันข้างหน้า</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="planner-section" aria-labelledby="queue-heading">
+      <h2 id="queue-heading">ลำดับตรวจแผนอัปเกรด</h2>
+      <p id="queue-description">เรียงตามกำหนดสิ้นสุดซัพพอร์ตความปลอดภัยมาตรฐาน รายการที่ต้องยืนยันข้อมูลอยู่ท้ายตาราง</p>
+      <table class="planner-table" role="table" aria-labelledby="queue-heading" aria-describedby="queue-description">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">ซอฟต์แวร์</th>
+            <th scope="col" role="columnheader">สิ่งที่ควรทำและเหตุผล</th>
+            <th scope="col" role="columnheader">กำหนดซัพพอร์ตและหลักฐาน</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {% for item in plan['items'] %}
+          <tr id="plan-{{ item.slug }}" data-product="{{ item.slug }}" data-action="{{ item.action }}"
+              data-freshness="{{ item.freshness }}" role="row">
+            <th scope="row" role="rowheader">{{ item.name }} <span>{{ item.cycle }}</span></th>
+            <td role="cell">
+              <strong class="planner-status">{{ item.action_label }}</strong>
+              <p>{{ item.reason }}</p>
+              {% if item.upgrade_url and item.action != 'review' %}
+              <a href="{{ item.upgrade_url }}">ตรวจคู่มือก่อนเปลี่ยนรุ่น</a>
+              {% endif %}
+              {% if item.snapshot.refresh_failed and item.freshness == 'fresh' %}
+              <p class="planner-note">ดึงข้อมูลรอบล่าสุดไม่สำเร็จ กำลังแสดง Snapshot ที่ตรวจผ่านครั้งก่อน</p>
+              {% endif %}
+            </td>
+            <td role="cell">
+              <dl class="deadline-list">
+                <div>
+                  <dt>สิ้นสุด Security Support มาตรฐาน</dt>
+                  <dd>
+                    {% if item.standard.ends_on %}
+                    <time datetime="{{ item.standard.ends_on }}">{{ item.standard.ends_on | thai_date }}</time>
+                    {% if item.standard.days_to_cutoff is none %}
+                    <span class="planner-note">แหล่งทางการระบุเฉพาะเดือน</span>
+                    {% elif item.standard.days_to_cutoff > 0 %}
+                    <span class="planner-note">เหลือ {{ item.standard.days_to_cutoff }} วัน</span>
+                    {% elif item.standard.days_to_cutoff == 0 %}
+                    <span class="planner-note">วันสุดท้าย</span>
+                    {% else %}
+                    <span class="planner-note">ผ่านมา {{ -item.standard.days_to_cutoff }} วัน</span>
+                    {% endif %}
+                    {% else %}รอยืนยันกำหนด{% endif %}
+                  </dd>
+                </div>
+                {% if item.official and item.official.active %}
+                <div>
+                  <dt>สิ้นสุดการอัปเดตแก้บั๊กตามรอบ</dt>
+                  <dd>
+                    <time datetime="{{ item.official.active.ends_on }}">{{ item.official.active.ends_on | thai_date }}</time>
+                    <span class="planner-note">จากนั้นเป็นช่วง Security-only</span>
+                    <a href="{{ item.official.active.source_url }}">ดูตาราง Release</a>
+                  </dd>
+                </div>
+                {% endif %}
+                {% if item.extended %}
+                <div>
+                  <dt>Ubuntu Pro ESM</dt>
+                  <dd>
+                    <time datetime="{{ item.extended.ends_on }}">{{ item.extended.ends_on | thai_date }}</time>
+                    <span class="planner-note">ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตแพ็กเกจ{% if item.extended_beyond_timeline %} ช่วงนี้ต่อเลยปลายกราฟ{% endif %}</span>
+                    <a href="{{ item.extended.source_url }}">ดูเงื่อนไข ESM</a>
+                  </dd>
+                </div>
+                {% endif %}
+                {% if item.snapshot.last_success_at %}
+                <div>
+                  <dt>อัปเดต Snapshot ล่าสุด</dt>
+                  <dd><time datetime="{{ item.snapshot.last_success_at.isoformat() }}">{{ item.snapshot.last_success_at | thai_timestamp }}</time></dd>
+                </div>
+                {% endif %}
+              </dl>
+              <a href="{{ item.official_url }}">เอกสารทางการของ {{ item.name }}</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
