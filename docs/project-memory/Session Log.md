@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · เปิด Upgrade Planner บน Public
+
+- เจ้าของอนุมัติปล่อย Upgrade Planner ใน [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) เทียบ Archive ที่ Jenkins Release Build #5 บันทึกกับ Image ที่ผ่าน Staging ดึง S3 Object Version ที่ตรวจ SHA-256 แล้ว และสลับ Public web ผ่าน SSM จน Healthy ใน 7 วินาที
+- ตรวจจากภายนอกว่า HTTP Redirect `308`, TLS 1.3 ผ่าน Trust Store, `/health` อ่าน Snapshots ได้ครบ และ `/compare` กับ `/upgrade-plan` ตอบ `200` จากโจทย์เดิม ยืนยัน Host สำหรับ Smoke Test จาก URL ที่ FastAPI สร้างก่อนเรียก `/compare` และอ่านยอดจาก SQLite ก่อนและหลังได้ 1 เท่ากัน ดู [[Public Launch and Measurement]]
+- Public updater timer ยัง Active และ Staging web ยังรัน Container เดิม รับช่วงจากการเก็บผลผู้ใช้จริงใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตาม [[Paired Timing Study]]
+
 ## 2026-12-27 · ซ้อม Release ของ Upgrade Planner บน Staging
 
 - เปิด [Issue #22](https://github.com/ronnakrit303/software-support-tracker/issues/22) Jenkins Release Build #5 ทดสอบแอป สร้าง Image และ Archive จาก `46da15b` ผ่าน ตรวจ SHA-256 จาก Archive ตรงกับ Manifest และ Image บน Release Agent ตรงกับ Image ID ที่ Jenkins บันทึก

@@ -1,6 +1,6 @@
 # Upgrade Planner
 
-Status: Phase A verified on staging - public release pending
+Status: Phase A released to Public
 Created: 2026-12-27
 Approval: เจ้าของอนุมัติเฟส A สำหรับผลิตภัณฑ์เดิมและให้ใช้โจทย์ของ Issue #8 ต่อได้
 
@@ -85,4 +85,4 @@ Approval: เจ้าของอนุมัติเฟส A สำหรั�
 ## Approval
 
 - Status: Phase A approved
-- ตรวจ Staging ผ่านตาม [[Staging Rehearsal]] รออนุมัติ Release สาธารณะ ใช้ [[Paired Timing Study]] เก็บผล Issue #8 ด้วยโจทย์เดิม
+- ตรวจ Staging ผ่านตาม [[Staging Rehearsal]] เจ้าของอนุมัติและเปิด Public แล้ว ดู [[Public Launch and Measurement]] ใช้ [[Paired Timing Study]] เก็บผล Issue #8 ด้วยโจทย์เดิม

@@ -61,4 +61,4 @@ Image หลัก `sha256:5b849253e4b8edfba69302df49ffea3d6f64f332725b685d5b49a
 | ตัวนับ | Container ทดสอบใช้ Image เดียวกับ Staging และ SQLite แยกบน EC2 ทดสอบ HTTP จริง ยอด **0 → 1** หลัง `/compare` ที่ถูกต้อง และคง **1** หลัง `/upgrade-plan`, ตัวเลือกผิด, Host อื่น และ `/health` |
 | Public pilot | ทดสอบกับ Staging เท่านั้น และยืนยันว่า Public web Container เดิมยังรันอยู่ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดรอผลจากผู้ใช้จริง |
 
-SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817bf673186980ec72fc6ce4` ผลตรวจและพรีวิวอยู่ใน `data/staging-rehearsal/upgrade-planner/` รออนุมัติแยกก่อนปล่อย Public
+SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817bf673186980ec72fc6ce4` ผลตรวจและพรีวิวอยู่ใน `data/staging-rehearsal/upgrade-planner/` ผลหลังเจ้าของอนุมัติเปิด Public อยู่ใน [[Public Launch and Measurement]]

@@ -2,6 +2,13 @@
 
 หลักฐานและแผนวัดผลสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของอนุมัติเปิดเว็บไซต์บน EC2 เดิมแล้ว [Software Support Tracker](https://software-support-tracker.duckdns.org/)
 
+## Public Release ของ Upgrade Planner · 2026-12-27
+
+- ปล่อยตาม [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) ใช้ Image ที่ผ่าน [[Staging Rehearsal]] จาก Jenkins Release Build #5 ที่ `46da15b` ดึง S3 Object Version ที่ตรวจแล้วผ่าน SSM ตรวจ SHA-256 กับ Image ID และสลับ Public web จน Healthy ใน **7 วินาที**
+- ตรวจจากภายนอกว่า HTTP ตอบ `308` ไป HTTPS โดยใบรับรองผ่าน Trust Store ปกติบน TLS 1.3 `/health` ตอบ `200` และ Snapshot ทั้งสามเป็น `fresh` `/compare` กับ `/upgrade-plan` ตอบ `200` สำหรับ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 แสดงกำหนดและผลที่คาดไว้
+- สำหรับ Smoke Test ของ `/compare` ใช้ TLS ที่พอร์ต 443 กับชื่อจริง และส่ง HTTP Host ที่มีพอร์ตทดสอบ ยืนยันจาก URL ในแบบฟอร์มว่า FastAPI ได้รับ Host ดังกล่าวก่อนเรียก `/compare` ตัวนับยังเปิดสำหรับ Host ของผู้ใช้จริง ตรวจ SQLite เดิมแบบอ่านอย่างเดียวพบ **1 ก่อนและหลัง** การทดสอบรอบนี้ ตัวเลขนี้เป็นยอดสะสมเพื่อยืนยันการทดสอบและยังไม่ใช่ผลทดลองจับเวลา
+- Public updater timer ยัง Active และ Container ของ Staging ยังตรงกับก่อนปล่อย ผลดิบอยู่ใน `data/public-launch/upgrade-planner-result.json` เก็บ Issue #8 เปิดไว้จนได้ผลทดลองตาม [[Paired Timing Study]]
+
 ## ผลเปิด Public pilot
 
 - [PR #17](https://github.com/ronnakrit303/software-support-tracker/pull/17) ผ่าน Jenkins PR Build #29 ทั้งห้า Checks ที่ Head `ddad079` รวม Required Checks `pip-audit` และ `gitleaks` แล้ว Merge โดยเก็บ Issue #8 เปิดไว้เพื่อวัดผลจริง
