@@ -1,0 +1,15 @@
+# Layer over compose.yaml for the public service. Leave the hostname empty for launch smoke tests.
+services:
+  web:
+    environment:
+      SUPPORT_TRACKER_USAGE_HOST: ${SUPPORT_TRACKER_USAGE_HOST:-}
+    command:
+      - python
+      - -m
+      - uvicorn
+      - support_tracker.web:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --no-access-log
