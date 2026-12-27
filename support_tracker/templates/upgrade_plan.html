@@ -1,17 +1,10 @@
-<!doctype html>
-<html lang="th">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>แผนอัปเกรด | Software Support Tracker</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}">
-</head>
-<body>
-  <header class="masthead">
-    <div class="wrap"><a href="{{ url_for('index') }}">Software Support Tracker</a></div>
-  </header>
-  <main class="wrap planner">
+{% extends "base.html" %}
+{% block title %}แผนอัปเกรด | Software Support Tracker{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}?v=catalog-refresh">
+{% endblock %}
+{% block content %}
+  <main id="main" class="wrap planner">
     <nav class="planner-nav" aria-label="การนำทาง">
       {% if plan %}
       <a href="{{ url_for('compare') }}?{{ selected_query }}">กลับไปยังผลเปรียบเทียบ</a>
@@ -151,5 +144,4 @@
     </section>
     {% endif %}
   </main>
-</body>
-</html>
+{% endblock %}

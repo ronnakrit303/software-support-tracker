@@ -1,24 +1,23 @@
-<!doctype html>
-<html lang="th">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Software Support Tracker</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}">
-</head>
-<body>
-  <header class="masthead">
-    <div class="wrap"><a href="{{ url_for('index') }}">Software Support Tracker</a></div>
-  </header>
-  <main class="wrap">
-    <h1>เช็กระยะเวลาการอัปเดตความปลอดภัย</h1>
-    {% if choices %}
-    <p class="intro">เลือกเวอร์ชันที่ใช้อยู่เพื่อดูว่าควรตรวจเรื่องอัปเกรดตัวไหนก่อน</p>
-    <form action="{{ url_for('compare') }}" method="get">
+{% extends "base.html" %}
+{% set has_stack_picker = true %}
+{% set categories = {
+  'ubuntu': ('ระบบปฏิบัติการ', 'OS'),
+  'python': ('ภาษาโปรแกรม', 'PY'),
+  'postgresql': ('ฐานข้อมูล', 'DB')
+} %}
+{% macro stack_picker() %}
+    <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="pick-heading">
+      <div class="stack-form-head">
+        <h2 id="pick-heading">เลือกเวอร์ชันที่ใช้งาน</h2>
+        <p>เลือกเฉพาะซอฟต์แวร์ที่ต้องการเปรียบเทียบ</p>
+      </div>
       <div class="picker">
         {% for choice in choices %}
-        <div>
-          <label for="{{ choice.slug }}">{{ choice.name }}</label>
+        <div class="picker-row">
+          <label for="{{ choice.slug }}">
+            <span class="product-mark" data-product="{{ choice.slug }}" aria-hidden="true">{{ categories[choice.slug][1] }}</span>
+            <span>{{ choice.name }}</span>
+          </label>
           <select id="{{ choice.slug }}" name="{{ choice.slug }}">
             <option value="">ไม่เปรียบเทียบ</option>
             {% for cycle in choice.reviewed %}
@@ -35,16 +34,37 @@
         </div>
         {% endfor %}
       </div>
-      <button type="submit">เปรียบเทียบเวอร์ชัน</button>
+      <div class="stack-form-actions"><button type="submit">เปรียบเทียบเวอร์ชัน</button></div>
     </form>
+{% endmacro %}
+{% block head %}<script src="{{ url_for('static', path='catalog.js') }}" defer></script>{% endblock %}
+{% block content %}
+  <div class="wrap workspace">
+  <main id="main" class="workspace-main">
+    {% if not rows %}
+    <section class="stack-intro" aria-labelledby="stack-title">
+      <div class="stack-intro-copy">
+        <h1 id="stack-title">เช็กซัพพอร์ตความปลอดภัย<br>ของ Stack ที่คุณใช้</h1>
+        <p>ดูวันสิ้นสุดซัพพอร์ตจากผู้ผลิต แล้วจัดลำดับว่าควรตรวจแผนอัปเกรดตัวไหนก่อน</p>
+      </div>
+      <div class="stack-illustration" aria-hidden="true">
+        <i></i><i></i><i></i><b></b>
+      </div>
+    </section>
     {% endif %}
     {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
 
     {% if rows %}
     <section aria-labelledby="results">
       <div class="results-heading">
-        <h2 id="results">ผลการเปรียบเทียบ</h2>
-        <p>ประเมินวันที่ <time datetime="{{ as_of }}">{{ as_of | thai_date }}</time> ตามเวลาไทย</p>
+        <div>
+          <h1 id="results">ผลการเปรียบเทียบ</h1>
+          <p>ประเมินวันที่ <time datetime="{{ as_of }}">{{ as_of | thai_date }}</time> ตามเวลาไทย</p>
+        </div>
+        <div class="results-actions">
+          <a href="#stack">แก้เวอร์ชัน</a>
+          <a class="action-link" href="{{ url_for('upgrade_plan') }}?{{ selected_query }}">ดูแผนอัปเกรด</a>
+        </div>
       </div>
       <div class="comparison">
         {% for row in rows %}
@@ -92,9 +112,29 @@
         </article>
         {% endfor %}
       </div>
-      <p class="source"><a href="{{ url_for('upgrade_plan') }}?{{ selected_query }}">ดูแผนอัปเกรดของเวอร์ชันที่เลือก</a></p>
     </section>
     {% endif %}
+    {% if choices %}{{ stack_picker() }}{% endif %}
   </main>
-</body>
-</html>
+  {% if choices %}
+  <aside class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">รายการซอฟต์แวร์</h2>
+    <div class="catalog-search" hidden>
+      <label for="catalog-filter">ค้นหาซอฟต์แวร์</label>
+      <input type="search" id="catalog-filter" placeholder="เช่น Python" autocomplete="off" aria-controls="catalog-list">
+    </div>
+    <ul class="catalog-list" id="catalog-list">
+      {% for choice in choices %}
+      <li>
+        <a href="#{{ choice.slug }}">
+          <span class="catalog-category">{{ categories[choice.slug][0] }}</span>
+          <strong>{{ choice.name }}</strong>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="catalog-empty" role="status" hidden>ไม่พบซอฟต์แวร์ที่ตรงกับคำค้น</p>
+  </aside>
+  {% endif %}
+  </div>
+{% endblock %}
