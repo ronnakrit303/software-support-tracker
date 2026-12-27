@@ -28,6 +28,7 @@
 - เตรียมตัวนับผลเปรียบเทียบรายวันและวิธีจับเวลาผู้ใช้สำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) แล้ว pytest ผ่าน 41 กรณี ดูขั้นตอนเปิดและวัดผลใน [[Public Launch and Measurement]]
 - ตั้ง `software-support-tracker.duckdns.org` ตามที่เจ้าของเลือก ชี้ถึง EC2 และตรวจ [HTTPS probe](https://software-support-tracker.duckdns.org/__https-check) จากภายนอกผ่านด้วยใบรับรอง Let's Encrypt ดูผลใน [[Public Launch and Measurement]]
 - เจ้าของอนุมัติเปิดเว็บบน EC2 เดิม [PR #17](https://github.com/ronnakrit303/software-support-tracker/pull/17) ผ่าน Required Checks แล้ว Merge และปล่อยด้วย Jenkins Release Build #4 ผ่าน S3 และ SSM ตรวจ HTTPS, `/health` และ `/compare` จากภายนอกผ่านก่อนเปิดตัวนับเวลา 09:45:40 น. วันที่ 27 ธันวาคม 2026 ดูผลที่ [[Public Launch and Measurement]] และ [เว็บไซต์](https://software-support-tracker.duckdns.org/)
+- อ่านยอด Public SQLite ถึง 09:50:14 น. วันที่ 27 ธันวาคม 2026 ตามเวลาไทย ได้ 0 ครั้งในช่วงวัดแรก เตรียมโจทย์และวิธีจับเวลาใน [[Paired Timing Study]] แล้ว
 
 ## รอตัดสินใจ
 
@@ -35,4 +36,4 @@
 
 ## ขั้นถัดไป
 
-เก็บเวลาผู้ใช้และ Export ยอดการเปรียบเทียบจริงตาม [[Public Launch and Measurement]] แล้วตรวจเกณฑ์ที่เหลือของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ใช้ `/health` สำหรับตรวจระหว่างช่วงเก็บยอด
+เก็บเวลาผู้ใช้ตาม [[Paired Timing Study]] และ Export ยอดการเปรียบเทียบจริงตาม [[Public Launch and Measurement]] แล้วตรวจเกณฑ์ที่เหลือของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ใช้ `/health` สำหรับตรวจระหว่างช่วงเก็บยอด
