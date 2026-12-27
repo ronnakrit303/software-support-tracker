@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ UI และ Merge PR #26
+
+- ตรวจ [Issue #25](https://github.com/ronnakrit303/software-support-tracker/issues/25) ครบ 5 เกณฑ์ ค้น Ubuntu, Python และ PostgreSQL ใน Chrome แล้วกด Enter เข้าช่องเวอร์ชันตรงรายการ ตรวจกรณีไม่พบผล และตรวจหน้าเลือก Compare กับ Planner ที่ 390 พิกเซล
+- บล็อก JavaScript ด้วย Content Security Policy ในพรีวิวแยก ตรวจว่าช่องค้นหาซ่อนอยู่และยังเลือก Python 3.12 ส่งฟอร์มแบบ GET และไป Planner ด้วยชุดเดิมได้ รัน Ruff, `node --check` และ pytest 49 กรณีผ่าน Jenkins Build #35 รายงานผ่าน 5 Checks บน `438ec14` รวม Required Checks `pip-audit` และ `Gitleaks`
+- Merge [PR #26](https://github.com/ronnakrit303/software-support-tracker/pull/26) ที่ `9ecf623` ยืนยันว่า Issue #25 ปิด และ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดรอผลจากผู้ใช้จริง เวอร์ชัน UI ของ PR #26 ยังอยู่ที่ขั้นเตรียมซ้อม Staging
+
 ## 2026-12-28 · ปรับ Software Catalog และหน้าเปรียบเทียบ
 
 - เปิด [Issue #25](https://github.com/ronnakrit303/software-support-tracker/issues/25) นำแนวทางค้นหาและจัดหมวดจาก [endoflife.date](https://endoflife.date/) มาปรับสำหรับผลิตภัณฑ์สามตัว เพิ่มเมนูร่วมและสไตล์ของโครงการ หน้า Compare แสดงผลก่อนฟอร์ม และลิงก์ไป Planner ส่งชุดเดิมครบ
