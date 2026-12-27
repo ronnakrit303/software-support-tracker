@@ -25,4 +25,5 @@
 - Terraform จัดการ VPC, Subnet, Security Group, EC2, EBS, S3 และ IAM ตามที่จำเป็น เก็บ State ใน S3 Bucket แบบ Private แยกจากไฟล์ Release และ Backup พร้อม State Locking
 - การเปลี่ยน Infrastructure ใช้ `terraform plan` → เจ้าของระบบตรวจ → `terraform apply` ผ่านงานแยกจากการ Deploy แอป
 - แผนเว็บเปิดเฉพาะพอร์ต 80 และ 443 ใช้ SSM สำหรับงานดูแลเครื่อง และแยกสิทธิ์ AWS ของ Deploy Agent จาก PR CI
-- ตำแหน่ง Jenkins Controller และ Agents ยังรอตัดสินใจ การใช้ IAM Instance Role สำหรับ Deploy Agent บน AWS เป็นทางเลือกในแผน
+- Jenkins Controller กับ PR Agent อยู่ในเครื่อง Deploy Agent แยกเป็น Linux VM และใช้ STS Session สำหรับงานที่เจ้าของอนุมัติ ดู [[AWS Staging Plan]]
+- Terraform root ของ Staging อยู่ที่ `infra/staging/` แยก EBS สำหรับ SQLite ออกจาก Root Disk และจัดการ DNS ผ่านผู้ให้บริการโดเมน ดู [[Terraform Plan Review]]

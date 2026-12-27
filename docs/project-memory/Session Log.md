@@ -2,6 +2,54 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ตรวจรับ PR #16 สำหรับ AWS Staging
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) เทียบเกณฑ์ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ครบทั้ง 5 ข้อ ยืนยัน Infrastructure จากผล Apply, ตรงกันระหว่าง Jenkins Manifest กับ Checksum ของ Versioned S3 Objects และผล Deploy, Timeout, Rollback กับ Restore จาก SSM
+
+**หลักฐาน** Jenkins Release Build #3 จบ `SUCCESS` ตาม [[Staging Rehearsal]] Jenkins PR Build #25 ผูกกับ Commit `174ae15` ของ PR #16 และผ่านทั้ง 5 ขั้น ยืนยันจากการตั้งค่า `main` ว่า `jenkins/pr/pip-audit` และ `jenkins/pr/gitleaks` เป็น Required Checks รวมถึงการ Merge โดยผู้ดูแล ดูผลบน Head ล่าสุดในหน้า Checks ของ PR
+
+**รับช่วงต่อ** ใช้ผลซ้อมประกอบ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) โดยยืนยัน Subdomain จริงและการวัดผลก่อนเปิดเว็บสาธารณะ ดู [[AWS Staging Plan]] และ [[Measurement Baseline]]
+
+## 2026-12-27 · ซ้อม Release และ Recovery บน AWS Staging
+
+**สิ่งที่ทำเสร็จ** เตรียม Release Agent แยกบน WSL2 และ Caddy Internal CA ใน EC2 เจ้าของอนุมัติให้ Windows Host ส่ง Artifact จาก Jenkins เข้า S3 และสั่ง SSM สำหรับรอบนี้ เปิด Jenkins กลับหลังการทำงานถูกหยุดและเริ่ม Release Job #3 จาก Commit บน `main`
+
+**หลักฐาน** Jenkins Build #3 จบ `SUCCESS` ตรวจ SHA-256 จาก S3 และ Image ID หลังโหลด ตรวจ HTTPS ทั้งสอง Endpoint, Read Timeout 3 ครั้งโดย Snapshot เดิมยังแสดง, Rollback กลับ Image เดิม และ Restore SQLite จาก S3 Object Version เวลาที่วัดได้คือ Deploy ครั้งแรก 12 วินาที, Rollback 7 วินาที และ Restore 6 วินาที ดู [[Staging Rehearsal]]
+
+**รับช่วงต่อ** ตรวจ [Draft PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) เพื่อ Merge และปิด [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ก่อนเปิดสาธารณะให้ระบุ Subdomain จริงและทบทวนแผนวัดผลของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+
+## 2026-12-27 · Apply และตรวจ AWS Staging
+
+**สิ่งที่ทำเสร็จ** เจ้าของอนุมัติแผนจากบัญชีจริง สร้าง S3 State Backend แยกพร้อม Versioning และ Native Lockfile เทียบค่าจากแผนบน S3 Backend กับแผนที่อนุมัติ แล้ว Apply ได้เพิ่ม 31 เปลี่ยน 0 ลบ 0
+
+**หลักฐาน** S3 เก็บ State ครบ 31 รายการและพบประวัติการล็อก EC2 ขึ้น SSM Online, Run Command ผ่าน, EBS gp3 เข้ารหัส 12 และ 8 GiB และทดสอบ SQLite บน Volume 8 GiB ด้วย UID 10001 ผ่าน ตรวจ S3 ทั้งสาม Bucket เป็น Private, SSE-S3, Versioned และ TLS-only เวลา 04:28 น. ตามเวลาไทย ดู [[Terraform Plan Review]]
+
+**รับช่วงต่อ** ใช้ State Backend ของ Staging สำหรับแผนถัดไป ระบุ Subdomain แล้วซ้อม Deploy, API Timeout, Rollback และ Restore ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ติดตามกรอบซ้อม 48 ชั่วโมงตาม [[AWS Staging Plan]]
+
+## 2026-12-27 · สร้าง Saved Plan จาก AWS Staging
+
+**สิ่งที่ทำเสร็จ** AWS CLI Login รอบแรกหมดอายุและปิด Loopback Callback เปิดรอบใหม่แล้วลงชื่อเข้าใช้สำเร็จ ตรวจบัญชี Staging, Region, Billing และทรัพยากรที่มีอยู่ด้วยคำสั่งอ่าน จากนั้นสร้าง Saved Plan โดยเว้น Subdomain จริงตามที่ตกลง
+
+**หลักฐาน** AWS Thailand อยู่ในสถานะ Opted-in และ Ubuntu AMI แบบ x86_64 กำหนด Root Volume ไว้ 8 GiB Saved Plan แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0 ตรงกับ Mock Plan ทั้ง 31 รายการ เก็บไฟล์ Plan และผลตรวจในเครื่อง ดู [[Terraform Plan Review]]
+
+**รับช่วงต่อ** ให้เจ้าของตรวจรายการในแผนและยืนยัน State Backend ก่อนอนุมัติ Apply ขั้นถัดไปจึงตรวจ SSM และซ้อม Deploy กับ Recovery ตาม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+
+## 2026-12-27 · อนุมัติ Mock Plan และตั้ง AWS CLI Profile
+
+**สิ่งที่ทำเสร็จ** เจ้าของอนุมัติ [[Terraform Plan Review]] สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) สร้าง AWS CLI Profile เฉพาะ Staging และตั้ง Region เป็น AWS Thailand เปิดหน้า AWS สำหรับให้เจ้าของเลือกบัญชีและยืนยันตัวตน
+
+**หลักฐาน** ตรวจ SHA-256 ของ Terraform 1.14.3 สำหรับ Windows ตาม HashiCorp Release เพิ่ม Checksum ของ AWS Provider 6.75.0 สำหรับ Windows ใน Lock File เดิม แล้วรัน Terraform Validate ผ่านด้วย Provider ที่ HashiCorp ลงนาม
+
+**รับช่วงต่อ** รอการลงชื่อเข้าใช้เสร็จ จากนั้นตรวจบัญชี, State, Region และ Billing ก่อนสร้าง Saved Plan ให้เจ้าของตรวจและอนุมัติ Apply แยกอีกขั้น
+
+## 2026-12-27 · เตรียม Terraform Plan สำหรับ Issue #7
+
+**สิ่งที่ทำเสร็จ** เพิ่ม Terraform root สำหรับ EC2, VPC, EBS, S3 และ IAM ของ Staging ใช้ Security Group Module เดิม เจ้าของเลือกใช้ `staging.example.com` เป็นค่าทดสอบ แยกงาน Infrastructure, Mock Tests และ Project Memory เป็นคนละ Commit
+
+**หลักฐาน** Terraform validate ผ่านทั้งสอง Root, Mock Plan แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0, Terraform Mock Tests ผ่าน 6 กรณีในสองชุด และ pytest ผ่าน 35 กรณี ดูรายละเอียดและวิธีรันใน [[Terraform Plan Review]]
+
+**รับช่วงต่อ** ยืนยัน AWS CLI Profile ของ Staging แล้วตรวจ Saved Plan จากบัญชีจริงก่อนขออนุมัติ Apply งานทดสอบ SSM, HTTPS, Deploy, Rollback และ Restore อยู่ต่อใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+
 ## 2026-12-27 · ตรวจรับแผน Staging ใน PR #15
 
 **สิ่งที่ทำเสร็จ** ตรวจ [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) เทียบเกณฑ์ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ครบทั้งแผนที่เจ้าของอนุมัติ การวาง Jenkins ต้นทุนและผู้อนุมัติ Deploy และขอบเขตสิทธิ์ Terraform, S3 Release, S3 Backup กับ SSM เจ้าของยืนยันรอบซ้อม AWS Thailand 48 ชั่วโมง งบ US$5 ก่อนเครดิต และใช้ DNS ของโดเมนที่ควบคุมได้

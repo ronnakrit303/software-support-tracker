@@ -60,3 +60,8 @@ resource "aws_vpc_security_group_egress_rule" "https" {
   to_port           = 443
   cidr_ipv4         = "0.0.0.0/0"
 }
+
+output "id" {
+  description = "Security group ID for the web instance."
+  value       = aws_security_group.web.id
+}

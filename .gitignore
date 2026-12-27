@@ -6,3 +6,7 @@ __pycache__/
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfplan
+/infra/staging/backend.tf
+/infra/staging/*.tfvars
+/infra/staging/*.tfvars.json

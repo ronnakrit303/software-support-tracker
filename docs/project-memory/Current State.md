@@ -18,10 +18,18 @@
 
 - เจ้าของอนุมัติ [[AWS Staging Plan]] สำหรับ [Issue #6](https://github.com/ronnakrit303/software-support-tracker/issues/6) ในขอบเขตแผนของ [PR #15](https://github.com/ronnakrit303/software-support-tracker/pull/15) ใช้ AWS Thailand 48 ชั่วโมง งบ US$5 ก่อนเครดิต ใช้ Jenkins ในเครื่องและ Deploy Agent บน Linux VM รวมถึง A record ใน DNS ของโดเมนที่เจ้าของควบคุม ประมาณการรอบซ้อมคือ US$1.50 เมื่อเลิกใช้ทรัพยากรหลังซ้อม
 
+- เตรียม Terraform root ที่ `infra/staging/` สำหรับ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) แล้ว ดูรายการทรัพยากร ผล Mock Plan และขั้นตรวจซ้ำใน [[Terraform Plan Review]]
+- เจ้าของอนุมัติ Mock Plan แล้ว สร้าง AWS CLI Profile เฉพาะ Staging โดยตั้ง Region เป็น AWS Thailand และตรวจ Terraform บน Windows ผ่าน
+- ยืนยันตัวตนและอ่านข้อมูลจากบัญชี Staging ได้แล้ว Saved Plan บน AWS Thailand แสดงเพิ่ม 31 เปลี่ยน 0 ลบ 0 ตรงกับ Mock Plan ดู [[Terraform Plan Review]] สำหรับการตรวจใน [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16)
+- เจ้าของอนุมัติ Apply และ Terraform สร้าง Staging ครบ 31 รายการใน AWS Thailand จากแผนบน S3 Backend ที่ตรวจตรงกับแผนอนุมัติ ตรวจ State Object ที่เข้ารหัส มี Version และมีประวัติ S3 Lock แล้ว
+- EC2 Ubuntu อยู่ใน SSM สถานะ Online และ Run Command ผ่าน EBS แบบ gp3 เข้ารหัสทั้ง Root 12 GiB และ Data 8 GiB ทดสอบเขียน อ่าน และตรวจ Integrity ของ SQLite บน Data Volume ด้วย UID 10001 แล้ว S3 ทั้ง State, Release และ Backup เป็น Private พร้อม SSE-S3, Versioning และบังคับ TLS ดู [[Terraform Plan Review]]
+- ซ้อม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ครบแล้วด้วย Jenkins Release Build #3 ใช้ Image ที่ตรวจแล้วผ่าน S3 และ SSM ตรวจ HTTPS ด้วย Caddy Internal CA และผ่าน API Timeout, Rollback กับ Restore วัด Deploy ครั้งแรก 12 วินาที, Rollback 7 วินาที และ Restore 6 วินาที ดู [[Staging Rehearsal]]
+- ตรวจรับ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ครบ 5 เกณฑ์ โดยเทียบ Terraform State และผลตรวจ Infrastructure, Jenkins Release Manifest, Versioned S3 Objects และผล SSM ของการซ้อมจริง
+
 ## รอตัดสินใจ
 
-- ใน Issue #7 เจ้าของระบุ Subdomain จริงและผู้ดูแล DNS Zone ตรวจสถานะ AWS Account Plan, เครดิต และสิทธิ์ใช้ Region กับ Instance Type ก่อนสร้างทรัพยากร
+- ระบุ Subdomain จริงและผู้ดูแล DNS Zone สำหรับการเปิดเว็บด้วยใบรับรองสาธารณะใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 ## ขั้นถัดไป
 
-ตาม [[AWS Staging Plan]] ใน [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ตรวจเส้นทางจาก Deploy VM ถึง Jenkins Controller และส่ง Terraform Plan ให้เจ้าของตรวจและอนุมัติก่อน Apply
+ใช้ผลใน [[Staging Rehearsal]] ประกอบการเปิดเว็บและการวัดผลใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ติดตามช่วงซ้อม 48 ชั่วโมงตาม [[AWS Staging Plan]]

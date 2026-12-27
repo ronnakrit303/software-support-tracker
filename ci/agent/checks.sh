@@ -46,11 +46,12 @@ case "$1" in
         assert_ci_credentials
         export TF_IN_AUTOMATION=1 TF_PLUGIN_CACHE_DIR="$HOME/terraform-plugin-cache"
         mkdir -p "$TF_PLUGIN_CACHE_DIR"
-        cd infra/modules/web_security_group
-        terraform fmt -check -recursive
-        terraform init -backend=false -input=false
-        terraform validate -no-color
-        terraform test -no-color
+        terraform -chdir=infra fmt -check -recursive
+        for directory in infra/modules/web_security_group infra/staging; do
+            terraform -chdir="$directory" init -backend=false -input=false -lockfile=readonly
+            terraform -chdir="$directory" validate -no-color
+            terraform -chdir="$directory" test -no-color
+        done
         ;;
     pytest)
         python -m venv .ci-venv
