@@ -25,5 +25,6 @@
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว เปิดตัวนับและ Export ยอดช่วงแรกไว้ใน [[Public Launch and Measurement]] เตรียม [[Paired Timing Study]] แล้ว รอทดลองกับผู้ใช้และตัดยอดตามรอบ [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+- [ ] **T14 · ซ้อม Staging สำหรับ UI จาก PR #26** ตรวจครบตาม [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) และบันทึกใน [[Staging Rehearsal]] รอตรวจ PR หลักฐานและรออนุมัติ Public Release
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
