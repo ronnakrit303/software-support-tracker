@@ -21,6 +21,8 @@
 - [x] **T11 · ซ้อม Release ของ Upgrade Planner** ทำตาม [Issue #22](https://github.com/ronnakrit303/software-support-tracker/issues/22) ครบจาก Jenkins Build #5 ตรวจผล HTTPS, มือถือ และตัวนับแยกบน EC2 แล้ว ดู [[Staging Rehearsal]]
 - [x] **T12 · เปิด Upgrade Planner บน Public** ทำตาม [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) ส่ง Image เดียวกับ Staging ผ่าน S3 และ SSM ตรวจจากภายนอกและยืนยัน Smoke Test ไม่เพิ่มยอด ดู [[Public Launch and Measurement]]
 - [x] **T13 · ปรับ UX/UI ของ Software Catalog และ Compare** ตรวจครบ 5 เกณฑ์ของ [Issue #25](https://github.com/ronnakrit303/software-support-tracker/issues/25) และ Merge [PR #26](https://github.com/ronnakrit303/software-support-tracker/pull/26) เข้า `main` แล้ว ดู [[Session Log]] สำหรับผลตรวจและ [[Current State]] สำหรับการปล่อย
+- [x] **T14 · ซ้อม Staging สำหรับ UI จาก PR #26** ตรวจครบตาม [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) บันทึกผลใน [[Staging Rehearsal]]
+- [x] **T15 · เปิด UI จาก PR #26 บน Public** ตรวจครบตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) บันทึกผล Jenkins Build #6 และตัวนับก่อนกับหลัง Smoke Test ใน [[Public Launch and Measurement]]
 
 ## คิวงาน
 

@@ -62,3 +62,18 @@ Image หลัก `sha256:5b849253e4b8edfba69302df49ffea3d6f64f332725b685d5b49a
 | Public pilot | ทดสอบกับ Staging เท่านั้น และยืนยันว่า Public web Container เดิมยังรันอยู่ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดรอผลจากผู้ใช้จริง |
 
 SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817bf673186980ec72fc6ce4` ผลตรวจและพรีวิวอยู่ใน `data/staging-rehearsal/upgrade-planner/` ผลหลังเจ้าของอนุมัติเปิด Public อยู่ใน [[Public Launch and Measurement]]
+
+## UI จาก PR #26 · 2026-12-28
+
+[Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) ใช้ Jenkins Release Build #6 จาก `8a0ef66c4c2c0f11c5304fe6854ac941047644bb` บน `main` จบ `SUCCESS` ตรวจ SHA-256 ของ Archive และ S3 Object Version จนถึง Image ที่รันบน Staging แล้ว
+
+| การตรวจ | ผล |
+| --- | --- |
+| SSM Deploy | **9 วินาที** จากเริ่มโหลด Release จาก S3 ถึง Healthy |
+| HTTPS และ `/health` | ตอบ `200` ผ่าน Caddy Internal CA และการตรวจชื่อโฮสต์ ฐานข้อมูลอ่านได้และ Snapshot ทั้งสามเป็น `fresh` |
+| Catalog บนมือถือ | Chrome ที่ 390 พิกเซลค้น Ubuntu, Python และ PostgreSQL ทั้งจากชื่อและหมวด กด Enter ข้ามไปช่องเวอร์ชันได้ และแสดงข้อความเมื่อไม่พบผล |
+| Compare และ Planner บนมือถือ | ทั้งสองหน้าตอบ `200` ด้วย Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 ส่งต่อเวอร์ชันครบ แสดง Timeline และตารางโดยไม่ล้นแนวนอน |
+| ตัวนับ | Image เดียวกันใน Container และ SQLite แยกบน EC2 นับ 0 → 1 หลัง `/compare` ที่ถูกต้อง คง 1 เมื่อเปิด Planner ส่งตัวเลือกผิด ใช้ Host อื่น หรือเรียก `/health` |
+| Public pilot | Public web Container ยังตรงกับก่อนซ้อม และ Issue #8 ยังเปิดรอผลจากผู้ใช้จริง |
+
+ผลตัวเลขอยู่ใน `data/staging-rehearsal/catalog-interface/result.json` พรีวิว `127.0.0.1:18135` ส่งคำขอไปยัง Staging ผ่านการตรวจ CA และชื่อโฮสต์ ดูผลหลังเจ้าของอนุมัติปล่อยใน [[Public Launch and Measurement]]
