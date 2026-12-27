@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ปรับ Software Catalog และหน้าเปรียบเทียบ
+
+- เปิด [Issue #25](https://github.com/ronnakrit303/software-support-tracker/issues/25) นำแนวทางค้นหาและจัดหมวดจาก [endoflife.date](https://endoflife.date/) มาปรับสำหรับผลิตภัณฑ์สามตัว เพิ่มเมนูร่วมและสไตล์ของโครงการ หน้า Compare แสดงผลก่อนฟอร์ม และลิงก์ไป Planner ส่งชุดเดิมครบ
+- ตรวจ Chrome บนเดสก์ท็อปและที่ความกว้าง 390 พิกเซล ค้น `python` แล้วเดินทางไปช่องเลือกด้วยแป้นพิมพ์ ทดสอบเส้นทางเลือกเวอร์ชันไปหน้า Compare และ Planner ด้วย SQLite จำลอง Ruff, `node --check` และ pytest 49 กรณีผ่าน รวม Regression Tests ของ [[Paired Timing Study]] และตัวนับ Issue #8
+- ทำพรีวิวในเครื่องที่ `127.0.0.1:18133` และเก็บ Diff ใน Draft PR รอตรวจรูปแบบก่อน Deploy ไป Public
+
 ## 2026-12-27 · เปิด Upgrade Planner บน Public
 
 - เจ้าของอนุมัติปล่อย Upgrade Planner ใน [Issue #24](https://github.com/ronnakrit303/software-support-tracker/issues/24) เทียบ Archive ที่ Jenkins Release Build #5 บันทึกกับ Image ที่ผ่าน Staging ดึง S3 Object Version ที่ตรวจ SHA-256 แล้ว และสลับ Public web ผ่าน SSM จน Healthy ใน 7 วินาที

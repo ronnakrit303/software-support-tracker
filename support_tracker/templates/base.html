@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Software Support Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=catalog-refresh">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Software Support Tracker
+      </a>
+      <nav class="masthead-nav" aria-label="เมนูหลัก">
+        {% set navigation_base = '' if has_stack_picker and choices else url_for('index') %}
+        <a href="{{ navigation_base }}#stack">เลือกเวอร์ชัน</a>
+        <a href="{{ navigation_base }}#catalog">รายการซอฟต์แวร์</a>
+      </nav>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>
