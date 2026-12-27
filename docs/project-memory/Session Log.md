@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ตรวจรับ PR #16 สำหรับ AWS Staging
+
+**สิ่งที่ทำเสร็จ** ตรวจ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) เทียบเกณฑ์ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ครบทั้ง 5 ข้อ ยืนยัน Infrastructure จากผล Apply, ตรงกันระหว่าง Jenkins Manifest กับ Checksum ของ Versioned S3 Objects และผล Deploy, Timeout, Rollback กับ Restore จาก SSM
+
+**หลักฐาน** Jenkins Release Build #3 จบ `SUCCESS` ตาม [[Staging Rehearsal]] Jenkins PR Build #25 ผูกกับ Commit `174ae15` ของ PR #16 และผ่านทั้ง 5 ขั้น ยืนยันจากการตั้งค่า `main` ว่า `jenkins/pr/pip-audit` และ `jenkins/pr/gitleaks` เป็น Required Checks รวมถึงการ Merge โดยผู้ดูแล ดูผลบน Head ล่าสุดในหน้า Checks ของ PR
+
+**รับช่วงต่อ** ใช้ผลซ้อมประกอบ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) โดยยืนยัน Subdomain จริงและการวัดผลก่อนเปิดเว็บสาธารณะ ดู [[AWS Staging Plan]] และ [[Measurement Baseline]]
+
 ## 2026-12-27 · ซ้อม Release และ Recovery บน AWS Staging
 
 **สิ่งที่ทำเสร็จ** เตรียม Release Agent แยกบน WSL2 และ Caddy Internal CA ใน EC2 เจ้าของอนุมัติให้ Windows Host ส่ง Artifact จาก Jenkins เข้า S3 และสั่ง SSM สำหรับรอบนี้ เปิด Jenkins กลับหลังการทำงานถูกหยุดและเริ่ม Release Job #3 จาก Commit บน `main`

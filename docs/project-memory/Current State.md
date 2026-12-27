@@ -24,11 +24,12 @@
 - เจ้าของอนุมัติ Apply และ Terraform สร้าง Staging ครบ 31 รายการใน AWS Thailand จากแผนบน S3 Backend ที่ตรวจตรงกับแผนอนุมัติ ตรวจ State Object ที่เข้ารหัส มี Version และมีประวัติ S3 Lock แล้ว
 - EC2 Ubuntu อยู่ใน SSM สถานะ Online และ Run Command ผ่าน EBS แบบ gp3 เข้ารหัสทั้ง Root 12 GiB และ Data 8 GiB ทดสอบเขียน อ่าน และตรวจ Integrity ของ SQLite บน Data Volume ด้วย UID 10001 แล้ว S3 ทั้ง State, Release และ Backup เป็น Private พร้อม SSE-S3, Versioning และบังคับ TLS ดู [[Terraform Plan Review]]
 - ซ้อม [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ครบแล้วด้วย Jenkins Release Build #3 ใช้ Image ที่ตรวจแล้วผ่าน S3 และ SSM ตรวจ HTTPS ด้วย Caddy Internal CA และผ่าน API Timeout, Rollback กับ Restore วัด Deploy ครั้งแรก 12 วินาที, Rollback 7 วินาที และ Restore 6 วินาที ดู [[Staging Rehearsal]]
+- ตรวจรับ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ครบ 5 เกณฑ์ โดยเทียบ Terraform State และผลตรวจ Infrastructure, Jenkins Release Manifest, Versioned S3 Objects และผล SSM ของการซ้อมจริง
 
 ## รอตัดสินใจ
 
-- ให้เจ้าของตรวจ [Draft PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ก่อน Merge ส่วน Subdomain จริงและผู้ดูแล DNS Zone เป็นข้อมูลสำหรับเปิดเว็บด้วยใบรับรองสาธารณะ
+- ระบุ Subdomain จริงและผู้ดูแล DNS Zone สำหรับการเปิดเว็บด้วยใบรับรองสาธารณะใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 ## ขั้นถัดไป
 
-ตรวจหลักฐานใน [[Staging Rehearsal]] และ Merge เมื่อเจ้าของอนุมัติเพื่อปิด [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) จากนั้นใช้ผลซ้อมพิจารณาการเปิดเว็บและการวัดผลใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ติดตามช่วงซ้อม 48 ชั่วโมงตาม [[AWS Staging Plan]]
+ใช้ผลใน [[Staging Rehearsal]] ประกอบการเปิดเว็บและการวัดผลใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ติดตามช่วงซ้อม 48 ชั่วโมงตาม [[AWS Staging Plan]]
