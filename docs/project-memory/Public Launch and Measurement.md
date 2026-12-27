@@ -1,6 +1,14 @@
 # Public Launch and Measurement
 
-แผนสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของเลือก Duck DNS และอนุมัติให้ตั้งชื่อสำหรับตรวจ HTTPS ก่อนเปิด Public pilot
+หลักฐานและแผนวัดผลสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของอนุมัติเปิดเว็บไซต์บน EC2 เดิมแล้ว [Software Support Tracker](https://software-support-tracker.duckdns.org/)
+
+## ผลเปิด Public pilot
+
+- [PR #17](https://github.com/ronnakrit303/software-support-tracker/pull/17) ผ่าน Jenkins PR Build #29 ทั้งห้า Checks ที่ Head `ddad079` รวม Required Checks `pip-audit` และ `gitleaks` แล้ว Merge โดยเก็บ Issue #8 เปิดไว้เพื่อวัดผลจริง
+- Jenkins Release Build #4 จาก Commit `f964503c78e5fe0e22d2ccc8ba6eee9bdc37f0e7` บน `main` จบ `SUCCESS` ใช้ AWS CLI ฝั่งเครื่องเจ้าของส่ง Archive ที่ Jenkins ตรวจแล้วไปยัง S3 แบบมี Version และสั่ง SSM ให้ EC2 ดาวน์โหลด Version เดียวกัน ตรวจ SHA-256 และตรวจ Image ID หลัง Docker Load
+- Public ใช้ Compose project `sst-public` ที่ Loopback `8001` มี SQLite และ systemd timer แยกจาก Staging ตรวจว่า EBS Mount ก่อนเริ่มบริการและบันทึก Caddy config สำหรับย้อนกลับ Public hostname ไปหน้า Probe ถ้าตรวจแอปไม่ผ่าน
+- ยืนยันจากภายนอกว่า HTTP เปลี่ยนเส้นทางด้วย `308` ใบรับรอง Let's Encrypt ผ่าน Trust Store ปกติ `/health` ตอบ `200` และ Snapshot ของทั้งสามผลิตภัณฑ์เป็น `fresh` ตรวจ `/compare` ด้วย Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 พร้อมวันที่สิ้นสุดตาม [[Lifecycle Rules]] และตรวจว่า CSS กับ URL ในฟอร์มใช้ HTTPS Staging Health ผ่านหลังสลับ Caddy
+- เปิดตัวนับหลัง Smoke Test เวลา **09:45:40 น. วันที่ 27 ธันวาคม 2026** ตามเวลาไทย ยืนยันว่า Public web และ timer ทำงานหลังเปิดตัวนับ และ Export ครั้งแรกได้ 0 การเปรียบเทียบ ดูผลคำสั่งใน `data/public-launch/result.json` ซึ่งเก็บในเครื่อง ผลการจับเวลาและยอดตัดรอบยังรอการเก็บข้อมูล
 
 ## ผลตรวจ HTTPS ก่อนเปิดเว็บ
 
@@ -8,7 +16,7 @@
 
 เพิ่ม Site Block ของ Caddy ผ่าน SSM ให้ตอบข้อความตรวจที่ `/__https-check` สำรอง Config เดิม ตรวจ `caddy validate` แล้ว Reload และตรวจ Health ของ Staging ก่อนและหลัง จากภายนอก AWS พบว่า HTTP ตอบ `308` ไปยัง HTTPS ส่วน [หน้า HTTPS probe](https://software-support-tracker.duckdns.org/__https-check) ตอบ `200` ด้วย TLS 1.3 ใบรับรองของ Let's Encrypt ตรงกับชื่อและผ่านการตรวจด้วย Trust Store ปกติ โดยใบรับรองที่ตรวจมีวันหมดอายุ 2027-03-27 เวลา UTC
 
-ขณะนี้ Public hostname มีเพียงหน้า Probe เส้นทาง `/`, `/compare` และ `/health` ตอบ `404` การเปิดแอปต้องผ่านการอนุมัติงบและโฮสต์ แล้วแทน Site Block ของ Probe ด้วย Reverse Proxy และตรวจเส้นทางของแอปจากภายนอกอีกครั้ง
+ระหว่างตรวจ Probe เส้นทาง `/`, `/compare` และ `/health` ตอบ `404` เมื่อได้รับอนุมัติแล้วจึงเปลี่ยน Site Block ของ Probe เป็น Reverse Proxy และตรวจเส้นทางของแอปจากภายนอกตามผลเปิด Public pilot ด้านบน
 
 ## ก่อนเปิดเว็บ
 
@@ -54,9 +62,9 @@
 
 | หลักฐาน | สถานะ |
 | --- | --- |
-| การอนุมัติ Public URL และงบ พร้อมหลักฐาน HTTPS, Health และการเปรียบเทียบจากภายนอก | HTTPS ผ่านบน Probe รออนุมัติเปิดเว็บและตรวจ Health กับการเปรียบเทียบของแอป |
+| การอนุมัติ Public URL และหลักฐาน HTTPS, Health และการเปรียบเทียบจากภายนอก | ผ่าน เปิดเว็บบน EC2 เดิมตามที่เจ้าของอนุมัติและตรวจเส้นทางจากภายนอกแล้ว |
 | ช่วงเวลาและผลการจับเวลา พร้อม Baseline และจำนวนตัวอย่าง | ยังไม่เริ่มจับเวลาผู้ใช้ |
-| วันเวลาเริ่มและตัดยอด พร้อมจำนวนการเปรียบเทียบที่สำเร็จ | ยังไม่เปิดนับบน Public |
+| วันเวลาเริ่มและตัดยอด พร้อมจำนวนการเปรียบเทียบที่สำเร็จ | เริ่ม 27 ธันวาคม 2026 เวลา 09:45:40 น. ตามเวลาไทย รอตัดยอดจริง |
 | Portfolio Evidence และ Issue ติดตามปัญหาที่พบจากการใช้งาน | รอหลักฐานจริง |
 
 ใช้ประโยคใน Portfolio เมื่อมีหลักฐานครบ เช่น “ลดเวลามัธยฐานรายคู่ในการตรวจสถานะซอฟต์แวร์สามเวอร์ชันลง X% จากผู้ร่วมทดลองที่ตอบถูกด้วยทั้งสองวิธี N คน และบันทึกการเปรียบเทียบสำเร็จ Y ครั้งในช่วงวันที่ A ถึง B” ถ้าผลวัดไม่พบว่าลดลง ให้รายงานตัวเลขที่ได้ตามจริง

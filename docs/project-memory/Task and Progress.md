@@ -20,6 +20,6 @@
 
 ## คิวงาน
 
-- [ ] **T09 · เปิดเว็บและเก็บผล** เตรียมระบบวัดผล ตั้ง Duck DNS และตรวจ HTTPS บนหน้า Probe จากภายนอกแล้ว รออนุมัติเปิด Public pilot ก่อน Deploy แอป ตรวจ Health และ Compare แล้วเก็บผลจริงตาม [[Public Launch and Measurement]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+- [ ] **T09 · เปิดเว็บและเก็บผล** Deploy Public pilot ผ่าน Jenkins, S3 และ SSM ตรวจ HTTPS, Health และ Compare จากภายนอกผ่านแล้ว เปิดตัวนับหลังการตรวจ รอตัดยอดและสรุปผลผู้ใช้ตาม [[Public Launch and Measurement]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

@@ -27,11 +27,12 @@
 - ตรวจรับ [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) ครบ 5 เกณฑ์ โดยเทียบ Terraform State และผลตรวจ Infrastructure, Jenkins Release Manifest, Versioned S3 Objects และผล SSM ของการซ้อมจริง
 - เตรียมตัวนับผลเปรียบเทียบรายวันและวิธีจับเวลาผู้ใช้สำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) แล้ว pytest ผ่าน 41 กรณี ดูขั้นตอนเปิดและวัดผลใน [[Public Launch and Measurement]]
 - ตั้ง `software-support-tracker.duckdns.org` ตามที่เจ้าของเลือก ชี้ถึง EC2 และตรวจ [HTTPS probe](https://software-support-tracker.duckdns.org/__https-check) จากภายนอกผ่านด้วยใบรับรอง Let's Encrypt ดูผลใน [[Public Launch and Measurement]]
+- เจ้าของอนุมัติเปิดเว็บบน EC2 เดิม [PR #17](https://github.com/ronnakrit303/software-support-tracker/pull/17) ผ่าน Required Checks แล้ว Merge และปล่อยด้วย Jenkins Release Build #4 ผ่าน S3 และ SSM ตรวจ HTTPS, `/health` และ `/compare` จากภายนอกผ่านก่อนเปิดตัวนับเวลา 09:45:40 น. วันที่ 27 ธันวาคม 2026 ดูผลที่ [[Public Launch and Measurement]] และ [เว็บไซต์](https://software-support-tracker.duckdns.org/)
 
 ## รอตัดสินใจ
 
-- รอเจ้าของยืนยันแผนค่าใช้จ่ายและอนุมัติเปิด Public pilot ชื่อจริงพร้อมตรวจ TLS แล้ว แอปที่ชื่อ Public ยังอยู่ในขั้นเตรียมเปิดและยังไม่มีข้อมูลการใช้งานจริง
+- รอช่วงเวลาตัดยอดและผลจับเวลาผู้ใช้จริงสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 ## ขั้นถัดไป
 
-เมื่ออนุมัติเปิดเว็บ ให้ตรวจสถานะและงบของโฮสต์อีกครั้ง Deploy แอปแล้วเปลี่ยน Caddy จาก Probe เป็น Reverse Proxy ตาม [[Public Launch and Measurement]] ตรวจ Health และ Compare ของแอปจากภายนอกก่อนเริ่มเก็บผลใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ติดตามช่วงซ้อม Staging 48 ชั่วโมงตาม [[AWS Staging Plan]]
+เก็บเวลาผู้ใช้และ Export ยอดการเปรียบเทียบจริงตาม [[Public Launch and Measurement]] แล้วตรวจเกณฑ์ที่เหลือของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ใช้ `/health` สำหรับตรวจระหว่างช่วงเก็บยอด
