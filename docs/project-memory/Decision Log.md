@@ -1,6 +1,6 @@
 # Decision Log
 
-รายการต่อไปนี้มาจากการสนทนาและแบบที่อนุมัติภายใน 2026-12-26 เก็บรายการเดิมเมื่อมีการเปลี่ยนแนวทางและเชื่อมไปยังรายการที่ใช้ต่อ
+รายการต่อไปนี้มาจากการสนทนาและแบบที่อนุมัติ เก็บรายการเดิมเมื่อมีการเปลี่ยนแนวทางและเชื่อมไปยังรายการที่ใช้ต่อ
 
 | การตัดสินใจ | สถานะ | เหตุผลและข้อจำกัด |
 | --- | --- | --- |
@@ -19,5 +19,7 @@
 | D13 · ตรวจ Staging ด้วย Terraform Mock ก่อน Plan จากบัญชีจริง | ใช้ใน Issue #7 | ให้เจ้าของตรวจโครงสร้างและค่าใช้จ่ายประมาณการได้ก่อนมี Subdomain หรือสิทธิ์บัญชีจริง แยก Data EBS ออกจาก EC2 เพื่อให้ใช้ Volume เดิมได้เมื่อเปลี่ยน Host และยืนยัน Saved Plan ก่อน Apply ดู [[Terraform Plan Review]] |
 | D14 · S3 State แยกสำหรับ Staging พร้อม Native Lockfile | อนุมัติและตรวจแล้ว | สร้าง State Bucket แยกจาก Release และ Backup ใช้ `.tflock` สำหรับล็อก Terraform State และเปิด Versioning สำหรับกู้ State ก่อน Apply ตรวจว่าแผนบน Backend ตรงกับ Saved Plan ที่เจ้าของอนุมัติ ดู [[Terraform Plan Review]] |
 | D15 · ใช้ Caddy Internal CA และส่ง Release ผ่าน Windows Host ในรอบซ้อม | เจ้าของอนุมัติสำหรับรอบซ้อม Issue #7 | ใช้ Release Agent แยกใน WSL2 สำหรับ Build และทดสอบ Image ส่วน Windows Host ถือ AWS Session และส่ง Artifact ที่ตรวจแล้วไป S3 กับ SSM เพราะยังไม่มี IAM Operator สำหรับ STS ของโปรเจกต์ การใช้ Public DNS และ Deploy Role ตาม D12 อยู่ในแผนระยะถัดไป ดู [[Staging Rehearsal]] |
+| D16 · เก็บยอดรายวันและวัดเวลาผู้ใช้แบบจับคู่ | เตรียมใน Issue #8 | ต้องการวัดปริมาณการใช้งานโดยเก็บเพียงวันและยอดรวม และใช้ผู้ร่วมทดลองคนเดียวกันเทียบทั้งสองวิธี ผลการจับเวลาคนใช้รายงานแยกจาก Baseline แบบสคริปต์ ดู [[Public Launch and Measurement]] |
+| D17 · แยก Public pilot และ Staging บน EC2 เดิม | ข้อเสนอ รออนุมัติ | แยก Compose project, Loopback port, ข้อมูล และ Timer เพื่อลดผลกระทบจากการ Deploy ข้ามเว็บ ใช้ Host และ EBS ร่วมกันจึงต้องตรวจความจุและงบก่อนเปิด ดู [[Public Launch and Measurement]] |
 
 Lambda เป็นทางเลือกที่พิจารณาได้เมื่อทบทวนต้นทุนการโฮสต์ทั้งเว็บ ส่วน Kubernetes อยู่นอกขอบเขต MVP ที่อนุมัติ รายละเอียดการทำงานอยู่ใน [[Architecture]]
