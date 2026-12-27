@@ -12,6 +12,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[Lifecycle Rules]] | ต้องการดูกฎ Lifecycle, แหล่งทางการ, เกณฑ์เวลาที่อนุมัติ และ Test Fixtures |
 | [[Measurement Baseline]] | ต้องการดูวิธีและผลจับเวลาเปิดเอกสารทางการสำหรับ Issue #8 |
 | [[Public Launch and Measurement]] | ต้องการเปิด Public pilot ตรวจ HTTPS นับยอด และจับเวลาผู้ใช้เทียบกับการเปิดเอกสาร |
+| [[Paired Timing Study]] | ต้องการโจทย์ ขั้นตอนจับเวลา และเฉลยสำหรับรอบทดลองกับผู้ใช้ |
 | [[Container Verification]] | ต้องการดู Image ID ขนาด และผลทดสอบ SQLite เมื่อสร้าง Container ใหม่ |
 | [[Jenkins PR CI]] | ต้องการดูวิธีเปิด Jenkins ตรวจสถานะ GitHub และผลทดสอบ Merge Gate |
 | [[AWS Staging Plan]] | ต้องการตรวจข้อเสนอ Region, Jenkins, DNS, IAM และค่าใช้จ่ายก่อนสร้าง Staging |

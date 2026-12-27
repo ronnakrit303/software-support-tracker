@@ -2,6 +2,18 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ตรวจยอดใช้งานหลังเปิดเว็บและเตรียมจับเวลา
+
+- Export จาก SQLite ของ Public web บน EC2 ผ่าน SSM ครอบคลุมเวลา 09:45:40–09:50:14 น. ตามเวลาไทย ได้ 0 การเปรียบเทียบสำเร็จโดยไม่มีการนับคำขอจากการตรวจครั้งนี้
+- เตรียม [[Paired Timing Study]] พร้อมโจทย์ เฉลย ลำดับสลับ และคำสั่งสรุปผล ทดสอบการอ่านไฟล์ CSV ที่ยังไม่มีผู้เข้าร่วมแล้วเครื่องมือรายงาน 0 ตัวอย่างและเว้นตัวเลขเวลาและเปอร์เซ็นต์ตามที่คาด
+- รับช่วงจากการเก็บเวลาและผลตอบถูกของผู้เข้าร่วมจริง จากนั้น Export ยอดรอบเดียวกันและเปรียบเทียบกับ [[Measurement Baseline]] ตามวิธีที่ระบุไว้
+
+## 2026-12-27 · เปิด Public pilot และเริ่มนับการใช้งาน
+
+- เจ้าของอนุมัติใช้ EC2 เดิม Jenkins PR Build #29 ผ่านทั้งห้า Checks บน `ddad079` และ Merge [PR #17](https://github.com/ronnakrit303/software-support-tracker/pull/17) เพื่อ Release จาก `main`
+- Jenkins Release Build #4 จบสำเร็จจาก `f964503` ตรวจ SHA-256 และ Image ID ถึง EC2 ผ่าน S3 และ SSM แยก Public Compose project, SQLite และ updater timer แล้วสลับ Caddy หลัง Health บน Loopback ผ่าน
+- ตรวจ HTTPS, HTTP redirect, CSS, `/health` และผล `/compare` จากภายนอกก่อนเปิดตัวนับ ยืนยันยอดตอนเริ่ม 0 ครั้ง เวลา 09:45:40 น. ตามเวลาไทย ตรวจรับข้อเปิดเว็บใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) แล้ว เหลือเก็บเวลาผู้ใช้และตัดยอดตาม [[Public Launch and Measurement]]
+
 ## 2026-12-27 · ตั้ง Duck DNS และตรวจ Public HTTPS ก่อนเปิดเว็บ
 
 - เจ้าของเลือก Duck DNS และยืนยันบัญชีด้วยตัวเอง ตั้ง `software-support-tracker.duckdns.org` ไปยัง Elastic IP ของ EC2 แล้วตรวจ A record ผ่าน DNS resolver สาธารณะสองแห่ง
