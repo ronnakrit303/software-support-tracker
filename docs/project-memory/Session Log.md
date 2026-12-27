@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ซ้อม Release และ Recovery บน AWS Staging
+
+**สิ่งที่ทำเสร็จ** เตรียม Release Agent แยกบน WSL2 และ Caddy Internal CA ใน EC2 เจ้าของอนุมัติให้ Windows Host ส่ง Artifact จาก Jenkins เข้า S3 และสั่ง SSM สำหรับรอบนี้ เปิด Jenkins กลับหลังการทำงานถูกหยุดและเริ่ม Release Job #3 จาก Commit บน `main`
+
+**หลักฐาน** Jenkins Build #3 จบ `SUCCESS` ตรวจ SHA-256 จาก S3 และ Image ID หลังโหลด ตรวจ HTTPS ทั้งสอง Endpoint, Read Timeout 3 ครั้งโดย Snapshot เดิมยังแสดง, Rollback กลับ Image เดิม และ Restore SQLite จาก S3 Object Version เวลาที่วัดได้คือ Deploy ครั้งแรก 12 วินาที, Rollback 7 วินาที และ Restore 6 วินาที ดู [[Staging Rehearsal]]
+
+**รับช่วงต่อ** ตรวจ [Draft PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) เพื่อ Merge และปิด [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ก่อนเปิดสาธารณะให้ระบุ Subdomain จริงและทบทวนแผนวัดผลของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+
 ## 2026-12-27 · Apply และตรวจ AWS Staging
 
 **สิ่งที่ทำเสร็จ** เจ้าของอนุมัติแผนจากบัญชีจริง สร้าง S3 State Backend แยกพร้อม Versioning และ Native Lockfile เทียบค่าจากแผนบน S3 Backend กับแผนที่อนุมัติ แล้ว Apply ได้เพิ่ม 31 เปลี่ยน 0 ลบ 0

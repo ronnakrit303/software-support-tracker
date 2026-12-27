@@ -1,0 +1,49 @@
+# Staging Rehearsal
+
+ขั้นตอนซ้อมของ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ใช้ EC2 และ S3 จาก [[Terraform Plan Review]] กับโครงสร้าง Release ที่ตกลงไว้ใน [[AWS Staging Plan]]
+
+## การจัดวางสำหรับรอบซ้อม
+
+- Jenkins Controller อยู่บน Windows ผ่าน Docker Desktop และใช้ Release Agent ชื่อ `sst-wsl-release` จาก WSL2 Distro แยก Agent นี้รันงานจาก Commit บน `main` และปิดการ Mount Windows Drive ที่ระดับ Distro
+- รอบนี้เจ้าของอนุมัติให้ AWS CLI ฝั่ง Windows ใช้ Session ของโปรเจกต์เป็นตัวส่ง Artifact เข้า S3 และเรียก SSM Jenkins เก็บ Artifact, Image ID และ Checksum พร้อมรอผลการซ้อม ขั้น Deploy Role สำหรับ Agent ระยะยาวยังอยู่ในแผนเดิม
+- Caddy ใช้ `tls internal` ที่ `staging.sst.test` ฝั่ง Windows ใช้ Python TLS เชื่อมกับ Elastic IP โดยตรวจ CA Certificate จาก EC2 และชื่อโฮสต์สำหรับคำขอทดสอบ การเปิดเว็บที่เบราว์เซอร์ทั่วไปเชื่อถือจะใช้ DNS และ Public CA ตาม [[AWS Staging Plan]] [Caddy Local HTTPS](https://caddyserver.com/docs/running#local-https-with-systemd)
+
+## วิธีรันซ้ำ
+
+เริ่ม Jenkins Controller, Docker ใน WSL2 Distro `sst-staging-release` และ Agent ก่อน รัน `python -m ci.staging.register_agent` บน Windows เมื่อจำเป็นต้องลงทะเบียนและเชื่อม Agent ถ้า Agent Online อยู่แล้ว ใช้ `--job-only` สำหรับอัปเดต Job Definition เมื่อไม่มี Release Build กำลังรัน ไฟล์ Job คือ `ci/staging/Release.Jenkinsfile`
+
+ใช้ AWS CLI Profile ของโปรเจกต์ในเครื่องเจ้าของและผล Terraform Apply ใน `data/staging-plan/` จากราก Repo เลือก Commit บน `origin/main` ที่ต้องการซ้อม ติดตั้ง Runtime ผ่าน SSM ในรอบแรกหรือเมื่อแก้ไฟล์ Runtime แล้วจึงเริ่ม Release Job
+
+```powershell
+$sha = git rev-parse origin/main
+python -m ci.staging.rehearse --sha $sha --bootstrap
+python -m ci.staging.rehearse --sha $sha
+```
+
+Bootstrap ตรวจว่า Data EBS Mount แล้ว ติดตั้ง Docker Compose, Caddy และ AWS CLI ที่ตรวจลายเซ็นจาก AWS แล้ว ส่งสคริปต์ใน `ops/staging/` ไปยัง EC2 ไฟล์ที่มีค่าบัญชี, Endpoint และผลตรวจดิบอยู่ใน `data/` ซึ่ง Git ไม่ติดตาม [AWS CLI Installer](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+
+## สิ่งที่เช็กในรอบซ้อม
+
+1. Agent ทดสอบแอปและรัน Smoke Test ใน Image ทั้งสอง ใช้ Image หลักกับ Candidate ที่มี Image ID ต่างกัน จากนั้น Archive และ Fingerprint ใน Jenkins
+2. Host ตรวจ SHA-256 ของ Archive และส่ง S3 Object แบบมี Version จากนั้น EC2 ดาวน์โหลด Version เดียวกันผ่าน SSM ตรวจ SHA-256 และตรวจ Image ID ที่ Docker เริ่มรัน
+3. ตรวจ `/health` และ `/compare` ผ่าน HTTPS แล้วเก็บ SQLite Backup แบบ Online ไป S3 ใช้ SHA-256 ของข้อมูล Snapshot เพื่อเปรียบเทียบก่อนและหลังทดสอบ
+4. สร้าง Read Timeout ใน Loopback ของ Updater Container ยืนยันว่าข้อมูลล่าสุดทั้งสามผลิตภัณฑ์ยังใช้ได้ และซ้อมให้ Candidate ตอบ 404 ที่ Smoke Probe เพื่อยืนยันว่า Image เดิมกลับมาทำงาน
+5. กู้ SQLite จาก Backup Version ที่เลือก ตรวจ Checksum และ Snapshot ก่อนกลับมาให้บริการ บันทึกเวลา Deploy จน Healthy แยกจากเวลา Rollback และเวลา Restore จน Healthy
+
+Jenkins จะจบ Stage `Staging verification` เมื่อ Host ยืนยันผลทั้งหมด หาก Build หมดเวลารอผล ให้รัน Release Job ใหม่เพื่อเก็บผลตั้งแต่ Build จนถึงการตรวจ Staging ในครั้งเดียว
+
+## ผลการซ้อม 2026-12-27
+
+[Jenkins Release Build #3](http://127.0.0.1:8095/job/staging-release/3/) จบ `SUCCESS` จาก Commit `64611fc5be41a77f7cea734f63b6b3fb28a416ea` บน `main` ขั้นทดสอบแอปผ่าน 35 กรณี และ Smoke Test ใน Agent ผ่านทั้งสอง Image
+
+| การตรวจ | ผลที่สังเกตได้ |
+| --- | --- |
+| Deploy และ HTTPS | เริ่มจาก SSM ดาวน์โหลด Archive ถึง Caddy ตอบ HTTPS Healthy ใช้ **12 วินาที** การรันซ้ำด้วย Image เดิมใช้ **3 วินาที** ตรวจจาก Windows ว่า `/health` และ `/compare` ตอบผ่าน TLS ที่ตรวจทั้ง CA และชื่อโฮสต์ |
+| Image และ S3 | Image ที่กำลังรันตรงกับ Image ที่ Jenkins ทดสอบ ตรวจ SHA-256 ของ Archive ก่อน Upload และหลังดาวน์โหลด Version จาก S3 เปรียบเทียบ Image ID หลัง Docker Load |
+| API Timeout | Updater เจอ `ReadTimeout` 3 ครั้งจาก HTTP Server แบบ Loopback ที่ตอบช้า Snapshot และเวลาที่อัปเดตสำเร็จของทั้งสามผลิตภัณฑ์ตรงกับก่อนทดสอบ และหน้าเปรียบเทียบยังเปิดได้ |
+| Rollback | Candidate มี Image ID ต่างจาก Image หลัก และได้ HTTP 404 ที่ Smoke Probe ใช้ **7 วินาที** จากเริ่มย้อน Release ถึง HTTPS Healthy ตรวจว่า Image ID เดิมและ Snapshot เดิมกลับมาใช้งาน |
+| Restore | กู้ SQLite จาก S3 Object Version ที่เลือกและตรวจ SHA-256 กับ `PRAGMA quick_check` ใช้ **6 วินาที** จากหยุดเว็บหลังตรวจไฟล์ Backup จน HTTPS Healthy อีกครั้ง Snapshot ตรงกับไฟล์ที่สำรอง และ Updater Timer อยู่ในสถานะ Active |
+
+Image หลัก `sha256:5b849253e4b8edfba69302df49ffea3d6f64f332725b685d5b49af75f1a83cd0` และ SHA-256 ของ Archive `7cabad8a8d78a21bc46c7bcddb7d850d71ee320d489ac5ea3c782bf8a2dbc392` ผลตรวจดิบอยู่ที่ `data/staging-rehearsal/rehearsal-result.json`
+
+เวลาข้างต้นเป็นเวลาที่วัดได้ในรอบซ้อมนี้ 12 วินาทีรวมเวลาโหลด Release จาก S3 ส่วน 6 วินาทีวัดช่วงเว็บหยุดหลังดาวน์โหลดและตรวจ Backup เสร็จแล้ว

@@ -45,4 +45,4 @@ Public Ingress เปิด TCP 80/443 จาก IPv4 และใช้ Systems
 | SQLite บน EBS | ไดเรกทอรี `/var/lib/software-support-tracker/sqlite` ใช้ UID/GID 10001 และ Mode 0750 ทดสอบเขียน เปิดอ่านซ้ำ และ `PRAGMA integrity_check` ผ่านด้วย UID 10001 |
 | S3 | State, Release และ Backup เปิด Block Public Access ทั้งสี่ค่า, Bucket Owner Enforced, SSE-S3 และ Versioning มี Bucket Policy บังคับ TLS และตรวจว่า Policy ไม่ Public |
 
-ไฟล์ `infra/staging/backend.tf` และหลักฐานใน `data/staging-plan/` เก็บไว้ในเครื่องและ Git ไม่ติดตาม เกณฑ์ตรวจ Infrastructure ของ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ผ่านแล้ว ส่วนการปล่อย Image จริง, HTTPS และการซ้อมกู้ระบบยังเป็นงานถัดไป
+ไฟล์ `infra/staging/backend.tf` และหลักฐานใน `data/staging-plan/` เก็บไว้ในเครื่องและ Git ไม่ติดตาม เกณฑ์ตรวจ Infrastructure ของ [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7) ผ่านแล้ว ผลปล่อย Image จริงและการซ้อมกู้ระบบอยู่ใน [[Staging Rehearsal]]

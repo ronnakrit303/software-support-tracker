@@ -19,7 +19,7 @@
 
 ## คิวงาน
 
-- [ ] **T08 · ตรวจ Staging และ Recovery · โครงสร้างพื้นฐานผ่านแล้ว** Apply ผ่าน 31 รายการ พร้อมตรวจ S3 State, SSM Online และ Run Command, EBS เข้ารหัสและ SQLite บน Data Volume, และ S3 Release/Backup แบบ Private ตาม [[Terraform Plan Review]] เหลืองานซ้อม Deploy, API Timeout, Rollback และ Restore SQLite ใน [GitHub Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
+- [ ] **T08 · ตรวจ Staging และ Recovery · ผ่านเกณฑ์ซ้อม รอตรวจ PR** Infrastructure ผ่านตาม [[Terraform Plan Review]] และ Jenkins Release Build #3 ยืนยัน HTTPS, API Timeout, Rollback และ Restore พร้อมตัวเลขเวลาใน [[Staging Rehearsal]] รอตรวจและ Merge [PR #16](https://github.com/ronnakrit303/software-support-tracker/pull/16) เพื่อปิด [Issue #7](https://github.com/ronnakrit303/software-support-tracker/issues/7)
 - [ ] **T09 · เปิดเว็บและเก็บผล** เปิดใช้งานสาธารณะหลังอนุมัติ Hosting และผ่าน Health Check บันทึกการใช้งานจริงตามวิธีวัดใน [[Requirements]] [GitHub Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
