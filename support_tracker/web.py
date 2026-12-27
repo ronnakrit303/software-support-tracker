@@ -1,3 +1,5 @@
+import logging
+import os
 import sqlite3
 from collections.abc import Callable
 from contextlib import asynccontextmanager
@@ -18,8 +20,15 @@ from support_tracker.storage import (
     read_snapshots,
     utc_now,
 )
+from support_tracker.usage import (
+    counter_path,
+    initialize_counter,
+    public_hostname,
+    record_comparison,
+)
 
 ROOT = Path(__file__).parent
+LOG = logging.getLogger(__name__)
 EMPTY_SNAPSHOT = Snapshot({}, None, False)
 MONTHS = (
     "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
@@ -79,10 +88,18 @@ def compare_release(slug: str, cycle: str, snapshot: Snapshot, now: datetime) ->
 
 def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now) -> FastAPI:
     db = (path or database_path()).resolve()
+    usage_host = public_hostname(os.environ.get("SUPPORT_TRACKER_USAGE_HOST", ""))
+    usage_db = counter_path(db) if usage_host else None
+    public_hosts = {usage_host, f"{usage_host}:443"} if usage_host else set()
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         initialize(db)
+        if usage_db is not None:
+            try:
+                initialize_counter(usage_db)
+            except sqlite3.Error as error:
+                LOG.warning("Comparison counter unavailable (%s)", type(error).__name__)
         yield
 
     app = FastAPI(title="Software Support Tracker", lifespan=lifespan, openapi_url=None)
@@ -146,7 +163,7 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 error = "เลือกอย่างน้อยหนึ่งเวอร์ชันเพื่อเปรียบเทียบ"
             rows.sort(key=lambda item: STATUS_PRIORITY[item["standard"].status])
 
-        return templates.TemplateResponse(
+        response = templates.TemplateResponse(
             request=request,
             name="index.html",
             context={
@@ -159,6 +176,12 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             },
             status_code=400 if error else 200,
         )
+        if comparing and error is None and usage_db is not None and request.headers.get("host", "").lower() in public_hosts:
+            try:
+                record_comparison(usage_db, now.astimezone(BANGKOK).date())
+            except sqlite3.Error as metric_error:
+                LOG.warning("Comparison count skipped (%s)", type(metric_error).__name__)
+        return response
 
     return app
 
