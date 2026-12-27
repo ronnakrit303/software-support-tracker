@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-27 · ตรวจรับและ Merge Upgrade Planner เฟส A
+
+- ตรวจครบ 5 เกณฑ์ของ [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) บน `7ee3c5e` เทียบลิงก์จากหน้า Compare, Stack Timeline กับผลตรวจ Responsive ที่ 400 พิกเซล, ลำดับและเงื่อนไขซัพพอร์ต, การอ่าน SQLite Snapshot และ Regression Test ของเส้นทางกับตัวนับ Issue #8
+- รัน Ruff และ pytest ผ่าน 49 กรณีอีกครั้ง ตรวจ GitHub Commit Statuses ของ Jenkins Build #32 ผ่าน 5 รายการ รวม `jenkins/pr/pip-audit` และ `jenkins/pr/gitleaks` ที่เป็น Required Checks
+- Merge [PR #20](https://github.com/ronnakrit303/software-support-tracker/pull/20) ด้วย Commit `6714232` และยืนยันว่า Issue #19 ปิดแล้ว [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดรอผลผู้ใช้จริงตาม [[Paired Timing Study]] ตรวจ Staging ก่อนปล่อย Upgrade Planner ตาม [[Upgrade Planner Plan]]
+
 ## 2026-12-27 · ทำ Upgrade Planner เฟส A
 
 - เปิด [Issue #19](https://github.com/ronnakrit303/software-support-tracker/issues/19) และยืนยันสถานะ In Progress บน GitHub Project เพิ่ม Stack Timeline และคิวอัปเกรดสำหรับผลิตภัณฑ์เดิม ใช้ข้อมูลจาก SQLite และวันอ้างอิงผู้ผลิตตาม [[Upgrade Planner Plan]]
