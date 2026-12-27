@@ -8,10 +8,13 @@ import os
 import re
 import shlex
 import shutil
+import socket
+import ssl
 import subprocess
 import tempfile
 import time
 from collections.abc import Callable
+from http.client import HTTPResponse
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
@@ -156,14 +159,23 @@ class Staging:
             raise ValueError("The versioned S3 release did not match the verified archive checksum")
         return version
 
-    def curl(self, certificate: Path, route: str) -> str:
-        return run("curl.exe", "--silent", "--show-error", "--fail", "--noproxy", "*",
-                   "--max-time", "12", "--cacert", str(certificate), "--resolve",
-                   f"{HOST}:443:{self.address}", f"https://{HOST}{route}")
+    def https(self, certificate: Path, route: str) -> str:
+        context = ssl.create_default_context(cafile=str(certificate))
+        request = f"GET {route} HTTP/1.1\r\nHost: {HOST}\r\nConnection: close\r\n\r\n"
+        with (
+            socket.create_connection((self.address, 443), timeout=12) as connection,
+            context.wrap_socket(connection, server_hostname=HOST) as tls,
+        ):
+            tls.sendall(request.encode("ascii"))
+            with HTTPResponse(tls) as response:
+                response.begin()
+                if response.status != 200:
+                    raise RuntimeError(f"Staging HTTPS returned HTTP {response.status}")
+                return response.read().decode("utf-8")
 
     def external_smoke(self, certificate: Path) -> dict:
-        health = json.loads(self.curl(certificate, "/health"))
-        compare = self.curl(certificate, COMPARE)
+        health = json.loads(self.https(certificate, "/health"))
+        compare = self.https(certificate, COMPARE)
         versions = (("Ubuntu", "22.04"), ("Python", "3.11"), ("PostgreSQL", "15"))
         if health.get("database") != "readable" or not all(
             f"<h3>{name} <span>{version}</span></h3>" in compare for name, version in versions
