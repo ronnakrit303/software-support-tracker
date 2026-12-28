@@ -2,6 +2,8 @@
 
 ภาพนี้เป็นแบบอ้างอิงของ MVP ที่ผู้ใช้อนุมัติ สถานะการนำไปใช้อยู่ใน [[Current State]] ส่วนเหตุผลและประวัติการเปลี่ยนเครื่องมืออยู่ใน [[Decision Log]]
 
+ดู [[Threat Model]] สำหรับเส้นทางที่ใช้งานจริงหลังเพิ่ม STS Deploy Role ขอบเขตระหว่าง PR Agent กับ Release Agent และความเสี่ยงจากการใช้ EC2 ร่วมกัน
+
 ![[assets/software-support-tracker-architecture.png]]
 
 ไอคอนประกอบจาก [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), [Jenkins Project](https://jenkins.io/), [Docker](https://docs.docker.com/extensions/extensions-sdk/build/frontend-extension-tutorial/) และ [HashiCorp](https://www.hashicorp.com/en/brand/hcp-product-logos)

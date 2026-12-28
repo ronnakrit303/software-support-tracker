@@ -2,6 +2,17 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ Threat Model
+
+- ตรวจ [PR #44](https://github.com/ronnakrit303/software-support-tracker/pull/44) ครบทั้งสี่เกณฑ์ของ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) เรนเดอร์ Mermaid ทั้งสองภาพจาก commit ที่ตรวจ ตรวจลิงก์และหลักฐานสำหรับ R1–R7 เทียบไฟล์ผลซ้อม Deploy/Recovery และ IAM Simulation อีกครั้ง
+- ใช้ [[Threat Model]] ทบทวนเมื่อ Pipeline, IAM, โฮสต์ หรือแหล่งข้อมูลเปลี่ยน งานติดตามยังอยู่ใน Issues #36–#41 ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด ดูผล Required Checks บน commit ที่ใช้ Merge ใน PR #44
+
+## 2026-12-28 · จัดทำ Threat Model ของ Release
+
+- สร้าง [[Threat Model]] สำหรับ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) แยก flow ของ Release กับ Public/Lifecycle ระบุความเสี่ยงที่เหลือ 7 รายการและโยงหลักฐานผลจริงกับผลจำลองแยกกัน
+- ตรวจ Jenkins Release Build #7, PR CI Build #42 และกฎ branch protection จากระบบจริง เรียกเฉพาะ HTTPS `/health` ของ Public และ Staging ได้ 200 กับ Snapshot สดครบสามผลิตภัณฑ์ รันชุด pytest เกี่ยวกับ Snapshot, Release Gate และ Probe ผ่าน 45 กรณี
+- รับช่วงที่ตรวจ Data Flow Diagram และเกณฑ์ใน PR ของ Issue #35 ก่อน Merge งานต่อเนื่องและขั้นทบทวนอยู่ใน [[Threat Model]] ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-28 · ตรวจรับ Staging Deploy Role
 
 - เทียบ [PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) กับเกณฑ์ทั้งสี่ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) ตรวจ Saved Plan, ผลจำลอง IAM 21 กรณี, หลักฐาน Jenkins Release Build #7 และสถานะ PR Agent เพิ่มขั้นตอนถอน STS Session และย้อนรุ่นใน [[Staging Deploy Role]]
