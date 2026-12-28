@@ -19,6 +19,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[AWS Staging Plan]] | ต้องการตรวจข้อเสนอ Region, Jenkins, DNS, IAM และค่าใช้จ่ายก่อนสร้าง Staging |
 | [[Terraform Plan Review]] | ต้องการตรวจรายการ Terraform ของ Staging และเงื่อนไขก่อน Apply |
 | [[Staging Rehearsal]] | ต้องการดูวิธีซ้อม Release, HTTPS และ Recovery บน AWS Staging |
+| [[Monitoring and Alerting]] | ต้องการดูการตรวจเว็บล่มและ Snapshot เก่า การแจ้งเตือนทางอีเมล งบ และผลซ้อม Staging |
 | [[Architecture]] | ต้องการดูโครงสร้างระบบและภาพฉบับที่อนุมัติ |
 | [[Decision Log]] | ต้องการทราบเหตุผลของการเลือกเครื่องมือหรือทบทวนแนวทางเดิม |
 | [[Task and Progress]] | ต้องการตามสถานะงานและเกณฑ์การส่งมอบแต่ละช่วง |
