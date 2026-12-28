@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · เตรียม Plan สำหรับ Staging Deploy Role
+
+- ทำ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) โดยเพิ่ม Terraform root แยกใน `1b293de` และ wrapper สำหรับ S3 prefix ของ Staging ใน `e11f564` ตรวจ Terraform Mock Tests ผ่าน 4 กรณี และตรวจ Bash syntax ผ่าน
+- อ่าน AWS Staging จริงและสร้าง Saved Plan เพิ่ม 3 รายการ ไม่มีรายการแก้ไขหรือลบ โดยปิด Trust Policy ไว้ก่อน IAM Simulator ตรงกับค่าคาด 14 กรณีและ Access Analyzer ไม่มี error ดูขอบเขตและคำเตือนใน [[Staging Deploy Role]]
+- รอเจ้าของตรวจ Plan และยืนยัน Operator Role ก่อน Apply หรือใช้งาน Session ใหม่ พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
 ## 2026-12-28 · ตรวจรับ PR #42 เทียบเกณฑ์ Issue #33
 
 - ตรวจครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) เทียบ Archive เดิมกับ Trivy report, checksum ของรายงานและ SBOM ของ Candidate ทั้งสอง Image และผลจาก Jenkins Review Build #1 กับ #2 ตรวจผล Staging จากหลักฐาน S3/SSM และ Health ที่บันทึกไว้ ดู [[Release Security]]

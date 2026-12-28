@@ -42,6 +42,7 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
+- [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) มี Terraform Plan จากบัญชี Staging จริง เพิ่ม 3 รายการ ไม่มีรายการแก้ไขหรือลบ Trust Policy ยังล็อกและรออนุมัติ Apply กับการยืนยัน Operator Role ดู [[Staging Deploy Role]]
 
 ## ขั้นถัดไป
 
