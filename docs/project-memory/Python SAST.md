@@ -17,7 +17,7 @@
 
 ## Baseline สำหรับทบทวน
 
-การตรวจในเครื่องและรายงานจาก [Jenkins PR CI Build #45](http://127.0.0.1:8095/job/pull-request-ci/45/artifact/bandit-report.json) ที่ commit `13978a0` พบ 24 รายการจากไฟล์ Python 19 ไฟล์ โดยแยก Fixture ออกจากผลสแกนจริง ทุก finding รอบนี้อยู่ในสคริปต์ CI และงานปฏิบัติการ ตรวจ JSON แล้วว่าทุก finding มีเฉพาะ metadata และลิงก์คำแนะนำ ดูสถานะของ commit ล่าสุดที่ [Draft PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
+การตรวจในเครื่องและรายงานจาก [Jenkins PR CI Build #45](http://127.0.0.1:8095/job/pull-request-ci/45/artifact/bandit-report.json) ที่ commit `13978a0` พบ 24 รายการจากไฟล์ Python 19 ไฟล์ โดยแยก Fixture ออกจากผลสแกนจริง ทุก finding รอบนี้อยู่ในสคริปต์ CI และงานปฏิบัติการ ตรวจ JSON แล้วว่าทุก finding มีเฉพาะ metadata และลิงก์คำแนะนำ ดูสถานะของ commit ที่ตรวจรับจาก [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 
 | กฎ | ผลรอบแรก | แนวทางทบทวน |
 | --- | --- | --- |
@@ -28,3 +28,9 @@
 ยังไม่มีการปิดกฎหรือยกเว้น finding จากรายงาน ให้ผู้ดูแลโปรเจกต์ทบทวน baseline วันที่ 4 มกราคม 2027 หรือทันทีเมื่อเปลี่ยนขอบเขต Python, Agent หรือเวอร์ชัน Bandit หากจะยอมรับ finding เฉพาะจุด ให้บันทึกรหัสกฎกับพาธ เหตุผล Control ที่ยังมี ผู้รับผิดชอบ และวันทบทวนใน Issue หรือ PR
 
 หลังทบทวน baseline และเห็นรายงานเสถียร ให้พิจารณา Gate แยกเฉพาะ finding ใหม่ที่เป็น **High severity และ High confidence** ผ่านการตกลงกับเจ้าของโปรเจกต์ก่อนเปลี่ยน branch protection เก็บความผิดพลาดของเครื่องมือแยกจาก finding ในรอบประเมิน
+
+## ผลตรวจรับ Issue #36
+
+- ตรวจ Source และ Bandit ที่ติดตั้งใน PR Agent แล้วตรงกับ `1.9.4` และสแกนตามขอบเขตในเอกสาร [Jenkins Build #46](http://127.0.0.1:8095/job/pull-request-ci/46/) บน `06aebbb` สแกน 19 ไฟล์ ได้ baseline 24 รายการ และ pytest ผ่าน 63 กรณี
+- เทียบ GitHub Commit Status กับ Artifact ของ Build #46 แล้วรายงานแสดง `B101` ใน `fixture_rules` แยกจาก findings จริง รายการใน JSON มีเฉพาะ metadata และลิงก์วิธีแก้ ทดสอบตัวส่งผลกรณีมี finding, Artifact หาย และ Bandit Stage ล้มเหลวอีกครั้งผ่านครบ
+- ยืนยัน Required Checks จาก GitHub ว่ามี `pip-audit` และ Gitleaks ส่วน Bandit เป็น report-only ใช้ Baseline และวันที่ทบทวนข้างต้นก่อนประเมินว่าจะนำมาใช้เป็น Required Check หรือไม่ ดูผล Checks ของ commit ที่ใช้ Merge ใน [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)

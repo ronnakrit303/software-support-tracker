@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ Bandit แบบรายงานผล
+
+- ตรวจ [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45) ครบทั้งสี่เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) เทียบรายงาน Jenkins Build #46 กับ SHA ของ PR ตรวจ Fixture `B101`, รายงาน metadata และ pytest 63 กรณี รวมถึงรัน Test ของตัวส่งสถานะซ้ำ
+- บันทึก Baseline และการทบทวนข้อยกเว้นใน [[Python SAST]] ดู Required Checks บน commit ที่ใช้ Merge ใน PR #45 พักเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
 ## 2026-12-28 · เพิ่ม Bandit แบบรายงานผล
 
 - เพิ่ม Bandit 1.9.4 บน PR Agent ตาม [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) แยก Commit เครื่องมือ ขั้น Jenkins/GitHub และคู่มือ ทดสอบตัวส่งผลด้วย pytest ทั้งกรณีพบ finding และรายงานใช้ไม่ได้โดยไม่กระทบผล Checks เดิม

@@ -27,11 +27,11 @@
 - [x] **T17 · ตรวจ Image ก่อน Deploy และซ้อมแก้ช่องโหว่** ตรวจครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) ยืนยัน SBOM และ Trivy report, ผลก่อน–หลัง, Image ที่รันบน Staging และขั้นตอนรับช่วงใน [[Release Security]] ดูผล Checks และ Merge ที่ [PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42)
 - [x] **T19 · เปิดใช้ Staging Deploy Role** ตรวจครบ 4 เกณฑ์ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) จาก Plan ที่อนุมัติ, IAM policy simulation, การ Deploy จริงด้วย STS และการตรวจ PR Agent กับ runbook ดู [[Staging Deploy Role]] และ [PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43)
 - [x] **T20 · ทบทวน Threat Model ของ Release** ตรวจครบทั้ง 4 เกณฑ์ของ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) ทั้ง DFD, การจัดลำดับ 7 ความเสี่ยง, หลักฐานและขั้นตอนทบทวน ดู [[Threat Model]] และ [PR #44](https://github.com/ronnakrit303/software-support-tracker/pull/44)
+- [x] **T21 · เพิ่ม Python SAST แบบรายงานผล** ตรวจครบ 4 เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) ทั้งเวอร์ชันและขอบเขต, รายงาน Jenkins/GitHub, Fixture `B101` และแนวทางทบทวน findings ดู [[Python SAST]] และ [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
-- [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #36–#41 สำหรับ SAST, DAST, Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
-- [ ] **T21 · เพิ่ม Python SAST แบบรายงานผล** เพิ่ม Stage ของ Bandit และ Fixture `B101` ตาม [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) พร้อมแนวทางทบทวนผลรายกฎใน [[Python SAST]]
+- [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #37–#41 สำหรับ DAST, Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
