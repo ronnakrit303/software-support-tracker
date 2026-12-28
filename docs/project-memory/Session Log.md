@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ส่งมอบ PR #47 สำหรับ Public Monitoring
+
+- เจ้าของอนุมัติให้เปลี่ยน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) เป็น Ready for review และ Merge เข้า `main` ผลตรวจบน commit `cca772e` ผ่าน Jenkins ทั้ง 6 Checks และ GitHub ยืนยันว่าไม่มี merge conflict ผล Checks ของ commit ที่ใช้ Merge ดูจากหน้า PR
+- บันทึกวิธีตรวจการหยุดหลังจบ pilot ไว้ใน [[Public Monitoring Plan]] คง [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิดจนยืนยันว่าการแจ้งเตือนปิดและ Probe หยุดตามกำหนด คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดและพักเก็บยอด
+
 ## 2026-12-29 · ตรวจความพร้อมของ Draft PR #47
 
 - แก้เวลา deadline ที่มี UTC offset ให้แปลงเป็น UTC ก่อนตั้ง EventBridge Scheduler เพิ่มการตรวจกรณี `+05:30` ใน Mock Test ผ่านครบ 5 กรณี และรัน Terraform Plan แบบอ่านอย่างเดียวกับ Public pilot ได้ `No changes` เวลาและสถานะของ pilot ปัจจุบันจึงตรงกับแผนเดิม
