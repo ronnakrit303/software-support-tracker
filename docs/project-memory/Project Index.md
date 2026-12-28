@@ -22,6 +22,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[Staging Rehearsal]] | ต้องการดูวิธีซ้อม Release, HTTPS และ Recovery บน AWS Staging |
 | [[Monitoring and Alerting]] | ต้องการดูการตรวจเว็บล่มและ Snapshot เก่า การแจ้งเตือนทางอีเมล งบ และผลซ้อม Staging |
 | [[Release Security]] | ต้องการดู Trivy Release Gate, SBOM, หลักฐานแก้ช่องโหว่ และ Issue ด้าน Security ที่วางไว้ |
+| [[Threat Model]] | ต้องการดู Data Flow Diagram, trust boundaries, ความเสี่ยง, Control และหลักฐานที่ใช้ตรวจรับ |
 | [[Architecture]] | ต้องการดูโครงสร้างระบบและภาพฉบับที่อนุมัติ |
 | [[Decision Log]] | ต้องการทราบเหตุผลของการเลือกเครื่องมือหรือทบทวนแนวทางเดิม |
 | [[Task and Progress]] | ต้องการตามสถานะงานและเกณฑ์การส่งมอบแต่ละช่วง |
