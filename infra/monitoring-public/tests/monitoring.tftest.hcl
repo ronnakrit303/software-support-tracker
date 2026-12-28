@@ -14,7 +14,8 @@ run "dormant_plan" {
       aws_scheduler_schedule.probe.schedule_expression == "cron(0/5 * * * ? *)" &&
       aws_scheduler_schedule.probe.schedule_expression_timezone == "UTC" &&
       jsondecode(aws_scheduler_schedule.probe.target[0].input).scheduled_at == "<aws.scheduler.scheduled-time>" &&
-      aws_cloudwatch_log_group.probe.retention_in_days == 7
+      aws_cloudwatch_log_group.probe.retention_in_days == 7 &&
+      length(aws_scheduler_schedule.stop_notifications) == 0
     )
     error_message = "The initial five-minute schedule must be dormant with seven-day logs."
   }
@@ -37,6 +38,32 @@ run "dormant_plan" {
       aws_cloudwatch_metric_alarm.probe["ProbeCompleted"].treat_missing_data == "breaching"
     )
     error_message = "Outage, stale data, and missing probes require separate alarm semantics."
+  }
+}
+
+run "pilot_stops_notifications_automatically" {
+  command = plan
+
+  variables {
+    schedule_enabled = true
+    pilot_end        = timeadd(timestamp(), "47h")
+  }
+
+  assert {
+    condition = (
+      aws_scheduler_schedule.probe.state == "ENABLED" &&
+      aws_scheduler_schedule.stop_notifications[0].schedule_expression == "at(${formatdate("YYYY-MM-DD'T'hh:mm:ss", timeadd(var.pilot_end, "-2m"))})" &&
+      aws_scheduler_schedule.stop_notifications[0].target[0].arn == "arn:aws:scheduler:::aws-sdk:cloudwatch:disableAlarmActions" &&
+      toset(jsondecode(aws_scheduler_schedule.stop_notifications[0].target[0].input).AlarmNames) == toset([
+        "sst-public-monitoring-web-down", "sst-public-monitoring-snapshots-stale", "sst-public-monitoring-probe-silent"
+      ])
+    )
+    error_message = "The stop schedule must disable the three public alarms two minutes before the pilot ends."
+  }
+
+  assert {
+    condition     = alltrue([for alarm in aws_cloudwatch_metric_alarm.probe : !alarm.actions_enabled])
+    error_message = "Starting the pilot must support a warm-up with notifications off."
   }
 }
 

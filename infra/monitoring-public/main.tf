@@ -47,6 +47,9 @@ locals {
     SnapshotsFresh = { suffix = "snapshots-stale", periods = 2, missing = "missing" }
     ProbeCompleted = { suffix = "probe-silent", periods = 3, missing = "breaching" }
   }
+  alarm_names   = [for alarm in local.alarms : "${local.name}-${alarm.suffix}"]
+  alarm_arns    = [for name in local.alarm_names : "arn:aws:cloudwatch:${local.region}:${var.account_id}:alarm:${name}"]
+  pilot_stop_at = var.schedule_enabled ? try(timeadd(var.pilot_end, "-2m"), null) : null
 }
 
 resource "aws_cloudwatch_log_group" "probe" {
@@ -184,12 +187,12 @@ resource "aws_sns_topic_policy" "alarms" {
       Principal = { Service = "cloudwatch.amazonaws.com" }
       Action    = "sns:Publish"
       Resource  = aws_sns_topic.alarms.arn
-      Condition = {
+      Condition = merge({
         StringEquals = { "aws:SourceAccount" = var.account_id }
-        ArnEquals = {
-          "aws:SourceArn" = [for alarm in local.alarms : "arn:aws:cloudwatch:${local.region}:${var.account_id}:alarm:${local.name}-${alarm.suffix}"]
-        }
-      }
+        ArnEquals    = { "aws:SourceArn" = local.alarm_arns }
+        }, local.pilot_stop_at == null ? {} : {
+        DateLessThan = { "aws:CurrentTime" = var.pilot_end }
+      })
     }]
   })
 }
@@ -211,5 +214,5 @@ resource "aws_cloudwatch_metric_alarm" "probe" {
   actions_enabled     = var.notifications_enabled
   alarm_actions       = [aws_sns_topic.alarms.arn]
   ok_actions          = [aws_sns_topic.alarms.arn]
-  depends_on          = [aws_sns_topic_policy.alarms]
+  depends_on          = [aws_sns_topic_policy.alarms, aws_scheduler_schedule.stop_notifications]
 }
