@@ -1,0 +1,72 @@
+mock_provider "aws" {}
+
+variables {
+  account_id    = "111111111111"
+  probe_archive = "main.tf"
+}
+
+run "dormant_plan" {
+  command = plan
+
+  assert {
+    condition = (
+      aws_scheduler_schedule.probe.state == "DISABLED" &&
+      aws_scheduler_schedule.probe.schedule_expression == "cron(0/5 * * * ? *)" &&
+      aws_scheduler_schedule.probe.schedule_expression_timezone == "UTC" &&
+      jsondecode(aws_scheduler_schedule.probe.target[0].input).scheduled_at == "<aws.scheduler.scheduled-time>" &&
+      aws_cloudwatch_log_group.probe.retention_in_days == 7
+    )
+    error_message = "The initial five-minute schedule must be dormant with seven-day logs."
+  }
+
+  assert {
+    condition = alltrue([
+      for alarm in aws_cloudwatch_metric_alarm.probe :
+      !alarm.actions_enabled && alarm.period == 300 && alarm.dimensions.Environment == "public"
+    ])
+    error_message = "Initial alarms must be muted and evaluate only public five-minute metrics."
+  }
+
+  assert {
+    condition = (
+      aws_cloudwatch_metric_alarm.probe["WebAvailable"].datapoints_to_alarm == 2 &&
+      aws_cloudwatch_metric_alarm.probe["WebAvailable"].treat_missing_data == "missing" &&
+      aws_cloudwatch_metric_alarm.probe["SnapshotsFresh"].datapoints_to_alarm == 2 &&
+      aws_cloudwatch_metric_alarm.probe["SnapshotsFresh"].treat_missing_data == "missing" &&
+      aws_cloudwatch_metric_alarm.probe["ProbeCompleted"].datapoints_to_alarm == 3 &&
+      aws_cloudwatch_metric_alarm.probe["ProbeCompleted"].treat_missing_data == "breaching"
+    )
+    error_message = "Outage, stale data, and missing probes require separate alarm semantics."
+  }
+}
+
+run "activation_without_deadline_is_rejected" {
+  command = plan
+
+  variables {
+    schedule_enabled = true
+  }
+
+  expect_failures = [aws_scheduler_schedule.probe]
+}
+
+run "activation_with_outlying_deadline_is_rejected" {
+  command = plan
+
+  variables {
+    schedule_enabled = true
+    pilot_end        = "2099-01-01T00:00:00Z"
+  }
+
+  expect_failures = [aws_scheduler_schedule.probe]
+}
+
+run "alerts_on_a_disabled_schedule_are_rejected" {
+  command = plan
+
+  variables {
+    notifications_enabled = true
+  }
+
+  expect_failures = [aws_scheduler_schedule.probe]
+}
