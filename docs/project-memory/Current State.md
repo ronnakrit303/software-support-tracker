@@ -42,12 +42,18 @@
 - ตรวจรับ [[Threat Model]] ครบ 4 เกณฑ์ของ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) เรนเดอร์ DFD ทั้งสองภาพ ตรวจการเชื่อม 7 ความเสี่ยงกับ Control และหลักฐาน รวมถึงขั้นทบทวนเมื่อ Pipeline, สิทธิ์ หรือโฮสต์เปลี่ยน ดูผล Required Checks ใน [PR #44](https://github.com/ronnakrit303/software-support-tracker/pull/44)
 - ตรวจรับ Bandit แบบรายงานผลครบ 4 เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) ตรวจรายงาน Jenkins ที่สแกน Python 19 ไฟล์ พบ 24 รายการ ยืนยัน Fixture `B101` แยกจากผลโค้ดจริง และ pytest ผ่าน 63 กรณี ดู [[Python SAST]] และผล Checks ใน [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 - ตรวจรับ [[Passive DAST]] ครบ 4 เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) ตรวจขอบเขต Docker, Image ID กับ checksum ของรายงาน และ runbook แล้ว ผล ZAP `10021` ลดจาก 5 ตำแหน่งเหลือ 0 หลังเพิ่ม `nosniff` และตรวจ header ได้ครบ 7 เส้นทาง ดูผล Required Checks ใน [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46)
+- ซ้อม Monitoring บน Staging ตามคาบ Public 5 นาทีครบสามเหตุ ยืนยัน `ALARM` และ `OK` รวมการส่ง SNS ทั้งสองสถานะครบ และ Staging กลับมาใช้ SQLite เดิม ดู [[Staging Monitoring Rehearsal]] สำหรับเวลาจริง สถานะอีเมลที่ถึงกล่อง และผลถอดทรัพยากร
+- ตรวจ Public Probe ผ่าน 3 คาบด้วยการเรียกเอง CloudWatch รับข้อมูลครบและ Alarm ทั้งสามเป็น `OK` ตอนตรวจ SNS รับ Publish ทดสอบใน topic ที่ยังไม่มีผู้รับ ดู [[Public Monitoring Plan]]
+- เปิด Public Monitoring pilot วันที่ 29 ธันวาคม 2026 หลังผู้รับยืนยันอีเมลทดสอบ และ Probe จาก Scheduler ผ่าน 3 คาบติดกัน ตรวจเมื่อ 04:34 น. ว่า Alarm Actions เปิดครบทั้งสามตัวและสถานะเป็น `OK` จบ pilot 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ดู [[Public Monitoring Plan]]
 
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
+- [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 
 ## ขั้นถัดไป
+
+หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 
 เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
 

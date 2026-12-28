@@ -2,6 +2,43 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ส่งมอบ PR #47 สำหรับ Public Monitoring
+
+- เจ้าของอนุมัติให้เปลี่ยน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) เป็น Ready for review และ Merge เข้า `main` ผลตรวจบน commit `cca772e` ผ่าน Jenkins ทั้ง 6 Checks และ GitHub ยืนยันว่าไม่มี merge conflict ผล Checks ของ commit ที่ใช้ Merge ดูจากหน้า PR
+- บันทึกวิธีตรวจการหยุดหลังจบ pilot ไว้ใน [[Public Monitoring Plan]] คง [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิดจนยืนยันว่าการแจ้งเตือนปิดและ Probe หยุดตามกำหนด คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดและพักเก็บยอด
+
+## 2026-12-29 · ตรวจความพร้อมของ Draft PR #47
+
+- แก้เวลา deadline ที่มี UTC offset ให้แปลงเป็น UTC ก่อนตั้ง EventBridge Scheduler เพิ่มการตรวจกรณี `+05:30` ใน Mock Test ผ่านครบ 5 กรณี และรัน Terraform Plan แบบอ่านอย่างเดียวกับ Public pilot ได้ `No changes` เวลาและสถานะของ pilot ปัจจุบันจึงตรงกับแผนเดิม
+- ตรวจ Branch Protection ของ `main` ว่าต้องผ่าน Jenkins `pip-audit` กับ `gitleaks` ส่วน PR ใช้ `Refs #38` และ `Refs #8` เก็บ Issue #38 ไว้ตรวจผลและการหยุดหลังจบ [[Public Monitoring Plan]] และพัก Issue #8 ตามเดิม
+
+## 2026-12-29 · เปิด Public Monitoring pilot 48 ชั่วโมง
+
+- ผู้รับ SNS ยืนยัน Subscription และได้รับอีเมลทดสอบก่อนเปิด Schedule เปิด Probe แบบปิด Actions แล้วตรวจ Scheduler เรียกจริงคาบ 04:20, 04:25 และ 04:30 น. CloudWatch รับ 9 จุด ทั้งสาม Alarm เป็น `OK` จึง Apply เปิด Actions และยืนยันทั้งสามตัวเวลา 04:34 น. ตามเวลาไทย
+- ตั้งคำสั่งปิด Actions อัตโนมัติและเงื่อนไขหมดอายุ SNS จำกัดเฉพาะ Alarm ของ Public ตรวจสิทธิ์กับ AWS และ Terraform Mock Tests 5 กรณีผ่าน Pilot จบ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย รอตรวจการหยุดและผล pilot ใน [[Public Monitoring Plan]] ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
+## 2026-12-29 · Apply Public Monitoring และตรวจโดยปิดแจ้งเตือน
+
+- Apply Plan ที่เจ้าของอนุมัติสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ได้เพิ่ม 14 เปลี่ยน 0 ลบ 0 ใน State แยก ผล Plan หลัง Apply เป็น `No changes`
+- เรียก Lambda เองสามคาบ CloudWatch รับครบ 9 จุดและ Alarm ทั้งสามเป็น `OK` ในช่วงตรวจ SNS รับ Publish ทดสอบและตรวจพบ 0 subscriptions เก็บหลักฐานและเงื่อนไขก่อนเปิด pilot ใน [[Public Monitoring Plan]]
+- Schedule และ Actions ยังปิด รอตรวจผลก่อนเปิดจริงและยืนยันผู้รับ SNS [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ยังเปิด ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
+## 2026-12-29 · ซ้อม Public Monitoring บน Staging
+
+- ซ้อมคาบ 5 นาทีครบสามเหตุบนชุด Staging แยก วัดเริ่มเหตุถึง `ALARM` ได้ 10 นาที 40 วินาที, 9 นาที 13 วินาที และ 24 นาที 42 วินาทีตามลำดับ เวลาเริ่มกู้ถึง `OK` ได้ 5 นาที, 4 นาที 57 วินาที และ 4 นาที 53 วินาที เก็บเวลา SNS แยกจากเวลาที่อีเมลเข้ากล่องใน [[Staging Monitoring Rehearsal]]
+- ผู้รับยืนยัน Gmail เวลา 00:11, 00:26 และ 00:56 ตามลำดับ เวลาอยู่ในนาทีเดียวกับที่ AWS ส่ง ถอดทรัพยากรใน State รอบซ้อมครบ 13 รายการและลบ SNS Topic ยืนยัน Staging ใช้ Image และ SQLite เดิม ตรวจ HTTPS และ Snapshot สดครบทั้ง Staging กับ Public ผล [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) รอตรวจและอนุมัติ Apply บน Public ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
+## 2026-12-28 · เตรียม Terraform Plan ของ Public Monitoring
+
+- บันทึกอนุมัติกรอบ US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) และตรวจบัญชี Free plan ว่ายัง Active เตรียม Public Probe และ Terraform root แยก ใช้ S3 Backend เดิมด้วย key ใหม่ และได้ Plan จากบัญชีจริงเพิ่ม 14 เปลี่ยน 0 ลบ 0 รอบแรกตั้ง Schedule กับ Alarm actions เป็นปิด
+- ตรวจ Ruff, pytest 75 กรณี, Terraform validate และ Mock Tests 4 กรณี เก็บ Plan และผลตรวจไว้ใน `data/public-monitoring/` ในเครื่อง อัปเดตเกณฑ์เปิด pilot และการหยุดใน [[Public Monitoring Plan]] ยังรอตรวจ Plan ก่อน Apply
+- เตรียม [[Staging Monitoring Rehearsal]] สำหรับเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผล พร้อมกติกากู้คืนและวิธีจับเวลา มีแผนซ้อมแล้ว ส่วนผลซ้อมและอีเมลรอรอบถัดไป คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้และพักเก็บยอด
+
+## 2026-12-28 · วางแผน Public Monitoring
+
+- ทำ [[Public Monitoring Plan]] ของ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ใช้ CloudWatch กับ SNS แยกเหตุเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผล คำนวณจาก AWS Price List ของ Thailand Region ได้ประมาณ US$1.46 ต่อเดือนก่อนเผื่อ Data Transfer เสนอกรอบทบทวน US$2 ต่อเดือน
+- ตรวจ Public HTTPS `/` กับ `/health` ครั้งเดียวจากนอก EC2 ได้ HTTP 200 และ Snapshot สดครบสามผลิตภัณฑ์ รออนุมัติแผนและตรวจบัญชีก่อนสร้างทรัพยากร ยังต้องซ้อมเปิด Schedule กลับเพื่อยืนยัน Alarm `probe-silent` คืน `OK` พักเก็บยอด [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
 ## 2026-12-28 · ตรวจรับ Passive DAST
 
 - ตรวจ [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46) ครบทั้งสี่เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) เทียบ GET scope, Image ID, checksum ของรายงาน และผลตรวจ `nosniff` ก่อนกับหลัง รัน pytest ที่เกี่ยวข้องซ้ำผ่าน 37 กรณี
