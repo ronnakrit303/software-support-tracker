@@ -47,7 +47,8 @@ Access Analyzer ไม่พบ error และแจ้ง `WILDCARD_WITHOUT_LI
 2. หลังอนุมัติและ Apply ให้ผู้ดูแลบัญชีตั้งค่า Console access และ MFA สำหรับผู้ใช้ใหม่ ทดสอบ sign-in ด้วย `aws login` บนเครื่องเจ้าของและทดสอบการ Assume สองขั้นก่อน Deploy เก็บ Session ชั่วคราวไว้ฝั่งเครื่องผู้ใช้ [AWS CLI sign-in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
 3. ใช้ Deploy Session ส่ง Archive จาก Jenkins ไป Prefix ของ Staging เรียก Document ที่กำหนด แล้วตรวจ HTTPS, Health, Image ID และ SQLite ตาม [[Staging Rehearsal]]
 4. เก็บผลตรวจขอบเขตของ S3 และ SSM ด้วย IAM Simulation รวมถึง read-only checks ตาม [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) บันทึกเฉพาะผลทดสอบและหลักฐาน Release ที่ปกปิดรายละเอียดบัญชีแล้ว
-5. หากต้องปิดสิทธิ์ ให้คืน Trust เป็นสถานะปฏิเสธและยกเลิก Session ที่ยังใช้งานจาก IAM ทั้ง Operator และ Deploy Role หากรุ่นใหม่ไม่ Healthy ใช้การย้อน Image เดิมของ wrapper ส่วน Restore SQLite ใช้การอนุมัติของผู้ดูแลแยก [Revoke IAM role sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html)
+5. หากต้องระงับสิทธิ์ ให้ผู้ดูแลปิดการ Assume ใหม่ที่ Trust ของ Deploy Role แล้วใช้ IAM → Roles → Revoke sessions → Revoke active sessions กับทั้ง Deploy Role และ Operator Role ตรวจว่า Session เดิมใช้สิทธิ์ Deploy ไม่ได้ และเก็บการเปลี่ยนแปลง Trust ไว้เพื่อทบทวนกับ Terraform ก่อน Apply ครั้งต่อไป การเปลี่ยน `create_operator` เป็น `false` มีผลให้ Terraform วางแผนลบ Operator ที่สร้างไว้ จึงต้องตรวจรายการทรัพยากรก่อนใช้แผนนั้น [Revoke IAM role sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html)
+6. หาก Smoke Test ของรุ่นใหม่ล้มเหลว wrapper จะเรียก Image ก่อนหน้าและตรวจ `/health` กับหน้าเปรียบเทียบซ้ำ หากต้องย้อนรุ่นหลัง Deploy สำเร็จ ให้เลือก Archive รุ่นก่อนหน้าที่ตรวจแล้ว ส่งด้วย STS Deploy Role และ Version ID ของรุ่นนั้น แล้วตรวจ Image ID กับ HTTPS `/health` อีกครั้ง ส่วนการ Restore SQLite ขออนุมัติและใช้ขั้นตอนแยกใน [[Staging Rehearsal]]
 
 รอบนี้พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) และเก็บงานที่ยังรออนุมัติไว้ใน [[Task and Progress]]
 
@@ -106,4 +107,12 @@ Apply Saved Plan ฉบับเปิด Trust ที่เจ้าของ�
 - SHA-256 ของ Archive ที่ส่ง `ce92c494b342e5be491196902d14126e6e918bceea8230f35d48e92707b17b27`
 - Docker Image ID ที่ EC2 รัน `sha256:d06e4a8397823159a46a8b4bb7aa4ae568f15b0ee77e6aa91f1e7a0146cba441`
 - เก็บหลักฐานที่ปกปิดข้อมูลบัญชีไว้ที่ `data/deploy-role/scoped-deploy-result.json` ในเครื่อง Jenkins Build #7 จบ `SUCCESS` หลังยืนยันผลทดสอบ PR Agent `pr-linux` ออนไลน์และตรวจไม่พบตัวแปร AWS credential หรือไฟล์ตั้งค่า AWS มาตรฐานใน Agent
-- วิธีตรวจและขอบเขตใช้ตามการจำลอง IAM ก่อนหน้าและขั้นตอนถอนสิทธิ์ในโน้ตนี้ ให้ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) เปิดไว้รอตรวจรับ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
+### ผลตรวจรับ Issue #34
+
+1. ตรวจ SHA-256 ของ Saved Plan ที่ได้รับอนุมัติและเทียบ Terraform ตรงกับ Source ใน PR ผล Apply เพิ่ม 7 รายการและตรวจ Trust, อายุ Session สูงสุด และ SSM Document แล้ว
+2. เทียบ Jenkins Release Build #7 ที่จบ `SUCCESS` กับ Image ID และ checksum ใน manifest และผล SSM ตรวจว่า Deploy ด้วย STS ไปถึง Staging และ HTTPS `/health` ผ่านโดยใช้ผลซ้อมที่บันทึกไว้
+3. ตรวจผล IAM Policy Simulation 14 กรณีสำหรับ Deploy Role และอีก 7 กรณีสำหรับ Trust ของ Operator รวมการปฏิเสธ Public Prefix, เครื่องผิดเป้าหมาย, SSM Shell Document ทั่วไป และการขอ Deploy Role โดยตรงจาก IAM user
+4. ตรวจ PR Agent `pr-linux` ออนไลน์และไม่มีตัวแปร AWS credential หรือไฟล์ credentials มาตรฐาน ตรวจขั้นตอนถอน Session และย้อนรุ่นในโน้ตนี้ ดูผล Jenkins และสถานะตรวจรับจาก [PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43)
+
+ตรวจ Terraform root `infra/staging-deploy` แยกด้วย `fmt -check`, `validate` และ `test` แบบ Mock Provider ขณะที่ Jenkins PR CI รัน Terraform Mock Tests ของ root เดิมตาม `ci/agent/checks.sh` พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ

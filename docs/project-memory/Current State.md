@@ -38,12 +38,11 @@
 
 - ตรวจรับการซ้อม Monitoring บน Staging ครบ 4 เกณฑ์ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ผู้รับยืนยันว่าทั้งสอง Alarm มาถึง Gmail ภายใน 4 นาทีจากเริ่มเหตุเมื่อวัดระดับนาที Staging ใช้ SQLite เดิมและถอดทรัพยากรรอบซ้อมครบ ดู [[Monitoring and Alerting]] และผล Required Checks ใน [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
 - ตรวจรับ Release Security Gate ครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) เทียบ checksum ของ Archive, รายงานและ SBOM ทั้งสอง Image กับ Jenkins Review Build #2 ยืนยันว่า `CVE-2026-114613` หายจาก Candidate ที่ส่งไป Staging ผ่าน S3 และ SSM แล้ว Healthy ใน 11 วินาที ดู [[Release Security]] และผล Jenkins บน commit ที่ใช้ Merge ใน [PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42)
-- ซ้อม [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) สำเร็จด้วย Jenkins Release Build #7 ใช้ STS Deploy Role ชั่วคราวส่ง Archive จาก `main` เข้า S3 Prefix ของ Staging และเรียก SSM Document เฉพาะงาน Deploy ใช้ 10 วินาทีจน Healthy ตรวจ HTTPS `/health` จากภายนอกผ่าน SQLite อ่านได้และ Snapshot สดครบสามผลิตภัณฑ์ ตรวจ Image ของ Public ก่อนและหลังแล้วตรงกัน ดู [[Staging Deploy Role]]
+- ตรวจรับ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) ครบ 4 เกณฑ์ เทียบ Plan ที่อนุมัติ ผลจำลอง IAM 21 กรณี และผล Deploy จริงจาก Jenkins Release Build #7 ด้วย STS Deploy Role ใช้ 10 วินาทีจน Healthy และ HTTPS `/health` ผ่าน ตรวจจาก PR Agent ว่าแยก AWS credentials ออกจาก CI ดู [[Staging Deploy Role]] และผล Required Checks ใน [PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43)
 
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) เปิดไว้รอตรวจรับ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43)
 
 ## ขั้นถัดไป
 
