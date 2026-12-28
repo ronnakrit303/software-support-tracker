@@ -64,3 +64,12 @@ Access Analyzer ไม่พบ error และแจ้ง `WILDCARD_WITHOUT_LI
 Terraform validate และ Mock Tests ผ่าน 6 กรณี รวมการสร้าง Trust สองขั้นและการปฏิเสธเมื่อเลือก Operator ทั้งแบบเดิมและแบบสร้างใหม่พร้อมกัน Saved Plan อยู่ที่ `data/deploy-role/staging-deploy-operator.tfplan` และฉบับปกปิด Account ID กับ Instance ID อยู่ที่ `data/deploy-role/staging-deploy-operator-review.txt` รอตรวจใน [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) ก่อน Apply
 
 ตรวจ policy S3/SSM ของ Deploy Role แล้วตรงกับฉบับเดิมที่จำลองไว้ 14 กรณี จำลองสิทธิ์ใหม่เพิ่ม 7 กรณี ยืนยันว่า IAM user รับ Operator Role ได้ แต่รับ Deploy Role โดยตรงไม่ได้ และ Operator Role เรียก S3/SSM โดยตรงไม่ได้ Access Analyzer ไม่พบ findings ใน Trust ทั้งสองฉบับและ Inline Policies ที่เพิ่ม ตรวจจาก AWS แล้วว่ายังไม่มี IAM user และ Roles ที่เสนอ ผลอยู่ใน `data/deploy-role/operator-policy-review.json` การ sign-in, MFA และการรับ STS Session จริงจะตรวจหลังได้รับอนุมัติและตั้งค่า Console access
+
+## เปิด Console access และทดสอบ STS ครั้งแรก
+
+1. หลังตรวจว่า Terraform Apply สำเร็จ ให้เปิด IAM → Users → `sst-staging-operator` → Security credentials ใน Console ของผู้ดูแล เลือก Enable console access และตั้งรหัสผ่านในหน้า AWS โดยตรง เจ้าของบัญชีเก็บไว้ใน Password Manager ของตนเอง
+2. ใน Security credentials ของ IAM user ตัวเดิม เลือก Assign MFA device แล้วผูก Authenticator ที่เจ้าของควบคุม ทำขั้นแสดง QR และกรอกรหัสใน AWS Console เท่านั้น ตรวจว่าผู้ใช้มี MFA device และไม่มี Access Key
+3. ลงชื่อเข้า AWS CLI ด้วย `aws login --profile software-support-tracker-staging-operator-user` เลือกบัญชีและ IAM user ตัวใหม่ แล้วยืนยันคำสั่ง `aws sts get-caller-identity` แสดง IAM user ตัวนั้น จัดโปรไฟล์สองชั้นให้ Operator Role ใช้ source profile ของ IAM user และให้ Deploy Role ใช้ source profile ของ Operator Role
+4. ตรวจ `aws sts get-caller-identity` ของทั้งสอง Role เทียบ ARN และระยะเวลาที่อนุญาต ถ้า AWS ขอ MFA code ให้เจ้าของกรอกใน Terminal ของเครื่องตนเอง ทดสอบสิทธิ์นอกขอบเขตตาม Issue #34 และแยกผลตรวจตัวตนออกจากผลซ้อม Deploy Staging
+
+[AWS IAM console password](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_admin-change-user.html) · [AWS IAM virtual MFA](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html) · [AWS CLI role profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html)
