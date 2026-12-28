@@ -60,7 +60,7 @@ def scan_release(release, evidence):
     evidence.mkdir(parents=True, exist_ok=True)
     mount_cache = f"{cache}:/cache"
     container = ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "-v", mount_cache]
-    trivy = [TRIVY, "--cache-dir", "/cache", "--disable-telemetry", "image", "--no-progress"]
+    trivy = [TRIVY, "--cache-dir", "/cache", "image", "--disable-telemetry", "--no-progress"]
     subprocess.run([*container, *trivy, "--download-db-only"], check=True)
     database = json.loads((cache / "db" / "metadata.json").read_text(encoding="utf-8"))
     offline = [*container, "--network", "none", "-v", f"{release}:/input:ro", "-v", f"{evidence}:/evidence",
