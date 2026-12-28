@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · เตรียม Terraform Plan ของ Public Monitoring
+
+- บันทึกอนุมัติกรอบ US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) และตรวจบัญชี Free plan ว่ายัง Active เตรียม Public Probe และ Terraform root แยก ใช้ S3 Backend เดิมด้วย key ใหม่ และได้ Plan จากบัญชีจริงเพิ่ม 14 เปลี่ยน 0 ลบ 0 รอบแรกตั้ง Schedule กับ Alarm actions เป็นปิด
+- ตรวจ Ruff, pytest 75 กรณี, Terraform validate และ Mock Tests 4 กรณี เก็บ Plan และผลตรวจไว้ใน `data/public-monitoring/` ในเครื่อง อัปเดตเกณฑ์เปิด pilot และการหยุดใน [[Public Monitoring Plan]] ยังรอตรวจ Plan ก่อน Apply
+- เตรียม [[Staging Monitoring Rehearsal]] สำหรับเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผล พร้อมกติกากู้คืนและวิธีจับเวลา มีแผนซ้อมแล้ว ส่วนผลซ้อมและอีเมลรอรอบถัดไป คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้และพักเก็บยอด
+
 ## 2026-12-28 · วางแผน Public Monitoring
 
 - ทำ [[Public Monitoring Plan]] ของ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ใช้ CloudWatch กับ SNS แยกเหตุเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผล คำนวณจาก AWS Price List ของ Thailand Region ได้ประมาณ US$1.46 ต่อเดือนก่อนเผื่อ Data Transfer เสนอกรอบทบทวน US$2 ต่อเดือน

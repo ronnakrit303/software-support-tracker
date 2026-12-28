@@ -46,9 +46,11 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) มี [[Public Monitoring Plan]] สำหรับ Alarm ทั้งสามแล้ว ตรวจ Public HTTPS `/` และ `/health` ได้ 200 และ Snapshot สดครบสามผลิตภัณฑ์ ประเมินค่า Monitoring ส่วนเพิ่มประมาณ US$1.46 ต่อเดือนก่อนเผื่อ Data Transfer รออนุมัติและตรวจแผนบัญชี AWS ก่อนเปิดใช้งาน
+- เจ้าของอนุมัติงบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) แผนอยู่ที่ประมาณ US$1.61 ต่อเดือนรวมเงินเผื่อ Data Transfer ทำ Terraform Plan จากบัญชีจริงแล้ว ผลเพิ่ม 14 เปลี่ยน 0 ลบ 0 ตั้ง Schedule และ Alarm actions เป็นปิดในรอบแรก บัญชียังอยู่บน Free plan ที่ Active รอทบทวนความต่อเนื่องของบัญชีและ Plan ก่อน Apply ดู [[Public Monitoring Plan]]
 
 ## ขั้นถัดไป
+
+ก่อนเปิด Public Monitoring ให้ซ้อมเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผลตาม [[Staging Monitoring Rehearsal]] เก็บหลักฐานทั้ง `ALARM` และ `OK` รวมเวลาถึงกล่องเมล
 
 เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
 

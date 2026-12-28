@@ -1,6 +1,6 @@
 # Public Monitoring Plan
 
-แผนรออนุมัติสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) วันที่ 28 ธันวาคม 2026 ใช้บทเรียนจาก [[Monitoring and Alerting]] ใน Staging และติดตามความเสี่ยง R1 กับ R5 ใน [[Threat Model]] รอบจัดทำแผนยังไม่มีการสร้างทรัพยากร ตั้ง Schedule หรือเปิดแจ้งเตือน
+เจ้าของอนุมัติกรอบค่า Monitoring ส่วนเพิ่ม US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) วันที่ 28 ธันวาคม 2026 ใช้บทเรียนจาก [[Monitoring and Alerting]] และติดตามความเสี่ยง R1 กับ R5 ใน [[Threat Model]] ผลจากบัญชีจริงอยู่ด้านล่าง รอตรวจ Plan และซ้อม Staging ก่อนเปิดแจ้งเตือน
 
 ## Baseline ของ Public
 
@@ -62,12 +62,18 @@ flowchart LR
 
 Grafana Cloud Free เป็นทางเลือกเมื่ออยากเพิ่มจุดตรวจนอก AWS ตัวอย่าง Scripted API check หนึ่งรายการ หนึ่งจุด ทุก 5 นาที ที่รันได้ภายใน 1 นาที ใช้ 8,640 executions จากโควตา 100,000 ต่อเดือน ต้องประเมินการเตือน `No Data` สำหรับ heartbeat และโควตา Metrics/Logs ก่อนเลือก ให้ใช้ CloudWatch เป็นทางหลักรอบแรกเพราะมีหลักฐานซ้อมทั้ง Metric Alarm และ SNS จาก Issue #31 [Grafana Pricing](https://grafana.com/pricing/) · [วิธีคิด Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/synthetic-monitoring/)
 
-## ลำดับงานหลังอนุมัติ
+## Terraform Plan จากบัญชีจริง
 
-1. ตรวจ Billing Home ว่าบัญชียัง Active และมีทางให้ EC2 กับ Monitoring ทำงานต่อหลังวันหมด Free account plan หากแผนหมดโดยไม่อัปเกรด AWS ปิดบัญชีและการเข้าถึงทรัพยากรตามเงื่อนไขของแผน ให้เจ้าของเลือกว่าจะใช้บัญชีเดิมต่อหรือเตรียมย้ายก่อนสร้าง Monitoring ระยะยาว [AWS Free account plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
-2. นำกติกาจาก [probe เดิม](../../ops/monitoring/probe.py) มาทดสอบซ้ำด้วย Fixture สำหรับ DNS/TLS ผิด, เว็บล่ม, Snapshot เก่า/ไม่มี, schema ผิด และ `PutMetricData` ล้มเหลว แล้วเตรียม Terraform Plan สำหรับ Public ด้วย State แยก ตรวจ Target, สิทธิ์, งบ และ Alarm actions กับเจ้าของก่อน Apply
-3. ซ้อมบน Staging ภายในกรอบเวลาที่อนุมัติ ใช้ Container หรือ SQLite จำลองแยกสำหรับ `web-down` และ `snapshots-stale` ห้ามหยุด EC2 หรือ Caddy ร่วม ปิดและเปิด **Schedule ของรอบซ้อม** เพื่อพิสูจน์ `probe-silent` ทั้ง `ALARM` และ `OK` โดยบันทึกเวลาตั้งแต่เริ่มเหตุ → CloudWatch → SNS → กล่องเมล รวมถึงเวลาคืนสภาพ ตรวจ Public เฉพาะ `/` และ `/health` ก่อนและหลัง ผล Issue #31 เคยยืนยัน `ALARM` เมื่อ Schedule หมดเวลา ส่วนการเปิดกลับเพื่อยืนยัน `OK` ยังต้องซ้อม
-4. เปิด Public แบบ pilot 48 ชั่วโมงหลังได้อนุมัติ ตั้ง SNS actions เป็น disabled ตอนเริ่ม ให้ผู้รับยืนยัน Email และรอผลปกติอย่างน้อย 3 รอบติดกัน ตรวจประกอบกับ baseline จากภายนอกแล้วจึงเปิด actions วัดเวลาแจ้งเตือนจากรอบ Staging ที่ใช้ period เดียวกันและส่งข้อความทดสอบถึงผู้รับก่อนเปิดจริง ตั้งเวลาจบ Schedule ไว้สำหรับ pilot ปิด actions ก่อนหยุดตามแผน และใช้ผลตรวจ Billing กับผล pilot เพื่อตัดสินใจก่อนต่ออายุ
+- ตรวจบัญชีด้วย `aws freetier get-account-plan-state --region us-east-1` พบ Free account plan ยัง Active และมีวันสิ้นสุดที่ระบุในผลตรวจ ก่อนเปิดระยะยาวให้เจ้าของยืนยันว่าจะใช้บัญชีเดิมต่อหรือย้ายโฮสต์ เมื่อ Free plan หมดอายุหรือเครดิตหมด AWS จะปิดบัญชีตามเงื่อนไขของแผน [AWS Free account plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
+- รัน [Terraform ของ Public Monitoring](../../infra/monitoring-public/main.tf) ใน AWS Thailand ด้วย key `software-support-tracker/public/monitoring.tfstate` บน S3 Backend เดิม ยืนยันว่า key และ lock ของชุดนี้ยังไม่มี Plan แบบอ่านอย่างเดียวได้ **เพิ่ม 14, เปลี่ยน 0, ลบ 0** ใช้ Scheduler และ group, Lambda และ async invoke config, IAM roles และ inline policies, Log Group 7 วัน, CloudWatch Alarms 3 ตัว และ SNS topic กับ publish policy
+- ค่าเริ่มต้นตั้ง Schedule เป็น `DISABLED` และปิด Actions ของ Alarm ทั้งสาม จึงเลื่อนการสมัคร SNS Email ไปเป็นขั้นตอนยืนยันผู้รับภายหลัง Plan มีเฉพาะทรัพยากร Monitoring และใช้คนละ State กับ EC2, EBS และระบบ Deploy ค่า Alarm อาจเริ่มคิดหลังสร้างแม้ Actions ยังปิดอยู่
+- สร้าง Lambda ZIP ด้วย `python -m ops.monitoring.public_probe` ให้ตรงกับ `source_code_hash` ตรวจ `ruff check .` และ pytest ผ่าน 75 กรณี `terraform validate` และ Terraform Mock Tests ผ่าน 4 กรณี ไฟล์ Plan จริงและสำเนาผลตรวจที่ตัดข้อมูลบัญชีอยู่ใต้ `data/public-monitoring/` ใน workspace ผลจาก Plan ยังไม่ยืนยันว่าทรัพยากรสร้างหรือใช้งานได้จริง
+
+## ลำดับก่อนเปิดใช้
+
+1. ตรวจ Plan จากบัญชีจริง ยืนยันแนวทางดูแลบัญชี AWS หลัง Free plan สิ้นสุด แล้วซ้อมแยก Alarm ทั้งสามกรณีและการคืนสภาพตาม [[Staging Monitoring Rehearsal]]
+2. เมื่อตรวจผลซ้อมและอนุมัติการสร้างแล้ว ให้ตรวจ Plan กับ State ล่าสุดก่อน Apply แบบปิด Schedule และ Actions ยืนยันผู้รับ SNS หนึ่งรายและทดสอบส่งอีเมลก่อนเปิด Actions
+3. แยก Plan เปิด Schedule สำหรับ pilot โดยระบุเวลาจบภายใน 48 ชั่วโมงและยังปิด Actions รอ Probe ปกติอย่างน้อย 3 รอบและ Alarm ทั้งสามเป็น `OK` จึงเปิด Actions ตรวจประกอบกับ baseline จากภายนอก นัดปิด Actions ก่อนเวลา `pilot_end` เพราะวันหมดอายุหยุดเฉพาะ Schedule แล้วใช้ผล Billing และผล pilot ตัดสินใจต่ออายุ
 
 ## Runbook ตอบสนองและหยุดบริการ
 
