@@ -46,6 +46,7 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
+- [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) มี [[Public Monitoring Plan]] สำหรับ Alarm ทั้งสามแล้ว ตรวจ Public HTTPS `/` และ `/health` ได้ 200 และ Snapshot สดครบสามผลิตภัณฑ์ ประเมินค่า Monitoring ส่วนเพิ่มประมาณ US$1.46 ต่อเดือนก่อนเผื่อ Data Transfer รออนุมัติและตรวจแผนบัญชี AWS ก่อนเปิดใช้งาน
 
 ## ขั้นถัดไป
 

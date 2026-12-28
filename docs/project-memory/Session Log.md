@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · วางแผน Public Monitoring
+
+- ทำ [[Public Monitoring Plan]] ของ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ใช้ CloudWatch กับ SNS แยกเหตุเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผล คำนวณจาก AWS Price List ของ Thailand Region ได้ประมาณ US$1.46 ต่อเดือนก่อนเผื่อ Data Transfer เสนอกรอบทบทวน US$2 ต่อเดือน
+- ตรวจ Public HTTPS `/` กับ `/health` ครั้งเดียวจากนอก EC2 ได้ HTTP 200 และ Snapshot สดครบสามผลิตภัณฑ์ รออนุมัติแผนและตรวจบัญชีก่อนสร้างทรัพยากร ยังต้องซ้อมเปิด Schedule กลับเพื่อยืนยัน Alarm `probe-silent` คืน `OK` พักเก็บยอด [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
 ## 2026-12-28 · ตรวจรับ Passive DAST
 
 - ตรวจ [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46) ครบทั้งสี่เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) เทียบ GET scope, Image ID, checksum ของรายงาน และผลตรวจ `nosniff` ก่อนกับหลัง รัน pytest ที่เกี่ยวข้องซ้ำผ่าน 37 กรณี
