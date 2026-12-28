@@ -38,11 +38,12 @@
 
 - เว็บล่มทำให้ Staging ตอบ HTTP 502 และส่ง `WebAvailable=0` สองรอบ Heartbeat ยังส่งอยู่ สอง Alarm อื่นคง `OK` เว็บกลับมา Healthy ในประมาณ 12 วินาทีหลังเริ่มกู้ ส่วน Alarm คืนสถานะหลังประเมินรอบถัดไป
 - Snapshot เก่าทำให้ Python เป็น `stale` และออกจุด `SnapshotsFresh=0` สองรอบ ขณะที่ Ubuntu และ PostgreSQL ยังสดและ `/health` ตอบ 200 สอง Alarm อื่นคง `OK` หลังคืน SQLite เดิม Staging กลับมา Healthy ในประมาณ 11 วินาที
-- เมื่อหยุด Schedule เว็บ Staging ยังตอบ 200 และ Snapshot สดครบ `probe-silent` เข้า `ALARM` เพียงตัวเดียว ส่วนอีกสองตัวเป็น `INSUFFICIENT_DATA` เปิด Schedule กลับเวลา 00:56:57.237 และยืนยัน `probe-silent` คืน `OK` การตรวจ Heartbeat หายจึงควรเผื่อใกล้ 25 นาทีสำหรับกติกาชุดนี้ CloudWatch อาจพิจารณาจุดเก่าในช่วงประเมิน [การประเมินเมื่อ Metric หาย](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
+- เมื่อหยุด Schedule เว็บ Staging ยังตอบ 200 และ Snapshot สดครบ `probe-silent` เข้า `ALARM` เพียงตัวเดียว ส่วนอีกสองตัวเป็น `INSUFFICIENT_DATA` ตรวจ Metric แบบจัดแนวคาบพบ Heartbeat ล่าสุดที่ 00:30 ขาดห้าคาบตั้งแต่ 00:35 ถึง 00:55 และกลับมาในคาบ 01:00 หลังเปิด Schedule เวลา 00:56:57.237 การตรวจ Heartbeat หายจึงควรเผื่อใกล้ 25 นาทีสำหรับกติกาชุดนี้ CloudWatch อาจพิจารณาจุดเก่าในช่วงประเมิน [การประเมินเมื่อ Metric หาย](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
 - Alarm History บันทึกการส่ง SNS ทั้ง `ALARM` และ `OK` ครบสามเหตุ เวลาถึงกล่อง Gmail ด้านล่างมาจากผู้รับแยกจากเวลาที่ CloudWatch ส่ง SNS
-- ตรวจ Public HTTPS เฉพาะ `/` และ `/health` ก่อน ระหว่าง และหลังการซ้อม และยืนยัน Staging กลับมาใช้ Image กับ SQLite mount เดิม ตัวซ้อมปิด Schedule และ Alarm actions ของ Staging เมื่อจบ รอบนี้รอยืนยันการถอดทรัพยากรชั่วคราว ส่วน Public Terraform Plan คงไว้รอตรวจ
+- ตรวจ Public HTTPS เฉพาะ `/` และ `/health` ก่อน ระหว่าง และหลังการซ้อม และยืนยัน Staging กลับมาใช้ Image กับ SQLite mount เดิม
+- ปิด Schedule และ Alarm actions ของ Staging หลังจบรอบ ตรวจ Destroy Plan และถอดทรัพยากรใน State รอบซ้อมครบ 13 รายการ พร้อมลบ SNS Topic ที่สร้างแยก ตรวจซ้ำว่า State ว่าง, Alarms, Schedule group, Log Group และ SNS Topic ถูกถอด ไฟล์ SQLite จำลองถูกลบ และ Restore Timer หยุดแล้ว ตรวจ HTTPS หน้าแรกกับ `/health` หลังถอดผ่านทั้ง Staging และ Public โดยมี Snapshot สดครบ Public Terraform Plan ยังอยู่ระหว่างรอตรวจ
 
-เก็บหลักฐานรายเหตุไว้ใน `data/staging-monitoring-5m/outage.json`, `stale.json`, `silent.json` และ `postflight.json` ใน workspace ใช้เวลาที่ Alarm เปลี่ยนสถานะสำหรับการจับเวลา ภายใน `silent.json` ค่าเวลา Heartbeat เป็นขอบช่วง aggregation ของการ query จึงไม่ใช้เป็นเวลาที่ส่ง Heartbeat จริง
+เก็บหลักฐานรายเหตุและคาบ Metric ที่จัดแนวแล้วใน `data/staging-monitoring-5m/rehearsal-results.json` พร้อม `postflight.json` และ `alarm-history.json` ใน workspace เวลาเปลี่ยนสถานะอ้างอิง Alarm History ส่วนเวลาที่ Probe กลับมาอ้างอิงคาบ Metric ที่จัดแนว 5 นาที
 
 ### เวลาอีเมลที่ผู้รับยืนยัน
 

@@ -5,7 +5,7 @@
 ## 2026-12-29 · ซ้อม Public Monitoring บน Staging
 
 - ซ้อมคาบ 5 นาทีครบสามเหตุบนชุด Staging แยก วัดเริ่มเหตุถึง `ALARM` ได้ 10 นาที 40 วินาที, 9 นาที 13 วินาที และ 24 นาที 42 วินาทีตามลำดับ เวลาเริ่มกู้ถึง `OK` ได้ 5 นาที, 4 นาที 57 วินาที และ 4 นาที 53 วินาที เก็บเวลา SNS แยกจากเวลาที่อีเมลเข้ากล่องใน [[Staging Monitoring Rehearsal]]
-- ยืนยัน Staging ใช้ Image และ SQLite เดิมหลังซ้อม ตรวจ Public `/` และ `/health` ผ่านโดย Snapshot สดครบ เก็บผลสำหรับ [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ผล Public Plan ยังรอตรวจและอนุมัติ Apply ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+- ผู้รับยืนยัน Gmail เวลา 00:11, 00:26 และ 00:56 ตามลำดับ เวลาอยู่ในนาทีเดียวกับที่ AWS ส่ง ถอดทรัพยากรใน State รอบซ้อมครบ 13 รายการและลบ SNS Topic ยืนยัน Staging ใช้ Image และ SQLite เดิม ตรวจ HTTPS และ Snapshot สดครบทั้ง Staging กับ Public ผล [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) รอตรวจและอนุมัติ Apply บน Public ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
 
 ## 2026-12-28 · เตรียม Terraform Plan ของ Public Monitoring
 
