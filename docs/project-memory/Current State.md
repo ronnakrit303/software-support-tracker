@@ -41,7 +41,7 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- รอเวลาที่อีเมลแจ้งเตือนเข้ากล่องทั้งสองฉบับ และรอตรวจ Draft PR ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31)
+- รอเวลาที่อีเมลแจ้งเตือนเข้ากล่องทั้งสองฉบับ และรอตรวจ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
 
 ## ขั้นถัดไป
 
