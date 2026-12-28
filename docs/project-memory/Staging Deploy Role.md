@@ -74,6 +74,20 @@ Apply Saved Plan ฉบับเปิด Trust ที่เจ้าของ�
 3. ลงชื่อเข้า AWS CLI ด้วย `aws login --profile software-support-tracker-staging-operator-user` เลือกบัญชีและ IAM user ตัวใหม่ แล้วยืนยันคำสั่ง `aws sts get-caller-identity` แสดง IAM user ตัวนั้น จัดโปรไฟล์สองชั้นให้ Operator Role ใช้ source profile ของ IAM user และให้ Deploy Role ใช้ source profile ของ Operator Role
 4. ตรวจ `aws sts get-caller-identity` ของทั้งสอง Role เทียบ ARN และระยะเวลาที่อนุญาต ถ้า AWS ขอ MFA code ให้เจ้าของกรอกใน Terminal ของเครื่องตนเอง ทดสอบสิทธิ์นอกขอบเขตตาม Issue #34 และแยกผลตรวจตัวตนออกจากผลซ้อม Deploy Staging
 
-ตรวจ `iam get-login-profile`, `iam list-mfa-devices` และ `iam list-access-keys` จาก AWS แล้ว พบว่าเปิด Console access มีอุปกรณ์ MFA 1 ตัว และมี Access Key 0 รายการ ภาพ Console ยืนยัน Virtual MFA และ Sign-in duration 1 ชั่วโมง โปรไฟล์ CLI ต้นทางยังรอ IAM user ลงชื่อเข้าใช้ จึงยังไม่ได้ยืนยัน STS Session ของทั้งสอง Role
+ตรวจ `iam get-login-profile`, `iam list-mfa-devices` และ `iam list-access-keys` จาก AWS แล้ว พบว่าเปิด Console access มีอุปกรณ์ MFA 1 ตัว และมี Access Key 0 รายการ ภาพ Console ยืนยัน Virtual MFA และ Sign-in duration 1 ชั่วโมง
 
 [AWS IAM console password](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_admin-change-user.html) · [AWS IAM virtual MFA](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html) · [AWS CLI role profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html)
+
+### ผลทดสอบ STS บน Staging
+
+ตรวจจริงวันที่ 28 ธันวาคม 2026 ใน `ap-southeast-7` หลังเจ้าของลงชื่อเข้า `aws login` ด้วย IAM user และ MFA ใช้ `aws sts get-caller-identity --region ap-southeast-7 --profile <profile>` ตรวจทั้งสามโปรไฟล์ในบัญชีเดียวกัน
+
+| โปรไฟล์ | ตัวตนที่ STS ยืนยัน |
+| --- | --- |
+| `software-support-tracker-staging-operator-user` | IAM user `sst-staging-operator` |
+| `software-support-tracker-staging-operator` | STS Session ของ Operator Role `sst-staging-operator` |
+| `software-support-tracker-staging-deploy` | STS Session ของ Deploy Role `sst-staging-deploy` |
+
+- โปรไฟล์ทั้งสอง Role ขอ Session 900 วินาที ทดสอบ `sts assume-role --duration-seconds 900` ด้วย Operator Profile ไปยัง Deploy Role โดยตรง แล้วตรวจเฉพาะ ARN ของ Session และเวลาหมดอายุ AWS คืน Session ที่หมดอายุใน 15 นาที
+- ทดสอบ `sts assume-role` ด้วย IAM user ไปยัง Deploy Role โดยตรงและได้ `AccessDenied` ตามข้อกำหนดของ Trust Policy
+- การซ้อม Deploy Release ที่ผ่าน Jenkins โดยส่งเข้า S3 และสั่ง SSM ด้วย Deploy Role ยังเป็นเกณฑ์ค้างของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34)

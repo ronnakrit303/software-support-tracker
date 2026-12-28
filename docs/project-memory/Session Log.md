@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ทดสอบ STS ของ Staging Deploy Role
+
+- หลังเจ้าของลงชื่อเข้า CLI ด้วย IAM user และ MFA ใช้ `sts get-caller-identity` ยืนยัน IAM user, Operator Role และ Deploy Role ในบัญชีเดียวกัน ทดสอบ `sts assume-role` แล้ว AWS คืน Deploy Session อายุ 900 วินาทีจาก Operator Role และปฏิเสธการขอ Deploy Role โดยตรงจาก IAM user
+- รับช่วงที่การซ้อม Deploy Release จาก Jenkins ผ่าน S3 และ SSM ด้วย Role ใหม่ตาม [[Staging Deploy Role]] โดยให้ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) เปิดไว้ พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
 ## 2026-12-28 · ยืนยัน Console access และ MFA ของ Staging Operator
 
 - ตรวจ AWS IAM แล้วว่ามี Console login profile, มี MFA 1 ตัว และมี Access Key 0 รายการ ภาพ Console ระบุ Virtual MFA และระยะเวลาลงชื่อเข้าใช้ 1 ชั่วโมง
