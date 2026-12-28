@@ -2,6 +2,17 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ Passive DAST
+
+- ตรวจ [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46) ครบทั้งสี่เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) เทียบ GET scope, Image ID, checksum ของรายงาน และผลตรวจ `nosniff` ก่อนกับหลัง รัน pytest ที่เกี่ยวข้องซ้ำผ่าน 37 กรณี
+- บันทึกผลตรวจและข้อจำกัดไว้ใน [[Passive DAST]] ดู Required Checks ของ commit ที่ใช้ Merge ใน PR #46 ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
+## 2026-12-28 · ซ้อม Passive DAST บน Docker
+
+- เพิ่มตัวรัน OWASP ZAP Passive ตาม [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) จำกัด GET ใน Docker network none ใช้ SQLite จำลอง และผูกรายงานกับ Image ID และ SHA-256
+- ตรวจสอง Image ด้วย ZAP และแผนชุดเดียวกัน เพิ่ม `X-Content-Type-Options: nosniff` แล้วพบว่า `10021` ลดจาก 5 เป็น 0 ตำแหน่ง pytest ผ่าน 66 กรณี บันทึก findings ที่เหลือและขั้นตอนรับช่วงใน [[Passive DAST]]
+- รอตรวจรับ Issue #37 ผลซ้อมอยู่ที่ Docker ในเครื่อง ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-28 · ตรวจรับ Bandit แบบรายงานผล
 
 - ตรวจ [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45) ครบทั้งสี่เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) เทียบรายงาน Jenkins Build #46 กับ SHA ของ PR ตรวจ Fixture `B101`, รายงาน metadata และ pytest 63 กรณี รวมถึงรัน Test ของตัวส่งสถานะซ้ำ

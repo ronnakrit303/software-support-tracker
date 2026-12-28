@@ -107,6 +107,13 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
         yield
 
     app = FastAPI(title="Software Support Tracker", lifespan=lifespan, openapi_url=None)
+
+    @app.middleware("http")
+    async def prevent_content_type_sniffing(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+
     app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
     templates = Jinja2Templates(directory=ROOT / "templates")
     templates.env.filters.update(thai_date=thai_date, thai_timestamp=thai_timestamp)

@@ -48,6 +48,15 @@ def seed_all(path, stamp):
         assert refresh(path, vendor["product"], lambda: stamp, [vendor["feed_release"]])
 
 
+def test_content_type_sniffing_is_disabled_for_app_responses(tmp_path):
+    with TestClient(create_app(tmp_path / "headers.sqlite")) as client:
+        for route, status in (("/", 200), ("/health", 200), ("/static/site.css", 200),
+                              ("/compare?python=invalid", 400), ("/unknown", 404)):
+            response = client.get(route)
+            assert response.status_code == status
+            assert response.headers["X-Content-Type-Options"] == "nosniff"
+
+
 def test_comparison_with_three_products_and_no_account(tmp_path):
     db = tmp_path / "mvp.sqlite"
     now = datetime.fromisoformat("2027-06-01T02:00:00Z")

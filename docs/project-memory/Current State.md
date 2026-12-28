@@ -41,6 +41,7 @@
 - ตรวจรับ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) ครบ 4 เกณฑ์ เทียบ Plan ที่อนุมัติ ผลจำลอง IAM 21 กรณี และผล Deploy จริงจาก Jenkins Release Build #7 ด้วย STS Deploy Role ใช้ 10 วินาทีจน Healthy และ HTTPS `/health` ผ่าน ตรวจจาก PR Agent ว่าแยก AWS credentials ออกจาก CI ดู [[Staging Deploy Role]] และผล Required Checks ใน [PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43)
 - ตรวจรับ [[Threat Model]] ครบ 4 เกณฑ์ของ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) เรนเดอร์ DFD ทั้งสองภาพ ตรวจการเชื่อม 7 ความเสี่ยงกับ Control และหลักฐาน รวมถึงขั้นทบทวนเมื่อ Pipeline, สิทธิ์ หรือโฮสต์เปลี่ยน ดูผล Required Checks ใน [PR #44](https://github.com/ronnakrit303/software-support-tracker/pull/44)
 - ตรวจรับ Bandit แบบรายงานผลครบ 4 เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) ตรวจรายงาน Jenkins ที่สแกน Python 19 ไฟล์ พบ 24 รายการ ยืนยัน Fixture `B101` แยกจากผลโค้ดจริง และ pytest ผ่าน 63 กรณี ดู [[Python SAST]] และผล Checks ใน [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
+- ตรวจรับ [[Passive DAST]] ครบ 4 เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) ตรวจขอบเขต Docker, Image ID กับ checksum ของรายงาน และ runbook แล้ว ผล ZAP `10021` ลดจาก 5 ตำแหน่งเหลือ 0 หลังเพิ่ม `nosniff` และตรวจ header ได้ครบ 7 เส้นทาง ดูผล Required Checks ใน [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46)
 
 ## รอตัดสินใจ
 
