@@ -1,6 +1,6 @@
 # Monitoring and Alerting
 
-Status: ซ้อม Staging และยืนยันการรับอีเมลแล้ว รอตรวจ Draft PR / [[Task and Progress]]
+Status: ซ้อม Staging และตรวจรับครบทั้ง 4 เกณฑ์ / [[Task and Progress]]
 Created: 2026-12-28
 Approval: เจ้าของอนุมัติรอบซ้อม Staging งบ Monitoring ส่วนเพิ่มไม่เกิน US$1 ก่อนเครดิต ติดตามใน [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31)
 
@@ -121,6 +121,13 @@ flowchart LR
 | `probe-silent` | `ALARM` | 05:20 |
 
 อีเมล `ALARM` ทั้งสองเหตุหลักแสดงเวลาในนาทีเดียวกับที่ CloudWatch ส่งให้ SNS และมาถึงภายใน 4 นาทีจากเวลาเริ่มเหตุ เมื่อใช้เวลาต้นนาทีถัดไปเป็นขอบบน เว็บล่มใช้เวลาน้อยกว่า 3 นาที 44 วินาที และ Snapshot เก่าใช้เวลาน้อยกว่า 3 นาที 25 วินาที เวลาใน Gmail ที่ผู้รับแจ้งมีความละเอียดระดับนาที จึงระบุความหน่วงการส่งถึงกล่องเป็นจำนวนวินาทีแน่นอนไม่ได้
+
+### ตรวจรับ Issue #31
+
+- ตรวจการแยกสัญญาณเว็บล่ม Snapshot เก่า และ Probe หยุดจาก Terraform, Probe Tests และผลซ้อม HTTPS นอก EC2
+- เทียบ `outage.json` และ `stale.json` กับเวลาจาก CloudWatch และ Gmail ตรวจว่าใช้ฐานข้อมูลแยกในกรณี Snapshot เก่า และผล Staging กลับมา Healthy ครบทั้งสองกรณี
+- ตรวจเส้นทางที่ Probe เรียกมีเพียง `/` กับ `/health` และหลักฐาน Public `/health` ผ่านก่อนและหลังทั้งสองเหตุ พักเก็บยอดและให้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้
+- ตรวจ `cleanup.txt` ว่าถอด 13 รายการ, Terraform State ว่าง, และมีผลตรวจ SNS Topic กับ SQLite เดิมในหลักฐานรอบซ้อม ใช้ [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ตรวจผล Jenkins บน commit ที่ใช้ Merge
 
 ## Risks
 

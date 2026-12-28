@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ PR #32 เทียบเกณฑ์ Issue #31
+
+- ตรวจครบ 4 เกณฑ์จาก Probe และ Terraform, หลักฐานของทั้งสองเหตุ, เวลา Gmail, Public Health และการถอดทรัพยากร เทียบผลดิบใน `data/monitoring-rehearsal/` กับ [[Monitoring and Alerting]]
+- ตรวจ Ruff, pytest 56 กรณี และ Terraform validate สำหรับชุด Monitoring ใช้ [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ดูผล Jenkins และสถานะ Merge ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) งานทดลองผู้ใช้ยังพักและ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
+
 ## 2026-12-28 · ยืนยันเวลาอีเมล Monitoring ใน Gmail
 
 - ผู้รับให้เวลาใน Gmail ห้ารายการ ตรงกับนาทีของ `ALARM` และ `OK` สำหรับเว็บล่มและ Snapshot เก่า รวมถึง `ALARM` เมื่อ Probe หยุดหลังจบ Schedule อีเมลของสองเหตุหลักถึงภายใน 4 นาทีจากเริ่มเหตุ ดู [[Monitoring and Alerting]] สำหรับวิธีเทียบและข้อจำกัดเรื่องความละเอียดเวลา

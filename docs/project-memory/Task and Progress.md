@@ -23,10 +23,10 @@
 - [x] **T13 · ปรับ UX/UI ของ Software Catalog และ Compare** ตรวจครบ 5 เกณฑ์ของ [Issue #25](https://github.com/ronnakrit303/software-support-tracker/issues/25) และ Merge [PR #26](https://github.com/ronnakrit303/software-support-tracker/pull/26) เข้า `main` แล้ว ดู [[Session Log]] สำหรับผลตรวจและ [[Current State]] สำหรับการปล่อย
 - [x] **T14 · ซ้อม Staging สำหรับ UI จาก PR #26** ตรวจครบตาม [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) บันทึกผลใน [[Staging Rehearsal]]
 - [x] **T15 · เปิด UI จาก PR #26 บน Public** ตรวจครบตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) บันทึกผล Jenkins Build #6 และตัวนับก่อนกับหลัง Smoke Test ใน [[Public Launch and Measurement]]
+- [x] **T16 · ซ้อม Monitoring และ Email Alert** ตรวจครบ 4 เกณฑ์ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ทั้ง Probe, การซ้อมสองเหตุ, ผลจาก Gmail, Public Health และการถอดทรัพยากร ดู [[Monitoring and Alerting]] และผล Required Checks ใน [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
 
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
-- [ ] **T16 · ซ้อม Monitoring และ Email Alert** ซ้อมเว็บล่มและ Snapshot เก่าตาม [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ยืนยันเวลาที่ Gmail แสดงครบและถอดชุดซ้อมแล้ว รอตรวจ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ดู [[Monitoring and Alerting]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
