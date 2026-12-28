@@ -39,7 +39,17 @@
 - เว็บล่มทำให้ Staging ตอบ HTTP 502 และส่ง `WebAvailable=0` สองรอบ Heartbeat ยังส่งอยู่ สอง Alarm อื่นคง `OK` เว็บกลับมา Healthy ในประมาณ 12 วินาทีหลังเริ่มกู้ ส่วน Alarm คืนสถานะหลังประเมินรอบถัดไป
 - Snapshot เก่าทำให้ Python เป็น `stale` และออกจุด `SnapshotsFresh=0` สองรอบ ขณะที่ Ubuntu และ PostgreSQL ยังสดและ `/health` ตอบ 200 สอง Alarm อื่นคง `OK` หลังคืน SQLite เดิม Staging กลับมา Healthy ในประมาณ 11 วินาที
 - เมื่อหยุด Schedule เว็บ Staging ยังตอบ 200 และ Snapshot สดครบ `probe-silent` เข้า `ALARM` เพียงตัวเดียว ส่วนอีกสองตัวเป็น `INSUFFICIENT_DATA` เปิด Schedule กลับเวลา 00:56:57.237 และยืนยัน `probe-silent` คืน `OK` การตรวจ Heartbeat หายจึงควรเผื่อใกล้ 25 นาทีสำหรับกติกาชุดนี้ CloudWatch อาจพิจารณาจุดเก่าในช่วงประเมิน [การประเมินเมื่อ Metric หาย](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
-- Alarm History บันทึกการส่ง SNS ทั้ง `ALARM` และ `OK` ครบสามเหตุ รอยืนยันเวลา Gmail ของอีเมล `ALARM` แยกจากเวลา CloudWatch ส่ง
+- Alarm History บันทึกการส่ง SNS ทั้ง `ALARM` และ `OK` ครบสามเหตุ เวลาถึงกล่อง Gmail ด้านล่างมาจากผู้รับแยกจากเวลาที่ CloudWatch ส่ง SNS
 - ตรวจ Public HTTPS เฉพาะ `/` และ `/health` ก่อน ระหว่าง และหลังการซ้อม และยืนยัน Staging กลับมาใช้ Image กับ SQLite mount เดิม ตัวซ้อมปิด Schedule และ Alarm actions ของ Staging เมื่อจบ รอบนี้รอยืนยันการถอดทรัพยากรชั่วคราว ส่วน Public Terraform Plan คงไว้รอตรวจ
 
 เก็บหลักฐานรายเหตุไว้ใน `data/staging-monitoring-5m/outage.json`, `stale.json`, `silent.json` และ `postflight.json` ใน workspace ใช้เวลาที่ Alarm เปลี่ยนสถานะสำหรับการจับเวลา ภายใน `silent.json` ค่าเวลา Heartbeat เป็นขอบช่วง aggregation ของการ query จึงไม่ใช้เป็นเวลาที่ส่ง Heartbeat จริง
+
+### เวลาอีเมลที่ผู้รับยืนยัน
+
+| อีเมลสถานะ ALARM | เวลา Gmail (ไทย) | จากเริ่มเหตุถึงกล่องเมล |
+| --- | --- | --- |
+| `web-down` | 00:11 | น้อยกว่า 10 นาที 48 วินาที |
+| `snapshots-stale` | 00:26 | น้อยกว่า 9 นาที 33 วินาที |
+| `probe-silent` | 00:56 | น้อยกว่า 24 นาที 56 วินาที |
+
+เวลา Gmail ที่ผู้รับเห็นมีความละเอียดระดับนาที ทั้งสามฉบับมาถึงในนาทีเดียวกับการส่ง SNS ใช้ต้นนาทีถัดไปเป็นขอบบนของเวลาถึงกล่องเมล จึงยังระบุความหน่วงการส่งอีเมลเป็นวินาทีแน่นอนไม่ได้ ผู้รับแจ้งอีกฉบับเวลา 01:01 ซึ่งสอดคล้องกับนาทีที่ SNS ส่งสถานะ `OK` ของ `probe-silent`
