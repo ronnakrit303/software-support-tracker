@@ -36,12 +36,12 @@
 - ซ้อมปล่อย UI ตาม [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) บน Staging ผ่าน Jenkins Release Build #6 ที่ `8a0ef66` ส่งผ่าน S3 และ SSM ใช้ 9 วินาทีจน Healthy ตรวจ HTTPS, การค้นหา, Compare, Planner ที่ 390 พิกเซล และตัวนับแยกบน EC2 ผ่าน ดู [[Staging Rehearsal]]
 - ปล่อย UI จาก PR #26 ขึ้น Public ตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) ใช้ Image ที่ผ่าน Staging จาก Jenkins Build #6 ผ่าน S3 และ SSM ใช้ 7 วินาทีจน Healthy ตรวจ HTTPS, `/health`, การค้นหา, Compare และ Planner ที่ 390 พิกเซลผ่าน ยอดอ่านได้ 5 ทั้งก่อนและหลังตรวจ ดู [[Public Launch and Measurement]]
 
-- ซ้อม Monitoring บน Staging ตาม [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) แล้ว CloudWatch ส่งให้ SNS หลัง 3 นาที 3 วินาทีสำหรับเว็บล่ม และ 2 นาที 45 วินาทีสำหรับ Snapshot เก่า คืน SQLite เดิมแล้วและตรวจว่าถอดทรัพยากรรอบซ้อมครบ ดู [[Monitoring and Alerting]]
+- ซ้อม Monitoring บน Staging ตาม [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) แล้ว ผู้รับยืนยันว่าทั้งสอง Alarm มาถึง Gmail ภายใน 4 นาทีจากเริ่มเหตุเมื่อวัดระดับนาที คืน SQLite เดิมแล้วและตรวจว่าถอดทรัพยากรรอบซ้อมครบ ดู [[Monitoring and Alerting]]
 
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- รอเวลาที่อีเมลแจ้งเตือนเข้ากล่องทั้งสองฉบับ และรอตรวจ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
+- รอตรวจ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ซึ่งมีหลักฐานเวลาจาก AWS และ Gmail ครบแล้ว
 
 ## ขั้นถัดไป
 

@@ -27,6 +27,6 @@
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
-- [ ] **T16 · ซ้อม Monitoring และ Email Alert** ซ้อมเว็บล่มและ Snapshot เก่าตาม [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) และถอดชุดซ้อมแล้ว รอยืนยันเวลาที่อีเมลถึงกล่องผู้รับและตรวจ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ดู [[Monitoring and Alerting]]
+- [ ] **T16 · ซ้อม Monitoring และ Email Alert** ซ้อมเว็บล่มและ Snapshot เก่าตาม [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ยืนยันเวลาที่ Gmail แสดงครบและถอดชุดซ้อมแล้ว รอตรวจ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ดู [[Monitoring and Alerting]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

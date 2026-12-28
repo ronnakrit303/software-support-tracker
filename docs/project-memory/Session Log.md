@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ยืนยันเวลาอีเมล Monitoring ใน Gmail
+
+- ผู้รับให้เวลาใน Gmail ห้ารายการ ตรงกับนาทีของ `ALARM` และ `OK` สำหรับเว็บล่มและ Snapshot เก่า รวมถึง `ALARM` เมื่อ Probe หยุดหลังจบ Schedule อีเมลของสองเหตุหลักถึงภายใน 4 นาทีจากเริ่มเหตุ ดู [[Monitoring and Alerting]] สำหรับวิธีเทียบและข้อจำกัดเรื่องความละเอียดเวลา
+- เพิ่มหลักฐานใน [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) และ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) พร้อมรอตรวจ งานเก็บยอดผู้ใช้ของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังพักอยู่
+
 ## 2026-12-28 · ซ้อม Monitoring และ Email Alert บน Staging
 
 - เจ้าของอนุมัติกรอบ US$1 ก่อนเครดิตและยืนยัน SNS Subscription เปิด [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) เพิ่ม Probe กับ Tests ใน `172d178`, Terraform และเครื่องมือซ้อมใน `627faf3` และปรับเวลาในหลักฐานรอบถัดไปให้ใช้ UTC ใน `7f71bdc` Ruff, pytest 56 กรณี และ Terraform validate ผ่าน

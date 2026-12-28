@@ -1,6 +1,6 @@
 # Monitoring and Alerting
 
-Status: ซ้อม Staging และตรวจเวลาจาก AWS แล้ว รอยืนยันเวลาที่อีเมลเข้ากล่อง / [[Task and Progress]]
+Status: ซ้อม Staging และยืนยันการรับอีเมลแล้ว รอตรวจ Draft PR / [[Task and Progress]]
 Created: 2026-12-28
 Approval: เจ้าของอนุมัติรอบซ้อม Staging งบ Monitoring ส่วนเพิ่มไม่เกิน US$1 ก่อนเครดิต ติดตามใน [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31)
 
@@ -65,7 +65,7 @@ flowchart LR
 - [x] ยืนยันแผนและกรอบงบรอบซ้อม เปิด Issue พร้อมเกณฑ์ตรวจรับและอ้างแผนนี้
 - [x] ทำ Python Probe และ Regression Tests พร้อม Terraform แยกชุดสำหรับ Staging
 - [x] ตรวจ Terraform Plan เพื่อยืนยันว่ามีเฉพาะทรัพยากร Monitoring แล้วเปิด Schedule และยืนยัน SNS Email ตามรอบที่อนุมัติ
-- [ ] เก็บเวลาที่อีเมลของเหตุเว็บล่มและ Snapshot เก่าถึงกล่องผู้รับ เทียบกับเวลาที่ CloudWatch บันทึกว่าส่งให้ SNS สำเร็จ
+- [x] เก็บเวลาที่อีเมลของเหตุเว็บล่มและ Snapshot เก่าถึงกล่องผู้รับ เทียบกับเวลาที่ CloudWatch บันทึกว่าส่งให้ SNS สำเร็จ
 - [x] คืน Staging ตามเดิม เก็บหลักฐาน และถอดทรัพยากร Monitoring รอบซ้อม
 
 ## Grill-Me Outcome
@@ -102,11 +102,25 @@ flowchart LR
 | ตั้ง Snapshot ของ Python ให้เก่า 49 ชั่วโมงใน SQLite สำเนา ขณะที่ `/health` ตอบ `200` และอีกสองตัวยัง `fresh` | 03:46:35 | 03:49:19.985 (+2 นาที 44.985 วินาที) | 2 นาที 55 วินาที | 9.062 วินาที | 1 นาที 49.950 วินาที |
 
 - เวลาเริ่มเหตุคือเวลาที่ SSM ยืนยันว่าหยุดเว็บหรือสลับไปใช้ SQLite จำลองได้แล้ว วัด Healthy จากการกลับมาใช้ SQLite เดิมและผ่าน Health Check ของ Staging
-- เวลา SNS มาจาก `Successfully executed action` ใน CloudWatch Alarm History กรณีเว็บล่มเปลี่ยนเป็น `ALARM` เวลา 03:44:18.892 และกลับ `OK` เวลา 03:46:18.892 ส่วน Snapshot เก่าเป็น `ALARM` เวลา 03:49:19.950 และกลับ `OK` เวลา 03:51:19.950 เวลาถึงกล่องอีเมลรอผู้รับยืนยัน
+- เวลา SNS มาจาก `Successfully executed action` ใน CloudWatch Alarm History กรณีเว็บล่มเปลี่ยนเป็น `ALARM` เวลา 03:44:18.892 และกลับ `OK` เวลา 03:46:18.892 ส่วน Snapshot เก่าเป็น `ALARM` เวลา 03:49:19.950 และกลับ `OK` เวลา 03:51:19.950
 - เมื่อ Schedule สิ้นสุดตามเวลา `05:11:29` CloudWatch บันทึกการส่ง `probe-silent` ให้ SNS เวลา `05:20:33.578` รอบนี้เก็บหลักฐานช่วงที่ Probe หยุดหลังหมดเวลา Schedule ส่วนการเปิด Schedule กลับเพื่อดู Watchdog คืน `OK` ยังไม่ได้ซ้อม
 - Terraform Plan เพิ่มเฉพาะทรัพยากร Monitoring 13 รายการ Destroy Apply ถอดครบ 13 รายการ ตรวจแล้วว่า State ว่างและ SNS Topic แยกถูกลบ ตรวจ AWS API แล้วไม่พบ Alarm, Log Group, Scheduler, IAM Roles และ Lambda ของรอบซ้อม ตรวจ SQLite เดิมของ Staging แล้ว และยืนยันว่าไฟล์ทดสอบกับ Restore Timer ถูกเก็บออก ไม่มีคำขอ `/compare` หรือการอ่านยอดผู้ใช้ในรอบนี้
 - รอบตรวจหยุดตามเวลาที่ตั้งไว้และถอดชุดทดลองเช้าวันเดียวกัน การประเมินค่า Monitoring อยู่ในกรอบ US$1 จากระยะเวลาที่ใช้งานจริง ตัวเลขนี้เป็นประมาณการก่อนเครดิต ยังไม่ได้ตรวจยอดค่าบริการสรุปจาก AWS
 - Ruff และ pytest ผ่าน 56 กรณี `terraform fmt -check` และ `terraform validate` ใน `infra/monitoring/` ผ่าน ตรวจผลสดของแต่ละเหตุจาก JSON ใน `data/monitoring-rehearsal/` และ CloudWatch Alarm History ระหว่างซ้อม
+
+### เวลาที่ Gmail แสดง
+
+ผู้รับยืนยันเวลาไทยห้ารายการระดับนาที เทียบลำดับและนาทีที่ตรงกันกับ CloudWatch Alarm History เพื่อระบุเหตุและสถานะของแต่ละฉบับ
+
+| Alarm | สถานะ | Gmail |
+| --- | --- | --- |
+| `web-down` | `ALARM` | 03:44 |
+| `web-down` | `OK` | 03:46 |
+| `snapshots-stale` | `ALARM` | 03:49 |
+| `snapshots-stale` | `OK` | 03:51 |
+| `probe-silent` | `ALARM` | 05:20 |
+
+อีเมล `ALARM` ทั้งสองเหตุหลักแสดงเวลาในนาทีเดียวกับที่ CloudWatch ส่งให้ SNS และมาถึงภายใน 4 นาทีจากเวลาเริ่มเหตุ เมื่อใช้เวลาต้นนาทีถัดไปเป็นขอบบน เว็บล่มใช้เวลาน้อยกว่า 3 นาที 44 วินาที และ Snapshot เก่าใช้เวลาน้อยกว่า 3 นาที 25 วินาที เวลาใน Gmail ที่ผู้รับแจ้งมีความละเอียดระดับนาที จึงระบุความหน่วงการส่งถึงกล่องเป็นจำนวนวินาทีแน่นอนไม่ได้
 
 ## Risks
 
