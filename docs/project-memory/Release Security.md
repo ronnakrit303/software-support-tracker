@@ -46,6 +46,13 @@
 2. รัน Release Job ด้วย SHA ที่อนุมัติ ตรวจ `security-evidence/summary.json` ว่าผ่านและ Image ID กับ SHA-256 ตรงกับ `release/manifest.json` ใช้ digest ของ summary และรายงานเพื่อตรวจไฟล์ที่ดาวน์โหลดจาก Jenkins
 3. หาก Gate หยุด ให้ดูผล JSON ที่ Jenkins เก็บก่อนตัดสินใจ ตรวจ advisory ของผู้ดูแล แล้วเปิด Issue พร้อม package, Image ID, เวอร์ชันที่กระทบ และแนวทางแก้ เมื่อแก้แล้ว Build ใหม่และใช้ Release จาก Build ที่ผ่านตามขั้นตอนเดิม
 
+### ผลตรวจรับ Issue #33
+
+- ตรวจลำดับ Jenkinsfile และยืนยันจาก Jenkins ว่า Review Build #1 ที่ Trivy ล้มเหลวไม่มี `release/` Artifacts ส่วน Build #2 จบ `SUCCESS` มีรายงานและ SBOM ครบทั้งสอง Image และ checksum ตรงกับ Security Summary
+- ตรวจ checksum ของ Build #6, ตัวระบุ Image เดิมกับ Trivy report และผลสแกน Candidate ทั้งสอง Image ยืนยันว่าไม่พบ `CVE-2026-114613` แล้ว รายการที่เหลือติดตามใน [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41)
+- เทียบหลักฐาน Jenkins, S3 Object Version, Image ID ที่รันจริงบน Staging, External HTTPS และ SQLite ก่อนรับงาน ใช้ผลซ้อมเดิมสำหรับการตรวจรับ และเก็บ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้โดยพักเก็บยอด
+- รัน Ruff และ pytest ซ้ำ ผ่านครบ 60 กรณี ดู Commit Status สำหรับ `pip-audit` และ `Gitleaks` ที่ [PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42)
+
 ## งานถัดไป
 
 | Issue | ผลที่ต้องการ |

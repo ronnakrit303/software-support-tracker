@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ PR #42 เทียบเกณฑ์ Issue #33
+
+- ตรวจครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) เทียบ Archive เดิมกับ Trivy report, checksum ของรายงานและ SBOM ของ Candidate ทั้งสอง Image และผลจาก Jenkins Review Build #1 กับ #2 ตรวจผล Staging จากหลักฐาน S3/SSM และ Health ที่บันทึกไว้ ดู [[Release Security]]
+- Ruff และ pytest ผ่าน 60 กรณี Jenkins PR Build #40 ผ่าน Required Checks บน `85e681b` ก่อนเพิ่มผลตรวจรับ ใช้ [PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42) ยืนยันผลบน commit ที่ Merge งาน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-28 · เพิ่ม Release Security Gate และซ้อมแก้ช่องโหว่บน Staging
 
 - เปิด [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) เพิ่ม Trivy กับ CycloneDX SBOM ใน `3f29913` ตรวจคู่ OCI digest/config digest ใน `ae093e1` ถอด pip ออกจาก Runtime Image ใน `fa1ecb3` และแก้ตำแหน่งตัวเลือก Trivy ใน `a494ad4` pytest ผ่าน 60 กรณี
