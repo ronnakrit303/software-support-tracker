@@ -58,7 +58,7 @@ valid_version() {
 }
 
 deploy() {
-    local sha=$1 flavor=$2 hash=$3 image_id=$4 version=$5
+    local prefix=$1 sha=$2 flavor=$3 hash=$4 image_id=$5 version=$6
     local image="sst-staging:$sha-$flavor" previous previous_id
     local started=$SECONDS failed_smoke=0 rollback_started
     [[ $sha =~ ^[a-f0-9]{40}$ && $hash =~ ^[a-f0-9]{64}$ && $image_id =~ ^sha256:[a-f0-9]{64}$ ]]
@@ -74,7 +74,7 @@ deploy() {
         test "$image_id" != "$previous_id"
     fi
 
-    aws s3api get-object --bucket "$RELEASE_BUCKET" --key "releases/$sha/$hash.tar.gz" \
+    aws s3api get-object --bucket "$RELEASE_BUCKET" --key "$prefix/$sha/$hash.tar.gz" \
         --version-id "$version" "$tmp/image.tar" >/dev/null
     echo "$hash  $tmp/image.tar" | sha256sum --check --status
     docker load --input "$tmp/image.tar"
@@ -171,7 +171,11 @@ restore() {
 action=$1
 shift
 case "$action" in
-    deploy) deploy "$@" ;;
+    deploy) deploy releases "$@" ;;
+    deploy-scoped)
+        [[ $# == 4 ]]
+        deploy releases/staging "$1" good "$2" "$3" "$4"
+        ;;
     refresh) compose "$(cat "$active_file")" run --rm --no-deps updater ;;
     timeout) probe_timeout "$(cat "$active_file")" ;;
     backup) backup ;;
