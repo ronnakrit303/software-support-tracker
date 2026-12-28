@@ -43,15 +43,16 @@
 - ตรวจรับ Bandit แบบรายงานผลครบ 4 เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) ตรวจรายงาน Jenkins ที่สแกน Python 19 ไฟล์ พบ 24 รายการ ยืนยัน Fixture `B101` แยกจากผลโค้ดจริง และ pytest ผ่าน 63 กรณี ดู [[Python SAST]] และผล Checks ใน [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 - ตรวจรับ [[Passive DAST]] ครบ 4 เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) ตรวจขอบเขต Docker, Image ID กับ checksum ของรายงาน และ runbook แล้ว ผล ZAP `10021` ลดจาก 5 ตำแหน่งเหลือ 0 หลังเพิ่ม `nosniff` และตรวจ header ได้ครบ 7 เส้นทาง ดูผล Required Checks ใน [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46)
 - ซ้อม Monitoring บน Staging ตามคาบ Public 5 นาทีครบสามเหตุ ยืนยัน `ALARM` และ `OK` รวมการส่ง SNS ทั้งสองสถานะครบ และ Staging กลับมาใช้ SQLite เดิม ดู [[Staging Monitoring Rehearsal]] สำหรับเวลาจริง สถานะอีเมลที่ถึงกล่อง และผลถอดทรัพยากร
+- ตรวจ Public Probe ผ่าน 3 คาบด้วยการเรียกเอง CloudWatch รับข้อมูลครบและ Alarm ทั้งสามเป็น `OK` ตอนตรวจ SNS รับ Publish ทดสอบใน topic ที่ยังไม่มีผู้รับ ดู [[Public Monitoring Plan]]
 
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- เจ้าของอนุมัติงบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) แผนอยู่ที่ประมาณ US$1.61 ต่อเดือนรวมเงินเผื่อ Data Transfer ทำ Terraform Plan จากบัญชีจริงแล้ว ผลเพิ่ม 14 เปลี่ยน 0 ลบ 0 ตั้ง Schedule และ Alarm actions เป็นปิดในรอบแรก บัญชียังอยู่บน Free plan ที่ Active รอทบทวนความต่อเนื่องของบัญชีและ Plan ก่อน Apply ดู [[Public Monitoring Plan]]
+- เจ้าของอนุมัติงบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) และอนุมัติ Apply Public Plan แบบปิด Schedule กับ Alarm actions สร้างแล้ว 14 รายการใน State แยก แผนค่าใช้จ่ายเมื่อเปิดอยู่ที่ประมาณ US$1.61 ต่อเดือน บัญชียังอยู่บน Free plan ที่ Active ดูผลตรวจและขั้นก่อนเปิดแจ้งเตือนใน [[Public Monitoring Plan]]
 
 ## ขั้นถัดไป
 
-ตรวจผล [[Staging Monitoring Rehearsal]] กับเจ้าของและทบทวนความต่อเนื่องของบัญชี AWS ก่อนขออนุมัติ Apply Public Monitoring ตาม [[Public Monitoring Plan]]
+ตรวจผล Public Monitoring รอบปิดแจ้งเตือนใน [[Public Monitoring Plan]] แล้วทบทวนความต่อเนื่องของบัญชี AWS และยืนยันผู้รับ SNS ก่อนเปิด pilot
 
 เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
 

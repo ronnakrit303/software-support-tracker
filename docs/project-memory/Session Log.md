@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · Apply Public Monitoring และตรวจโดยปิดแจ้งเตือน
+
+- Apply Plan ที่เจ้าของอนุมัติสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ได้เพิ่ม 14 เปลี่ยน 0 ลบ 0 ใน State แยก ผล Plan หลัง Apply เป็น `No changes`
+- เรียก Lambda เองสามคาบ CloudWatch รับครบ 9 จุดและ Alarm ทั้งสามเป็น `OK` ในช่วงตรวจ SNS รับ Publish ทดสอบและตรวจพบ 0 subscriptions เก็บหลักฐานและเงื่อนไขก่อนเปิด pilot ใน [[Public Monitoring Plan]]
+- Schedule และ Actions ยังปิด รอตรวจผลก่อนเปิดจริงและยืนยันผู้รับ SNS [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ยังเปิด ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-29 · ซ้อม Public Monitoring บน Staging
 
 - ซ้อมคาบ 5 นาทีครบสามเหตุบนชุด Staging แยก วัดเริ่มเหตุถึง `ALARM` ได้ 10 นาที 40 วินาที, 9 นาที 13 วินาที และ 24 นาที 42 วินาทีตามลำดับ เวลาเริ่มกู้ถึง `OK` ได้ 5 นาที, 4 นาที 57 วินาที และ 4 นาที 53 วินาที เก็บเวลา SNS แยกจากเวลาที่อีเมลเข้ากล่องใน [[Staging Monitoring Rehearsal]]

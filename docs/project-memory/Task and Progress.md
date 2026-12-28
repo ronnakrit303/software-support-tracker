@@ -34,6 +34,6 @@
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #38–#41 สำหรับ Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
-- [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อนุมัติงบ US$2 ต่อเดือนและทำ Terraform Plan จากบัญชีจริงใน [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) แล้ว ซ้อมครบสามเหตุและได้เวลาส่ง SNS กับกู้คืนใน [[Staging Monitoring Rehearsal]] รอตรวจผลและทบทวนความต่อเนื่องของบัญชีก่อน Apply ตาม [[Public Monitoring Plan]]
+- [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ซ้อมครบสามเหตุใน [[Staging Monitoring Rehearsal]] และ Apply จาก Plan ที่อนุมัติแล้ว Schedule กับ Alarm actions ยังปิดอยู่ และ SNS ยังไม่มีผู้รับ ดูผลตรวจและงานที่รอเปิด pilot ใน [[Public Monitoring Plan]] และ [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47)
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

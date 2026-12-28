@@ -71,11 +71,20 @@ Grafana Cloud Free เป็นทางเลือกเมื่ออยา�
 
 ## ลำดับก่อนเปิดใช้
 
-ผล [[Staging Monitoring Rehearsal]] ยืนยันการแยก Alarm และกลับ `OK` ครบสามเหตุ การตรวจ `probe-silent` ที่คาบ 5 นาทีใช้ 24 นาที 42 วินาทีในการซ้อมจริง ใช้เวลานี้สำหรับประเมินสมมติฐานของ pilot รอเจ้าของตรวจผลก่อน Apply
+ผล [[Staging Monitoring Rehearsal]] ยืนยันการแยก Alarm และกลับ `OK` ครบสามเหตุ การตรวจ `probe-silent` ที่คาบ 5 นาทีใช้ 24 นาที 42 วินาทีในการซ้อมจริง ใช้เวลานี้สำหรับประเมินสมมติฐานของ pilot
 
-1. ตรวจ Plan จากบัญชีจริง ยืนยันแนวทางดูแลบัญชี AWS หลัง Free plan สิ้นสุด แล้วซ้อมแยก Alarm ทั้งสามกรณีและการคืนสภาพตาม [[Staging Monitoring Rehearsal]]
-2. เมื่อตรวจผลซ้อมและอนุมัติการสร้างแล้ว ให้ตรวจ Plan กับ State ล่าสุดก่อน Apply แบบปิด Schedule และ Actions ยืนยันผู้รับ SNS หนึ่งรายและทดสอบส่งอีเมลก่อนเปิด Actions
-3. แยก Plan เปิด Schedule สำหรับ pilot โดยระบุเวลาจบภายใน 48 ชั่วโมงและยังปิด Actions รอ Probe ปกติอย่างน้อย 3 รอบและ Alarm ทั้งสามเป็น `OK` จึงเปิด Actions ตรวจประกอบกับ baseline จากภายนอก นัดปิด Actions ก่อนเวลา `pilot_end` เพราะวันหมดอายุหยุดเฉพาะ Schedule แล้วใช้ผล Billing และผล pilot ตัดสินใจต่ออายุ
+1. ซ้อมแยก Alarm ทั้งสามกรณีและการคืนสภาพบน Staging แล้ว เจ้าของตรวจผลและอนุมัติ Public Plan ฉบับเริ่มต้น
+2. Apply Public Monitoring แบบปิด Schedule และ Actions แล้ว ตรวจผลในหัวข้อด้านล่าง ก่อนเปิดใช้งาน ให้ยืนยันแนวทางดูแลบัญชีหลัง Free plan สิ้นสุด และยืนยันผู้รับ SNS หนึ่งรายพร้อมทดสอบส่งอีเมล
+3. แยก Plan เปิด Schedule สำหรับ pilot โดยระบุเวลาจบภายใน 48 ชั่วโมงและยังปิด Actions รอ Probe จาก Schedule ปกติอย่างน้อย 3 รอบและ Alarm ทั้งสามเป็น `OK` จึงเปิด Actions หลังเจ้าของอนุมัติ ตรวจประกอบกับ baseline จากภายนอก นัดปิด Actions ก่อนเวลา `pilot_end` เพราะวันหมดอายุหยุดเฉพาะ Schedule แล้วใช้ผล Billing และผล pilot ตัดสินใจต่ออายุ
+
+## ผล Apply และตรวจ Public
+
+- วันที่ 29 ธันวาคม 2026 Apply จากไฟล์ Plan ที่อนุมัติ SHA-256 `00b365b35cf4f38b7bdb320d23b9eefe28439278d61af55d3daf0da4b368ac54` ผล **เพิ่ม 14, เปลี่ยน 0, ลบ 0** ตรวจ State ใน key `software-support-tracker/public/monitoring.tfstate` พบ 14 รายการและ lock ถูกปล่อยหลัง Apply จากนั้นรัน Terraform Plan แบบอ่านอย่างเดียวได้ `No changes`
+- Scheduler ถูกสร้างในสถานะ `DISABLED` และ Alarm actions ทั้งสามเป็นปิด ตรวจ Lambda ZIP ตรงกับ Plan และ Log Group เก็บข้อมูล 7 วัน
+- SNS topic รับ Publish จาก CloudWatch โดยผูกกับบัญชีเดียวกันและจำกัด Source ARN เป็น Alarm ทั้งสามตัวจากชุดนี้ ตรวจว่า Alarm actions และ OK actions ชี้มาที่ topic นี้ครบ ทดสอบ Publish เข้า topic แล้ว SNS รับข้อความ โดยพบ 0 subscriptions จึงยังไม่มีการยืนยันส่งถึงกล่องเมลบน Public
+- เรียก Lambda ด้วยตนเองในคาบ 03:55, 04:00 และ 04:05 น. ตามเวลาไทย Probe ตรวจ HTTPS หน้าแรกและ `/health` สำเร็จทุกครั้ง SQLite อ่านได้และ Snapshot สดครบสามผลิตภัณฑ์ CloudWatch รับ `WebAvailable=1`, `SnapshotsFresh=1` และ `ProbeCompleted=1` ครบ 9 จุด ตรวจเมื่อ 04:06:08 น. พบ `web-down`, `snapshots-stale` และ `probe-silent` เป็น `OK` ทั้งสาม และ Actions กับ Schedule ยังปิดอยู่
+- หลังข้อมูลทดสอบพ้นช่วงประเมิน Alarm อาจเปลี่ยนสถานะตามกติกา Missing Data ได้ เช่น `probe-silent` เข้า `ALARM` เพราะ Schedule ยังปิด ไม่มีการแจ้งเตือนจนกว่าจะเปิด Actions ภายหลัง ขั้นทดสอบ Scheduler เรียก Lambda ตามรอบและทดสอบส่งถึงอีเมลของ Public อยู่ในช่วง pilot
+- หลักฐานอยู่ที่ `data/public-monitoring/public-apply-receipt.json`, `public-post-apply-plan.txt` และ `public-verification.json` ใน workspace ตรวจ Public เฉพาะ `/` และ `/health` คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดพร้อมพักเก็บยอด
 
 ## Runbook ตอบสนองและหยุดบริการ
 
