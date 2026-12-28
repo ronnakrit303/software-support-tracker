@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · เพิ่ม Bandit แบบรายงานผล
+
+- เพิ่ม Bandit 1.9.4 บน PR Agent ตาม [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) แยก Commit เครื่องมือ ขั้น Jenkins/GitHub และคู่มือ ทดสอบตัวส่งผลด้วย pytest ทั้งกรณีพบ finding และรายงานใช้ไม่ได้โดยไม่กระทบผล Checks เดิม
+- Jenkins Build #45 ตรวจ Python 19 ไฟล์ พบ 24 รายการ และเก็บรายงานแบบตัด source snippet ออก ตรวจ Fixture แยกแล้วได้ `B101` หนึ่งรายการ บันทึกแผนทบทวนรายกฎและวันที่ใน [[Python SAST]]
+- รอตรวจรับ [Draft PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45) ดูผล CI บน commit ล่าสุดจาก GitHub พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
 ## 2026-12-28 · ตรวจรับ Threat Model
 
 - ตรวจ [PR #44](https://github.com/ronnakrit303/software-support-tracker/pull/44) ครบทั้งสี่เกณฑ์ของ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) เรนเดอร์ Mermaid ทั้งสองภาพจาก commit ที่ตรวจ ตรวจลิงก์และหลักฐานสำหรับ R1–R7 เทียบไฟล์ผลซ้อม Deploy/Recovery และ IAM Simulation อีกครั้ง

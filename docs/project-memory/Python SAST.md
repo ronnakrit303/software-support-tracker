@@ -17,7 +17,7 @@
 
 ## Baseline สำหรับทบทวน
 
-การตรวจในเครื่องเบื้องต้นพบ 24 รายการจากไฟล์ Python 19 ไฟล์ โดยแยก Fixture ออกจากผลสแกนจริง ทุก finding รอบนี้อยู่ในสคริปต์ CI และงานปฏิบัติการ
+การตรวจในเครื่องและรายงานจาก [Jenkins PR CI Build #45](http://127.0.0.1:8095/job/pull-request-ci/45/artifact/bandit-report.json) ที่ commit `13978a0` พบ 24 รายการจากไฟล์ Python 19 ไฟล์ โดยแยก Fixture ออกจากผลสแกนจริง ทุก finding รอบนี้อยู่ในสคริปต์ CI และงานปฏิบัติการ ตรวจ JSON แล้วว่าทุก finding มีเฉพาะ metadata และลิงก์คำแนะนำ ดูสถานะของ commit ล่าสุดที่ [Draft PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 
 | กฎ | ผลรอบแรก | แนวทางทบทวน |
 | --- | --- | --- |
