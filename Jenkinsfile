@@ -24,6 +24,12 @@ timeout(time: 15, unit: 'MINUTES') {
                 stage('Checkout') {
                     sh '/opt/pr-ci/checks.sh checkout'
                 }
+                stage('bandit') {
+                    catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE', catchInterruptions: false) {
+                        sh '/opt/pr-ci/checks.sh bandit'
+                        archiveArtifacts artifacts: 'bandit-report.json', fingerprint: true, followSymlinks: false
+                    }
+                }
                 ['ruff', 'pip-audit', 'gitleaks', 'terraform', 'pytest'].each { check ->
                     stage(check) {
                         catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchInterruptions: false) {
