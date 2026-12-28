@@ -43,3 +43,9 @@ python ops/dast/zap_baseline.py --image $image
 | `10031` · User Controllable HTML Element Attribute | 3 → 3 ตำแหน่ง | แจ้งระดับ Informational สำหรับค่าฟอร์มทั้งสามใน `/compare` ตรวจ Source แล้วค่าที่นำไปแสดงผ่านการเลือกจากชุดเวอร์ชันที่เซิร์ฟเวอร์รับรู้และผ่าน HTML template escaping จัดเป็น possible false positive สำหรับตัวอย่างที่ทดสอบ ยังเก็บ finding ไว้ในรายงาน [ZAP 10031](https://www.zaproxy.org/docs/alerts/10031/) |
 
 ทดสอบว่า CLI ปฏิเสธ URL อื่นก่อนเรียก Docker และตรวจว่าไม่มี Container ของรอบทดสอบค้าง ผล pytest 66 กรณีผ่าน รวมกรณี header บน HTML, JSON, static file และ response 400/404 ผู้ดูแลโปรเจกต์ใช้ผลนี้เป็น baseline สำหรับตรวจซ้ำบน Docker เมื่อเปลี่ยนเส้นทางหรือ header ส่วนงานตรวจผ่าน Caddy และการผูกกับ Release Pipeline ต้องอาศัยผลตรวจเพิ่มเติม
+
+## ผลตรวจรับ Issue #37
+
+- ตรวจกฎ scope กับ `zap.log` ของทั้งสองรอบ ยืนยันว่า ZAP เรียกเฉพาะ GET ทั้ง 7 เส้นทางใน Docker และตรวจซ้ำว่า CLI ปฏิเสธ `--target` ก่อนเรียก Docker
+- เทียบ Image ID กับ Docker และตรวจ SHA-256 ของรายงานกับแผนทั้งสองชุด ตรวจผล `10021` จาก 5 เป็น 0 ตำแหน่ง และ `nosniff` ครบ 7 เส้นทาง รายงานยังเก็บ CSP, anti-clickjacking และ `10031` ไว้ตามตารางข้างต้น
+- ตรวจ runbook และยืนยันว่าไม่มี Container ทดสอบค้าง รัน `test_zap_baseline.py` และ `test_mvp.py` แยกอีกครั้งผ่าน 37 กรณี ดูผล Required Checks ของ commit ที่ใช้ Merge ใน [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46) พักเก็บยอด [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ

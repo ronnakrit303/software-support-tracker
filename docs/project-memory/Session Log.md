@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ Passive DAST
+
+- ตรวจ [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46) ครบทั้งสี่เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) เทียบ GET scope, Image ID, checksum ของรายงาน และผลตรวจ `nosniff` ก่อนกับหลัง รัน pytest ที่เกี่ยวข้องซ้ำผ่าน 37 กรณี
+- บันทึกผลตรวจและข้อจำกัดไว้ใน [[Passive DAST]] ดู Required Checks ของ commit ที่ใช้ Merge ใน PR #46 ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-28 · ซ้อม Passive DAST บน Docker
 
 - เพิ่มตัวรัน OWASP ZAP Passive ตาม [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) จำกัด GET ใน Docker network none ใช้ SQLite จำลอง และผูกรายงานกับ Image ID และ SHA-256
