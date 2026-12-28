@@ -90,3 +90,43 @@ run "reject_wrong_account_operator" {
 
   expect_failures = [aws_iam_role.deploy]
 }
+
+run "plan_dedicated_operator_with_mfa_and_no_direct_deploy_permissions" {
+  command = plan
+
+  variables {
+    create_operator = true
+  }
+
+  assert {
+    condition = (
+      output.operator_enabled && length(aws_iam_user.operator) == 1 &&
+      one(jsondecode(aws_iam_role.deploy.assume_role_policy).Statement).Principal.AWS == "arn:aws:iam::123456789012:role/sst-staging-operator" &&
+      one(jsondecode(aws_iam_role.operator[0].assume_role_policy).Statement).Principal.AWS == "arn:aws:iam::123456789012:user/sst-staging-operator" &&
+      one(jsondecode(aws_iam_role.operator[0].assume_role_policy).Statement).Condition.Bool["aws:MultiFactorAuthPresent"] == "true" &&
+      aws_iam_role.operator[0].max_session_duration == 3600
+    )
+    error_message = "Trust must run from one dedicated human identity through MFA and the Operator Role to the Deploy Role."
+  }
+
+  assert {
+    condition = (
+      one(jsondecode(aws_iam_role_policy.operator[0].policy).Statement).Action == "sts:AssumeRole" &&
+      one(jsondecode(aws_iam_role_policy.operator[0].policy).Statement).Resource == "arn:aws:iam::123456789012:role/sst-staging-deploy" &&
+      jsondecode(aws_iam_user_policy.operator_signin[0].policy).Statement[1].Resource == "arn:aws:iam::123456789012:role/sst-staging-operator" &&
+      jsondecode(aws_iam_user_policy.operator_signin[0].policy).Statement[0].Resource == "arn:aws:signin:*:123456789012:oauth2/public-client/localhost"
+    )
+    error_message = "The new user must be limited to local sign-in and assuming the Operator Role, which may assume only Staging Deploy."
+  }
+}
+
+run "reject_two_operator_sources" {
+  command = plan
+
+  variables {
+    create_operator   = true
+    operator_role_arn = "arn:aws:iam::123456789012:role/platform/approved-operator"
+  }
+
+  expect_failures = [aws_iam_role.deploy]
+}
