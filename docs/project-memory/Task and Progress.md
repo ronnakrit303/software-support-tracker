@@ -28,5 +28,7 @@
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
+- [ ] **T17 · ตรวจ Image ก่อน Deploy และซ้อมแก้ช่องโหว่** ซ้อม [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) บน Staging แล้ว Gate และผลก่อน–หลังอยู่ใน [[Release Security]] รอตรวจ [Draft PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42)
+- [ ] **T18 · ต่อยอด Platform Security** เปิด Issue #34–#41 สำหรับ Deploy Role, Threat Model, SAST, DAST, Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
