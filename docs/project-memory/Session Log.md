@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ซ้อม Public Monitoring บน Staging
+
+- ซ้อมคาบ 5 นาทีครบสามเหตุบนชุด Staging แยก วัดเริ่มเหตุถึง `ALARM` ได้ 10 นาที 40 วินาที, 9 นาที 13 วินาที และ 24 นาที 42 วินาทีตามลำดับ เวลาเริ่มกู้ถึง `OK` ได้ 5 นาที, 4 นาที 57 วินาที และ 4 นาที 53 วินาที เก็บเวลา SNS แยกจากเวลาที่อีเมลเข้ากล่องใน [[Staging Monitoring Rehearsal]]
+- ยืนยัน Staging ใช้ Image และ SQLite เดิมหลังซ้อม ตรวจ Public `/` และ `/health` ผ่านโดย Snapshot สดครบ เก็บผลสำหรับ [Draft PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ผล Public Plan ยังรอตรวจและอนุมัติ Apply ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-28 · เตรียม Terraform Plan ของ Public Monitoring
 
 - บันทึกอนุมัติกรอบ US$2 ต่อเดือนสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) และตรวจบัญชี Free plan ว่ายัง Active เตรียม Public Probe และ Terraform root แยก ใช้ S3 Backend เดิมด้วย key ใหม่ และได้ Plan จากบัญชีจริงเพิ่ม 14 เปลี่ยน 0 ลบ 0 รอบแรกตั้ง Schedule กับ Alarm actions เป็นปิด

@@ -24,4 +24,22 @@
 - เก็บเวลา UTC ของการเริ่มเหตุ, CloudWatch `ALARM`, SNS notification ใน Alarm History, เวลาที่ถึงกล่องเมล, เริ่มกู้, เว็บหรือ Probe กลับมาปกติ และ CloudWatch `OK` บันทึกเวลาถึงกล่องเมลแยกจากเวลาส่งของ SNS หากอ่านได้ระดับนาทีให้ระบุความละเอียดและชื่อ Alarm ของแต่ละฉบับ
 - เก็บชื่อ Metric/Alarm, ผล `/health`, Image ID และผลตรวจ mount แบบตัดข้อมูลบัญชีและผู้รับออก คำนวณเวลาเริ่มเหตุถึง ALARM, ถึง inbox และเริ่มกู้ถึง OK แยกกัน ใช้ผลการซ้อมเก่าจาก [[Monitoring and Alerting]] เป็นข้อมูลอ้างอิงเมื่อเทียบคาบเวลา
 - หาก Public เปลี่ยนสภาพหรือหลักฐานออกนอกขอบเขต ให้ยุติเหตุ กู้ Staging และตรวจ HTTPS ทั้งสองฝั่ง ปิด Actions ของรอบซ้อมก่อนหยุด Schedule แล้วตรวจ Destroy Plan ของ State รอบซ้อมเพื่อถอดเฉพาะทรัพยากรที่สร้าง ยืนยัน mount เดิมและลบไฟล์ SQLite จำลองหลังตรวจ
-- รอบนี้เป็นแผนการซ้อม ยังไม่มีการจำลองเหตุหรือรับอีเมลใหม่ พักการเก็บยอดและคง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้ตลอดรอบ
+- พักการเก็บยอดและคง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้ตลอดรอบ
+
+## ผลซ้อมวันที่ 29 ธันวาคม 2026
+
+ซ้อมด้วย Probe ทุก 5 นาทีและ Alarm Policy ตามแผน Public โดยแยก Schedule, Lambda, Namespace, SNS และ State ของ Staging ยืนยัน SNS Subscription ก่อนเริ่ม และพบ Probe ปกติสามรอบก่อนจำลองเหตุ เวลาในตารางเป็นเวลาไทย ปัดระยะเวลาเป็นวินาทีตามหลักฐาน AWS และบันทึกตัวซ้อม
+
+| เหตุ | เริ่มเหตุ | เข้า ALARM | CloudWatch ส่ง SNS | เริ่มกู้ | กลับ OK | เริ่มกู้ถึง OK |
+| --- | --- | --- | --- | --- | --- | --- |
+| เว็บล่ม | 00:01:12 | 00:11:51.688 (10 นาที 40 วินาที) | 00:11:51.725 | 00:11:51.206 | 00:16:51.687 | 5 นาที 0 วินาที |
+| Snapshot เก่า | 00:17:27 | 00:26:39.508 (9 นาที 13 วินาที) | 00:26:39.542 | 00:26:42.099 | 00:31:39.509 | 4 นาที 57 วินาที |
+| Probe หยุดส่งผล | 00:32:04.600 | 00:56:46.955 (24 นาที 42 วินาที) | 00:56:46.996 | 00:56:53.806 | 01:01:46.954 | 4 นาที 53 วินาที |
+
+- เว็บล่มทำให้ Staging ตอบ HTTP 502 และส่ง `WebAvailable=0` สองรอบ Heartbeat ยังส่งอยู่ สอง Alarm อื่นคง `OK` เว็บกลับมา Healthy ในประมาณ 12 วินาทีหลังเริ่มกู้ ส่วน Alarm คืนสถานะหลังประเมินรอบถัดไป
+- Snapshot เก่าทำให้ Python เป็น `stale` และออกจุด `SnapshotsFresh=0` สองรอบ ขณะที่ Ubuntu และ PostgreSQL ยังสดและ `/health` ตอบ 200 สอง Alarm อื่นคง `OK` หลังคืน SQLite เดิม Staging กลับมา Healthy ในประมาณ 11 วินาที
+- เมื่อหยุด Schedule เว็บ Staging ยังตอบ 200 และ Snapshot สดครบ `probe-silent` เข้า `ALARM` เพียงตัวเดียว ส่วนอีกสองตัวเป็น `INSUFFICIENT_DATA` เปิด Schedule กลับเวลา 00:56:57.237 และยืนยัน `probe-silent` คืน `OK` การตรวจ Heartbeat หายจึงควรเผื่อใกล้ 25 นาทีสำหรับกติกาชุดนี้ CloudWatch อาจพิจารณาจุดเก่าในช่วงประเมิน [การประเมินเมื่อ Metric หาย](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html)
+- Alarm History บันทึกการส่ง SNS ทั้ง `ALARM` และ `OK` ครบสามเหตุ รอยืนยันเวลา Gmail ของอีเมล `ALARM` แยกจากเวลา CloudWatch ส่ง
+- ตรวจ Public HTTPS เฉพาะ `/` และ `/health` ก่อน ระหว่าง และหลังการซ้อม และยืนยัน Staging กลับมาใช้ Image กับ SQLite mount เดิม ตัวซ้อมปิด Schedule และ Alarm actions ของ Staging เมื่อจบ รอบนี้รอยืนยันการถอดทรัพยากรชั่วคราว ส่วน Public Terraform Plan คงไว้รอตรวจ
+
+เก็บหลักฐานรายเหตุไว้ใน `data/staging-monitoring-5m/outage.json`, `stale.json`, `silent.json` และ `postflight.json` ใน workspace ใช้เวลาที่ Alarm เปลี่ยนสถานะสำหรับการจับเวลา ภายใน `silent.json` ค่าเวลา Heartbeat เป็นขอบช่วง aggregation ของการ query จึงไม่ใช้เป็นเวลาที่ส่ง Heartbeat จริง

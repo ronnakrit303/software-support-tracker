@@ -42,6 +42,7 @@
 - ตรวจรับ [[Threat Model]] ครบ 4 เกณฑ์ของ [Issue #35](https://github.com/ronnakrit303/software-support-tracker/issues/35) เรนเดอร์ DFD ทั้งสองภาพ ตรวจการเชื่อม 7 ความเสี่ยงกับ Control และหลักฐาน รวมถึงขั้นทบทวนเมื่อ Pipeline, สิทธิ์ หรือโฮสต์เปลี่ยน ดูผล Required Checks ใน [PR #44](https://github.com/ronnakrit303/software-support-tracker/pull/44)
 - ตรวจรับ Bandit แบบรายงานผลครบ 4 เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) ตรวจรายงาน Jenkins ที่สแกน Python 19 ไฟล์ พบ 24 รายการ ยืนยัน Fixture `B101` แยกจากผลโค้ดจริง และ pytest ผ่าน 63 กรณี ดู [[Python SAST]] และผล Checks ใน [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 - ตรวจรับ [[Passive DAST]] ครบ 4 เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) ตรวจขอบเขต Docker, Image ID กับ checksum ของรายงาน และ runbook แล้ว ผล ZAP `10021` ลดจาก 5 ตำแหน่งเหลือ 0 หลังเพิ่ม `nosniff` และตรวจ header ได้ครบ 7 เส้นทาง ดูผล Required Checks ใน [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46)
+- ซ้อม Monitoring บน Staging ตามคาบ Public 5 นาทีครบสามเหตุ ยืนยัน `ALARM` และ `OK` รวมการส่ง SNS ทั้งสองสถานะครบ และ Staging กลับมาใช้ SQLite เดิม ดู [[Staging Monitoring Rehearsal]] สำหรับเวลาจริง สถานะอีเมลที่ถึงกล่อง และผลถอดทรัพยากร
 
 ## รอตัดสินใจ
 
@@ -50,7 +51,7 @@
 
 ## ขั้นถัดไป
 
-ก่อนเปิด Public Monitoring ให้ซ้อมเว็บล่ม Snapshot เก่า และ Probe หยุดส่งผลตาม [[Staging Monitoring Rehearsal]] เก็บหลักฐานทั้ง `ALARM` และ `OK` รวมเวลาถึงกล่องเมล
+ตรวจผล [[Staging Monitoring Rehearsal]] กับเจ้าของและทบทวนความต่อเนื่องของบัญชี AWS ก่อนขออนุมัติ Apply Public Monitoring ตาม [[Public Monitoring Plan]]
 
 เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
 
