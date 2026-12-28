@@ -101,6 +101,13 @@ PY
                     }
                 }
             }
+            stage('Scan release images and generate SBOMs') {
+                try {
+                    sh 'python3 source/ci/staging/release_security.py release security-evidence'
+                } finally {
+                    archiveArtifacts artifacts: 'security-evidence/*.json', fingerprint: true, allowEmptyArchive: true
+                }
+            }
             stage('Archive verified release') {
                 archiveArtifacts artifacts: 'release/*.tar.gz,release/manifest.json', fingerprint: true
             }
