@@ -69,13 +69,13 @@ Grafana Cloud Free เป็นทางเลือกเมื่ออยา�
 - ค่าเริ่มต้นตั้ง Schedule เป็น `DISABLED` และปิด Actions ของ Alarm ทั้งสาม จึงเลื่อนการสมัคร SNS Email ไปเป็นขั้นตอนยืนยันผู้รับภายหลัง Plan มีเฉพาะทรัพยากร Monitoring และใช้คนละ State กับ EC2, EBS และระบบ Deploy ค่า Alarm อาจเริ่มคิดหลังสร้างแม้ Actions ยังปิดอยู่
 - สร้าง Lambda ZIP ด้วย `python -m ops.monitoring.public_probe` ให้ตรงกับ `source_code_hash` ตรวจ `ruff check .` และ pytest ผ่าน 75 กรณี `terraform validate` และ Terraform Mock Tests ผ่าน 4 กรณี ไฟล์ Plan จริงและสำเนาผลตรวจที่ตัดข้อมูลบัญชีอยู่ใต้ `data/public-monitoring/` ใน workspace ผลจาก Plan ยังไม่ยืนยันว่าทรัพยากรสร้างหรือใช้งานได้จริง
 
-## ลำดับก่อนเปิดใช้
+## ลำดับการเปิดใช้
 
 ผล [[Staging Monitoring Rehearsal]] ยืนยันการแยก Alarm และกลับ `OK` ครบสามเหตุ การตรวจ `probe-silent` ที่คาบ 5 นาทีใช้ 24 นาที 42 วินาทีในการซ้อมจริง ใช้เวลานี้สำหรับประเมินสมมติฐานของ pilot
 
 1. ซ้อมแยก Alarm ทั้งสามกรณีและการคืนสภาพบน Staging แล้ว เจ้าของตรวจผลและอนุมัติ Public Plan ฉบับเริ่มต้น
-2. Apply Public Monitoring แบบปิด Schedule และ Actions แล้ว ตรวจผลในหัวข้อด้านล่าง ก่อนเปิดใช้งาน ให้ยืนยันแนวทางดูแลบัญชีหลัง Free plan สิ้นสุด และยืนยันผู้รับ SNS หนึ่งรายพร้อมทดสอบส่งอีเมล
-3. แยก Plan เปิด Schedule สำหรับ pilot โดยระบุเวลาจบภายใน 48 ชั่วโมงและยังปิด Actions รอ Probe จาก Schedule ปกติอย่างน้อย 3 รอบและ Alarm ทั้งสามเป็น `OK` จึงเปิด Actions หลังเจ้าของอนุมัติ ตรวจประกอบกับ baseline จากภายนอก นัดปิด Actions ก่อนเวลา `pilot_end` เพราะวันหมดอายุหยุดเฉพาะ Schedule แล้วใช้ผล Billing และผล pilot ตัดสินใจต่ออายุ
+2. Apply Public Monitoring แบบปิด Schedule และ Actions ก่อน แล้วตรวจ Lambda, Alarm และ SNS topic
+3. เมื่อเจ้าของอนุมัติ pilot ให้ยืนยันผู้รับ SNS และทดสอบอีเมล แล้วแยก Plan เปิด Schedule แบบยังปิด Actions รอ Probe จาก Schedule ปกติ 3 รอบและ Alarm ทั้งสามเป็น `OK` จึงเปิด Actions ตั้ง AWS ให้ปิด Actions ก่อน `pilot_end` แล้วใช้ผล Billing และผล pilot ตัดสินใจต่ออายุ ทบทวนความต่อเนื่องของบัญชีก่อนเปิดระยะยาว
 
 ## ผล Apply และตรวจ Public
 
@@ -95,3 +95,13 @@ Grafana Cloud Free เป็นทางเลือกเมื่ออยา�
 | `probe-silent` | ตรวจ Public HTTPS จากภายนอกก่อน จากนั้นเทียบ Scheduler Invocations, Lambda Logs/Errors และเวลา `ProbeCompleted` ล่าสุด ตรวจสิทธิ์ `PutMetricData` ถ้ารันเองแล้วส่ง Metrics ได้ให้ตรวจ Schedule และรับผล `OK` หลังเปิดกลับ |
 
 หากหยุดตามแผน เกินกรอบงบ หรือย้ายโฮสต์ ให้ปิด Alarm actions ก่อนหยุด Schedule เพื่อเลี่ยงอีเมลจากการปิดที่ตั้งใจ ส่งออกหลักฐานที่จำเป็น และตรวจ Destroy Plan เฉพาะ Monitoring State ก่อนถอด Schedule, Lambda, Alarms, Log Group และ SNS ของงานนี้ ตรวจว่าไม่มี Schedule/Alarm ค้าง หากย้ายโฮสต์ให้ตรวจ DNS/TLS และ baseline ปลายทางใหม่ก่อนเปิดชุดใหม่ ใช้การทดสอบเดิมยืนยันการเตือนและกู้คืน
+
+## Public pilot 48 ชั่วโมง
+
+- วันที่ 29 ธันวาคม 2026 เจ้าของอนุมัติเปิด pilot ยืนยัน SNS Email หนึ่งรายและยืนยันว่าได้รับข้อความ `Public Monitoring pilot email test` ก่อนเปิด Schedule รายละเอียดผู้รับอยู่ใน AWS
+- Apply รอบเปิด Schedule เพิ่ม 3 รายการ เปลี่ยน 2 ลบ 0 ใน State ของ Public Monitoring เปิด Probe ทุก 5 นาทีโดยยังปิด Actions ทั้งสาม เก็บผลจาก Schedule จริงแยกจากการเรียก Lambda ด้วยตนเองในรอบก่อนหน้า
+- Scheduler เรียก Probe จริงในคาบ 04:20, 04:25 และ 04:30 น. ตามเวลาไทย CloudWatch รับค่า `1` ครบทั้ง WebAvailable, SnapshotsFresh และ ProbeCompleted รวม 9 จุด ทั้งสาม Alarm เป็น `OK` ตอนตรวจ 04:31:28 น.
+- Apply รอบเปิดแจ้งเตือนเปลี่ยนเฉพาะ Alarm actions ทั้งสาม ผล 0 เพิ่ม 3 เปลี่ยน 0 ลบ ยืนยันเวลา 04:34:24 น. ว่า `web-down`, `snapshots-stale` และ `probe-silent` อยู่ที่ `OK` พร้อม Actions เป็นเปิด และมี SNS Email ยืนยันแล้วหนึ่งราย
+- ตั้ง Schedule ให้สิ้นสุดวันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ตั้งคำสั่ง `DisableAlarmActions` หนึ่งครั้งเวลา 04:13:23 น. ในวันเดียวกัน ตรวจแล้วว่า IAM role เรียกได้เฉพาะ Alarm ของ Public ทั้งสาม และปฏิเสธ Alarm นอกชุด SNS จำกัดเวลารับ Publish จาก CloudWatch ถึงจุดสิ้นสุด pilot ด้วย `aws:CurrentTime` [Schedule แบบครั้งเดียว](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html) · [เงื่อนไขเวลา SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-access-policy-language-key-concepts.html)
+- หลังจบ pilot ให้ตรวจว่า Actions ของทั้งสาม Alarm ปิด และไม่มี Probe ใหม่หลังช่วงสิ้นสุด ตรวจผล Alarm History, Snapshot และ Billing ก่อนวางแผนรอบถัดไป หลังครบเวลา Terraform ยังเก็บ State และทรัพยากรของ Public Monitoring เพื่อทบทวนและจัดการต่อ
+- ผลตรวจเก็บไว้ใน `data/public-monitoring/pilot-schedule-receipt.json`, `pilot-warmup-receipt.json` และ `pilot-activation-receipt.json` ใน workspace ตรวจเฉพาะหน้าแรกกับ `/health` ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด

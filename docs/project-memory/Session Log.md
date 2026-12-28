@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · เปิด Public Monitoring pilot 48 ชั่วโมง
+
+- ผู้รับ SNS ยืนยัน Subscription และได้รับอีเมลทดสอบก่อนเปิด Schedule เปิด Probe แบบปิด Actions แล้วตรวจ Scheduler เรียกจริงคาบ 04:20, 04:25 และ 04:30 น. CloudWatch รับ 9 จุด ทั้งสาม Alarm เป็น `OK` จึง Apply เปิด Actions และยืนยันทั้งสามตัวเวลา 04:34 น. ตามเวลาไทย
+- ตั้งคำสั่งปิด Actions อัตโนมัติและเงื่อนไขหมดอายุ SNS จำกัดเฉพาะ Alarm ของ Public ตรวจสิทธิ์กับ AWS และ Terraform Mock Tests 5 กรณีผ่าน Pilot จบ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย รอตรวจการหยุดและผล pilot ใน [[Public Monitoring Plan]] ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
 ## 2026-12-29 · Apply Public Monitoring และตรวจโดยปิดแจ้งเตือน
 
 - Apply Plan ที่เจ้าของอนุมัติสำหรับ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ได้เพิ่ม 14 เปลี่ยน 0 ลบ 0 ใน State แยก ผล Plan หลัง Apply เป็น `No changes`
