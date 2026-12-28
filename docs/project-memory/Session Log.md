@@ -2,6 +2,22 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ PR #32 เทียบเกณฑ์ Issue #31
+
+- ตรวจครบ 4 เกณฑ์จาก Probe และ Terraform, หลักฐานของทั้งสองเหตุ, เวลา Gmail, Public Health และการถอดทรัพยากร เทียบผลดิบใน `data/monitoring-rehearsal/` กับ [[Monitoring and Alerting]]
+- ตรวจ Ruff, pytest 56 กรณี และ Terraform validate สำหรับชุด Monitoring ใช้ [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) ดูผล Jenkins และสถานะ Merge ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) งานทดลองผู้ใช้ยังพักและ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
+
+## 2026-12-28 · ยืนยันเวลาอีเมล Monitoring ใน Gmail
+
+- ผู้รับให้เวลาใน Gmail ห้ารายการ ตรงกับนาทีของ `ALARM` และ `OK` สำหรับเว็บล่มและ Snapshot เก่า รวมถึง `ALARM` เมื่อ Probe หยุดหลังจบ Schedule อีเมลของสองเหตุหลักถึงภายใน 4 นาทีจากเริ่มเหตุ ดู [[Monitoring and Alerting]] สำหรับวิธีเทียบและข้อจำกัดเรื่องความละเอียดเวลา
+- เพิ่มหลักฐานใน [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) และ [Draft PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32) พร้อมรอตรวจ งานเก็บยอดผู้ใช้ของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังพักอยู่
+
+## 2026-12-28 · ซ้อม Monitoring และ Email Alert บน Staging
+
+- เจ้าของอนุมัติกรอบ US$1 ก่อนเครดิตและยืนยัน SNS Subscription เปิด [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) เพิ่ม Probe กับ Tests ใน `172d178`, Terraform และเครื่องมือซ้อมใน `627faf3` และปรับเวลาในหลักฐานรอบถัดไปให้ใช้ UTC ใน `7f71bdc` Ruff, pytest 56 กรณี และ Terraform validate ผ่าน
+- หยุดเฉพาะ Staging web แล้วพบ `502` CloudWatch ส่ง SNS หลัง 182.926 วินาที สั่งกู้จน Healthy ใน 8.850 วินาที จากนั้นสลับไปใช้ SQLite สำเนาที่ทำให้เฉพาะ Python เก่า 49 ชั่วโมง `GET /health` ยังตอบ `200` CloudWatch ส่ง SNS หลัง 164.985 วินาที สั่งคืน SQLite เดิมจน Healthy ใน 9.062 วินาที
+- ตรวจ Public `/health` ก่อนและหลังแต่ละเหตุผ่าน คืน SQLite ตัวเดิม เก็บไฟล์ทดสอบและ Restore Timer ออก Terraform State ของการซ้อมว่าง ถอดทรัพยากร 13 รายการและ SNS Topic แล้ว เก็บรายละเอียดและช่องยืนยันเวลาที่กล่องผู้รับใน [[Monitoring and Alerting]] พักเก็บผลผู้ใช้และให้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดอยู่
+
 ## 2026-12-28 · เปิด UI ใหม่จาก PR #26 บน Public
 
 - เจ้าของอนุมัติ Public Release ใน [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) ใช้ Image จาก Jenkins Release Build #6 ที่ผ่าน Staging ตรวจ SHA-256 และ S3 Object Version แล้วสลับผ่าน SSM ใช้ 7 วินาทีจน Healthy

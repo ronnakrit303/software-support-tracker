@@ -36,12 +36,14 @@
 - ซ้อมปล่อย UI ตาม [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) บน Staging ผ่าน Jenkins Release Build #6 ที่ `8a0ef66` ส่งผ่าน S3 และ SSM ใช้ 9 วินาทีจน Healthy ตรวจ HTTPS, การค้นหา, Compare, Planner ที่ 390 พิกเซล และตัวนับแยกบน EC2 ผ่าน ดู [[Staging Rehearsal]]
 - ปล่อย UI จาก PR #26 ขึ้น Public ตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) ใช้ Image ที่ผ่าน Staging จาก Jenkins Build #6 ผ่าน S3 และ SSM ใช้ 7 วินาทีจน Healthy ตรวจ HTTPS, `/health`, การค้นหา, Compare และ Planner ที่ 390 พิกเซลผ่าน ยอดอ่านได้ 5 ทั้งก่อนและหลังตรวจ ดู [[Public Launch and Measurement]]
 
+- ตรวจรับการซ้อม Monitoring บน Staging ครบ 4 เกณฑ์ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ผู้รับยืนยันว่าทั้งสอง Alarm มาถึง Gmail ภายใน 4 นาทีจากเริ่มเหตุเมื่อวัดระดับนาที Staging ใช้ SQLite เดิมและถอดทรัพยากรรอบซ้อมครบ ดู [[Monitoring and Alerting]] และผล Required Checks ใน [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
+
 ## รอตัดสินใจ
 
-- รอช่วงเวลาตัดยอดและผลจับเวลาผู้ใช้จริงสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+- เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 
 ## ขั้นถัดไป
 
-เก็บเวลาผู้ใช้ตาม [[Paired Timing Study]] และ Export ยอดการเปรียบเทียบจริงตาม [[Public Launch and Measurement]] แล้วตรวจเกณฑ์ที่เหลือของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ใช้ `/health` สำหรับตรวจระหว่างช่วงเก็บยอด
+เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
 
 หากรอบจับเวลาคร่อมการปล่อย UI จาก PR #26 ให้บันทึกเวอร์ชัน UI ที่ผู้เข้าร่วมแต่ละรอบใช้กำกับผล
