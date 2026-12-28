@@ -42,7 +42,7 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- Apply แผนเปิด Trust ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) สำเร็จแล้ว AWS สร้าง 7 รายการและ SSM Document อยู่สถานะ Active รอตั้ง Console access และ MFA ให้ตัวตนใหม่ก่อนทดสอบ STS จริง ดู [[Staging Deploy Role]]
+- Apply แผนเปิด Trust ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) สำเร็จแล้ว AWS สร้าง 7 รายการและ SSM Document อยู่สถานะ Active ตรวจ Console access และ MFA ของ Staging Operator แล้ว รอเจ้าของลงชื่อเข้า AWS CLI ด้วย IAM user นี้เพื่อทดสอบ STS สองขั้น ดู [[Staging Deploy Role]]
 
 ## ขั้นถัดไป
 

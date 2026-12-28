@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ยืนยัน Console access และ MFA ของ Staging Operator
+
+- ตรวจ AWS IAM แล้วว่ามี Console login profile, มี MFA 1 ตัว และมี Access Key 0 รายการ ภาพ Console ระบุ Virtual MFA และระยะเวลาลงชื่อเข้าใช้ 1 ชั่วโมง
+- เริ่มขั้นถัดไปจาก `aws login` ด้วยโปรไฟล์ IAM user ใน [[Staging Deploy Role]] แล้วตรวจ STS ของ Operator Role และ Deploy Role พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
 ## 2026-12-28 · Apply Staging Deploy Role
 
 - เจ้าของอนุมัติ Apply ฉบับเปิด Trust และลงชื่อเข้า AWS CLI ใหม่ ตรวจ SHA-256 ของ Saved Plan `staging-deploy-operator.tfplan` แล้ว Apply สำเร็จ 7 รายการ ตรวจ State, Trust, IAM Policy และ SSM Document สถานะ Active ดู [[Staging Deploy Role]]

@@ -74,4 +74,6 @@ Apply Saved Plan ฉบับเปิด Trust ที่เจ้าของ�
 3. ลงชื่อเข้า AWS CLI ด้วย `aws login --profile software-support-tracker-staging-operator-user` เลือกบัญชีและ IAM user ตัวใหม่ แล้วยืนยันคำสั่ง `aws sts get-caller-identity` แสดง IAM user ตัวนั้น จัดโปรไฟล์สองชั้นให้ Operator Role ใช้ source profile ของ IAM user และให้ Deploy Role ใช้ source profile ของ Operator Role
 4. ตรวจ `aws sts get-caller-identity` ของทั้งสอง Role เทียบ ARN และระยะเวลาที่อนุญาต ถ้า AWS ขอ MFA code ให้เจ้าของกรอกใน Terminal ของเครื่องตนเอง ทดสอบสิทธิ์นอกขอบเขตตาม Issue #34 และแยกผลตรวจตัวตนออกจากผลซ้อม Deploy Staging
 
+ตรวจ `iam get-login-profile`, `iam list-mfa-devices` และ `iam list-access-keys` จาก AWS แล้ว พบว่าเปิด Console access มีอุปกรณ์ MFA 1 ตัว และมี Access Key 0 รายการ ภาพ Console ยืนยัน Virtual MFA และ Sign-in duration 1 ชั่วโมง โปรไฟล์ CLI ต้นทางยังรอ IAM user ลงชื่อเข้าใช้ จึงยังไม่ได้ยืนยัน STS Session ของทั้งสอง Role
+
 [AWS IAM console password](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_admin-change-user.html) · [AWS IAM virtual MFA](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html) · [AWS CLI role profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html)
