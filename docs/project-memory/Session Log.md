@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ตรวจความพร้อมของ Draft PR #47
+
+- แก้เวลา deadline ที่มี UTC offset ให้แปลงเป็น UTC ก่อนตั้ง EventBridge Scheduler เพิ่มการตรวจกรณี `+05:30` ใน Mock Test ผ่านครบ 5 กรณี และรัน Terraform Plan แบบอ่านอย่างเดียวกับ Public pilot ได้ `No changes` เวลาและสถานะของ pilot ปัจจุบันจึงตรงกับแผนเดิม
+- ตรวจ Branch Protection ของ `main` ว่าต้องผ่าน Jenkins `pip-audit` กับ `gitleaks` ส่วน PR ใช้ `Refs #38` และ `Refs #8` เก็บ Issue #38 ไว้ตรวจผลและการหยุดหลังจบ [[Public Monitoring Plan]] และพัก Issue #8 ตามเดิม
+
 ## 2026-12-29 · เปิด Public Monitoring pilot 48 ชั่วโมง
 
 - ผู้รับ SNS ยืนยัน Subscription และได้รับอีเมลทดสอบก่อนเปิด Schedule เปิด Probe แบบปิด Actions แล้วตรวจ Scheduler เรียกจริงคาบ 04:20, 04:25 และ 04:30 น. CloudWatch รับ 9 จุด ทั้งสาม Alarm เป็น `OK` จึง Apply เปิด Actions และยืนยันทั้งสามตัวเวลา 04:34 น. ตามเวลาไทย

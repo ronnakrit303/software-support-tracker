@@ -47,9 +47,21 @@ locals {
     SnapshotsFresh = { suffix = "snapshots-stale", periods = 2, missing = "missing" }
     ProbeCompleted = { suffix = "probe-silent", periods = 3, missing = "breaching" }
   }
-  alarm_names   = [for alarm in local.alarms : "${local.name}-${alarm.suffix}"]
-  alarm_arns    = [for name in local.alarm_names : "arn:aws:cloudwatch:${local.region}:${var.account_id}:alarm:${name}"]
-  pilot_stop_at = var.schedule_enabled ? try(timeadd(var.pilot_end, "-2m"), null) : null
+  alarm_names = [for alarm in local.alarms : "${local.name}-${alarm.suffix}"]
+  alarm_arns  = [for name in local.alarm_names : "arn:aws:cloudwatch:${local.region}:${var.account_id}:alarm:${name}"]
+
+  # A one-time Scheduler expression has no offset field. Convert the deadline
+  # to UTC before formatting the recurring and one-time schedules.
+  pilot_offset = try(regex("(?P<sign>[+-])(?P<hours>[0-9]{2}):(?P<minutes>[0-9]{2})$", var.pilot_end), null)
+  pilot_offset_minutes = local.pilot_offset == null ? 0 : (
+    (tonumber(local.pilot_offset.hours) * 60 + tonumber(local.pilot_offset.minutes)) *
+    (local.pilot_offset.sign == "+" ? 1 : -1)
+  )
+  pilot_end_utc = try(
+    timeadd(replace(var.pilot_end, "/[+-][0-9]{2}:[0-9]{2}$/", "Z"), "${- local.pilot_offset_minutes}m"),
+    null
+  )
+  pilot_stop_at = var.schedule_enabled ? try(timeadd(local.pilot_end_utc, "-2m"), null) : null
 }
 
 resource "aws_cloudwatch_log_group" "probe" {
@@ -140,7 +152,7 @@ resource "aws_scheduler_schedule" "probe" {
   schedule_expression          = "cron(0/5 * * * ? *)"
   schedule_expression_timezone = "UTC"
   state                        = var.schedule_enabled ? "ENABLED" : "DISABLED"
-  end_date                     = try(formatdate("YYYY-MM-DD'T'hh:mm:ssZ", var.pilot_end), null)
+  end_date                     = local.pilot_end_utc
   depends_on                   = [aws_iam_role_policy.scheduler, aws_lambda_function_event_invoke_config.probe]
 
   lifecycle {

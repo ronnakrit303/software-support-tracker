@@ -46,14 +46,14 @@ run "pilot_stops_notifications_automatically" {
 
   variables {
     schedule_enabled = true
-    pilot_end        = formatdate("YYYY-MM-DD'T'hh:mm:ssZZZZZ", timeadd(timestamp(), "47h"))
+    pilot_end        = "${formatdate("YYYY-MM-DD'T'hh:mm:ss", timeadd(timestamp(), "47h"))}+05:30"
   }
 
   assert {
     condition = (
       aws_scheduler_schedule.probe.state == "ENABLED" &&
-      endswith(aws_scheduler_schedule.probe.end_date, "Z") &&
-      aws_scheduler_schedule.stop_notifications[0].schedule_expression == "at(${formatdate("YYYY-MM-DD'T'hh:mm:ss", timeadd(var.pilot_end, "-2m"))})" &&
+      aws_scheduler_schedule.probe.end_date == timeadd(replace(var.pilot_end, "+05:30", "Z"), "-5h30m") &&
+      aws_scheduler_schedule.stop_notifications[0].schedule_expression == "at(${formatdate("YYYY-MM-DD'T'hh:mm:ss", timeadd(replace(var.pilot_end, "+05:30", "Z"), "-5h32m"))})" &&
       aws_scheduler_schedule.stop_notifications[0].target[0].arn == "arn:aws:scheduler:::aws-sdk:cloudwatch:disableAlarmActions" &&
       toset(jsondecode(aws_scheduler_schedule.stop_notifications[0].target[0].input).AlarmNames) == toset([
         "sst-public-monitoring-web-down", "sst-public-monitoring-snapshots-stale", "sst-public-monitoring-probe-silent"
