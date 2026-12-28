@@ -67,6 +67,8 @@ Terraform validate และ Mock Tests ผ่าน 6 กรณี รวมก
 
 ## เปิด Console access และทดสอบ STS ครั้งแรก
 
+Apply Saved Plan ฉบับเปิด Trust ที่เจ้าของอนุมัติแล้วผล **เพิ่ม 7 รายการ แก้ไข 0 ลบ 0** ตรวจ AWS State และ API แล้วว่า Trust ของทั้งสอง Role ตรงแผน Session สูงสุด 1 ชั่วโมง และ SSM Document สถานะ `Active` ณ ตอนตรวจ IAM user ไม่มี Access Key เก็บ Apply log ที่ปกปิดข้อมูลกับผลตรวจใน `data/deploy-role/operator-apply-redacted.txt` และ `data/deploy-role/operator-apply-verification.json`
+
 1. หลังตรวจว่า Terraform Apply สำเร็จ ให้เปิด IAM → Users → `sst-staging-operator` → Security credentials ใน Console ของผู้ดูแล เลือก Enable console access และตั้งรหัสผ่านในหน้า AWS โดยตรง เจ้าของบัญชีเก็บไว้ใน Password Manager ของตนเอง
 2. ใน Security credentials ของ IAM user ตัวเดิม เลือก Assign MFA device แล้วผูก Authenticator ที่เจ้าของควบคุม ทำขั้นแสดง QR และกรอกรหัสใน AWS Console เท่านั้น ตรวจว่าผู้ใช้มี MFA device และไม่มี Access Key
 3. ลงชื่อเข้า AWS CLI ด้วย `aws login --profile software-support-tracker-staging-operator-user` เลือกบัญชีและ IAM user ตัวใหม่ แล้วยืนยันคำสั่ง `aws sts get-caller-identity` แสดง IAM user ตัวนั้น จัดโปรไฟล์สองชั้นให้ Operator Role ใช้ source profile ของ IAM user และให้ Deploy Role ใช้ source profile ของ Operator Role

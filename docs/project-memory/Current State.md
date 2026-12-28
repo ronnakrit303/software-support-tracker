@@ -42,7 +42,7 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) ตรวจบัญชีจริงแล้วไม่มี Operator Role สำหรับโปรเจกต์นี้ Terraform Plan ฉบับเปิด Trust เพิ่ม 7 รายการโดยไม่มีรายการแก้ไขหรือลบ เพิ่มตัวตนกับ Operator Role ที่บังคับ MFA ก่อน Assume Deploy Role รอเจ้าของตรวจ Plan ก่อน Apply ดู [[Staging Deploy Role]]
+- Apply แผนเปิด Trust ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) สำเร็จแล้ว AWS สร้าง 7 รายการและ SSM Document อยู่สถานะ Active รอตั้ง Console access และ MFA ให้ตัวตนใหม่ก่อนทดสอบ STS จริง ดู [[Staging Deploy Role]]
 
 ## ขั้นถัดไป
 

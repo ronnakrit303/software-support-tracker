@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · Apply Staging Deploy Role
+
+- เจ้าของอนุมัติ Apply ฉบับเปิด Trust และลงชื่อเข้า AWS CLI ใหม่ ตรวจ SHA-256 ของ Saved Plan `staging-deploy-operator.tfplan` แล้ว Apply สำเร็จ 7 รายการ ตรวจ State, Trust, IAM Policy และ SSM Document สถานะ Active ดู [[Staging Deploy Role]]
+- รอตั้ง Console access, MFA และทดสอบ STS สองชั้นตามขั้นตอนใน [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
 ## 2026-12-28 · เตรียม Staging Deploy Role Plan ฉบับเปิด Trust
 
 - ตรวจ IAM ในบัญชี Staging แล้วไม่พบ Operator Role ที่ผูกกับ Software Support Tracker มี Roles ของบริการ, EC2 และอีกโปรเจกต์ จึงเสนอ IAM user สำหรับ sign-in, Operator Role ที่กำหนด MFA และ Deploy Role ที่เชื่อถือเฉพาะ Operator
