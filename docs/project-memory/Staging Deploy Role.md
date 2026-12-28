@@ -90,4 +90,20 @@ Apply Saved Plan ฉบับเปิด Trust ที่เจ้าของ�
 
 - โปรไฟล์ทั้งสอง Role ขอ Session 900 วินาที ทดสอบ `sts assume-role --duration-seconds 900` ด้วย Operator Profile ไปยัง Deploy Role โดยตรง แล้วตรวจเฉพาะ ARN ของ Session และเวลาหมดอายุ AWS คืน Session ที่หมดอายุใน 15 นาที
 - ทดสอบ `sts assume-role` ด้วย IAM user ไปยัง Deploy Role โดยตรงและได้ `AccessDenied` ตามข้อกำหนดของ Trust Policy
-- การซ้อม Deploy Release ที่ผ่าน Jenkins โดยส่งเข้า S3 และสั่ง SSM ด้วย Deploy Role ยังเป็นเกณฑ์ค้างของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34)
+
+## ผลซ้อม Deploy ด้วย Deploy Role
+
+ซ้อมวันที่ 28 ธันวาคม 2026 ใน `ap-southeast-7` ด้วย Jenkins `staging-release` Build #7 จาก Commit `5651ca28323c4a8382ca032fd4fb67dd030cde9f` บน `main` Jenkins ทดสอบแอปและ Smoke Test ของ Image แล้ว Trivy ผ่าน Release Gate ทั้งสอง Image โดยพบ 0 รายการที่เข้าข่ายบล็อก และเก็บ CycloneDX SBOM ตรวจ SHA-256 ของ Archive และรายงานทั้งสองชุดเทียบกับ Jenkins manifest ก่อนเริ่ม Deploy
+
+| จุดตรวจ | ผล |
+| --- | --- |
+| เตรียม EC2 | ใช้ช่องทางผู้ดูแลเดิมติดตั้งเฉพาะ `ops/staging/staging.sh` จาก [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) ตรวจ SHA-256 ของไฟล์เดิมและไฟล์ใหม่ พร้อม `bash -n` ก่อนสลับไฟล์ |
+| S3 ด้วย STS Deploy Role | `s3api put-object` เขียนเข้า `releases/staging/` ด้วย `If-None-Match: *` จากนั้น `head-object --checksum-mode ENABLED` ยืนยัน checksum และ Version ID เดียวกัน |
+| SSM ด้วย STS Deploy Role | `ssm send-command` ใช้ `SST-Staging-DeployRelease` รุ่น 1 และ `ssm get-command-invocation` คืน `Success` เว็บพร้อมใน 10 วินาที วัดตั้งแต่เริ่ม `deploy-scoped` จนผ่าน Smoke Test ของ wrapper |
+| HTTPS จากภายนอก EC2 | ตรวจชื่อ `staging.sst.test` และ Caddy Internal CA ผ่าน `/health` ตอบ HTTP 200, `status=ok`, `database=readable` และ Snapshot ของ Ubuntu, Python, PostgreSQL เป็น `fresh` ทั้งหมด |
+| ขอบเขตหลัง Deploy | EC2 รัน Staging Image ตรงกับ Jenkins และใช้ SQLite mount เดิม Staging ไม่มีตัวแปรเปิดตัวนับ Public ตรวจ Public Image ก่อนและหลังแล้วตรงกัน และ Public `/health` ตอบ HTTP 200 |
+
+- SHA-256 ของ Archive ที่ส่ง `ce92c494b342e5be491196902d14126e6e918bceea8230f35d48e92707b17b27`
+- Docker Image ID ที่ EC2 รัน `sha256:d06e4a8397823159a46a8b4bb7aa4ae568f15b0ee77e6aa91f1e7a0146cba441`
+- เก็บหลักฐานที่ปกปิดข้อมูลบัญชีไว้ที่ `data/deploy-role/scoped-deploy-result.json` ในเครื่อง Jenkins Build #7 จบ `SUCCESS` หลังยืนยันผลทดสอบ PR Agent `pr-linux` ออนไลน์และตรวจไม่พบตัวแปร AWS credential หรือไฟล์ตั้งค่า AWS มาตรฐานใน Agent
+- วิธีตรวจและขอบเขตใช้ตามการจำลอง IAM ก่อนหน้าและขั้นตอนถอนสิทธิ์ในโน้ตนี้ ให้ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) เปิดไว้รอตรวจรับ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม

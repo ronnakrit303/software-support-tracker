@@ -30,6 +30,6 @@
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** เปิด Issue #34–#41 สำหรับ Deploy Role, Threat Model, SAST, DAST, Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
-- [ ] **T19 · เปิดใช้ Staging Deploy Role** Apply Saved Plan ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) สำเร็จ 7 รายการ ทดสอบ STS สองขั้นผ่านและ AWS ปฏิเสธการ Assume Deploy Role โดยตรงจาก IAM user ขั้นถัดไปคือซ้อม Deploy Release ที่ผ่าน Jenkins ไป Staging ผ่าน S3 และ SSM ด้วย Role ใหม่ ดู [[Staging Deploy Role]] และ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43)
+- [ ] **T19 · เปิดใช้ Staging Deploy Role** Apply Saved Plan ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) และทดสอบ STS สองขั้นผ่านแล้ว ซ้อม Deploy Jenkins Build #7 ผ่าน S3 และ SSM ด้วย Deploy Role ใหม่สำเร็จ ตรวจ HTTPS `/health` ผ่าน รอตรวจรับ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) ดู [[Staging Deploy Role]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

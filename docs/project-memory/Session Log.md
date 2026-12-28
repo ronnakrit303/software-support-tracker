@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ซ้อม Deploy ด้วย Staging Deploy Role
+
+- Jenkins Release Build #7 จาก `5651ca2` ผ่าน Release Gate และเก็บ SBOM ติดตั้งเฉพาะ wrapper ของ Staging ด้วยช่องทางผู้ดูแลเดิม แล้วใช้ STS Deploy Role ส่ง Archive แบบมี Version เข้า S3 และเรียก SSM Document เฉพาะทาง เว็บ Healthy ใน 10 วินาทีและ Jenkins จบ `SUCCESS`
+- ตรวจ HTTPS `/health` จากภายนอก EC2 ผ่าน Snapshot สดครบสามผลิตภัณฑ์ SQLite mount เดิมและ Public Image เดิม ดูหลักฐานใน [[Staging Deploy Role]] รอตรวจรับ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) และพัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
 ## 2026-12-28 · ทดสอบ STS ของ Staging Deploy Role
 
 - หลังเจ้าของลงชื่อเข้า CLI ด้วย IAM user และ MFA ใช้ `sts get-caller-identity` ยืนยัน IAM user, Operator Role และ Deploy Role ในบัญชีเดียวกัน ทดสอบ `sts assume-role` แล้ว AWS คืน Deploy Session อายุ 900 วินาทีจาก Operator Role และปฏิเสธการขอ Deploy Role โดยตรงจาก IAM user
