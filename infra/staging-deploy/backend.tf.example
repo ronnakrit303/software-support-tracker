@@ -1,0 +1,9 @@
+terraform {
+  backend "s3" {
+    bucket       = "replace-with-approved-state-bucket"
+    key          = "software-support-tracker/staging/deploy-role.tfstate"
+    region       = "ap-southeast-7"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

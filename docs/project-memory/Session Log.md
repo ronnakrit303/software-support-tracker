@@ -2,6 +2,42 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · ตรวจรับ Staging Deploy Role
+
+- เทียบ [PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) กับเกณฑ์ทั้งสี่ของ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) ตรวจ Saved Plan, ผลจำลอง IAM 21 กรณี, หลักฐาน Jenkins Release Build #7 และสถานะ PR Agent เพิ่มขั้นตอนถอน STS Session และย้อนรุ่นใน [[Staging Deploy Role]]
+- ดูผล Required Checks ของ commit ที่ตรวจจาก PR พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
+## 2026-12-28 · ซ้อม Deploy ด้วย Staging Deploy Role
+
+- Jenkins Release Build #7 จาก `5651ca2` ผ่าน Release Gate และเก็บ SBOM ติดตั้งเฉพาะ wrapper ของ Staging ด้วยช่องทางผู้ดูแลเดิม แล้วใช้ STS Deploy Role ส่ง Archive แบบมี Version เข้า S3 และเรียก SSM Document เฉพาะทาง เว็บ Healthy ใน 10 วินาทีและ Jenkins จบ `SUCCESS`
+- ตรวจ HTTPS `/health` จากภายนอก EC2 ผ่าน Snapshot สดครบสามผลิตภัณฑ์ SQLite mount เดิมและ Public Image เดิม ดูหลักฐานใน [[Staging Deploy Role]] รอตรวจรับ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) และพัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
+## 2026-12-28 · ทดสอบ STS ของ Staging Deploy Role
+
+- หลังเจ้าของลงชื่อเข้า CLI ด้วย IAM user และ MFA ใช้ `sts get-caller-identity` ยืนยัน IAM user, Operator Role และ Deploy Role ในบัญชีเดียวกัน ทดสอบ `sts assume-role` แล้ว AWS คืน Deploy Session อายุ 900 วินาทีจาก Operator Role และปฏิเสธการขอ Deploy Role โดยตรงจาก IAM user
+- รับช่วงที่การซ้อม Deploy Release จาก Jenkins ผ่าน S3 และ SSM ด้วย Role ใหม่ตาม [[Staging Deploy Role]] โดยให้ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) เปิดไว้ พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
+## 2026-12-28 · ยืนยัน Console access และ MFA ของ Staging Operator
+
+- ตรวจ AWS IAM แล้วว่ามี Console login profile, มี MFA 1 ตัว และมี Access Key 0 รายการ ภาพ Console ระบุ Virtual MFA และระยะเวลาลงชื่อเข้าใช้ 1 ชั่วโมง
+- เริ่มขั้นถัดไปจาก `aws login` ด้วยโปรไฟล์ IAM user ใน [[Staging Deploy Role]] แล้วตรวจ STS ของ Operator Role และ Deploy Role พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
+## 2026-12-28 · Apply Staging Deploy Role
+
+- เจ้าของอนุมัติ Apply ฉบับเปิด Trust และลงชื่อเข้า AWS CLI ใหม่ ตรวจ SHA-256 ของ Saved Plan `staging-deploy-operator.tfplan` แล้ว Apply สำเร็จ 7 รายการ ตรวจ State, Trust, IAM Policy และ SSM Document สถานะ Active ดู [[Staging Deploy Role]]
+- รอตั้ง Console access, MFA และทดสอบ STS สองชั้นตามขั้นตอนใน [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
+## 2026-12-28 · เตรียม Staging Deploy Role Plan ฉบับเปิด Trust
+
+- ตรวจ IAM ในบัญชี Staging แล้วไม่พบ Operator Role ที่ผูกกับ Software Support Tracker มี Roles ของบริการ, EC2 และอีกโปรเจกต์ จึงเสนอ IAM user สำหรับ sign-in, Operator Role ที่กำหนด MFA และ Deploy Role ที่เชื่อถือเฉพาะ Operator
+- Terraform Plan จากบัญชีจริงเพิ่ม 7 รายการ ไม่มีรายการแก้ไขหรือลบ `operator_enabled = true` ตรวจ Terraform Mock Tests ผ่าน 6 กรณี เก็บ Saved Plan และฉบับปกปิดข้อมูลสำหรับตรวจใน [[Staging Deploy Role]] รอตรวจ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) ก่อน Apply พักยอด [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
+## 2026-12-28 · เตรียม Plan สำหรับ Staging Deploy Role
+
+- ทำ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) โดยเพิ่ม Terraform root แยกใน `1b293de` และ wrapper สำหรับ S3 prefix ของ Staging ใน `e11f564` ตรวจ Terraform Mock Tests ผ่าน 4 กรณี และตรวจ Bash syntax ผ่าน
+- อ่าน AWS Staging จริงและสร้าง Saved Plan เพิ่ม 3 รายการ ไม่มีรายการแก้ไขหรือลบ โดยปิด Trust Policy ไว้ก่อน IAM Simulator ตรงกับค่าคาด 14 กรณีและ Access Analyzer ไม่มี error ดูขอบเขตและคำเตือนใน [[Staging Deploy Role]]
+- รอเจ้าของตรวจ Plan และยืนยัน Operator Role ก่อน Apply หรือใช้งาน Session ใหม่ พักการเก็บยอดของ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตามเดิม
+
 ## 2026-12-28 · ตรวจรับ PR #42 เทียบเกณฑ์ Issue #33
 
 - ตรวจครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) เทียบ Archive เดิมกับ Trivy report, checksum ของรายงานและ SBOM ของ Candidate ทั้งสอง Image และผลจาก Jenkins Review Build #1 กับ #2 ตรวจผล Staging จากหลักฐาน S3/SSM และ Health ที่บันทึกไว้ ดู [[Release Security]]

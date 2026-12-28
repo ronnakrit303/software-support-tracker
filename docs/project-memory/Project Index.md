@@ -17,6 +17,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[Container Verification]] | ต้องการดู Image ID ขนาด และผลทดสอบ SQLite เมื่อสร้าง Container ใหม่ |
 | [[Jenkins PR CI]] | ต้องการดูวิธีเปิด Jenkins ตรวจสถานะ GitHub และผลทดสอบ Merge Gate |
 | [[AWS Staging Plan]] | ต้องการตรวจข้อเสนอ Region, Jenkins, DNS, IAM และค่าใช้จ่ายก่อนสร้าง Staging |
+| [[Staging Deploy Role]] | ต้องการดู Terraform Plan, Trust Policy, ขอบเขต STS/S3/SSM และเงื่อนไขก่อนเปิดใช้ |
 | [[Terraform Plan Review]] | ต้องการตรวจรายการ Terraform ของ Staging และเงื่อนไขก่อน Apply |
 | [[Staging Rehearsal]] | ต้องการดูวิธีซ้อม Release, HTTPS และ Recovery บน AWS Staging |
 | [[Monitoring and Alerting]] | ต้องการดูการตรวจเว็บล่มและ Snapshot เก่า การแจ้งเตือนทางอีเมล งบ และผลซ้อม Staging |
