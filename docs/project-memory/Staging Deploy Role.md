@@ -4,9 +4,10 @@
 
 ## Trust และ Session
 
-- AWS Profile ที่ใช้อ่านข้อมูลในรอบ Plan ยังเป็น Root Session จากการตรวจบัญชีจริง และยังไม่พบ Operator Role ของโปรเจกต์ที่ยืนยันได้ จึงใช้ค่า `operator_role_arn = null` ซึ่งทำให้ Trust Policy ปฏิเสธ `sts:AssumeRole` ทั้งหมด
-- ตอนเปิดใช้ ให้ระบุ ARN เต็มของ Operator Role ที่มีอยู่จริงในบัญชีเดียวกัน และให้ Operator ได้สิทธิ์ `sts:AssumeRole` เฉพาะ `sst-staging-deploy` ใช้ MFA ในขั้นเข้าสู่ระบบของ Operator โดยเฉพาะกรณี federated access เจ้าของอนุมัติ Release SHA, Image ID และ checksum หลังตรวจผล Jenkins ก่อนใช้ Session
-- Deploy Role จำกัด Session สูงสุด 3,600 วินาที และเก็บ temporary credentials ฝั่งเครื่องส่ง Release ในรอบแรก PR Agent และ EC2 Instance Role ใช้สิทธิ์เดิม
+- AWS Profile ที่ใช้อ่านข้อมูลยังเป็น Root Session การตรวจบัญชีจริงพบ Service Roles, EC2 Instance Role และ Roles ของงานอีกโปรเจกต์หนึ่ง จึงเสนอ Operator แยกสำหรับ Staging โดยไม่เพิ่มสิทธิ์ให้ตัวตนของโปรเจกต์อื่น
+- แผนเปิด Trust ใช้ `create_operator = true` ตั้งตัวตน `sst-staging-operator` ให้ขอสิทธิ์ sign-in ผ่าน AWS CLI บนเครื่องเดียวกันและ Assume ได้เฉพาะ Operator Role `sst-staging-operator` จาก IAM user ที่เจาะจง โดย Trust ของ Role นี้ต้องผ่าน MFA
+- Operator Role มีสิทธิ์ `sts:AssumeRole` เฉพาะ `sst-staging-deploy` และ Deploy Role เชื่อถือเฉพาะ Operator Role นี้ ทั้งสอง Session จำกัดสูงสุด 3,600 วินาที เจ้าของตรวจ Release SHA, Image ID และ checksum จาก Jenkins ก่อนใช้ Deploy Session
+- Terraform ไม่สร้างรหัสผ่าน, Access Key หรือ MFA device ให้ผู้ใช้ใหม่ ผู้ดูแลบัญชีตั้งค่า Console access และลงทะเบียน MFA หลัง Apply ที่ได้รับอนุมัติ PR Agent และ EC2 Instance Role ใช้สิทธิ์เดิม
 
 ## ขอบเขตใน Terraform Plan
 
@@ -24,7 +25,7 @@ SSM Agent บนเครื่องที่ตรวจจริงอยู�
 
 [AWS STS AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) · [AWS MFA และ IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) · [AWS SSM permissions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html) · [AWS SSM input variables](https://docs.aws.amazon.com/en_en/systems-manager/latest/userguide/documents-creating-content.html) · [S3 conditional writes](https://docs.aws.amazon.com/en_en/AmazonS3/latest/userguide/conditional-writes-enforce.html)
 
-## ผล Plan ก่อน Apply
+## ผล Plan แบบล็อก Trust ที่ตรวจรอบแรก
 
 Terraform 1.14.3 และ AWS Provider 6.75.0 อ่านเครื่อง EC2, Release Bucket และ State Backend ในบัญชีจริง โดยใช้ State key `software-support-tracker/staging/deploy-role.tfstate` แยกจาก State ของ EC2 และรัน Plan แบบ `-lock=false` เพื่อให้รอบตรวจอ่านอย่างเดียว
 
@@ -42,9 +43,24 @@ Access Analyzer ไม่พบ error และแจ้ง `WILDCARD_WITHOUT_LI
 
 ## Rollout และวิธีถอยกลับหลังอนุมัติ
 
-1. ยืนยัน ARN ของ Operator ที่จะใช้และตรวจ Plan ฉบับที่จะเปิด Trust ใหม่ ขั้นติดตั้ง wrapper ของ Staging ใช้ช่องทางผู้ดูแลเดิมและต้องตรวจไฟล์ก่อนสลับ โดยให้คำสั่ง `deploy` เดิมและ `deploy-scoped` อยู่ร่วมกัน
-2. หลังอนุมัติและ Apply ให้ Operator ใช้ STS Session เพื่อส่ง Archive จาก Jenkins ไป Prefix ของ Staging เรียก Document ที่กำหนด แล้วตรวจ HTTPS, Health, Image ID และ SQLite ตาม [[Staging Rehearsal]]
-3. เก็บผลตรวจขอบเขตของ S3 และ SSM ด้วย IAM Simulation รวมถึง read-only checks ตาม [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) บันทึกเฉพาะผลทดสอบและหลักฐาน Release ที่ปกปิดรายละเอียดบัญชีแล้ว
-4. หากต้องปิดสิทธิ์ ให้คืน Trust เป็นสถานะปฏิเสธและยกเลิก Session ที่ยังใช้งานจาก IAM สำหรับ Role นี้ หากรุ่นใหม่ไม่ Healthy ใช้การย้อน Image เดิมของ wrapper ส่วน Restore SQLite ใช้การอนุมัติของผู้ดูแลแยก [Revoke IAM role sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html)
+1. ตรวจ Plan ฉบับเปิด Trust โดยดูสิทธิ์ของทั้ง IAM user, Operator Role และ Deploy Role ขั้นติดตั้ง wrapper ของ Staging ใช้ช่องทางผู้ดูแลเดิมและต้องตรวจไฟล์ก่อนสลับ โดยให้คำสั่ง `deploy` เดิมและ `deploy-scoped` อยู่ร่วมกัน
+2. หลังอนุมัติและ Apply ให้ผู้ดูแลบัญชีตั้งค่า Console access และ MFA สำหรับผู้ใช้ใหม่ ทดสอบ sign-in ด้วย `aws login` บนเครื่องเจ้าของและทดสอบการ Assume สองขั้นก่อน Deploy เก็บ Session ชั่วคราวไว้ฝั่งเครื่องผู้ใช้ [AWS CLI sign-in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
+3. ใช้ Deploy Session ส่ง Archive จาก Jenkins ไป Prefix ของ Staging เรียก Document ที่กำหนด แล้วตรวจ HTTPS, Health, Image ID และ SQLite ตาม [[Staging Rehearsal]]
+4. เก็บผลตรวจขอบเขตของ S3 และ SSM ด้วย IAM Simulation รวมถึง read-only checks ตาม [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) บันทึกเฉพาะผลทดสอบและหลักฐาน Release ที่ปกปิดรายละเอียดบัญชีแล้ว
+5. หากต้องปิดสิทธิ์ ให้คืน Trust เป็นสถานะปฏิเสธและยกเลิก Session ที่ยังใช้งานจาก IAM ทั้ง Operator และ Deploy Role หากรุ่นใหม่ไม่ Healthy ใช้การย้อน Image เดิมของ wrapper ส่วน Restore SQLite ใช้การอนุมัติของผู้ดูแลแยก [Revoke IAM role sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html)
 
 รอบนี้พัก [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) และเก็บงานที่ยังรออนุมัติไว้ใน [[Task and Progress]]
+
+## ผล Plan ฉบับเปิด Trust
+
+เจ้าของตรวจและอนุมัติแผนเดิมให้เดินหน้าตรวจ Operator และทำ Plan ฉบับเปิด Trust รอบนี้ใช้ AWS บัญชีจริงแบบอ่านอย่างเดียว แผนใช้ State key เดิมของ Deploy Role และได้ **7 to add, 0 to change, 0 to destroy** โดย `operator_enabled = true`
+
+| รายการใน Plan | สิ่งที่จะสร้าง |
+| --- | --- |
+| 2 รายการ | IAM user สำหรับ Sign-in และ Inline Policy ที่อนุญาต `aws login` บนเครื่องเดียวกันกับการ Assume Operator Role ตัวเดียว |
+| 2 รายการ | Operator Role ที่บังคับ MFA และ Inline Policy ที่อนุญาต Assume Deploy Role ตัวเดียว |
+| 3 รายการ | Deploy Role, Inline Policy เดิมสำหรับ S3/SSM และ SSM Command Document |
+
+Terraform validate และ Mock Tests ผ่าน 6 กรณี รวมการสร้าง Trust สองขั้นและการปฏิเสธเมื่อเลือก Operator ทั้งแบบเดิมและแบบสร้างใหม่พร้อมกัน Saved Plan อยู่ที่ `data/deploy-role/staging-deploy-operator.tfplan` และฉบับปกปิด Account ID กับ Instance ID อยู่ที่ `data/deploy-role/staging-deploy-operator-review.txt` รอตรวจใน [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) ก่อน Apply
+
+ตรวจ policy S3/SSM ของ Deploy Role แล้วตรงกับฉบับเดิมที่จำลองไว้ 14 กรณี จำลองสิทธิ์ใหม่เพิ่ม 7 กรณี ยืนยันว่า IAM user รับ Operator Role ได้ แต่รับ Deploy Role โดยตรงไม่ได้ และ Operator Role เรียก S3/SSM โดยตรงไม่ได้ Access Analyzer ไม่พบ findings ใน Trust ทั้งสองฉบับและ Inline Policies ที่เพิ่ม ตรวจจาก AWS แล้วว่ายังไม่มี IAM user และ Roles ที่เสนอ ผลอยู่ใน `data/deploy-role/operator-policy-review.json` การ sign-in, MFA และการรับ STS Session จริงจะตรวจหลังได้รับอนุมัติและตั้งค่า Console access

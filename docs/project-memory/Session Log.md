@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-28 · เตรียม Staging Deploy Role Plan ฉบับเปิด Trust
+
+- ตรวจ IAM ในบัญชี Staging แล้วไม่พบ Operator Role ที่ผูกกับ Software Support Tracker มี Roles ของบริการ, EC2 และอีกโปรเจกต์ จึงเสนอ IAM user สำหรับ sign-in, Operator Role ที่กำหนด MFA และ Deploy Role ที่เชื่อถือเฉพาะ Operator
+- Terraform Plan จากบัญชีจริงเพิ่ม 7 รายการ ไม่มีรายการแก้ไขหรือลบ `operator_enabled = true` ตรวจ Terraform Mock Tests ผ่าน 6 กรณี เก็บ Saved Plan และฉบับปกปิดข้อมูลสำหรับตรวจใน [[Staging Deploy Role]] รอตรวจ [Draft PR #43](https://github.com/ronnakrit303/software-support-tracker/pull/43) ก่อน Apply พักยอด [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ
+
 ## 2026-12-28 · เตรียม Plan สำหรับ Staging Deploy Role
 
 - ทำ [Issue #34](https://github.com/ronnakrit303/software-support-tracker/issues/34) โดยเพิ่ม Terraform root แยกใน `1b293de` และ wrapper สำหรับ S3 prefix ของ Staging ใน `e11f564` ตรวจ Terraform Mock Tests ผ่าน 4 กรณี และตรวจ Bash syntax ผ่าน
