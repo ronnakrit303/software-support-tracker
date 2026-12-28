@@ -11,7 +11,8 @@ COPY --from=gitleaks-runtime /usr/bin/gitleaks /usr/local/bin/gitleaks
 
 RUN python --version && git --version && terraform version && gitleaks version \
     && python -m venv /opt/ci-tools \
-    && /opt/ci-tools/bin/pip install --disable-pip-version-check --no-cache-dir ruff==0.17.8 pip-audit==2.10.1
+    && /opt/ci-tools/bin/pip install --disable-pip-version-check --no-cache-dir \
+        ruff==0.17.8 pip-audit==2.10.1 bandit==1.9.4
 
 COPY --chmod=0555 checks.sh /opt/pr-ci/checks.sh
-COPY gitleaks.toml pip-audit-fixture.txt /opt/pr-ci/
+COPY gitleaks.toml pip-audit-fixture.txt bandit_report.py bandit-fixture.py.txt /opt/pr-ci/

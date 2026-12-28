@@ -17,8 +17,9 @@ else:
 REPOSITORY = "ronnakrit303/software-support-tracker"
 JOB = "/job/pull-request-ci"
 CONTEXTS = {
-    name: f"jenkins/pr/{name}" for name in ("ruff", "pip-audit", "gitleaks", "terraform", "pytest")
+    name: f"jenkins/pr/{name}" for name in ("ruff", "pip-audit", "gitleaks", "terraform", "pytest", "bandit")
 }
+REPORT_ONLY_CHECK = "bandit"
 FIXTURE_BRANCH = "test/jenkins-gate-"
 
 
@@ -115,6 +116,22 @@ def eligible(pr):
     )
 
 
+def bandit_status(jenkins, target, stage):
+    if stage != "SUCCESS":
+        return "error", target, f"Bandit report unavailable: Jenkins stage {stage}"
+
+    artifact = target + "artifact/bandit-report.json"
+    try:
+        report = jenkins.request(urlsplit(artifact).path)
+        if (report["mode"] != "report-only" or report["fixture_rules"] != ["B101"]
+                or not isinstance(report["findings"], list)):
+            raise ValueError("Unexpected Bandit report format")
+    except (OSError, ValueError, KeyError, TypeError):
+        return "error", target, "Bandit report unavailable or invalid"
+
+    return "success", artifact, f"Report only: {len(report['findings'])} finding(s), fixture verified"
+
+
 def report(pr, jenkins, fixture):
     if not eligible(pr):
         raise ValueError("Expected an open same-repository PR targeting main")
@@ -136,11 +153,15 @@ def report(pr, jenkins, fixture):
     states = {}
     for name, context in CONTEXTS.items():
         stage = stages.get(name, "NOT_EXECUTED")
-        state = {"SUCCESS": "success", "FAILED": "failure"}.get(stage, "error")
-        publish(sha, name, state, target, f"Jenkins stage {name}: {stage}")
+        if name == REPORT_ONLY_CHECK:
+            state, url, description = bandit_status(jenkins, target, stage)
+        else:
+            state = {"SUCCESS": "success", "FAILED": "failure"}.get(stage, "error")
+            url, description = target, f"Jenkins stage {name}: {stage}"
+        publish(sha, name, state, url, description)
         states[name] = state
         print(f"{context} {state}", flush=True)
-    return all(state == "success" for state in states.values())
+    return all(state == "success" for name, state in states.items() if name != REPORT_ONLY_CHECK)
 
 
 def watch(jenkins):

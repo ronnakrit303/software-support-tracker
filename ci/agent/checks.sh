@@ -22,6 +22,10 @@ case "$1" in
     ruff)
         /opt/ci-tools/bin/ruff check .
         ;;
+    bandit)
+        assert_ci_credentials
+        /opt/ci-tools/bin/python -I /opt/pr-ci/bandit_report.py
+        ;;
     pip-audit)
         if [ "$GATE_FIXTURE" = 'pip-audit' ]; then
             exec /opt/ci-tools/bin/pip-audit --progress-spinner off --no-deps --disable-pip -r /opt/pr-ci/pip-audit-fixture.txt

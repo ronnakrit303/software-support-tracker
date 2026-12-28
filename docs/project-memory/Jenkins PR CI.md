@@ -16,7 +16,7 @@ python ci/start.py
 python ci/report.py --watch
 ```
 
-ตัวรับงานตรวจ PR ที่เปิดอยู่และมาจาก Repo เดียวกันเป็นรอบทุก 60 วินาที ส่ง Commit Status ทั้งห้าไปที่ SHA ของ PR Head พร้อมลิงก์ Jenkins Build ใช้ `python ci/report.py --pr <หมายเลข PR>` เพื่อรันซ้ำเฉพาะงานหนึ่ง ตัวรับงานและ Docker Desktop ต้องทำงานอยู่จึงจะเห็นผลของ Commit ใหม่ ลิงก์ Jenkins ใช้ได้จากเครื่องนี้
+ตัวรับงานตรวจ PR ที่เปิดอยู่และมาจาก Repo เดียวกันเป็นรอบทุก 60 วินาที ส่ง Commit Status ไปที่ SHA ของ PR Head พร้อมลิงก์ Jenkins Build ใช้ `python ci/report.py --pr <หมายเลข PR>` เพื่อรันซ้ำเฉพาะงานหนึ่ง ตัวรับงานและ Docker Desktop ต้องทำงานอยู่จึงจะเห็นผลของ Commit ใหม่ ลิงก์ Jenkins ใช้ได้จากเครื่องนี้
 
 ## แยกสิทธิ์คนละส่วน
 
@@ -34,6 +34,7 @@ python ci/report.py --watch
 | `jenkins/pr/pip-audit` | ตรวจ dependencies ที่ resolve แล้วจาก runtime และ test requirements |
 | `jenkins/pr/gitleaks` | ตรวจ commit ของ PR ตั้งแต่จุดแยกกับ `main` และปกปิดค่าที่ตรวจพบใน log |
 | `jenkins/pr/terraform` | ตรวจ format, validate และรัน Terraform Mock Tests ด้วย AWS provider ที่ล็อกเวอร์ชันไว้ |
+| `jenkins/pr/bandit` | รายงาน SAST ของ Python และผลตรวจ Fixture เปิด Artifact ตาม [[Python SAST]] |
 
 Terraform module ทดสอบว่าอนุญาตเฉพาะ TCP 80 และ 443 ตามค่าเริ่มต้น และปฏิเสธ SSH สาธารณะทั้ง `0.0.0.0/0` และ `::/0` ตั้งแต่ `plan` ตัว Mock Provider ใช้ทดสอบโดยไม่ต้องเปิด AWS
 

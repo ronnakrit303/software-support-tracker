@@ -1,0 +1,7 @@
+def validate_count(count: int) -> None:
+    assert count >= 0  # Synthetic AST fixture for B101. This file is never executed.
+
+
+def validate_count_explicitly(count: int) -> None:
+    if count < 0:
+        raise ValueError("Count must be nonnegative")
