@@ -140,7 +140,7 @@ resource "aws_scheduler_schedule" "probe" {
   schedule_expression          = "cron(0/5 * * * ? *)"
   schedule_expression_timezone = "UTC"
   state                        = var.schedule_enabled ? "ENABLED" : "DISABLED"
-  end_date                     = var.pilot_end
+  end_date                     = try(formatdate("YYYY-MM-DD'T'hh:mm:ssZ", var.pilot_end), null)
   depends_on                   = [aws_iam_role_policy.scheduler, aws_lambda_function_event_invoke_config.probe]
 
   lifecycle {
