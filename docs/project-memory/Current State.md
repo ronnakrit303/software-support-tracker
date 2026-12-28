@@ -37,6 +37,7 @@
 - ปล่อย UI จาก PR #26 ขึ้น Public ตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) ใช้ Image ที่ผ่าน Staging จาก Jenkins Build #6 ผ่าน S3 และ SSM ใช้ 7 วินาทีจน Healthy ตรวจ HTTPS, `/health`, การค้นหา, Compare และ Planner ที่ 390 พิกเซลผ่าน ยอดอ่านได้ 5 ทั้งก่อนและหลังตรวจ ดู [[Public Launch and Measurement]]
 
 - ตรวจรับการซ้อม Monitoring บน Staging ครบ 4 เกณฑ์ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ผู้รับยืนยันว่าทั้งสอง Alarm มาถึง Gmail ภายใน 4 นาทีจากเริ่มเหตุเมื่อวัดระดับนาที Staging ใช้ SQLite เดิมและถอดทรัพยากรรอบซ้อมครบ ดู [[Monitoring and Alerting]] และผล Required Checks ใน [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
+- ตรวจรับ Release Security Gate ครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) เทียบ checksum ของ Archive, รายงานและ SBOM ทั้งสอง Image กับ Jenkins Review Build #2 ยืนยันว่า `CVE-2026-114613` หายจาก Candidate ที่ส่งไป Staging ผ่าน S3 และ SSM แล้ว Healthy ใน 11 วินาที ดู [[Release Security]] และผล Jenkins บน commit ที่ใช้ Merge ใน [PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42)
 
 ## รอตัดสินใจ
 

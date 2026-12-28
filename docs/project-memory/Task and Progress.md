@@ -24,9 +24,11 @@
 - [x] **T14 · ซ้อม Staging สำหรับ UI จาก PR #26** ตรวจครบตาม [Issue #28](https://github.com/ronnakrit303/software-support-tracker/issues/28) บันทึกผลใน [[Staging Rehearsal]]
 - [x] **T15 · เปิด UI จาก PR #26 บน Public** ตรวจครบตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) บันทึกผล Jenkins Build #6 และตัวนับก่อนกับหลัง Smoke Test ใน [[Public Launch and Measurement]]
 - [x] **T16 · ซ้อม Monitoring และ Email Alert** ตรวจครบ 4 เกณฑ์ของ [Issue #31](https://github.com/ronnakrit303/software-support-tracker/issues/31) ทั้ง Probe, การซ้อมสองเหตุ, ผลจาก Gmail, Public Health และการถอดทรัพยากร ดู [[Monitoring and Alerting]] และผล Required Checks ใน [PR #32](https://github.com/ronnakrit303/software-support-tracker/pull/32)
+- [x] **T17 · ตรวจ Image ก่อน Deploy และซ้อมแก้ช่องโหว่** ตรวจครบ 4 เกณฑ์ของ [Issue #33](https://github.com/ronnakrit303/software-support-tracker/issues/33) ยืนยัน SBOM และ Trivy report, ผลก่อน–หลัง, Image ที่รันบน Staging และขั้นตอนรับช่วงใน [[Release Security]] ดูผล Checks และ Merge ที่ [PR #42](https://github.com/ronnakrit303/software-support-tracker/pull/42)
 
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
+- [ ] **T18 · ต่อยอด Platform Security** เปิด Issue #34–#41 สำหรับ Deploy Role, Threat Model, SAST, DAST, Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
