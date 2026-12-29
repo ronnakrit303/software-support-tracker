@@ -30,6 +30,8 @@
 - [x] **T21 · เพิ่ม Python SAST แบบรายงานผล** ตรวจครบ 4 เกณฑ์ของ [Issue #36](https://github.com/ronnakrit303/software-support-tracker/issues/36) ทั้งเวอร์ชันและขอบเขต, รายงาน Jenkins/GitHub, Fixture `B101` และแนวทางทบทวน findings ดู [[Python SAST]] และ [PR #45](https://github.com/ronnakrit303/software-support-tracker/pull/45)
 - [x] **T22 · ตรวจ Passive DAST บน Docker** ตรวจครบ 4 เกณฑ์ของ [Issue #37](https://github.com/ronnakrit303/software-support-tracker/issues/37) ทั้งขอบเขต, หลักฐานเทียบ Image ID, ผลตรวจซ้ำหลังแก้ `nosniff` และ runbook ดู [[Passive DAST]] และ [PR #46](https://github.com/ronnakrit303/software-support-tracker/pull/46)
 
+- [x] **T24 · ตรวจเหตุการณ์ด้านความปลอดภัยของ Deploy** ตรวจรับ [Issue #39](https://github.com/ronnakrit303/software-support-tracker/issues/39) ครบ 4 เกณฑ์ ยืนยันหลักฐาน Build #7 และซ้อม Trigger 2 จาก 7 กรณีผ่าน EventBridge ดู [[Deployment Security Events]] และ [PR #48](https://github.com/ronnakrit303/software-support-tracker/pull/48)
+
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
