@@ -38,6 +38,8 @@
 
 - [x] **T27 · ซ้อม Kubernetes บน kind** ตรวจรับ [Issue #51](https://github.com/ronnakrit303/software-support-tracker/issues/51) ครบ 5 เกณฑ์ ซ้อมซ้ำบน Cluster ใหม่แล้ว `/health` ผ่าน Image เปลี่ยนและย้อนกลับได้ ส่วน Pod ใหม่ยังอ่าน SQLite จาก PVC เดิม ดู [[Kubernetes Lab]] และ [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52)
 
+- [x] **T28 · อัปเดต Architecture** ตรวจรับ [Issue #53](https://github.com/ronnakrit303/software-support-tracker/issues/53) ครบ 3 เกณฑ์ เทียบภาพกับการตั้งค่าและผลซ้อม ตรวจ PNG และลิงก์ใน [[Architecture]] ดู [PR #54](https://github.com/ronnakrit303/software-support-tracker/pull/54)
+
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
