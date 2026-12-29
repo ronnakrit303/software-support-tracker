@@ -57,6 +57,8 @@
 
 ## ขั้นถัดไป
 
+[Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) มีแผนเทียบทั้งสี่ทางเลือกและชุดหลักฐานเดิมแล้ว รอเจ้าของเลือกก่อนเปิดงานทดลอง ดู [[Enterprise Security Assessment]]
+
 หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 
 เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ

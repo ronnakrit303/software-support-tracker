@@ -27,6 +27,7 @@ Software Support Tracker เป็นเว็บสาธารณะภาษ�
 | [[Staging Monitoring Rehearsal]] | ต้องการซ้อม Alarm ทั้งสามตามคาบของ Public วัดเวลาถึงกล่องเมลและตรวจการกู้คืน |
 | [[Deployment Security Events]] | ต้องการตามรอย Jenkins, STS, S3 และ SSM หรือตรวจผลซ้อมแจ้งเตือนเรื่องสิทธิ์ Deploy |
 | [[Deployed Release Inventory]] | ต้องการยืนยัน Image ที่รันอยู่กับ Jenkins และ SBOM หรือดูผล Trivy rescan กับรายการที่ต้องติดตาม |
+| [[Enterprise Security Assessment]] | ต้องการเทียบ Kubernetes, WAF, CNAPP และ SSO กับงบและหลักฐาน Portfolio ก่อนเพิ่มบริการ |
 | [[Release Security]] | ต้องการดู Trivy Release Gate, SBOM, หลักฐานแก้ช่องโหว่ และ Issue ด้าน Security ที่วางไว้ |
 | [[Threat Model]] | ต้องการดู Data Flow Diagram, trust boundaries, ความเสี่ยง, Control และหลักฐานที่ใช้ตรวจรับ |
 | [[Architecture]] | ต้องการดูโครงสร้างระบบและภาพฉบับที่อนุมัติ |
