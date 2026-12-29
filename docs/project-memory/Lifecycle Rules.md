@@ -54,6 +54,14 @@
 
 ตัวเลือกเริ่มต้นและ `snapshots` ของ `/health` ใช้ Ubuntu, Python และ PostgreSQL ตามเดิมเพื่อให้ Monitoring pilot และโจทย์ #8 ใช้ชุดเดิม ผลิตภัณฑ์เพิ่มเลือกได้จากแบบฟอร์ม โดยสถานะความสดแสดงเมื่อเปรียบเทียบหรือเปิด Planner ตรวจ SQLite Backup ด้วยชุดข้อมูลหกรายการแล้ว fingerprint ตรงกัน
 
+## แค็ตตาล็อก 10 ผลิตภัณฑ์ · 30 ธันวาคม 2026
+
+- ตรวจ Feed ทั้ง 10 ผลิตภัณฑ์ผ่าน Updater ได้ 260 release cycles ขณะตรวจ มี 46 รุ่นที่เปิดให้เลือกได้จาก Catalog แม้ยังไม่มี Snapshot ของรุ่นนั้น ในจำนวนนี้ 42 รุ่นมีวันหรือเดือนสิ้นสุดจากเอกสารผู้ผลิต
+- เพิ่มรุ่นที่ใช้งานอยู่และรุ่นเก่าของ Ubuntu, Python, PostgreSQL, Node.js, PHP และ Django ใช้วันหรือเดือนตามเอกสารใน `support_tracker/catalog.py` หน้าเลือกเวอร์ชันเรียงแบบตัวเลขจากรุ่นใหม่ไปเก่าภายในแต่ละกลุ่ม
+- Debian แยกวันสิ้นสุด Standard กับ Debian LTS และระบุว่าขอบเขตขึ้นกับแพ็กเกจและสถาปัตยกรรม [.NET](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) และ [Kubernetes](https://kubernetes.io/releases/) ใช้กำหนดจากโครงการโดยตรง [Debian Releases](https://www.debian.org/releases/)
+- Ruby 4.1, 4.0, 3.4 และ 3.3 แสดงว่าไม่มีวันสิ้นสุดที่ยืนยันได้ แหล่งทางการระบุ TBD หรือวันที่คาดการณ์ Feed มีทั้งรูปแบบเลขสองและสามส่วน เช่น `1.9.3` [Ruby Maintenance Branches](https://www.ruby-lang.org/en/downloads/branches/)
+- Updater ตรวจ schema, ชื่อผลิตภัณฑ์, cycle, วัน และรุ่นเริ่มต้นก่อนเขียน Snapshot การขาดรุ่นประวัติรุ่นอื่นจาก Feed จะยังดึงข้อมูลได้ เพราะวันที่ที่ตรวจแล้วอยู่ใน Catalog ดู [[Decision Log]]
+
 ## Test Fixtures
 
 ใน [`tests/fixtures/lifecycle/`](../../tests/fixtures/lifecycle/) มี `vendor-releases.json` และ `expanded-releases.json` สำหรับเทียบ Feed กับแหล่งทางการ, `status-cases.json` สำหรับผลตามวันที่อ้างอิง และ `refresh-cases.json` สำหรับผลที่หน้าเว็บควรแสดงเมื่อดึงข้อมูลสำเร็จหรือล้มเหลว

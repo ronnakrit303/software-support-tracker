@@ -60,7 +60,7 @@
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
 
-- ปรับ Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ให้ค้นหาแล้วเพิ่มซอฟต์แวร์ แสดงช่องเวอร์ชันเฉพาะ Stack ที่เลือก และใช้ Gradient กับภาพเคลื่อนไหว 2D/3D ทดสอบกับแค็ตตาล็อกจำลอง 200 รายการแล้ว รอตรวจ Draft PR ก่อนซ้อม Deploy
+- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) เพิ่มแค็ตตาล็อกเป็น 10 ผลิตภัณฑ์และเปิด Preview ที่ `http://127.0.0.1:51978/` พร้อมปุ่มเล่นภาพเคลื่อนไหวซ้ำ ตรวจการค้นหา การสลับเวอร์ชันและภาษา Compare และ Planner ผ่าน Chromium แล้ว พบว่า Public ยังใช้ UI ก่อนร่างนี้ รอตรวจ Draft PR ก่อนซ้อม Deploy ดู [[Lifecycle Rules]] และ [[Session Log]]
 
 ## รอตัดสินใจ
 
