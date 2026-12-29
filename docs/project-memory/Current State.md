@@ -56,6 +56,8 @@
 
 - ตรวจรับ [Issue #53](https://github.com/ronnakrit303/software-support-tracker/issues/53) ครบ 3 เกณฑ์ใน [PR #54](https://github.com/ronnakrit303/software-support-tracker/pull/54) ภาพและคำอธิบายใน [[Architecture]] ตรงกับโค้ดและผลตรวจถึง `5c1a64d` แสดงขอบเขต Public, Staging, Monitoring pilot และ kind ในเครื่อง
 
+- ตรวจรับ [Issue #55](https://github.com/ronnakrit303/software-support-tracker/issues/55) ครบ 4 เกณฑ์ใน [PR #56](https://github.com/ronnakrit303/software-support-tracker/pull/56) [README](../../README.md) มีภาพ Planner จาก fixture, Architecture และหลักฐาน Platform Security พร้อมวิธีรันและทดสอบเดิม
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
@@ -63,7 +65,7 @@
 
 ## ขั้นถัดไป
 
-ใช้ผลการซ้อมและเวลาที่วัดได้จาก [[Kubernetes Lab]] ประกอบชุดหลักฐาน Portfolio ใน [[Enterprise Security Assessment]]
+ใช้ [README](../../README.md) เป็นจุดเริ่มต้นสำหรับดู Portfolio และตามไปยังหลักฐานใน [[Enterprise Security Assessment]]
 
 หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 

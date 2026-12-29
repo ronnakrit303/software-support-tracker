@@ -40,6 +40,8 @@
 
 - [x] **T28 · อัปเดต Architecture** ตรวจรับ [Issue #53](https://github.com/ronnakrit303/software-support-tracker/issues/53) ครบ 3 เกณฑ์ เทียบภาพกับการตั้งค่าและผลซ้อม ตรวจ PNG และลิงก์ใน [[Architecture]] ดู [PR #54](https://github.com/ronnakrit303/software-support-tracker/pull/54)
 
+- [x] **T29 · ปรับ README สำหรับ Portfolio** ตรวจรับ [Issue #55](https://github.com/ronnakrit303/software-support-tracker/issues/55) ครบ 4 เกณฑ์ใน [PR #56](https://github.com/ronnakrit303/software-support-tracker/pull/56) ตรวจการแสดงผลบน GitHub, ภาพตัวอย่าง, ลิงก์หลักฐาน และคำสั่งรันเดิมใน [README](../../README.md)
+
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
