@@ -2,7 +2,7 @@
 
 เว็บภาษาไทยสำหรับคนดูแลระบบที่ต้องเช็กว่า **Ubuntu, Python และ PostgreSQL ที่ใช้อยู่จะหมดอัปเดตความปลอดภัยเมื่อไร และควรเริ่มวางแผนอัปเกรดตัวไหนก่อน**
 
-**[ทดลองใช้เว็บ](https://software-support-tracker.duckdns.org/)** · [ภาพสถาปัตยกรรม](docs/project-memory/assets/software-support-tracker-architecture.png)
+**[ทดลองใช้เว็บ](https://software-support-tracker.duckdns.org/)**
 
 ## จากการเทียบเวอร์ชันสู่แผนอัปเกรด
 
@@ -18,12 +18,7 @@ Updater ดึงข้อมูลจาก endoflife.date API v1 แล้ว�
 
 Caddy รับ HTTPS แล้วส่งต่อไปยัง FastAPI และ Jinja2 ใน Docker Compose ส่วน Web และ Updater ใช้ Image เดียวกันและเก็บ SQLite บน EBS เว็บ Public และ Staging ใช้ EC2 เครื่องเดียวใน AWS Thailand โดยแยก Container, พอร์ต และไฟล์ SQLite ส่วน Kubernetes `kind` เป็น lab บนเครื่องสำหรับซ้อมเปลี่ยนรุ่นและกู้ Pod
 
-<details>
-<summary>เปิดแผนภาพ Architecture</summary>
-
-![Architecture แสดง Public และ Staging บน EC2, Jenkins, CloudWatch และ kind ในเครื่อง](docs/project-memory/assets/software-support-tracker-architecture.png)
-
-</details>
+![Architecture แสดงลำดับการใช้งานเว็บ อัปเดตข้อมูล CI/CD และ Monitoring พร้อมขอบเขต EC2 และ kind ในเครื่อง](docs/project-memory/assets/software-support-tracker-architecture.png)
 
 อ่าน [รายละเอียด Architecture](docs/project-memory/Architecture.md) และ [Threat Model](docs/project-memory/Threat%20Model.md)
 
