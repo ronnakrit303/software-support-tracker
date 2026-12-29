@@ -32,11 +32,12 @@
 
 - [x] **T24 · ตรวจเหตุการณ์ด้านความปลอดภัยของ Deploy** ตรวจรับ [Issue #39](https://github.com/ronnakrit303/software-support-tracker/issues/39) ครบ 4 เกณฑ์ ยืนยันหลักฐาน Build #7 และซ้อม Trigger 2 จาก 7 กรณีผ่าน EventBridge ดู [[Deployment Security Events]] และ [PR #48](https://github.com/ronnakrit303/software-support-tracker/pull/48)
 
+- [x] **T25 · ตรวจช่องโหว่ของ Image ที่ Deploy แล้ว** ตรวจรับ [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) ครบ 4 เกณฑ์ ตรวจซ้ำจาก Archive ของ Jenkins Build #7 ได้ผลเดิม รายการที่ต้องทบทวนและวิธีติดตามอยู่ใน [[Deployed Release Inventory]] ดู Checks ใน [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49)
+
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #38–#41 สำหรับ Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 - [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิด pilot แล้วหลังยืนยันอีเมลและ Probe ผ่าน 3 คาบ Alarm actions เปิดครบ งานใน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ครอบคลุมการตั้งค่าและผลเปิดใช้งาน คง Issue เปิดจนตรวจและบันทึกผลที่ AWS หยุดตามกำหนดใน [[Public Monitoring Plan]]
-- [ ] **T25 · ตรวจช่องโหว่ของ Image ที่ Deploy แล้ว** [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) เทียบ Staging กับ Jenkins และ SBOM พร้อม rescan ด้วยฐานข้อมูลใหม่แล้ว บันทึกวิธีติดตามและทบทวน finding ใน [[Deployed Release Inventory]]
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
