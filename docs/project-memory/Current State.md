@@ -52,6 +52,8 @@
 
 - ตรวจรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) ครบ 4 เกณฑ์ใน [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) ดูผลเทียบ Kubernetes, WAF, CNAPP และ SSO พร้อมหลักฐานตาม R1–R7 ใน [[Enterprise Security Assessment]]
 
+- ตรวจรับ [Issue #51](https://github.com/ronnakrit303/software-support-tracker/issues/51) ครบ 5 เกณฑ์ใน [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52) ซ้อมซ้ำบน kind Cluster ใหม่ ยืนยัน `/health`, rollout, rollback และการอ่าน SQLite fixture หลังเปลี่ยน Pod ดู [[Kubernetes Lab]]
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
@@ -59,7 +61,7 @@
 
 ## ขั้นถัดไป
 
-จัดชุดหลักฐาน Portfolio จาก [[Enterprise Security Assessment]] ได้เลย ส่วนงานทดลองให้เปิดแยกหลังเจ้าของเลือกทางเลือกและยืนยันขอบเขต
+ใช้ผลการซ้อมและเวลาที่วัดได้จาก [[Kubernetes Lab]] ประกอบชุดหลักฐาน Portfolio ใน [[Enterprise Security Assessment]]
 
 หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 

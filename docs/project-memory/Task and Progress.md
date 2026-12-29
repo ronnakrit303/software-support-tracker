@@ -34,7 +34,9 @@
 
 - [x] **T25 · ตรวจช่องโหว่ของ Image ที่ Deploy แล้ว** ตรวจรับ [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) ครบ 4 เกณฑ์ ตรวจซ้ำจาก Archive ของ Jenkins Build #7 ได้ผลเดิม รายการที่ต้องทบทวนและวิธีติดตามอยู่ใน [[Deployed Release Inventory]] ดู Checks ใน [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49)
 
-- [x] **T26 · ประเมิน Enterprise Security สำหรับ Portfolio** ตรวจรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) ครบ 4 เกณฑ์ ดูราคา เงื่อนไขก่อนทดลอง และหลักฐานที่ตรวจได้ใน [[Enterprise Security Assessment]] และ [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) งานทดลองรอเจ้าของเลือก
+- [x] **T26 · ประเมิน Enterprise Security สำหรับ Portfolio** ตรวจรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) ครบ 4 เกณฑ์ ดูราคา เงื่อนไขก่อนทดลอง และหลักฐานที่ตรวจได้ใน [[Enterprise Security Assessment]] และ [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) แยกงาน kind ไปที่ T27 ตามที่เจ้าของเลือก
+
+- [x] **T27 · ซ้อม Kubernetes บน kind** ตรวจรับ [Issue #51](https://github.com/ronnakrit303/software-support-tracker/issues/51) ครบ 5 เกณฑ์ ซ้อมซ้ำบน Cluster ใหม่แล้ว `/health` ผ่าน Image เปลี่ยนและย้อนกลับได้ ส่วน Pod ใหม่ยังอ่าน SQLite จาก PVC เดิม ดู [[Kubernetes Lab]] และ [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52)
 
 ## คิวงาน
 
