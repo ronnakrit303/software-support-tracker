@@ -60,7 +60,7 @@
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
 
-- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใช้ธีมม่วงสว่างและฉาก 3D วงโคจรเล่นวน แยกหน้าแรก หน้าเลือกซอฟต์แวร์ `/catalog` ผลเปรียบเทียบ และ Planner เปิด Preview ที่ `http://127.0.0.1:51978/` ด้วย SQLite แยก ตรวจภาษา เวอร์ชัน การเล่นวน และมือถือผ่าน Chromium แล้ว รอตรวจร่างก่อนซ้อม Deploy ดู [[Lifecycle Rules]] และ [[Session Log]]
+- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใช้ไทม์ไลน์จากข้อมูลซัพพอร์ตจริงบนหน้าแรก แสดงสามรุ่นเริ่มต้น มีไฮไลต์วนอัตโนมัติแบบพักได้และคงข้อมูลเมื่อเปิด reduced motion หน้า `/catalog` ผลเปรียบเทียบ และ Planner ยังแยกกัน เปิด Preview ที่ `http://127.0.0.1:51978/` ด้วย SQLite แยก รอเจ้าของตรวจบนเดสก์ท็อปและมือถือ ดู [[Lifecycle Rules]] และ [[Session Log]]
 
 ## รอตัดสินใจ
 
