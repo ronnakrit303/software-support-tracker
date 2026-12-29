@@ -10,7 +10,7 @@ Deploy วันที่ 28 ธันวาคม 2026 ใน AWS Thailand เ�
 | --- | --- |
 | Jenkins | `staging-release` Build #7 จบ `SUCCESS` สำหรับ commit `5651ca2` อ่าน manifest ของ `good` Image จาก Jenkins แล้วตรงกับ Image ID และ SHA-256 ของ Archive ในบันทึก Deploy |
 | STS | CloudTrail พบ `AssumeRole` ของ `sst-staging-deploy` เวลา `07:59:45` เทียบ assumed-role ARN และ temporary access key ID ในหน่วยความจำแล้วตรงกับผู้เรียก SSM โดยไม่ส่งออกค่าจริง |
-| S3 | อ่าน Metadata ของ Archive เวอร์ชันที่บันทึกไว้ภายใต้ `releases/staging/` พบ checksum และ Version ID ตรงกับ manifest และค่าที่ SSM รับ |
+| S3 | อ่าน Metadata ของ Archive ภายใต้ `releases/staging/` พบ checksum ตรงกับ Jenkins manifest และ Version ID ตรงกับค่าที่ SSM รับ |
 | SSM | CloudTrail พบ `SendCommand` เวลา `07:59:46` และ Command ID ตรงกับผล SSM ตรวจค่าที่ส่งทั้ง Commit SHA, Archive SHA-256, Image ID และ Object Version แล้วตรงกัน คำสั่ง `SST-Staging-DeployRelease` รุ่น 1 จบ `Success` ด้วย Response Code 0 ใช้ประมาณ 10 วินาที |
 | บริการบน Staging | Smoke Test ของการ Deploy ครั้งนั้นยืนยัน HTTPS, SQLite อ่านได้ และ Snapshot สดครบสามผลิตภัณฑ์ |
 
