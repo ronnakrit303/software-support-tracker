@@ -2,6 +2,16 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ตรวจรับแผน Enterprise Security
+
+- ตรวจ [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) เทียบ Issue #40 ครบ 4 เกณฑ์ ทั้งกรณีใช้และต้นทุนรายทางเลือก การแยก local lab กับงานที่ต้องขออนุมัติ หลักฐานที่โยง Threat Model R1–R7 กับผลตรวจจริง และการรอเจ้าของเลือกก่อนเปิดงานทดลอง
+- รับช่วงจาก [[Enterprise Security Assessment]] เพื่อจัดชุดหลักฐาน Portfolio หรือเลือกงานทดลองแยก ส่วน Issue #38 รอตรวจการหยุดหลังจบ pilot และ Issue #8 ยังเปิดพร้อมพักเก็บยอด
+
+## 2026-12-29 · ประเมิน Enterprise Security ก่อนเพิ่มบริการ
+
+- ทำ [[Enterprise Security Assessment]] สำหรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) เทียบ Kubernetes, WAF, CNAPP และ SSO จากราคาและเอกสารทางการ แนะนำจัดชุดหลักฐานเดิมก่อน และเสนอ kind ในเครื่องเป็น lab แรกหากเจ้าของเลือก
+- เชื่อม R1–R7 กับ Control และผลตรวจจาก PR ที่ Merge แล้ว รอตรวจแผนก่อนเปิดงานลงมือ Issue #38 ยังเปิดรอตรวจจบ pilot และ Issue #8 ยังเปิดพร้อมพักเก็บยอด
+
 ## 2026-12-29 · ตรวจรับ Issue #41
 
 - ตรวจ [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49) ครบ 4 เกณฑ์ รันการตรวจเทียบ Jenkins, Archive, SBOM และผล Trivy ซ้ำแล้วตรงหลักฐานเดิมทั้งชุด เพิ่ม 2 รายการ ลบ 0 เปลี่ยน 0 และ pytest ของการเทียบผลผ่าน 2 กรณี

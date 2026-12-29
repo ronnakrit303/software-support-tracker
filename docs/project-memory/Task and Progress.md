@@ -34,6 +34,8 @@
 
 - [x] **T25 · ตรวจช่องโหว่ของ Image ที่ Deploy แล้ว** ตรวจรับ [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) ครบ 4 เกณฑ์ ตรวจซ้ำจาก Archive ของ Jenkins Build #7 ได้ผลเดิม รายการที่ต้องทบทวนและวิธีติดตามอยู่ใน [[Deployed Release Inventory]] ดู Checks ใน [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49)
 
+- [x] **T26 · ประเมิน Enterprise Security สำหรับ Portfolio** ตรวจรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) ครบ 4 เกณฑ์ ดูราคา เงื่อนไขก่อนทดลอง และหลักฐานที่ตรวจได้ใน [[Enterprise Security Assessment]] และ [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) งานทดลองรอเจ้าของเลือก
+
 ## คิวงาน
 
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่

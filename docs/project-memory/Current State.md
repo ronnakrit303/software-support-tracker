@@ -50,12 +50,16 @@
 
 - ตรวจรับ [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) ครบ 4 เกณฑ์ ตรวจซ้ำว่า Image ที่รันใน Staging ตรงกับ Jenkins Build #7 และ SBOM ผล Trivy เพิ่ม 2 รายการระดับ `UNKNOWN` ใน `perl-base` ตรวจรายการที่ต้องติดตามและวันทบทวน 5 มกราคม 2027 ได้ที่ [[Deployed Release Inventory]] และ [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49)
 
+- ตรวจรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) ครบ 4 เกณฑ์ใน [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) ดูผลเทียบ Kubernetes, WAF, CNAPP และ SSO พร้อมหลักฐานตาม R1–R7 ใน [[Enterprise Security Assessment]]
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 
 ## ขั้นถัดไป
+
+จัดชุดหลักฐาน Portfolio จาก [[Enterprise Security Assessment]] ได้เลย ส่วนงานทดลองให้เปิดแยกหลังเจ้าของเลือกทางเลือกและยืนยันขอบเขต
 
 หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 
