@@ -48,6 +48,8 @@
 
 - ตรวจรับ [Issue #39](https://github.com/ronnakrit303/software-support-tracker/issues/39) ครบ 4 เกณฑ์ เทียบหลักฐาน Jenkins–STS–S3–SSM ของ Build #7 และซ้อม EventBridge ซ้ำได้ผลตรงทั้ง 7 กรณี ดูหลักฐานและขอบเขตของการซ้อมใน [[Deployment Security Events]] และผล Checks ใน [PR #48](https://github.com/ronnakrit303/software-support-tracker/pull/48)
 
+- ตรวจรับ [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) ครบ 4 เกณฑ์ ตรวจซ้ำว่า Image ที่รันใน Staging ตรงกับ Jenkins Build #7 และ SBOM ผล Trivy เพิ่ม 2 รายการระดับ `UNKNOWN` ใน `perl-base` ตรวจรายการที่ต้องติดตามและวันทบทวน 5 มกราคม 2027 ได้ที่ [[Deployed Release Inventory]] และ [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49)
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่

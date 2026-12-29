@@ -2,6 +2,16 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ตรวจรับ Issue #41
+
+- ตรวจ [PR #49](https://github.com/ronnakrit303/software-support-tracker/pull/49) ครบ 4 เกณฑ์ รันการตรวจเทียบ Jenkins, Archive, SBOM และผล Trivy ซ้ำแล้วตรงหลักฐานเดิมทั้งชุด เพิ่ม 2 รายการ ลบ 0 เปลี่ยน 0 และ pytest ของการเทียบผลผ่าน 2 กรณี
+- ตรวจรายการเจ้าของ, เวอร์ชัน, หลักฐานลดความเสี่ยง, วันทบทวน และ key สำหรับตาม finding ใน [[Deployed Release Inventory]] ส่วน Issue #38 รอตรวจจบ pilot และ Issue #8 ยังพักเก็บยอด
+
+## 2026-12-29 · ตรวจช่องโหว่ซ้ำของ Staging Image
+
+- ตรวจ [Issue #41](https://github.com/ronnakrit303/software-support-tracker/issues/41) ยืนยัน Staging ใช้ Image จาก Jenkins Build #7 ก่อนและหลัง rescan จาก Archive ที่ checksum ตรงและ SBOM 117 components ฐานข้อมูล Trivy วันที่ 29 ธันวาคมเพิ่ม 2 finding ระดับ `UNKNOWN` ใน `perl-base` โดยจำนวน `CRITICAL` และ `HIGH` เท่าเดิม
+- เทียบ Debian advisories และบันทึกผู้รับผิดชอบ ความเสี่ยง และวิธีติดตามไม่ให้เปิดงานซ้ำที่ [[Deployed Release Inventory]] pytest ผ่าน 79 กรณี รอตรวจ Issue #41 ส่วน Issue #38 ยังเปิดและ Issue #8 ยังพักเก็บยอด
+
 ## 2026-12-29 · ตรวจรับ Issue #39
 
 - ตรวจ [PR #48](https://github.com/ronnakrit303/software-support-tracker/pull/48) ครบทั้งสี่เกณฑ์ เทียบข้อมูลที่ต้องแจ้ง ผู้รับผิดชอบและต้นทุน หลักฐาน Deploy ของ Build #7 วิธี triage และขอบเขต Audit/SIEM ทดสอบซ้ำด้วย EventBridge ได้ 7 กรณีตรงกับผลเดิมและ pytest เฉพาะชุดผ่าน 2 กรณี
