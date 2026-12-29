@@ -30,7 +30,7 @@ def parse_releases(payload: object, slug: str) -> dict[str, dict[str, str | None
     releases = {}
     for row in rows:
         cycle = row.get("name") if isinstance(row, dict) else None
-        if not isinstance(cycle, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", cycle):
+        if not isinstance(cycle, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", cycle):
             raise ValueError("Invalid release cycle")
         if cycle in releases:
             raise ValueError("Duplicate release cycle")
@@ -42,8 +42,8 @@ def parse_releases(payload: object, slug: str) -> dict[str, dict[str, str | None
                 raise ValueError("Invalid milestone date")
         releases[cycle] = dates
 
-    if not PRODUCTS[slug].releases.keys() <= releases.keys():
-        raise ValueError("Missing a reviewed release cycle")
+    if PRODUCTS[slug].default_cycle not in releases:
+        raise ValueError("Missing the default release cycle")
     return releases
 
 

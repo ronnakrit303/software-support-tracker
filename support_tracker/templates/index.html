@@ -122,11 +122,16 @@
               </div>
               {% if row.extended %}
               <div data-support="extended">
-                <dt>Ubuntu Pro ESM</dt>
+                <dt>{{ 'Debian LTS' if row.slug == 'debian' else 'Ubuntu Pro ESM' }}</dt>
                 <dd>
                   <time datetime="{{ row.extended.ends_on }}">{{ date_text(row.extended.ends_on) }}</time>
+                  {% if row.slug == 'debian' %}
+                  <span class="detail">{{ t('ขึ้นกับแพ็กเกจและสถาปัตยกรรมที่รองรับ', 'Coverage depends on the package and architecture') }}</span>
+                  <a href="{{ row.extended.source_url }}">{{ t('ดูขอบเขต LTS', 'See LTS coverage') }}</a>
+                  {% else %}
                   <span class="detail">{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตของแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage') }}</span>
                   <a href="{{ row.extended.source_url }}">{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}</a>
+                  {% endif %}
                 </dd>
               </div>
               {% endif %}

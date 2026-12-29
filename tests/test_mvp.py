@@ -100,8 +100,19 @@ def test_new_products_with_reviewed_dates_leave_existing_monitoring_intact(tmp_p
             for cycle, ends_on in metadata["official_security_end"].items():
                 response = client.get("/upgrade-plan", params={slug: cycle, "lang": "en"})
                 assert response.status_code == 200
-                assert f'datetime="{ends_on}"' in response.text
+                if ends_on:
+                    assert f'datetime="{ends_on}"' in response.text
+                else:
+                    assert 'data-action="review"' in response.text
+                    assert "no confirmed support end date" in response.text
                 assert f'id="plan-{slug}"' in response.text
+        for route in ("/compare", "/upgrade-plan"):
+            debian = client.get(route, params={"debian": "12", "lang": "en"})
+            assert 'datetime="2026-07-11"' in debian.text
+            assert 'datetime="2028-06-30"' in debian.text
+            assert "Debian LTS" in debian.text and "Ubuntu Pro" not in debian.text
+        ruby = client.get("/compare", params={"ruby": "1.9.3", "lang": "en"})
+        assert ruby.status_code == 200 and 'data-support-status="unknown"' in ruby.text
         assert client.get("/health").json()["snapshots"] == dict.fromkeys(tracked, "fresh")
 
 
@@ -125,18 +136,20 @@ def test_language_switch_carries_versions_through_comparison_and_planner(tmp_pat
 
 def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypatch):
     original = PRODUCTS["php"]
-    for i in range(200 - len(PRODUCTS)):
+    sample_count = 200 - len(PRODUCTS)
+    for i in range(sample_count):
         monkeypatch.setitem(PRODUCTS, f"sample-{i}", replace(original, name=f"Sample {i}"))
 
+    last = f"sample-{sample_count - 1}"
     with TestClient(create_app(tmp_path / "large-catalog.sqlite")) as client:
         home = client.get("/")
         assert home.text.count('class="picker-row" data-product=') == 3
-        assert '<option value="sample-193">Sample 193</option>' in home.text
-        native = client.get("/", params={"selection": "custom", "add": "sample-193", "lang": "en"})
+        assert f'<option value="{last}">Sample {sample_count - 1}</option>' in home.text
+        native = client.get("/", params={"selection": "custom", "add": last, "lang": "en"})
         assert native.text.count('class="picker-row" data-product=') == 1
-        assert '<select id="sample-193" name="sample-193">' in native.text
+        assert f'<select id="{last}" name="{last}">' in native.text
         assert 'value="8.4" selected' in native.text
-        removed = client.get("/", params={"selection": "custom", "remove": "sample-193", "sample-193": "8.4"})
+        removed = client.get("/", params={"selection": "custom", "remove": last, last: "8.4"})
         assert 'class="picker-row" data-product=' not in removed.text
 
 
@@ -240,10 +253,10 @@ def test_empty_start_unreviewed_versions_and_invalid_input(tmp_path):
         assert client.get("/compare?python=99.99").status_code == 400
         assert refresh(db, "python", lambda: now, [
             VENDORS["python-3.11"]["feed_release"],
-            {"name": "3.12", "eolFrom": "2028-10-31"},
+            {"name": "99.1", "eolFrom": "2028-10-31"},
         ])
-        assert 'value="3.12"' in client.get("/").text
-        result = client.get("/compare?python=3.12")
+        assert 'value="99.1"' in client.get("/").text
+        result = client.get("/compare?python=99.1")
         assert result.status_code == 200
         assert 'data-support-status="unknown"' in result.text
         assert "2028-10-31" not in result.text

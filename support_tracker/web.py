@@ -42,18 +42,21 @@ STATUS_LABELS = {
 
 
 def version_picker(snapshots: dict[str, Snapshot]) -> list[dict]:
-    return [
-        {
+    def release_number(cycle: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in cycle.split("."))
+
+    choices = []
+    for slug, product in PRODUCTS.items():
+        reviewed = product.releases.keys()
+        unreviewed = snapshots.get(slug, EMPTY_SNAPSHOT).releases.keys() - reviewed
+        choices.append({
             "slug": slug,
             "name": product.name,
-            "reviewed": list(product.releases),
-            "unreviewed": [
-                cycle for cycle in snapshots.get(slug, EMPTY_SNAPSHOT).releases
-                if cycle not in product.releases
-            ],
-        }
-        for slug, product in PRODUCTS.items()
-    ]
+            "default": product.default_cycle,
+            "reviewed": sorted(reviewed, key=release_number, reverse=True),
+            "unreviewed": sorted(unreviewed, key=release_number, reverse=True),
+        })
+    return choices
 
 
 def compare_release(slug: str, cycle: str, snapshot: Snapshot, now: datetime) -> dict:

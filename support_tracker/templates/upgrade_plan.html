@@ -122,11 +122,11 @@
                 {% endif %}
                 {% if item.extended %}
                 <div>
-                  <dt>Ubuntu Pro ESM</dt>
+                  <dt>{{ 'Debian LTS' if item.slug == 'debian' else 'Ubuntu Pro ESM' }}</dt>
                   <dd>
                     <time datetime="{{ item.extended.ends_on }}">{{ date_text(item.extended.ends_on) }}</time>
-                    <span class="planner-note">{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage.') }}{% if item.extended_beyond_timeline %} {{ t('ช่วงนี้ต่อเลยปลายกราฟ', 'This window continues past the end of the chart.') }}{% endif %}</span>
-                    <a href="{{ item.extended.source_url }}">{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}</a>
+                    <span class="planner-note">{% if item.slug == 'debian' %}{{ t('ขึ้นกับแพ็กเกจและสถาปัตยกรรมที่รองรับ', 'Coverage depends on the package and architecture.') }}{% else %}{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage.') }}{% endif %}{% if item.extended_beyond_timeline %} {{ t('ช่วงนี้ต่อเลยปลายกราฟ', 'This window continues past the end of the chart.') }}{% endif %}</span>
+                    <a href="{{ item.extended.source_url }}">{% if item.slug == 'debian' %}{{ t('ดูขอบเขต LTS', 'See LTS coverage') }}{% else %}{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}{% endif %}</a>
                   </dd>
                 </div>
                 {% endif %}

@@ -83,9 +83,9 @@ def test_stale_data_and_unreviewed_cycles_are_flagged_without_inventing_a_date(t
     database = tmp_path / "stale.sqlite3"
     now = datetime.fromisoformat("2027-06-01T02:00:00Z")
     seed_snapshots(database, now, stale="ubuntu")
-    record_refresh(database, "python", now + timedelta(minutes=1), now + timedelta(minutes=1), {"3.12": {}})
+    record_refresh(database, "python", now + timedelta(minutes=1), now + timedelta(minutes=1), {"99.1": {}})
     with TestClient(web.create_app(database, clock=lambda: now + timedelta(minutes=1))) as client:
-        partial = client.get("/upgrade-plan", params={"ubuntu": "22.04", "python": "3.12", "postgresql": "15"})
+        partial = client.get("/upgrade-plan", params={"ubuntu": "22.04", "python": "99.1", "postgresql": "15"})
         assert partial.status_code == 200
         assert re.findall(r'data-product="([^"]+)" data-action="([^"]+)"', partial.text) == [
             ("postgresql", "supported"), ("ubuntu", "review"), ("python", "review"),

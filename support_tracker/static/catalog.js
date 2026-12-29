@@ -93,6 +93,7 @@ if (form) {
       group.append(...product.unreviewed.map(cycle => new Option(cycle, cycle)));
       select.append(group);
     }
+    select.value = product.default;
     remove.setAttribute('aria-label', remove.dataset.label.replace('{name}', product.name));
     picker.append(row);
     stack.set(slug, row);
