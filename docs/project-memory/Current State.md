@@ -60,7 +60,7 @@
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
 
-- ปรับ Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) เป็นภาพกระจกนามธรรม เพิ่ม Node.js, PHP และ Django เพิ่มการสลับไทย–อังกฤษและ motion แบบรองรับ reduced motion ทดสอบบน localhost ด้วย fixture แล้ว รอตรวจ Draft PR ก่อนซ้อม Deploy
+- ปรับ Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ให้ค้นหาแล้วเพิ่มซอฟต์แวร์ แสดงช่องเวอร์ชันเฉพาะ Stack ที่เลือก และใช้ Gradient กับภาพเคลื่อนไหว 2D/3D ทดสอบกับแค็ตตาล็อกจำลอง 200 รายการแล้ว รอตรวจ Draft PR ก่อนซ้อม Deploy
 
 ## รอตัดสินใจ
 
