@@ -2,6 +2,16 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ตรวจรับภาพ Architecture ใน README และ Project Memory
+
+- ตรวจ [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) เทียบ Issue #57 ครบ 4 เกณฑ์บน `52fa568` ยืนยันว่า PNG ขนาด 3840 × 3072 และ SVG ต่างจากภาพที่เลือกเฉพาะข้อความท้ายภาพ และ GitHub เรนเดอร์ PNG ไฟล์เดียวกันใน [README](../../README.md) กับ [[Architecture]]
+- Issue #38 ยังรอตรวจหลังจบ pilot และ Issue #8 ยังเปิดพร้อมพักเก็บยอด
+
+## 2026-12-29 · นำภาพ Architecture ฉบับที่เลือกมาแสดงใน README
+
+- เปิด [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ใช้ภาพ TH Sarabun New ที่เจ้าของเลือก เปลี่ยนเฉพาะข้อความท้ายภาพในขั้นเรนเดอร์ เพิ่มเครดิตไอคอนใน [[Architecture]] และแสดงภาพจากไฟล์เดียวกันใน README โดยไม่ต้องเปิดส่วนพับ
+- รอตรวจ PR ส่วน Issue #38 ยังรอตรวจจบ pilot และ Issue #8 ยังเปิดพร้อมพักเก็บยอด
+
 ## 2026-12-29 · ตรวจรับ README สำหรับ Portfolio
 
 - ตรวจ [PR #56](https://github.com/ronnakrit303/software-support-tracker/pull/56) ครบ 4 เกณฑ์ของ Issue #55 ซ้ำบน `a9284eb` ตรวจภาพ Planner, GitHub Markdown, ลิงก์ใน Repo 17 จุด และคำสั่ง Docker, Python และ Tests ทั้ง 3 ชุดตรงตามเดิม รัน pytest ซ้ำผ่าน 79 กรณี

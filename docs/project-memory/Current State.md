@@ -58,6 +58,8 @@
 
 - ตรวจรับ [Issue #55](https://github.com/ronnakrit303/software-support-tracker/issues/55) ครบ 4 เกณฑ์ใน [PR #56](https://github.com/ronnakrit303/software-support-tracker/pull/56) [README](../../README.md) มีภาพ Planner จาก fixture, Architecture และหลักฐาน Platform Security พร้อมวิธีรันและทดสอบเดิม
 
+- ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่

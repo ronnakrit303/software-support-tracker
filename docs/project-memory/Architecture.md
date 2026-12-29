@@ -6,6 +6,8 @@
 
 [ต้นฉบับแผนภาพ SVG](assets/software-support-tracker-architecture.svg)
 
+ภาพใช้ TH Sarabun New, เลขกำกับเส้นทางงาน และลูกศรแยกคำขอหรือข้อมูลออกจากการสั่งงานหรือสิทธิ์ ไอคอนจาก [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), [Jenkins Project](https://www.jenkins.io/artwork/) และ [Kubernetes / CNCF](https://github.com/cncf/artwork/tree/main/projects/kubernetes)
+
 ## เว็บและข้อมูล
 
 - Public ใช้ Duck DNS ชี้ไปยัง Elastic IP และเข้า HTTPS ผ่าน Caddy บน EC2 `t3.small` (Ubuntu 24.04) ใน AWS Thailand (`ap-southeast-7`) หนึ่ง AZ Caddy ส่งต่อไปยัง Compose ผ่าน loopback เว็บ FastAPI และ Jinja2 ให้ค้นหา เปรียบเทียบ และดู Upgrade Planner ของ Ubuntu, Python และ PostgreSQL ดู [[Public Launch and Measurement]]
