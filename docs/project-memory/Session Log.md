@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ปรับ README สำหรับ Portfolio
+
+- เปิด [Issue #55](https://github.com/ronnakrit303/software-support-tracker/issues/55) จัด README จากโจทย์ผู้ใช้และภาพ Planner ไปสู่ [[Architecture]] หลักฐาน Platform Security และวิธีรัน ภาพมาจากแอปในเครื่องโดยใช้ lifecycle fixtures และวันที่จำลอง 4 สิงหาคม 2027
+- ตรวจ GitHub Flavored Markdown, ภาพและลิงก์ใน Repo แล้ว pytest ผ่าน 79 กรณี รอตรวจ PR ส่วน Issue #38 ยังรอตรวจจบ pilot และ #8 ยังเปิดพร้อมพักเก็บยอด
+
 ## 2026-12-29 · ตรวจรับ Architecture
 
 - ตรวจ [PR #54](https://github.com/ronnakrit303/software-support-tracker/pull/54) ครบ 3 เกณฑ์ของ Issue #53 เทียบ Public/Staging บน EC2 และ kind ในเครื่อง รวม CI, Release, IAM, Monitoring pilot และสถานะพักเก็บยอด เปิด PNG ขนาด 3040 × 2640 ตรวจการจัดวางและตรวจลิงก์ Obsidian 17 จุดใน [[Architecture]]
