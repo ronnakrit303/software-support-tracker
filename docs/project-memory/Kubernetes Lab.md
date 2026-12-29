@@ -19,6 +19,10 @@
 
 ตัวเลขเป็นเวลาตั้งแต่สั่งแต่ละขั้นจนตรวจ Pod, HTTP, PVC และไฟล์ผ่านหนึ่งรอบ ส่วนเวลาเริ่ม A รวมการเขียน fixture ด้วย `docker stats` อ่านครั้งเดียวหลังจบได้ CPU 11.84% และ RAM 701.9 MiB สำหรับ Node ของ kind ค่า AWS ส่วนเพิ่มในรอบนี้ US$0
 
+## ผลตรวจรับ
+
+ตรวจ [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52) ครบ 5 เกณฑ์บน `246517b` โดยซ้อมซ้ำบน kind Cluster ใหม่ ใช้ Image A/B เดิมและเขียน fixture หนึ่งครั้ง Rollout ใช้ 4.30 วินาที Rollback 5.22 วินาที และสร้าง Pod ใหม่พร้อมตรวจข้อมูล 3.77 วินาที `/health` และ `/compare` อ่าน fixture ได้ทุกขั้น Image ID หลัง Rollback กลับเป็น A ส่วน PVC UID `252cfb61-e107-44d3-a7a3-d27bf1085af2` และ SHA-256 ของ SQLite (`bb60c5b0abc50aa8d285f60b2dca4bf15c80f302972c781829deeae1340688d9`) ตรงกันตลอดรอบตรวจรับ ลบ Cluster ชั่วคราวหลังซ้อมแล้ว
+
 ## ทำซ้ำในเครื่อง
 
 ใช้ Docker แบบ Linux containers, Python 3.11 ขึ้นไป และ `kind` กับ `kubectl` จากรุ่นด้านบน ตรวจ checksum ตามรุ่นที่ดาวน์โหลด รันจากราก Repo บน Cluster `sst-lab` ใหม่ สคริปต์จะหยุดหาก namespace ทดสอบมีอยู่แล้วเพื่อป้องกันการเขียน fixture ทับข้อมูลเดิม [คู่มือ kind](https://kind.sigs.k8s.io/docs/user/quick-start/)

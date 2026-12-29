@@ -36,9 +36,10 @@
 
 - [x] **T26 · ประเมิน Enterprise Security สำหรับ Portfolio** ตรวจรับ [Issue #40](https://github.com/ronnakrit303/software-support-tracker/issues/40) ครบ 4 เกณฑ์ ดูราคา เงื่อนไขก่อนทดลอง และหลักฐานที่ตรวจได้ใน [[Enterprise Security Assessment]] และ [PR #50](https://github.com/ronnakrit303/software-support-tracker/pull/50) แยกงาน kind ไปที่ T27 ตามที่เจ้าของเลือก
 
+- [x] **T27 · ซ้อม Kubernetes บน kind** ตรวจรับ [Issue #51](https://github.com/ronnakrit303/software-support-tracker/issues/51) ครบ 5 เกณฑ์ ซ้อมซ้ำบน Cluster ใหม่แล้ว `/health` ผ่าน Image เปลี่ยนและย้อนกลับได้ ส่วน Pod ใหม่ยังอ่าน SQLite จาก PVC เดิม ดู [[Kubernetes Lab]] และ [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52)
+
 ## คิวงาน
 
-- [ ] **T27 · ซ้อม Kubernetes บน kind** [Issue #51](https://github.com/ronnakrit303/software-support-tracker/issues/51) ตรวจ `/health`, การเปลี่ยน Image และการคืน SQLite ผ่านในเครื่องแล้ว รอตรวจ PR ดู [[Kubernetes Lab]]
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #38–#41 สำหรับ Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 - [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิด pilot แล้วหลังยืนยันอีเมลและ Probe ผ่าน 3 คาบ Alarm actions เปิดครบ งานใน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ครอบคลุมการตั้งค่าและผลเปิดใช้งาน คง Issue เปิดจนตรวจและบันทึกผลที่ AWS หยุดตามกำหนดใน [[Public Monitoring Plan]]
