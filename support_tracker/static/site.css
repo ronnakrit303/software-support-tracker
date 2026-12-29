@@ -81,6 +81,7 @@ body {
 .masthead-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
 
@@ -97,6 +98,7 @@ body {
 }
 
 .masthead-nav a:hover { border-color: var(--line); color: var(--accent); }
+.masthead-nav .locale-link { border-color: var(--line); }
 
 .skip-link {
   position: absolute;
@@ -127,6 +129,7 @@ form, select, aside { scroll-margin-block: 1rem; }
 .stack-intro {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   min-height: clamp(22rem, 31vw, 30rem);
@@ -143,12 +146,13 @@ form, select, aside { scroll-margin-block: 1rem; }
   border-radius: inherit;
   background:
     linear-gradient(90deg, #20211f 0%, #20211f00 47%),
-    url("stack.webp") center right / cover no-repeat;
+    url("lifecycle-glass.webp") center right / cover no-repeat;
   content: "";
 }
 
 .stack-intro-copy { max-width: 36rem; }
 .stack-intro h1 { font-size: clamp(3.5rem, 6vw, 6.3rem); }
+html[lang="en"] .stack-intro h1 { font-size: clamp(2.85rem, 5.4vw, 5.5rem); }
 
 .stack-intro p {
   max-width: 23rem;
@@ -228,11 +232,13 @@ button:hover, .action-link:hover { background: #e3f7bf; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
-  border-block: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   list-style: none;
 }
 
+.catalog-list li { border-bottom: 1px solid var(--line); }
 .catalog-list li + li { border-inline-start: 1px solid var(--line); }
+.catalog-list li:nth-child(3n + 1) { border-inline-start: 0; }
 
 .catalog-list a {
   display: flex;
@@ -298,6 +304,18 @@ dt, .detail { color: var(--muted); }
 .error { margin-block: 1rem; border-inline-start-color: var(--expired); }
 .workspace--intro .error { margin-inline: clamp(1.25rem, 3.5vw, 2rem); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .stack-intro::before { animation: reveal-stack 700ms ease-out both; }
+  button, .action-link, .catalog-list a, .masthead-nav a {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  @keyframes reveal-stack {
+    from { transform: scale(1.035); }
+    to { transform: scale(1); }
+  }
+}
+
 @media (max-width: 58rem) {
   .stack-intro { min-height: 22rem; }
   .stack-intro::before { width: 72%; opacity: 0.76; }
@@ -312,7 +330,7 @@ dt, .detail { color: var(--muted); }
   .stack-intro h1 { font-size: clamp(3.05rem, 8.1vw, 4.5rem); }
   .stack-intro::before {
     width: 100%;
-    background-image: linear-gradient(90deg, #20211f 10%, #20211f8c 68%, #20211f40), url("stack.webp");
+    background-image: linear-gradient(90deg, #20211f 10%, #20211f8c 68%, #20211f40), url("lifecycle-glass.webp");
     opacity: 0.7;
   }
   .release { grid-template-columns: 1fr; gap: 0.9rem; }
@@ -325,10 +343,9 @@ dt, .detail { color: var(--muted); }
   .workspace { padding-top: 1rem; }
   .stack-intro { min-height: 14.5rem; padding: 1.25rem; }
   .stack-intro p { max-width: 20rem; margin-top: 0.75rem; }
-  .picker, .catalog, .catalog-list { grid-template-columns: 1fr; }
-  .picker-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7.9rem, 46%); align-items: center; gap: 0.55rem; }
-  .picker-row label { margin: 0; }
+  .catalog, .catalog-list { grid-template-columns: 1fr; }
+  .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.75rem; }
   .stack-form-actions, .stack-form-actions button { width: 100%; }
-  .catalog-list li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .catalog-list li + li { border-inline-start: 0; }
   dl div { grid-template-columns: 1fr; gap: 0; margin-bottom: 0.6rem; }
 }

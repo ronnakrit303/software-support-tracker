@@ -108,6 +108,18 @@
 .timeline-key li { display: flex; align-items: center; gap: 0.4rem; }
 .timeline-key li span { width: 0.95rem; height: 0.65rem; border-radius: 0.12rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-bar:not(.cutoff) {
+    animation: reveal-support 480ms ease-out both;
+    transform-origin: left;
+  }
+
+  @keyframes reveal-support {
+    from { opacity: 0.35; transform: scaleX(0.85); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+}
+
 .planner [data-action="expired"] { --action-color: var(--expired); }
 .planner [data-action="near_eol"] { --action-color: var(--near); }
 .planner [data-action="supported"] { --action-color: var(--supported); }
