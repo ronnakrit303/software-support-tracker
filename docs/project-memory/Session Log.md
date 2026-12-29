@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · ตรวจรับ Issue #39
+
+- ตรวจ [PR #48](https://github.com/ronnakrit303/software-support-tracker/pull/48) ครบทั้งสี่เกณฑ์ เทียบข้อมูลที่ต้องแจ้ง ผู้รับผิดชอบและต้นทุน หลักฐาน Deploy ของ Build #7 วิธี triage และขอบเขต Audit/SIEM ทดสอบซ้ำด้วย EventBridge ได้ 7 กรณีตรงกับผลเดิมและ pytest เฉพาะชุดผ่าน 2 กรณี
+- ผล Required Checks ของ commit ที่ใช้ Merge ดูใน PR ส่วน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ยังรอตรวจจบ pilot และ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังพักเก็บยอด
+
 ## 2026-12-29 · ตามรอย Deploy และซ้อม Security Alert
 
 - ตรวจ [Issue #39](https://github.com/ronnakrit303/software-support-tracker/issues/39) จาก Jenkins Build #7 และ AWS จริง ผูก STS Session กับ CloudTrail `SendCommand` เทียบ Version และ SHA-256 ของ S3 กับพารามิเตอร์ SSM ที่จบ `Success` ในประมาณ 10 วินาที

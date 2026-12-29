@@ -46,14 +46,14 @@
 - ตรวจ Public Probe ผ่าน 3 คาบด้วยการเรียกเอง CloudWatch รับข้อมูลครบและ Alarm ทั้งสามเป็น `OK` ตอนตรวจ SNS รับ Publish ทดสอบใน topic ที่ยังไม่มีผู้รับ ดู [[Public Monitoring Plan]]
 - เปิด Public Monitoring pilot วันที่ 29 ธันวาคม 2026 หลังผู้รับยืนยันอีเมลทดสอบ และ Probe จาก Scheduler ผ่าน 3 คาบติดกัน ตรวจเมื่อ 04:34 น. ว่า Alarm Actions เปิดครบทั้งสามตัวและสถานะเป็น `OK` จบ pilot 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ดู [[Public Monitoring Plan]]
 
+- ตรวจรับ [Issue #39](https://github.com/ronnakrit303/software-support-tracker/issues/39) ครบ 4 เกณฑ์ เทียบหลักฐาน Jenkins–STS–S3–SSM ของ Build #7 และซ้อม EventBridge ซ้ำได้ผลตรงทั้ง 7 กรณี ดูหลักฐานและขอบเขตของการซ้อมใน [[Deployment Security Events]] และผล Checks ใน [PR #48](https://github.com/ronnakrit303/software-support-tracker/pull/48)
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 
 ## ขั้นถัดไป
-
-[Issue #39](https://github.com/ronnakrit303/software-support-tracker/issues/39) ตรวจ Deploy Build #7 และซ้อม Event จำลองแล้ว รอตรวจผลและข้อจำกัดของหลักฐานใน [[Deployment Security Events]]
 
 หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 
