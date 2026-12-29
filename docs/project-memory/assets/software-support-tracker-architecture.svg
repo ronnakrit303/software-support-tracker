@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1320" viewBox="0 0 1520 1320" role="img" aria-labelledby="title desc" font-family="Segoe UI, Leelawadee UI, Tahoma, sans-serif"><title id="title">Software Support Tracker architecture</title><desc id="desc">Public and Staging share one EC2 host, with separate Compose services and SQLite. Jenkins builds and checks releases. CloudWatch and SNS monitor a Public pilot. Kubernetes kind is a local lab.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#527085"/></marker></defs>
+<rect x="0" y="0" width="1520" height="1320" rx="0" fill="#fff" stroke="#fff"/>
+<rect x="0" y="0" width="1520" height="133" rx="0" fill="#102b3b" stroke="#102b3b"/>
+<text x="42" y="41" font-size="17" font-weight="700" fill="#7de1cb">SOFTWARE SUPPORT TRACKER</text>
+<text x="42" y="85" font-size="39" font-weight="700" fill="#fff">Architecture ปัจจุบัน</text>
+<text x="1075" y="60" font-size="17" font-weight="600" fill="#d9eef3">29 ธันวาคม 2026  /  อ้างอิง main 5c1a64d</text>
+<text x="42" y="111" font-size="17" font-weight="400" fill="#d9eef3">Public web · AWS Staging · CI/CD · Local lab</text>
+<rect x="36" y="151" width="1448" height="361" rx="16" fill="#f5f8fc" stroke="#d9e2ec"/>
+<text x="58" y="188" font-size="24" font-weight="700" fill="#146060">Public และ Staging บน AWS Thailand</text>
+<text x="58" y="215" font-size="16" font-weight="400" fill="#34465a">ap-southeast-7 · VPC / public subnet · หนึ่ง AZ · EC2 t3.small (Ubuntu 24.04) · 80/443 · ดูแลผ่าน SSM</text>
+<rect x="60" y="233" width="246" height="108" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="76" y="262" font-size="20" font-weight="700" fill="#142a3b">ผู้ใช้เว็บ</text>
+<text x="76" y="289" font-size="16" font-weight="400" fill="#34465a">Browser → Duck DNS</text>
+<text x="76" y="312" font-size="16" font-weight="400" fill="#34465a">HTTPS ผ่าน Elastic IP</text>
+<rect x="340" y="233" width="231" height="108" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="356" y="262" font-size="20" font-weight="700" fill="#142a3b">Caddy</text>
+<text x="356" y="289" font-size="16" font-weight="400" fill="#34465a">TLS และ reverse proxy</text>
+<text x="356" y="312" font-size="16" font-weight="400" fill="#34465a">ส่งคำขอผ่าน loopback</text>
+<rect x="618" y="221" width="840" height="269" rx="16" fill="#eaf5f3" stroke="#bcd9d3"/>
+<text x="635" y="242" font-size="16" font-weight="700" fill="#146060">Docker Compose บน EC2 เครื่องเดียวกัน</text>
+<rect x="635" y="253" width="383" height="112" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="651" y="282" font-size="20" font-weight="700" fill="#142a3b">Public · sst-public</text>
+<text x="651" y="309" font-size="16" font-weight="400" fill="#34465a">FastAPI + Jinja2 · Compare / Planner</text>
+<text x="651" y="332" font-size="16" font-weight="400" fill="#34465a">Ubuntu · Python · PostgreSQL</text>
+<text x="651" y="355" font-size="16" font-weight="400" fill="#34465a">SQLite บน EBS · มี updater แยก</text>
+<rect x="1040" y="253" width="400" height="112" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="1056" y="282" font-size="20" font-weight="700" fill="#142a3b">Staging · sst-staging</text>
+<text x="1056" y="309" font-size="16" font-weight="400" fill="#34465a">HTTPS ซ้อมด้วย Caddy Internal CA</text>
+<text x="1056" y="332" font-size="16" font-weight="400" fill="#34465a">แยก Container, พอร์ต และ SQLite</text>
+<text x="1056" y="355" font-size="16" font-weight="400" fill="#34465a">ซ้อม timeout / rollback / restore</text>
+<rect x="635" y="377" width="805" height="100" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="651" y="406" font-size="20" font-weight="700" fill="#142a3b">Lifecycle data และการกู้คืน</text>
+<text x="651" y="433" font-size="16" font-weight="400" fill="#34465a">systemd timers → Updater (Image เดียวกับเว็บ) → endoflife.date API v1</text>
+<text x="651" y="456" font-size="16" font-weight="400" fill="#34465a">ตรวจแล้วเขียน SQLite บน encrypted gp3 EBS · API ล้มเหลวใช้ snapshot ล่าสุดที่ตรวจผ่าน</text>
+<path d="M308 285L337 285" stroke="#527085" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M573 285L632 285" stroke="#527085" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="61" y="377" font-size="18" font-weight="700" fill="#142a3b">การคงข้อมูล</text>
+<text x="61" y="405" font-size="16" font-weight="400" fill="#34465a">SQLite online backup → Private S3 · ซ้อม Restore แล้ว</text>
+<text x="61" y="434" font-size="16" font-weight="400" fill="#34465a">Issue #8 เปิดอยู่ · พักเก็บยอดและจับเวลาผู้ใช้</text>
+<rect x="36" y="530" width="1448" height="300" rx="16" fill="#f5f8fc" stroke="#d9e2ec"/>
+<text x="58" y="567" font-size="24" font-weight="700" fill="#146060">CI/CD และเส้นทาง Release</text>
+<text x="58" y="594" font-size="16" font-weight="400" fill="#34465a">Jenkins Controller ใน Docker Desktop · PR Agent แยกจาก WSL2 Release Agent</text>
+<rect x="60" y="610" width="294" height="84" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="76" y="639" font-size="20" font-weight="700" fill="#142a3b">GitHub Pull Request</text>
+<text x="76" y="666" font-size="16" font-weight="400" fill="#34465a">Jenkins ตรวจ Commit ของ PR</text>
+<rect x="385" y="610" width="655" height="84" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="401" y="639" font-size="20" font-weight="700" fill="#142a3b">Jenkins PR Agent</text>
+<text x="401" y="666" font-size="16" font-weight="400" fill="#34465a">Ruff · pytest · pip-audit · Gitleaks · Terraform mock · Bandit (รายงาน)</text>
+<rect x="1071" y="610" width="387" height="84" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="1087" y="639" font-size="20" font-weight="700" fill="#142a3b">GitHub Required Checks</text>
+<text x="1087" y="666" font-size="16" font-weight="400" fill="#34465a">pip-audit และ Gitleaks ก่อน Merge</text>
+<path d="M356 649L383 649" stroke="#527085" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1042 649L1068 649" stroke="#527085" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="60" y="711" width="418" height="103" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="76" y="740" font-size="20" font-weight="700" fill="#142a3b">Jenkins Release Agent · WSL2</text>
+<text x="76" y="767" font-size="16" font-weight="400" fill="#34465a">Build จาก main → Smoke Test → Trivy Gate</text>
+<text x="76" y="790" font-size="16" font-weight="400" fill="#34465a">เก็บ SBOM, Image ID และ SHA-256 ของ Archive</text>
+<rect x="509" y="711" width="430" height="103" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="525" y="740" font-size="20" font-weight="700" fill="#142a3b">Owner → AWS CLI / STS</text>
+<text x="525" y="767" font-size="16" font-weight="400" fill="#34465a">Staging ที่ซ้อมแล้ว · MFA → Operator → Deploy Role</text>
+<text x="525" y="790" font-size="16" font-weight="400" fill="#34465a">Session ชั่วคราว · จำกัดสิทธิ์ S3 และ SSM</text>
+<rect x="970" y="711" width="488" height="103" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="986" y="740" font-size="20" font-weight="700" fill="#142a3b">AWS Deploy · Private S3 + SSM</text>
+<text x="986" y="767" font-size="16" font-weight="400" fill="#34465a">SSM สั่ง EC2 ดึง S3 Object Version · ตรวจ Image และ checksum</text>
+<text x="986" y="790" font-size="16" font-weight="400" fill="#34465a">ตรวจ HTTPS และ /health · ย้อน Image หากไม่ผ่าน</text>
+<path d="M480 760L505 760" stroke="#527085" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M941 760L966 760" stroke="#527085" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="36" y="848" width="820" height="418" rx="16" fill="#f5f8fc" stroke="#d9e2ec"/>
+<text x="58" y="885" font-size="24" font-weight="700" fill="#146060">Monitoring และหลักฐานความปลอดภัย</text>
+<text x="58" y="912" font-size="16" font-weight="400" fill="#34465a">Public pilot 48 ชม. · ครบกำหนด 31 ธ.ค. 2026 เวลา 04:15 น. (ไทย)</text>
+<rect x="60" y="931" width="772" height="99" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="76" y="960" font-size="20" font-weight="700" fill="#142a3b">EventBridge Scheduler → Lambda → CloudWatch → SNS</text>
+<text x="76" y="987" font-size="16" font-weight="400" fill="#34465a">Probe ทุก 5 นาทีจากนอก EC2 ผ่าน HTTPS · ตรวจเว็บล่ม, Snapshot เก่า, Probe เงียบ</text>
+<text x="76" y="1010" font-size="16" font-weight="400" fill="#34465a">CloudWatch Alarm → SNS ส่งอีเมล · #38 รอตรวจการหยุดหลัง pilot</text>
+<rect x="60" y="1047" width="772" height="92" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="76" y="1076" font-size="20" font-weight="700" fill="#142a3b">เส้นทางหลักฐาน Deploy</text>
+<text x="76" y="1103" font-size="16" font-weight="400" fill="#34465a">Jenkins Build / Manifest → STS / CloudTrail → S3 version → ผล SSM</text>
+<text x="76" y="1126" font-size="16" font-weight="400" fill="#34465a">EventBridge security rules ผ่านการซ้อมด้วย Event จำลอง</text>
+<rect x="60" y="1155" width="772" height="92" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="76" y="1184" font-size="20" font-weight="700" fill="#142a3b">Application และ Image Security</text>
+<text x="76" y="1211" font-size="16" font-weight="400" fill="#34465a">OWASP ZAP Passive บน Docker · ผูกรายงานกับ Image ID</text>
+<text x="76" y="1234" font-size="16" font-weight="400" fill="#34465a">Staging เทียบ Image ที่รันกับ SBOM และสแกนซ้ำด้วย Trivy</text>
+<rect x="875" y="848" width="609" height="192" rx="16" fill="#f5f8fc" stroke="#d9e2ec"/>
+<text x="897" y="885" font-size="24" font-weight="700" fill="#146060">Kubernetes · kind ในเครื่อง</text>
+<text x="897" y="912" font-size="16" font-weight="400" fill="#34465a">Local lab หนึ่ง Node · แยกจาก EC2</text>
+<rect x="898" y="931" width="563" height="90" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="914" y="960" font-size="20" font-weight="700" fill="#142a3b">Deployment → Pod → SQLite PVC</text>
+<text x="914" y="987" font-size="16" font-weight="400" fill="#34465a">ผลผ่าน /health, rollout, rollback และเปลี่ยน Pod</text>
+<text x="914" y="1010" font-size="16" font-weight="400" fill="#34465a">ตรวจ PVC และ SHA-256 ของ SQLite ก่อน–หลัง</text>
+<rect x="875" y="1058" width="609" height="208" rx="16" fill="#f5f8fc" stroke="#d9e2ec"/>
+<text x="897" y="1095" font-size="24" font-weight="700" fill="#146060">Infrastructure as Code</text>
+<text x="897" y="1122" font-size="16" font-weight="400" fill="#34465a">Terraform แยกจาก pipeline ปล่อยแอป</text>
+<rect x="898" y="1141" width="563" height="106" rx="16" fill="#fff" stroke="#d9e2ec"/>
+<text x="914" y="1170" font-size="20" font-weight="700" fill="#142a3b">Plan → เจ้าของตรวจ → Apply</text>
+<text x="914" y="1197" font-size="16" font-weight="400" fill="#34465a">AWS infrastructure และ IAM · Private S3 state + lock</text>
+<text x="914" y="1220" font-size="16" font-weight="400" fill="#34465a">S3 state แยกจาก Release Archive และ Backup</text>
+<text x="36" y="1302" font-size="15" font-weight="600" fill="#52677b">Software Support Tracker  /  Project Memory</text>
+</svg>

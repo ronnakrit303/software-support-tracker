@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-29 · อัปเดตภาพ Architecture
+
+- เปิด [Issue #53](https://github.com/ronnakrit303/software-support-tracker/issues/53) เทียบแผนภาพกับ `main` ที่ `5c1a64d` และบันทึกผลซ้อม อัปเดต PNG และต้นฉบับ SVG ใน [[Architecture]] ให้เห็นเส้นทาง Public, Staging, CI/CD, Monitoring pilot และ kind lab ตรวจขนาด 3040 × 2640 และดูภาพหลังเรนเดอร์แล้ว รอตรวจ PR
+
 ## 2026-12-29 · ตรวจรับ Kubernetes lab
 
 - ตรวจ [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52) เทียบ Issue #51 ครบ 5 เกณฑ์ ซ้อมซ้ำบน Cluster ใหม่แล้วลบ Cluster ที่ใช้ตรวจ ยืนยันว่า Image ID คืนรุ่น A เมื่อ rollback และ Pod ใหม่ยังอ่าน SQLite ที่ checksum ตรงเดิม ดูผลใน [[Kubernetes Lab]]

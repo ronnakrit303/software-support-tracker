@@ -54,6 +54,8 @@
 
 - ตรวจรับ [Issue #51](https://github.com/ronnakrit303/software-support-tracker/issues/51) ครบ 5 เกณฑ์ใน [PR #52](https://github.com/ronnakrit303/software-support-tracker/pull/52) ซ้อมซ้ำบน kind Cluster ใหม่ ยืนยัน `/health`, rollout, rollback และการอ่าน SQLite fixture หลังเปลี่ยน Pod ดู [[Kubernetes Lab]]
 
+- อัปเดต [[Architecture]] ตามโค้ดและผลตรวจถึง `5c1a64d` ใน [Issue #53](https://github.com/ronnakrit303/software-support-tracker/issues/53) ภาพแยก Public กับ Staging บน EC2 ร่วม, Monitoring pilot และ kind ในเครื่อง
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
