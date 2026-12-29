@@ -1,6 +1,43 @@
 # Software Support Tracker
 
-เว็บภาษาไทยสำหรับเปรียบเทียบระยะเวลาการสนับสนุนด้านความปลอดภัยของ Ubuntu, Python และ PostgreSQL ในหน้าเดียว
+เว็บภาษาไทยสำหรับคนดูแลระบบที่ต้องเช็กว่า **Ubuntu, Python และ PostgreSQL ที่ใช้อยู่จะหมดอัปเดตความปลอดภัยเมื่อไร และควรเริ่มวางแผนอัปเกรดตัวไหนก่อน**
+
+**[ทดลองใช้เว็บ](https://software-support-tracker.duckdns.org/)** · [ภาพสถาปัตยกรรม](docs/project-memory/assets/software-support-tracker-architecture.png)
+
+## จากการเทียบเวอร์ชันสู่แผนอัปเกรด
+
+เลือกเวอร์ชันที่ใช้อยู่เพื่อดูวันสิ้นสุดการสนับสนุนและแหล่งอ้างอิงของผู้ผลิต จากนั้นเปิด **Upgrade Planner** เพื่อดูไทม์ไลน์ร่วมกันและเหตุผลที่แต่ละเวอร์ชันควรเร่งตรวจ วางแผนในรอบนี้ หรือติดตามตามกำหนด
+
+![ไทม์ไลน์ Upgrade Planner สำหรับ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15](docs/assets/upgrade-planner-preview.png)
+
+*ภาพจากแอปในเครื่องที่ใช้ข้อมูลตัวอย่างและวันที่จำลอง 4 สิงหาคม 2027*
+
+Updater ดึงข้อมูลจาก endoflife.date API v1 แล้วตรวจความถูกต้องก่อนบันทึก หากดึงข้อมูลรอบล่าสุดล้มเหลว เว็บยังอ่าน Snapshot ล่าสุดที่ตรวจผ่านได้ พร้อมแสดงเวลาอัปเดตครั้งล่าสุด ดู [กฎ Lifecycle และแหล่งอ้างอิง](docs/project-memory/Lifecycle%20Rules.md)
+
+## สถาปัตยกรรม
+
+Caddy รับ HTTPS แล้วส่งต่อไปยัง FastAPI และ Jinja2 ใน Docker Compose ส่วน Web และ Updater ใช้ Image เดียวกันและเก็บ SQLite บน EBS เว็บ Public และ Staging ใช้ EC2 เครื่องเดียวใน AWS Thailand โดยแยก Container, พอร์ต และไฟล์ SQLite ส่วน Kubernetes `kind` เป็น lab บนเครื่องสำหรับซ้อมเปลี่ยนรุ่นและกู้ Pod
+
+<details>
+<summary>เปิดแผนภาพ Architecture</summary>
+
+![Architecture แสดง Public และ Staging บน EC2, Jenkins, CloudWatch และ kind ในเครื่อง](docs/project-memory/assets/software-support-tracker-architecture.png)
+
+</details>
+
+อ่าน [รายละเอียด Architecture](docs/project-memory/Architecture.md) และ [Threat Model](docs/project-memory/Threat%20Model.md)
+
+## หลักฐานด้าน Platform Security
+
+| สิ่งที่ทดสอบ | ผลที่ตรวจได้ | หลักฐาน |
+| --- | --- | --- |
+| ป้องกันปัญหาก่อน Merge | Jenkins ส่งผลกลับ GitHub ทดสอบแล้วว่า `pip-audit` และ `gitleaks` บล็อก Merge ได้ ส่วน Bandit รายงานผล SAST | [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md) · [Python SAST](docs/project-memory/Python%20SAST.md) |
+| ตรวจ Image ก่อนและหลัง Deploy | Trivy ตรวจ Image ก่อนปล่อย มี SBOM และผลสแกนก่อน–หลังแก้ finding จากนั้นเทียบ Image ที่รันจริงบน Staging กับ Jenkins และสแกนซ้ำ | [Release Security](docs/project-memory/Release%20Security.md) · [Deployed Release Inventory](docs/project-memory/Deployed%20Release%20Inventory.md) |
+| จำกัดสิทธิ์และตามรอยการปล่อย | ซ้อมใช้ STS Session ชั่วคราวที่จำกัดสิทธิ์ S3 และ SSM บน Staging ตามรอยจาก Jenkins Build ถึง S3 Object Version และผล SSM | [Staging Deploy Role](docs/project-memory/Staging%20Deploy%20Role.md) · [Deploy Audit](docs/project-memory/Deployment%20Security%20Events.md) |
+| กู้บริการและคงข้อมูล | ซ้อม rollback และ restore บน AWS Staging ส่วน kind lab ยืนยันว่า Pod ใหม่อ่าน SQLite จาก PVC เดิมและ checksum ตรงกัน | [Staging Rehearsal](docs/project-memory/Staging%20Rehearsal.md) · [Kubernetes Lab](docs/project-memory/Kubernetes%20Lab.md) |
+| ตรวจเว็บและความสดของข้อมูล | ซ้อมเว็บล่ม, Snapshot เก่า และ Probe หยุดส่งผลบน Staging พร้อมตรวจการแจ้งเตือนและการกลับ `OK` | [Staging Monitoring Rehearsal](docs/project-memory/Staging%20Monitoring%20Rehearsal.md) |
+
+ผลหลังจบ Public Monitoring pilot ติดตามใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ส่วนการเก็บยอดและจับเวลาผู้ใช้ยังพักไว้ใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
 
 ## รันด้วย Docker Compose
 
@@ -21,7 +58,6 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 - ใช้ `docker compose down` เพื่อหยุดเว็บและลบ Container ของ Compose ไฟล์ SQLite ยังคงอยู่ในไดเรกทอรีบน Host
 
 ดูผลวัดขนาด Image และหลักฐานทดสอบการคงข้อมูลใน [Container Verification](docs/project-memory/Container%20Verification.md)
-
 
 ## รัน Local MVP บน Windows
 
@@ -51,4 +87,4 @@ Fixtures จำลองวันที่และผลจาก API จึง
 
 ## Jenkins PR CI
 
-ดูวิธีเปิด Jenkins Controller, รัน PR Agent และตรวจ Required Checks ใน [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md)
+ดูวิธีเปิด Jenkins Controller, รัน PR Agent และตรวจ Required Checks ใน [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md) ดูบันทึกการออกแบบ การซ้อม และสถานะล่าสุดจาก [Project Memory](docs/project-memory/Project%20Index.md)
