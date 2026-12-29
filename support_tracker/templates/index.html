@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% set has_stack_picker = true %}
 {% set categories = {
-  'ubuntu': ('ระบบปฏิบัติการ', 'OS'),
-  'python': ('ภาษาโปรแกรม', 'PY'),
-  'postgresql': ('ฐานข้อมูล', 'DB')
+  'ubuntu': 'ระบบปฏิบัติการ',
+  'python': 'ภาษาโปรแกรม',
+  'postgresql': 'ฐานข้อมูล'
 } %}
 {% macro stack_picker() %}
     <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="pick-heading">
@@ -14,10 +14,7 @@
       <div class="picker">
         {% for choice in choices %}
         <div class="picker-row">
-          <label for="{{ choice.slug }}">
-            <span class="product-mark" data-product="{{ choice.slug }}" aria-hidden="true">{{ categories[choice.slug][1] }}</span>
-            <span>{{ choice.name }}</span>
-          </label>
+          <label for="{{ choice.slug }}">{{ choice.name }}</label>
           <select id="{{ choice.slug }}" name="{{ choice.slug }}">
             <option value="">ไม่เปรียบเทียบ</option>
             {% for cycle in choice.reviewed %}
@@ -39,16 +36,13 @@
 {% endmacro %}
 {% block head %}<script src="{{ url_for('static', path='catalog.js') }}" defer></script>{% endblock %}
 {% block content %}
-  <div class="wrap workspace">
+  <div class="wrap workspace{% if not rows %} workspace--intro{% endif %}">
   <main id="main" class="workspace-main">
     {% if not rows %}
     <section class="stack-intro" aria-labelledby="stack-title">
       <div class="stack-intro-copy">
-        <h1 id="stack-title">เช็กซัพพอร์ตความปลอดภัย<br>ของ Stack ที่คุณใช้</h1>
-        <p>ดูวันสิ้นสุดซัพพอร์ตจากผู้ผลิต แล้วจัดลำดับว่าควรตรวจแผนอัปเกรดตัวไหนก่อน</p>
-      </div>
-      <div class="stack-illustration" aria-hidden="true">
-        <i></i><i></i><i></i><b></b>
+        <h1 id="stack-title">เช็กระยะซัพพอร์ต<br>ก่อนวางแผนอัปเกรด</h1>
+        <p>เปรียบเทียบวันสิ้นสุดอัปเดตความปลอดภัยของ Ubuntu, Python และ PostgreSQL ในหน้าเดียว</p>
       </div>
     </section>
     {% endif %}
@@ -127,7 +121,7 @@
       {% for choice in choices %}
       <li>
         <a href="#{{ choice.slug }}">
-          <span class="catalog-category">{{ categories[choice.slug][0] }}</span>
+          <span class="catalog-category">{{ categories[choice.slug] }}</span>
           <strong>{{ choice.name }}</strong>
         </a>
       </li>
