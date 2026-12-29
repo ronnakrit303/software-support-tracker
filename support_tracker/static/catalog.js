@@ -1,4 +1,23 @@
 const form = document.querySelector('#stack');
+const playScene = document.querySelector('.scene-play');
+
+if (playScene) {
+  const intro = playScene.closest('.stack-intro');
+  const plates = intro.querySelector('.lifecycle-stack');
+
+  function play() {
+    intro.classList.remove('is-playing');
+    void plates.offsetWidth;
+    intro.classList.add('is-playing');
+  }
+
+  playScene.hidden = false;
+  playScene.addEventListener('click', play);
+  plates.addEventListener('animationend', event => {
+    if (event.target === plates) intro.classList.remove('is-playing');
+  });
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) play();
+}
 
 if (form) {
   const picker = form.querySelector('.picker');

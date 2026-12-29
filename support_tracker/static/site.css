@@ -159,7 +159,7 @@ form, select, aside { scroll-margin-block: 1rem; }
 .lifecycle-axis span {
   position: absolute;
   inset: 0 auto 0 65%;
-  width: 1px;
+  width: 2px;
   background: linear-gradient(transparent, #e1f6ba 78%, #e1f6ba);
   box-shadow: 0 0 14px #c6ef9870;
 }
@@ -207,6 +207,18 @@ html[lang="en"] .stack-intro h1 { font-size: clamp(2.85rem, 5.4vw, 5.5rem); }
   color: var(--muted);
   font-size: clamp(1.38rem, 2vw, 1.73rem);
 }
+
+.scene-play {
+  margin-top: 1.1rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid #b6cbdc80;
+  border-radius: 0.4rem;
+  color: var(--ink);
+  background: #15202cd9;
+}
+
+.scene-play span { margin-inline-end: 0.35em; font-size: 0.65em; }
+.scene-play:hover { background: #364d60; }
 
 .stack-form {
   display: grid;
@@ -385,25 +397,31 @@ dt, .detail { color: var(--muted); }
 .error { margin-block: 1rem; border-inline-start-color: var(--expired); }
 .workspace--intro .error { margin-inline: clamp(1.25rem, 3.5vw, 2rem); }
 
+.stack-intro.is-playing { --scene-duration: 2600ms; }
+.is-playing .lifecycle-stack { animation: align-plates var(--scene-duration) ease-out; }
+.is-playing .lifecycle-stack i { animation: spread-plates var(--scene-duration) ease-out; }
+.is-playing .lifecycle-axis span { animation: trace-deadline var(--scene-duration) ease-in-out; }
+
+@keyframes align-plates {
+  from { transform: translate(-59%, -46%) rotateX(29deg) rotateZ(-50deg); }
+  to { transform: translate(-50%, -50%) rotateX(57deg) rotateZ(-24deg); }
+}
+
+@keyframes spread-plates {
+  from { transform: translateZ(calc(var(--depth) * 0.15)); }
+  to { transform: translateZ(var(--depth)); }
+}
+
+@keyframes trace-deadline {
+  from { left: 16%; opacity: 0.3; }
+  60% { opacity: 1; box-shadow: 0 0 24px #e3ffc6; }
+  to { left: 65%; opacity: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .lifecycle-stack {
-    animation: align-plates 1400ms cubic-bezier(0.2, 0.72, 0.25, 1) backwards;
-    transition: transform 450ms ease;
-  }
-  .stack-intro:hover .lifecycle-stack {
-    transform: translate(-50%, -50%) rotateX(53deg) rotateZ(-20deg);
-  }
-  .lifecycle-axis span { animation: trace-deadline 1400ms ease-out backwards; }
+  .scene-play { transition: background-color 180ms ease; }
   .product-search:not([hidden]) { animation: show-picker 180ms ease-out; }
 
-  @keyframes align-plates {
-    from { transform: translate(-44%, -48%) rotateX(35deg) rotateZ(-38deg); }
-    to { transform: translate(-50%, -50%) rotateX(57deg) rotateZ(-24deg); }
-  }
-  @keyframes trace-deadline {
-    from { left: 16%; opacity: 0.15; }
-    to { left: 65%; opacity: 1; }
-  }
   @keyframes show-picker {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }

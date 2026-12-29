@@ -68,7 +68,7 @@
       <template id="unconfirmed-versions"><optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}"></optgroup></template>
     </form>
 {% endmacro %}
-{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=stack-picker" defer></script>{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=catalog-motion" defer></script>{% endblock %}
 {% block content %}
   <div class="wrap workspace{% if not rows %} workspace--intro{% endif %}">
   <main id="main" class="workspace-main">
@@ -78,6 +78,7 @@
         <h1 id="stack-title">{{ t('เช็กระยะซัพพอร์ต', 'Check support dates') }}<br>{{ t('ก่อนวางแผนอัปเกรด', 'before you upgrade') }}</h1>
         <p>{{ t('เทียบวันหมดอัปเดตความปลอดภัยของซอฟต์แวร์ที่คุณใช้ แล้วดูว่าควรเริ่มอัปเกรดตัวไหนก่อน',
                 'Compare security support deadlines across your stack and see what to upgrade first.') }}</p>
+        <button type="button" class="scene-play" hidden><span aria-hidden="true">▶</span> {{ t('เล่นภาพเคลื่อนไหว', 'Play animation') }}</button>
       </div>
       <div class="lifecycle-scene" aria-hidden="true">
         <div class="lifecycle-axis"><span></span></div>
