@@ -161,21 +161,37 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             "planner_url": request.url_for("upgrade_plan").include_query_params(**defaults, **locale),
             "switch_url": request.url_for(route).include_query_params(**switch_params),
         }
-        if view == "index":
-            return templates.TemplateResponse(request=request, name=template, context=language_context)
-
         try:
             snapshots = read_snapshots(db)
         except (sqlite3.Error, ValueError):
+            if view != "index":
+                return templates.TemplateResponse(
+                    request=request,
+                    name=template,
+                    context={
+                        **language_context,
+                        "error": t("เปิดข้อมูลไม่ได้ในขณะนี้ ลองโหลดหน้าใหม่อีกครั้ง",
+                                   "The data is temporarily unavailable. Reload this page to try again."),
+                    },
+                    status_code=503,
+                )
+            snapshots = {}
+
+        if view == "index":
+            now = clock()
+            as_of = now.astimezone(BANGKOK).date()
+            examples = [
+                compare_release(slug, cycle, snapshots.get(slug, EMPTY_SNAPSHOT), now)
+                for slug, cycle in defaults.items()
+            ]
             return templates.TemplateResponse(
                 request=request,
                 name=template,
                 context={
                     **language_context,
-                    "error": t("เปิดข้อมูลไม่ได้ในขณะนี้ ลองโหลดหน้าใหม่อีกครั้ง",
-                               "The data is temporarily unavailable. Reload this page to try again."),
+                    "plan": build_upgrade_plan(examples, as_of, lang, include_extended=False),
+                    "as_of": as_of.isoformat(),
                 },
-                status_code=503,
             )
 
         choices = version_picker(snapshots)

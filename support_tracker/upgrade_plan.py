@@ -69,7 +69,9 @@ def cutoff_interval(window: SupportWindow) -> tuple[date, date]:
     return first, first.replace(day=monthrange(first.year, first.month)[1])
 
 
-def timeline_segments(official: OfficialRelease | None, timeline: Timeline) -> list[dict]:
+def timeline_segments(
+    official: OfficialRelease | None, timeline: Timeline, *, include_extended: bool = True,
+) -> list[dict]:
     if not official or not official.standard or not official.released_on:
         return []
 
@@ -95,7 +97,7 @@ def timeline_segments(official: OfficialRelease | None, timeline: Timeline) -> l
     elif timeline.start <= last <= timeline.end:
         segments.append({"kind": "cutoff", "left": timeline.position(last), "width": 0})
 
-    if official.extended:
+    if include_extended and official.extended:
         ext_first, ext_last = cutoff_interval(official.extended)
         ext_end = ext_first if official.extended.precision == "month" else ext_last + DAY
         add("extended", last + DAY, ext_end)
@@ -104,7 +106,9 @@ def timeline_segments(official: OfficialRelease | None, timeline: Timeline) -> l
     return segments
 
 
-def build_upgrade_plan(rows: list[dict], as_of: date, lang: str = "th") -> dict:
+def build_upgrade_plan(
+    rows: list[dict], as_of: date, lang: str = "th", *, include_extended: bool = True,
+) -> dict:
     releases = [row["official"] for row in rows if row["official"]]
     starts = [date.fromisoformat(release.released_on).year for release in releases if release.released_on]
     end_years = [cutoff_interval(release.standard)[1].year + 1 for release in releases if release.standard]
@@ -122,7 +126,7 @@ def build_upgrade_plan(rows: list[dict], as_of: date, lang: str = "th") -> dict:
             "action": action,
             "action_label": label,
             "reason": reason,
-            "segments": timeline_segments(row["official"], timeline),
+            "segments": timeline_segments(row["official"], timeline, include_extended=include_extended),
             "extended_beyond_timeline": extended is not None and cutoff_interval(extended)[1] > timeline.end,
         })
 

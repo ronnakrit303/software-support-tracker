@@ -135,9 +135,18 @@ def test_language_switch_carries_versions_through_comparison_and_planner(tmp_pat
 
 
 def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
-    with TestClient(create_app(tmp_path / "separate-views.sqlite3")) as client:
+    db = tmp_path / "separate-views.sqlite3"
+    now = datetime.fromisoformat("2027-06-01T02:00:00Z")
+    seed_all(db, now)
+    with TestClient(create_app(db, clock=lambda: now)) as client:
         home = client.get("/?lang=en")
-        assert 'class="orbit-panel"' in home.text
+        assert 'class="support-preview"' in home.text
+        assert home.text.count('class="preview-today-line"') == len(CORE_PRODUCTS)
+        assert 'datetime="2027-06-01"' in home.text
+        for vendor in VENDORS.values():
+            ends_on = vendor["official"]["standard"]["ends_on"]
+            assert f'datetime="{ends_on}"' in home.text
+        assert 'class="preview-bar extended"' not in home.text
         assert '<form id="stack"' not in home.text and '/catalog?lang=en' in home.text
         legacy = client.get("/?php=8.5&lang=en", follow_redirects=False)
         assert legacy.status_code == 307
@@ -147,7 +156,7 @@ def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
             view = client.get(path, params={"php": "8.5", "lang": "en"})
             assert view.status_code == 200
             assert '/catalog?selection=custom&amp;php=8.5&amp;lang=en' in view.text
-            assert '<form id="stack"' not in view.text and 'class="orbit-panel"' not in view.text
+            assert '<form id="stack"' not in view.text and 'class="support-preview"' not in view.text
 
 
 def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypatch):
@@ -298,6 +307,9 @@ def test_database_failure_returns_unavailable(tmp_path):
     with TestClient(create_app(db)) as client:
         db.unlink()
         assert client.get("/health").status_code == 503
+        home = client.get("/?lang=en")
+        assert home.status_code == 200 and "Awaiting data" in home.text
+        assert 'class="preview-bar' not in home.text and 'timeline-preview.js' not in home.text
         page = client.get("/catalog")
         assert page.status_code == 503
         assert "เปิดข้อมูลไม่ได้" in page.text

@@ -1,47 +1,66 @@
 {% extends "base.html" %}
-{% block head %}<script src="{{ url_for('static', path='orbit.js') }}?v=orbit" defer></script>{% endblock %}
+{% set show_chart = plan['items'] | selectattr('segments') | list %}
+{% block head %}
+  {% if show_chart %}<script src="{{ url_for('static', path='timeline-preview.js') }}" defer></script>{% endif %}
+{% endblock %}
 {% block content %}
   <main id="main" class="wrap home">
     <section class="home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <h1 id="home-title">{{ t('รู้วันหมดซัพพอร์ต', 'Know when support') }}<br>{{ t('ก่อนถึงเวลาอัปเกรด', 'runs out.') }}</h1>
-        <p>{{ t('ติดตามวันสิ้นสุดอัปเดตความปลอดภัยของซอฟต์แวร์ที่คุณใช้ แล้วตัดสินใจว่าควรเริ่มอัปเกรดตัวไหนก่อน',
-                'Track when security updates end across your stack and decide what to upgrade first.') }}</p>
-        <a class="button button-primary hero-cta" href="{{ catalog_url }}">{{ t('เริ่มเลือกซอฟต์แวร์', 'Choose your software') }} <span aria-hidden="true">↗</span></a>
+        <h1 id="home-title">{{ t('ซอฟต์แวร์ของคุณหมดอัปเดตเมื่อไร', 'When do security updates end?') }}</h1>
+        <p>{{ t('เทียบวันสิ้นสุดอัปเดตความปลอดภัยของเวอร์ชันที่ใช้อยู่ เพื่อดูว่าควรวางแผนอัปเกรดตัวไหนก่อน',
+                'Compare the versions you run and see which upgrade to plan first.') }}</p>
+        <a class="button button-primary hero-cta" href="{{ catalog_url }}">{{ t('เลือกซอฟต์แวร์', 'Choose software') }}</a>
       </div>
-      <div class="orbit-panel">
-        <div class="orbit-scene" aria-hidden="true">
-          <div class="orbit-glow"></div>
-          <div class="orbit-system">
-            <div class="orbit-ring orbit-ring-outer"><i></i></div>
-            <div class="orbit-ring orbit-ring-mid"><i></i></div>
-            <div class="orbit-ring orbit-ring-inner"><i></i></div>
-            <div class="orbit-core"></div>
-          </div>
-        </div>
-        <button class="orbit-control" type="button" data-play="{{ t('เล่นภาพเคลื่อนไหว', 'Play animation') }}"
-                data-pause="{{ t('พักภาพเคลื่อนไหว', 'Pause animation') }}" hidden>
-          <span aria-hidden="true">Ⅱ</span> <span>{{ t('พักภาพเคลื่อนไหว', 'Pause animation') }}</span>
-        </button>
-      </div>
-    </section>
 
-    <nav class="home-workflow" aria-label="{{ t('ขั้นตอนใช้งาน', 'How it works') }}">
-      <a class="workflow-step" href="{{ catalog_url }}">
-        <span class="step-number" aria-hidden="true">01</span>
-        <span><strong>{{ t('เลือกซอฟต์แวร์', 'Choose software') }}</strong>
-          <span>{{ t('ค้นหาชื่อและเลือกรุ่นที่ใช้งาน', 'Find your software and pick the versions you run.') }}</span></span>
-      </a>
-      <div class="workflow-step">
-        <span class="step-number" aria-hidden="true">02</span>
-        <span><strong>{{ t('เปรียบเทียบ', 'Compare support') }}</strong>
-          <span>{{ t('ดูว่าวันสิ้นสุดซัพพอร์ตของแต่ละรุ่นต่างกันอย่างไร', 'See how support deadlines differ across your stack.') }}</span></span>
-      </div>
-      <a class="workflow-step" href="{{ planner_url }}">
-        <span class="step-number" aria-hidden="true">03</span>
-        <span><strong>{{ t('ดูแผนอัปเกรดตัวอย่าง', 'See an example upgrade plan') }}</strong>
-          <span>{{ t('ดูไทม์ไลน์และลำดับอัปเกรด', 'See the timeline and which upgrades to prioritize.') }}</span></span>
-      </a>
-    </nav>
+      <section class="support-preview" aria-labelledby="support-preview-title" style="--today:{{ plan.today }}%">
+        <header class="preview-header">
+          <div>
+            <h2 id="support-preview-title">{{ t('ไทม์ไลน์ซัพพอร์ต', 'Support timeline') }}</h2>
+            <p>{{ t('วันสิ้นสุดการอัปเดตความปลอดภัยมาตรฐาน', 'End of standard security updates') }}</p>
+          </div>
+          {% if show_chart %}
+          <button class="preview-motion" type="button" data-play="{{ t('เล่นไฮไลต์', 'Play highlight') }}"
+                  data-pause="{{ t('พักไฮไลต์', 'Pause highlight') }}" hidden>{{ t('พักไฮไลต์', 'Pause highlight') }}</button>
+          {% endif %}
+        </header>
+        {% if show_chart %}
+        <div class="preview-axis" aria-hidden="true">
+          {% for tick in plan.ticks %}<span style="--left:{{ tick.left }}%">{{ tick.year }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        <ul class="preview-rows">
+          {% for item in plan['items'] %}
+          <li class="preview-row" data-product="{{ item.slug }}" data-action="{{ item.action }}">
+            <div class="preview-row-heading">
+              <strong>{{ item.name }} <span>{{ item.cycle }}</span></strong>
+              {% if item.standard.ends_on %}
+              <time datetime="{{ item.standard.ends_on }}">{{ date_text(item.standard.ends_on) }}</time>
+              {% else %}
+              <span>{{ t('รอข้อมูล', 'Awaiting data') }}</span>
+              {% endif %}
+            </div>
+            {% if item.segments %}
+            <div class="preview-track" aria-hidden="true" style="--delay:{{ loop.index0 * 1.6 }}s">
+              {% for tick in plan.ticks %}<i class="preview-gridline" style="--left:{{ tick.left }}%"></i>{% endfor %}
+              {% for segment in item.segments %}
+              <i class="preview-bar {{ segment.kind }}" style="--left:{{ segment.left }}%;--width:{{ segment.width }}%"></i>
+              {% endfor %}
+              <i class="preview-today-line"></i>
+              <i class="preview-highlight"></i>
+            </div>
+            {% endif %}
+            {% if item.freshness == 'stale' or item.freshness == 'unavailable' %}
+            <p class="preview-note">{{ item.reason }}</p>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        <footer class="preview-footer">
+          <span{% if show_chart %} class="preview-today-key"{% endif %}>{{ t('วันนี้', 'Today') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time></span>
+          <a href="{{ planner_url }}">{{ t('ดูแผนอัปเกรดตัวอย่าง', 'View example upgrade plan') }}</a>
+        </footer>
+      </section>
+    </section>
   </main>
 {% endblock %}
