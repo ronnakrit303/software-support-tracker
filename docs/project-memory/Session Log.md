@@ -2,6 +2,13 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · แยกหน้าและออกแบบธีมใหม่
+
+- ปรับ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ตาม [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) หน้าแรกพาไป `/catalog` สำหรับค้นหาและเลือกเวอร์ชัน ส่วน `/compare` และ `/upgrade-plan` แสดงผลแยกกัน การย้อนกลับเก็บเวอร์ชันที่เลือกและภาษา ลิงก์หน้าแรกเดิมที่มี query ส่งต่อไปแค็ตตาล็อก
+- ใช้พื้นสว่างอมม่วงกับ TH Sarabun New โดยศึกษาการแยกหน้าข้อมูลและการนำทางจาก [endoflife.date](https://endoflife.date/python) และ [Linear](https://linear.app/) ฉากวงโคจร CSS 3D เล่นวนอัตโนมัติ มีปุ่มพัก และหยุดเมื่อระบบขอลดการเคลื่อนไหว เพิ่ม transition ของปุ่ม ตัวเลือก และการนำทางบนเบราว์เซอร์ที่รองรับ
+- pytest ผ่าน 83 กรณีและ Ruff ผ่าน ตรวจ Preview บน Chromium ที่ 360, 390, 768 และ 1440 พิกเซล วัดการหมุนข้ามรอบ การพักและเล่นต่อ และค่าสีช่วง hover รวมทั้งลองเลือกเวอร์ชันโดยปิด JavaScript ตรวจ `/health` ผ่านด้วย SQLite แยกในเครื่อง
+- รอเจ้าของตรวจที่ `http://127.0.0.1:51978/` ก่อนซ้อม Deploy ส่วน #38 และ #8 เปิดอยู่และพักเก็บยอด #8 เมื่อกลับมาทดลอง Issue #8 ให้เริ่มจากหน้าแรกตาม [[Paired Timing Study]] ซึ่งจะรวมการกดเข้าแค็ตตาล็อกถ้าใช้ UI รุ่นนี้
+
 ## 2026-12-30 · ขยายแค็ตตาล็อกและเพิ่มปุ่มเล่นภาพเคลื่อนไหวซ้ำ
 
 - [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) เพิ่ม Debian, .NET, Ruby และ Kubernetes พร้อมรุ่นย้อนหลังและรุ่นใหม่ของผลิตภัณฑ์เดิม รวม 10 ผลิตภัณฑ์และ 46 รุ่นใน Catalog ตรวจ Feed จริงได้ 260 รุ่น ใช้ SQLite แยกที่ `data/issue-59-versions-preview/preview.sqlite3` ดู [[Lifecycle Rules]]

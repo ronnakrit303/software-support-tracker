@@ -1,6 +1,6 @@
 # Current State
 
-อัปเดต 2026-12-28 เขตเวลา Asia/Bangkok
+อัปเดต 2026-12-30 เขตเวลา Asia/Bangkok
 
 ## ยืนยันแล้ว
 
@@ -60,7 +60,7 @@
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
 
-- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) เพิ่มแค็ตตาล็อกเป็น 10 ผลิตภัณฑ์และเปิด Preview ที่ `http://127.0.0.1:51978/` พร้อมปุ่มเล่นภาพเคลื่อนไหวซ้ำ ตรวจการค้นหา การสลับเวอร์ชันและภาษา Compare และ Planner ผ่าน Chromium แล้ว พบว่า Public ยังใช้ UI ก่อนร่างนี้ รอตรวจ Draft PR ก่อนซ้อม Deploy ดู [[Lifecycle Rules]] และ [[Session Log]]
+- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใช้ธีมม่วงสว่างและฉาก 3D วงโคจรเล่นวน แยกหน้าแรก หน้าเลือกซอฟต์แวร์ `/catalog` ผลเปรียบเทียบ และ Planner เปิด Preview ที่ `http://127.0.0.1:51978/` ด้วย SQLite แยก ตรวจภาษา เวอร์ชัน การเล่นวน และมือถือผ่าน Chromium แล้ว รอตรวจร่างก่อนซ้อม Deploy ดู [[Lifecycle Rules]] และ [[Session Log]]
 
 ## รอตัดสินใจ
 

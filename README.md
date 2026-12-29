@@ -6,7 +6,7 @@
 
 ## จากการเทียบเวอร์ชันสู่แผนอัปเกรด
 
-เลือกเวอร์ชันที่ใช้อยู่เพื่อดูวันสิ้นสุดการสนับสนุนและแหล่งอ้างอิงของผู้ผลิต จากนั้นเปิด **Upgrade Planner** เพื่อดูไทม์ไลน์ร่วมกันและเหตุผลที่แต่ละเวอร์ชันควรเร่งตรวจ วางแผนในรอบนี้ หรือติดตามตามกำหนด
+จากหน้าแรก กด **เริ่มเลือกซอฟต์แวร์** เพื่อค้นหาและเลือกรุ่นในหน้าแค็ตตาล็อก ผลเปรียบเทียบแสดงวันสิ้นสุดการสนับสนุนและแหล่งอ้างอิงของผู้ผลิต จากนั้นเปิด **Upgrade Planner** เพื่อดูไทม์ไลน์และเหตุผลที่แต่ละเวอร์ชันควรเร่งตรวจ วางแผนในรอบนี้ หรือติดตามตามกำหนด
 
 ![ไทม์ไลน์ Upgrade Planner สำหรับ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15](docs/assets/upgrade-planner-preview.png)
 
@@ -46,7 +46,7 @@ docker compose run --rm -T --no-deps updater
 Invoke-RestMethod http://127.0.0.1:8000/health
 ```
 
-เปิด [หน้าเปรียบเทียบ](http://127.0.0.1:8000/) หลัง updater ทำงานเสร็จ ทั้งสองบริการใช้ Image `software-support-tracker:local` และอ่านหรือเขียน SQLite ที่ `data/compose/lifecycle.sqlite3` บน Host ตั้ง `SUPPORT_TRACKER_PORT` ก่อนรันหากต้องใช้พอร์ตอื่น และเปลี่ยนไดเรกทอรีได้ด้วย `SUPPORT_TRACKER_DATA_DIR`
+เปิด [หน้าเลือกซอฟต์แวร์](http://127.0.0.1:8000/catalog) หลัง updater ทำงานเสร็จ ทั้งสองบริการใช้ Image `software-support-tracker:local` และอ่านหรือเขียน SQLite ที่ `data/compose/lifecycle.sqlite3` บน Host ตั้ง `SUPPORT_TRACKER_PORT` ก่อนรันหากต้องใช้พอร์ตอื่น และเปลี่ยนไดเรกทอรีได้ด้วย `SUPPORT_TRACKER_DATA_DIR`
 
 - บน Linux ให้สร้างไดเรกทอรีของ Bind Mount ล่วงหน้าและให้ UID/GID `10001:10001` เขียนไดเรกทอรีและไฟล์ SQLite ที่มีอยู่ได้
 - สร้าง Web Container ใหม่ด้วย `docker compose up -d --no-build --force-recreate --wait web` แล้วตรวจ `/health` และเวลาอัปเดตสำเร็จบนหน้าเปรียบเทียบอีกครั้ง ข้อมูลคงอยู่ที่ Bind Mount
@@ -65,7 +65,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn support_tracker.web:app --host 127.0.0.1 --port 8000
 ```
 
-เปิด [หน้าเปรียบเทียบ](http://127.0.0.1:8000/) เลือกเวอร์ชันแล้วกด **เปรียบเทียบเวอร์ชัน** ดูสถานะการอ่าน Snapshot ได้ที่ [Health](http://127.0.0.1:8000/health)
+เปิด [หน้าเลือกซอฟต์แวร์](http://127.0.0.1:8000/catalog) เลือกเวอร์ชันแล้วกด **เปรียบเทียบเวอร์ชัน** ดูสถานะการอ่าน Snapshot ได้ที่ [Health](http://127.0.0.1:8000/health)
 
 - Updater ดึงข้อมูลจาก endoflife.date และเขียน SQLite ที่ `data/lifecycle.sqlite3` เปลี่ยนพาธได้ด้วยตัวแปร `SUPPORT_TRACKER_DB` โดยให้เว็บและ updater ใช้พาธเดียวกัน
 - รัน updater ซ้ำเพื่อดึงข้อมูลล่าสุด ถ้ารอบนั้นล้มเหลว Updater จะคืน exit code 1 และเว็บยังแสดงข้อมูลที่บันทึกสำเร็จครั้งล่าสุดของแต่ละผลิตภัณฑ์ หากยังไม่มี Snapshot จะขึ้น **รอข้อมูล**
