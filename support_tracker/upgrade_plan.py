@@ -3,35 +3,51 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from support_tracker.catalog import OfficialRelease, SupportWindow
+from support_tracker.i18n import translate
 from support_tracker.lifecycle import WARNING_DAYS, Assessment
 
 DAY = timedelta(days=1)
 PRIORITIES = ("expired", "near_eol", "supported", "review")
 ACTIONS = {
-    "expired": ("เร่งตรวจแผนอัปเกรด", "ซัพพอร์ตความปลอดภัยมาตรฐานสิ้นสุดแล้ว"),
-    "near_eol": ("วางแผนในรอบนี้", f"กำหนดสิ้นสุดซัพพอร์ตอยู่ในช่วงเตือน {WARNING_DAYS} วัน"),
-    "supported": ("ติดตามตามกำหนด", f"กำหนดสิ้นสุดซัพพอร์ตยังอยู่นอกช่วงเตือน {WARNING_DAYS} วัน"),
+    "expired": (
+        ("เร่งตรวจแผนอัปเกรด", "Review the upgrade now"),
+        ("ซัพพอร์ตความปลอดภัยมาตรฐานสิ้นสุดแล้ว", "Standard security support has ended."),
+    ),
+    "near_eol": (
+        ("วางแผนในรอบนี้", "Plan the upgrade this cycle"),
+        (f"กำหนดสิ้นสุดซัพพอร์ตอยู่ในช่วงเตือน {WARNING_DAYS} วัน",
+         f"Support ends within the {WARNING_DAYS}-day warning window."),
+    ),
+    "supported": (
+        ("ติดตามตามกำหนด", "Track the deadline"),
+        (f"กำหนดสิ้นสุดซัพพอร์ตยังอยู่นอกช่วงเตือน {WARNING_DAYS} วัน",
+         f"The support deadline is beyond the {WARNING_DAYS}-day warning window."),
+    ),
 }
 VERIFY_REASONS = {
-    "unavailable": "ยังไม่มี Snapshot ที่อัปเดตสำเร็จ",
-    "stale": "Snapshot มีอายุอย่างน้อย 48 ชั่วโมง ใช้กำหนดที่แสดงเป็นข้อมูลอ้างอิงระหว่างตรวจสอบ",
+    "unavailable": ("ยังไม่มี Snapshot ที่อัปเดตสำเร็จ", "No successful snapshot is available yet."),
+    "stale": ("Snapshot มีอายุอย่างน้อย 48 ชั่วโมง ใช้กำหนดที่แสดงเป็นข้อมูลอ้างอิงระหว่างตรวจสอบ",
+              "This snapshot is at least 48 hours old. Verify the displayed deadline with the vendor."),
 }
 
 
-def next_action(assessment: Assessment, freshness: str) -> tuple[str, str, str]:
+def next_action(assessment: Assessment, freshness: str, lang: str = "th") -> tuple[str, str, str]:
+    review = translate(lang, "ยืนยันข้อมูล", "Verify the support date")
     if freshness in VERIFY_REASONS:
-        return "review", "ยืนยันข้อมูล", VERIFY_REASONS[freshness]
+        return "review", review, translate(lang, *VERIFY_REASONS[freshness])
     if assessment.status == "unknown":
-        reason = (
-            "อยู่ในเดือนสิ้นสุดซัพพอร์ตที่ผู้ดูแลระบุเฉพาะเดือน"
-            if assessment.ends_on
-            else "ยังไม่มีวันสิ้นสุดซัพพอร์ตที่ยืนยันจากเอกสารทางการสำหรับรุ่นนี้"
-        )
-        return "review", "ยืนยันข้อมูล", reason
+        if assessment.ends_on:
+            reason = translate(lang, "อยู่ในเดือนสิ้นสุดซัพพอร์ตที่ผู้ดูแลระบุเฉพาะเดือน",
+                               "The vendor publishes only a month, and that month is underway.")
+        else:
+            reason = translate(lang, "ยังไม่มีวันสิ้นสุดซัพพอร์ตที่ยืนยันจากเอกสารทางการสำหรับรุ่นนี้",
+                               "This version has no confirmed support end date in the official sources.")
+        return "review", review, reason
     label, reason = ACTIONS[assessment.status]
     if assessment.days_to_cutoff == 0:
-        reason = "วันนี้เป็นวันสุดท้ายของซัพพอร์ตความปลอดภัยมาตรฐาน"
-    return assessment.status, label, reason
+        reason = ("วันนี้เป็นวันสุดท้ายของซัพพอร์ตความปลอดภัยมาตรฐาน",
+                  "Today is the final day of standard security support.")
+    return assessment.status, translate(lang, *label), translate(lang, *reason)
 
 
 @dataclass(frozen=True)
@@ -88,7 +104,7 @@ def timeline_segments(official: OfficialRelease | None, timeline: Timeline) -> l
     return segments
 
 
-def build_upgrade_plan(rows: list[dict], as_of: date) -> dict:
+def build_upgrade_plan(rows: list[dict], as_of: date, lang: str = "th") -> dict:
     releases = [row["official"] for row in rows if row["official"]]
     starts = [date.fromisoformat(release.released_on).year for release in releases if release.released_on]
     end_years = [cutoff_interval(release.standard)[1].year + 1 for release in releases if release.standard]
@@ -99,7 +115,7 @@ def build_upgrade_plan(rows: list[dict], as_of: date) -> dict:
 
     items = []
     for row in rows:
-        action, label, reason = next_action(row["standard"], row["freshness"])
+        action, label, reason = next_action(row["standard"], row["freshness"], lang)
         extended = row["extended"]
         items.append({
             **row,

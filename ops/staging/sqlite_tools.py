@@ -11,7 +11,7 @@ def fingerprint(connection: sqlite3.Connection) -> str:
         "SELECT product, releases_json, last_success_at FROM product_snapshots "
         "WHERE releases_json IS NOT NULL ORDER BY product"
     ).fetchall()
-    if {row[0] for row in rows} != {"ubuntu", "python", "postgresql"}:
+    if not {"ubuntu", "python", "postgresql"} <= {row[0] for row in rows}:
         raise SystemExit("Expected usable snapshots of all three products")
     return hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
 
@@ -25,7 +25,8 @@ with closing(sqlite3.connect(uri, uri=True)) as database:
             print(fingerprint(copy), flush=True)
     elif mode == "failures":
         count = database.execute(
-            "SELECT count(*) FROM product_snapshots WHERE refresh_failed = 1"
+            "SELECT count(*) FROM product_snapshots WHERE refresh_failed = 1 "
+            "AND product IN ('ubuntu', 'python', 'postgresql')"
         ).fetchone()[0]
         print(count)
     elif mode == "fingerprint":

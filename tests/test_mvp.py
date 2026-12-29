@@ -7,7 +7,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from support_tracker.catalog import PRODUCTS
+from support_tracker.catalog import CORE_PRODUCTS, PRODUCTS
 from support_tracker.lifecycle import assess
 from support_tracker.storage import initialize, read_snapshots, record_refresh
 from support_tracker.updater import refresh_product
@@ -81,8 +81,45 @@ def test_comparison_with_three_products_and_no_account(tmp_path):
         assert client.get("/health").json() == {
             "status": "ok",
             "database": "readable",
-            "snapshots": {slug: "fresh" for slug in PRODUCTS},
+            "snapshots": {slug: "fresh" for slug in CORE_PRODUCTS},
         }
+
+
+def test_new_products_with_reviewed_dates_leave_existing_monitoring_intact(tmp_path):
+    now = datetime.fromisoformat("2026-12-29T08:00:00Z")
+    db = tmp_path / "expanded.sqlite"
+    seed_all(db, now)
+    products = fixture("expanded-releases.json")["products"]
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        home = client.get("/")
+        tracked = ("ubuntu", "python", "postgresql")
+        for slug, metadata in products.items():
+            assert f'<select id="{slug}" name="{slug}">' in home.text
+            assert refresh(db, slug, lambda: now, metadata["feed"])
+            for cycle, ends_on in metadata["official_security_end"].items():
+                response = client.get("/upgrade-plan", params={slug: cycle, "lang": "en"})
+                assert response.status_code == 200
+                assert f'datetime="{ends_on}"' in response.text
+                assert f'id="plan-{slug}"' in response.text
+        assert client.get("/health").json()["snapshots"] == dict.fromkeys(tracked, "fresh")
+
+
+def test_language_switch_carries_versions_through_comparison_and_planner(tmp_path):
+    now = datetime.fromisoformat("2027-06-01T02:00:00Z")
+    db = tmp_path / "languages.sqlite"
+    seed_all(db, now)
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        english = client.get("/compare", params={"ubuntu": "22.04", "lang": "en"})
+        assert english.status_code == 200
+        assert 'lang="en"' in english.text
+        assert "Comparison results" in english.text
+        assert "1 June 2027" in english.text
+        assert '/upgrade-plan?ubuntu=22.04&amp;lang=en' in english.text
+        assert '/compare?ubuntu=22.04" lang="th"' in english.text
+        assert "Stack upgrade planner" in client.get("/upgrade-plan?ubuntu=22.04&lang=en").text
+        assert "ผลการเปรียบเทียบ" in client.get("/compare?ubuntu=22.04").text
+        assert "Choose a PHP version" in client.get("/compare?php=unknown&lang=en").text
+        assert 'value="8.5" selected' in client.get("/?lang=en&php=8.5").text
 
 
 @pytest.mark.parametrize("case", STATUS_CASES, ids=lambda case: case["id"])

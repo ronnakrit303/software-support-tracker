@@ -14,3 +14,16 @@ if (searchArea) {
     empty.hidden = items.some(item => !item.hidden);
   });
 }
+
+const homePicker = document.querySelector('.workspace--intro #stack');
+const languageSwitch = document.querySelector('.locale-link');
+
+if (homePicker && languageSwitch && window.location.pathname === '/') {
+  homePicker.addEventListener('change', () => {
+    const target = new URL(languageSwitch.href);
+    for (const select of homePicker.querySelectorAll('select')) {
+      target.searchParams.set(select.name, select.value);
+    }
+    languageSwitch.href = target.toString();
+  });
+}

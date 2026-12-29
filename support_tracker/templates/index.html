@@ -1,27 +1,31 @@
 {% extends "base.html" %}
 {% set has_stack_picker = true %}
 {% set categories = {
-  'ubuntu': 'ระบบปฏิบัติการ',
-  'python': 'ภาษาโปรแกรม',
-  'postgresql': 'ฐานข้อมูล'
+  'ubuntu': ('ระบบปฏิบัติการ', 'Operating system'),
+  'python': ('ภาษาโปรแกรม', 'Language'),
+  'postgresql': ('ฐานข้อมูล', 'Database'),
+  'nodejs': ('รันไทม์', 'Runtime'),
+  'php': ('ภาษาโปรแกรม', 'Language'),
+  'django': ('เฟรมเวิร์ก', 'Framework')
 } %}
 {% macro stack_picker() %}
     <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="pick-heading">
+      {% if lang == 'en' %}<input type="hidden" name="lang" value="en">{% endif %}
       <div class="stack-form-head">
-        <h2 id="pick-heading">เลือกเวอร์ชันที่ใช้งาน</h2>
-        <p>เลือกเฉพาะซอฟต์แวร์ที่ต้องการเปรียบเทียบ</p>
+        <h2 id="pick-heading">{{ t('เลือกเวอร์ชันที่ใช้งาน', 'Choose the versions you use') }}</h2>
+        <p>{{ t('เลือกเฉพาะซอฟต์แวร์ที่ต้องการเปรียบเทียบ', 'Select only the software you want to compare.') }}</p>
       </div>
       <div class="picker">
         {% for choice in choices %}
         <div class="picker-row">
           <label for="{{ choice.slug }}">{{ choice.name }}</label>
           <select id="{{ choice.slug }}" name="{{ choice.slug }}">
-            <option value="">ไม่เปรียบเทียบ</option>
+            <option value="">{{ t('ไม่เปรียบเทียบ', 'Skip') }}</option>
             {% for cycle in choice.reviewed %}
             <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
             {% endfor %}
             {% if choice.unreviewed %}
-            <optgroup label="รุ่นที่ยังไม่ได้ยืนยันวันที่">
+            <optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}">
               {% for cycle in choice.unreviewed %}
               <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
               {% endfor %}
@@ -31,18 +35,19 @@
         </div>
         {% endfor %}
       </div>
-      <div class="stack-form-actions"><button type="submit">เปรียบเทียบเวอร์ชัน</button></div>
+      <div class="stack-form-actions"><button type="submit">{{ t('เปรียบเทียบเวอร์ชัน', 'Compare versions') }}</button></div>
     </form>
 {% endmacro %}
-{% block head %}<script src="{{ url_for('static', path='catalog.js') }}" defer></script>{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=graphite-catalog" defer></script>{% endblock %}
 {% block content %}
   <div class="wrap workspace{% if not rows %} workspace--intro{% endif %}">
   <main id="main" class="workspace-main">
     {% if not rows %}
     <section class="stack-intro" aria-labelledby="stack-title">
       <div class="stack-intro-copy">
-        <h1 id="stack-title">เช็กระยะซัพพอร์ต<br>ก่อนวางแผนอัปเกรด</h1>
-        <p>เปรียบเทียบวันสิ้นสุดอัปเดตความปลอดภัยของ Ubuntu, Python และ PostgreSQL ในหน้าเดียว</p>
+        <h1 id="stack-title">{{ t('เช็กระยะซัพพอร์ต', 'Check support dates') }}<br>{{ t('ก่อนวางแผนอัปเกรด', 'before you upgrade') }}</h1>
+        <p>{{ t('เทียบวันหมดอัปเดตความปลอดภัยของซอฟต์แวร์ที่คุณใช้ แล้วดูว่าควรเริ่มอัปเกรดตัวไหนก่อน',
+                'Compare security support deadlines across your stack and see what to upgrade first.') }}</p>
       </div>
     </section>
     {% endif %}
@@ -52,12 +57,12 @@
     <section aria-labelledby="results">
       <div class="results-heading">
         <div>
-          <h1 id="results">ผลการเปรียบเทียบ</h1>
-          <p>ประเมินวันที่ <time datetime="{{ as_of }}">{{ as_of | thai_date }}</time> ตามเวลาไทย</p>
+          <h1 id="results">{{ t('ผลการเปรียบเทียบ', 'Comparison results') }}</h1>
+          <p>{{ t('ประเมินวันที่', 'As of') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time> {{ t('ตามเวลาไทย', 'Bangkok time') }}</p>
         </div>
         <div class="results-actions">
-          <a href="#stack">แก้เวอร์ชัน</a>
-          <a class="action-link" href="{{ url_for('upgrade_plan') }}?{{ selected_query }}">ดูแผนอัปเกรด</a>
+          <a href="#stack">{{ t('แก้เวอร์ชัน', 'Edit versions') }}</a>
+          <a class="action-link" href="{{ planner_url }}">{{ t('ดูแผนอัปเกรด', 'Open upgrade planner') }}</a>
         </div>
       </div>
       <div class="comparison">
@@ -70,38 +75,38 @@
           <div>
             <dl>
               <div>
-                <dt>สิ้นสุดการสนับสนุนมาตรฐาน</dt>
+                <dt>{{ t('สิ้นสุดการสนับสนุนมาตรฐาน', 'Standard support ends') }}</dt>
                 <dd>
                   {% if row.standard.ends_on %}
-                  <time datetime="{{ row.standard.ends_on }}">{{ row.standard.ends_on | thai_date }}</time>
-                  {% if row.standard.days_to_cutoff == 0 %}<span class="detail">วันสุดท้าย</span>
-                  {% elif row.standard.status == 'near_eol' and row.standard.days_to_cutoff is not none %}<span class="detail">เหลือ {{ row.standard.days_to_cutoff }} วัน</span>
-                  {% elif row.standard.status == 'unknown' %}<span class="detail">แหล่งทางการระบุเฉพาะเดือน</span>
+                  <time datetime="{{ row.standard.ends_on }}">{{ date_text(row.standard.ends_on) }}</time>
+                  {% if row.standard.days_to_cutoff == 0 %}<span class="detail">{{ t('วันสุดท้าย', 'Final day') }}</span>
+                  {% elif row.standard.status == 'near_eol' and row.standard.days_to_cutoff is not none %}<span class="detail">{{ t('เหลือ %s วัน', '%s days left') | format(row.standard.days_to_cutoff) }}</span>
+                  {% elif row.standard.status == 'unknown' %}<span class="detail">{{ t('แหล่งทางการระบุเฉพาะเดือน', 'The vendor specifies a month only') }}</span>
                   {% endif %}
-                  {% else %}ยังไม่มีวันที่ที่ยืนยันได้{% endif %}
+                  {% else %}{{ t('ยังไม่มีวันที่ที่ยืนยันได้', 'No confirmed date yet') }}{% endif %}
                 </dd>
               </div>
               {% if row.extended %}
               <div data-support="extended">
                 <dt>Ubuntu Pro ESM</dt>
                 <dd>
-                  <time datetime="{{ row.extended.ends_on }}">{{ row.extended.ends_on | thai_date }}</time>
-                  <span class="detail">ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตของแพ็กเกจ</span>
-                  <a href="{{ row.extended.source_url }}">ดูเงื่อนไข ESM</a>
+                  <time datetime="{{ row.extended.ends_on }}">{{ date_text(row.extended.ends_on) }}</time>
+                  <span class="detail">{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตของแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage') }}</span>
+                  <a href="{{ row.extended.source_url }}">{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}</a>
                 </dd>
               </div>
               {% endif %}
               {% if row.snapshot.last_success_at %}
               <div>
-                <dt>อัปเดตสำเร็จล่าสุด</dt>
-                <dd><time datetime="{{ row.snapshot.last_success_at.isoformat() }}">{{ row.snapshot.last_success_at | thai_timestamp }}</time></dd>
+                <dt>{{ t('อัปเดตสำเร็จล่าสุด', 'Last successful refresh') }}</dt>
+                <dd><time datetime="{{ row.snapshot.last_success_at.isoformat() }}">{{ timestamp_text(row.snapshot.last_success_at) }}</time></dd>
               </div>
               {% endif %}
             </dl>
-            <p class="source"><a href="{{ row.official_url }}">เอกสารทางการของ {{ row.name }}</a></p>
-            {% if row.freshness == 'unavailable' %}<p class="notice" data-notice="waiting">รอข้อมูล · ยังไม่มีการอัปเดตสำเร็จ</p>{% endif %}
-            {% if row.snapshot.refresh_failed %}<p class="notice" data-notice="refresh-failed">ดึงข้อมูลล่าสุดไม่สำเร็จ{% if row.snapshot.last_success_at %} · กำลังแสดงข้อมูลชุดก่อนหน้า{% endif %}</p>{% endif %}
-            {% if row.freshness == 'stale' %}<p class="notice" data-notice="stale">ข้อมูลล้าสมัย · Snapshot มีอายุอย่างน้อย 48 ชั่วโมง</p>{% endif %}
+            <p class="source"><a href="{{ row.official_url }}">{{ t('เอกสารทางการของ %s', 'Official %s documentation') | format(row.name) }}</a></p>
+            {% if row.freshness == 'unavailable' %}<p class="notice" data-notice="waiting">{{ t('รอข้อมูล · ยังไม่มีการอัปเดตสำเร็จ', 'Waiting for the first successful refresh') }}</p>{% endif %}
+            {% if row.snapshot.refresh_failed %}<p class="notice" data-notice="refresh-failed">{{ t('ดึงข้อมูลล่าสุดไม่สำเร็จ', 'The latest refresh failed') }}{% if row.snapshot.last_success_at %} · {{ t('กำลังแสดงข้อมูลชุดก่อนหน้า', 'Showing the previous snapshot') }}{% endif %}</p>{% endif %}
+            {% if row.freshness == 'stale' %}<p class="notice" data-notice="stale">{{ t('ข้อมูลล้าสมัย · Snapshot มีอายุอย่างน้อย 48 ชั่วโมง', 'Stale data · Snapshot is at least 48 hours old') }}</p>{% endif %}
           </div>
         </article>
         {% endfor %}
@@ -112,22 +117,22 @@
   </main>
   {% if choices %}
   <aside class="catalog" id="catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">รายการซอฟต์แวร์</h2>
+    <h2 id="catalog-title">{{ t('รายการซอฟต์แวร์', 'Software catalog') }}</h2>
     <div class="catalog-search" hidden>
-      <label for="catalog-filter">ค้นหาซอฟต์แวร์</label>
-      <input type="search" id="catalog-filter" placeholder="เช่น Python" autocomplete="off" aria-controls="catalog-list">
+      <label for="catalog-filter">{{ t('ค้นหาซอฟต์แวร์', 'Find software') }}</label>
+      <input type="search" id="catalog-filter" placeholder="{{ t('เช่น Python', 'For example: Python') }}" autocomplete="off" aria-controls="catalog-list">
     </div>
     <ul class="catalog-list" id="catalog-list">
       {% for choice in choices %}
       <li>
         <a href="#{{ choice.slug }}">
-          <span class="catalog-category">{{ categories[choice.slug] }}</span>
+          <span class="catalog-category">{{ t(*categories[choice.slug]) }}</span>
           <strong>{{ choice.name }}</strong>
         </a>
       </li>
       {% endfor %}
     </ul>
-    <p class="catalog-empty" role="status" hidden>ไม่พบซอฟต์แวร์ที่ตรงกับคำค้น</p>
+    <p class="catalog-empty" role="status" hidden>{{ t('ไม่พบซอฟต์แวร์ที่ตรงกับคำค้น', 'No software matches your search.') }}</p>
   </aside>
   {% endif %}
   </div>
