@@ -1,26 +1,46 @@
 {% extends "base.html" %}
 {% set has_stack_picker = true %}
-{% set categories = {
-  'ubuntu': ('ระบบปฏิบัติการ', 'Operating system'),
-  'python': ('ภาษาโปรแกรม', 'Language'),
-  'postgresql': ('ฐานข้อมูล', 'Database'),
-  'nodejs': ('รันไทม์', 'Runtime'),
-  'php': ('ภาษาโปรแกรม', 'Language'),
-  'django': ('เฟรมเวิร์ก', 'Framework')
-} %}
 {% macro stack_picker() %}
-    <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="pick-heading">
+    <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="pick-heading"{% if request.url.path == url_for('index').path %} data-home{% endif %}>
       {% if lang == 'en' %}<input type="hidden" name="lang" value="en">{% endif %}
       <div class="stack-form-head">
-        <h2 id="pick-heading">{{ t('เลือกเวอร์ชันที่ใช้งาน', 'Choose the versions you use') }}</h2>
-        <p>{{ t('เลือกเฉพาะซอฟต์แวร์ที่ต้องการเปรียบเทียบ', 'Select only the software you want to compare.') }}</p>
+        <div>
+          <h2 id="pick-heading">{{ t('ซอฟต์แวร์ที่เลือก', 'Your stack') }}</h2>
+          <p>{{ t('เพิ่มซอฟต์แวร์แล้วเลือกเวอร์ชันที่ใช้งาน', 'Add software and choose the versions you use.') }}</p>
+        </div>
+        <button type="button" class="picker-toggle" aria-expanded="false" aria-controls="product-search" hidden><span aria-hidden="true">+</span> {{ t('เพิ่มซอฟต์แวร์', 'Add software') }}</button>
       </div>
+      <div id="catalog">
+        <section id="product-search" class="product-search" aria-labelledby="product-search-label" hidden>
+          <label for="catalog-filter" id="product-search-label">{{ t('ค้นหาซอฟต์แวร์', 'Find software') }}</label>
+          <input type="search" id="catalog-filter" placeholder="{{ t('เช่น Python', 'For example: Python') }}" autocomplete="off" aria-controls="catalog-list">
+          <ul id="catalog-list" class="search-results" aria-labelledby="product-search-label"></ul>
+          <div class="search-navigation">
+            <p id="catalog-count" role="status" data-empty="{{ t('ไม่พบซอฟต์แวร์ที่เพิ่มได้', 'No matching software to add') }}" data-range="{{ t('รายการ {first}–{last} จาก {total}', '{first}–{last} of {total}') }}"></p>
+            <div class="search-pages" hidden>
+              <button type="button" data-page="previous">{{ t('ก่อนหน้า', 'Previous') }}</button>
+              <button type="button" data-page="next">{{ t('ถัดไป', 'Next') }}</button>
+            </div>
+          </div>
+        </section>
+        <noscript>
+          <input type="hidden" name="selection" value="custom">
+          <div class="native-picker">
+            <label for="add-product">{{ t('เพิ่มซอฟต์แวร์', 'Add software') }}</label>
+            <select id="add-product" name="add">
+              <option value="">{{ t('เลือกรายการ', 'Choose a product') }}</option>
+              {% for choice in choices if not selected[choice.slug] %}<option value="{{ choice.slug }}">{{ choice.name }}</option>{% endfor %}
+            </select>
+            <button type="submit" formaction="{{ url_for('index') }}#stack">{{ t('เพิ่ม', 'Add') }}</button>
+          </div>
+        </noscript>
+      </div>
+      <p class="picker-empty"{% if selected.values() | select | list %} hidden{% endif %}>{{ t('เพิ่มซอฟต์แวร์อย่างน้อยหนึ่งรายการเพื่อเปรียบเทียบ', 'Add at least one product to compare versions.') }}</p>
       <div class="picker">
-        {% for choice in choices %}
-        <div class="picker-row">
+        {% for choice in choices if selected[choice.slug] %}
+        <div class="picker-row" data-product="{{ choice.slug }}">
           <label for="{{ choice.slug }}">{{ choice.name }}</label>
           <select id="{{ choice.slug }}" name="{{ choice.slug }}">
-            <option value="">{{ t('ไม่เปรียบเทียบ', 'Skip') }}</option>
             {% for cycle in choice.reviewed %}
             <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
             {% endfor %}
@@ -32,13 +52,23 @@
             </optgroup>
             {% endif %}
           </select>
+          <button type="submit" class="remove-product" name="remove" value="{{ choice.slug }}" formaction="{{ url_for('index') }}#stack" aria-label="{{ t('เอา %s ออก', 'Remove %s') | format(choice.name) }}">{{ t('เอาออก', 'Remove') }}</button>
         </div>
         {% endfor %}
       </div>
       <div class="stack-form-actions"><button type="submit">{{ t('เปรียบเทียบเวอร์ชัน', 'Compare versions') }}</button></div>
+      <script type="application/json" id="catalog-data">{{ choices | tojson }}</script>
+      <template id="product-row">
+        <div class="picker-row">
+          <label></label>
+          <select></select>
+          <button type="button" class="remove-product" data-label="{{ t('เอา {name} ออก', 'Remove {name}') }}">{{ t('เอาออก', 'Remove') }}</button>
+        </div>
+      </template>
+      <template id="unconfirmed-versions"><optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}"></optgroup></template>
     </form>
 {% endmacro %}
-{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=graphite-catalog" defer></script>{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=stack-picker" defer></script>{% endblock %}
 {% block content %}
   <div class="wrap workspace{% if not rows %} workspace--intro{% endif %}">
   <main id="main" class="workspace-main">
@@ -48,6 +78,10 @@
         <h1 id="stack-title">{{ t('เช็กระยะซัพพอร์ต', 'Check support dates') }}<br>{{ t('ก่อนวางแผนอัปเกรด', 'before you upgrade') }}</h1>
         <p>{{ t('เทียบวันหมดอัปเดตความปลอดภัยของซอฟต์แวร์ที่คุณใช้ แล้วดูว่าควรเริ่มอัปเกรดตัวไหนก่อน',
                 'Compare security support deadlines across your stack and see what to upgrade first.') }}</p>
+      </div>
+      <div class="lifecycle-scene" aria-hidden="true">
+        <div class="lifecycle-axis"><span></span></div>
+        <div class="lifecycle-stack"><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
     {% endif %}
@@ -115,25 +149,5 @@
     {% endif %}
     {% if choices %}{{ stack_picker() }}{% endif %}
   </main>
-  {% if choices %}
-  <aside class="catalog" id="catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">{{ t('รายการซอฟต์แวร์', 'Software catalog') }}</h2>
-    <div class="catalog-search" hidden>
-      <label for="catalog-filter">{{ t('ค้นหาซอฟต์แวร์', 'Find software') }}</label>
-      <input type="search" id="catalog-filter" placeholder="{{ t('เช่น Python', 'For example: Python') }}" autocomplete="off" aria-controls="catalog-list">
-    </div>
-    <ul class="catalog-list" id="catalog-list">
-      {% for choice in choices %}
-      <li>
-        <a href="#{{ choice.slug }}">
-          <span class="catalog-category">{{ t(*categories[choice.slug]) }}</span>
-          <strong>{{ choice.name }}</strong>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-    <p class="catalog-empty" role="status" hidden>{{ t('ไม่พบซอฟต์แวร์ที่ตรงกับคำค้น', 'No software matches your search.') }}</p>
-  </aside>
-  {% endif %}
   </div>
 {% endblock %}

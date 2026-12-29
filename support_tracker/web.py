@@ -167,11 +167,23 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
         if requesting_results:
             selected.update(versions)
         else:
-            selected.update({slug: PRODUCTS[slug].default_cycle for slug in CORE_PRODUCTS})
+            if request.query_params.get("selection") != "custom":
+                selected.update({slug: PRODUCTS[slug].default_cycle for slug in CORE_PRODUCTS})
             for choice in choices:
                 slug = choice["slug"]
                 if slug in versions and versions[slug] in ["", *choice["reviewed"], *choice["unreviewed"]]:
                     selected[slug] = versions[slug]
+            removed = request.query_params.get("remove")
+            added = request.query_params.get("add")
+            if removed in PRODUCTS:
+                selected[removed] = ""
+            elif added in PRODUCTS and not selected[added]:
+                selected[added] = PRODUCTS[added].default_cycle
+            language_context["switch_url"] = request.url_for("index").include_query_params(**{
+                **{slug: cycle for slug, cycle in selected.items() if cycle},
+                "selection": "custom",
+                **({"lang": "en"} if lang == "th" else {}),
+            })
         rows = []
         error = None
         now = clock()

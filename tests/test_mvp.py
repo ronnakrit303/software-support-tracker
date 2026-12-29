@@ -94,7 +94,8 @@ def test_new_products_with_reviewed_dates_leave_existing_monitoring_intact(tmp_p
         home = client.get("/")
         tracked = ("ubuntu", "python", "postgresql")
         for slug, metadata in products.items():
-            assert f'<select id="{slug}" name="{slug}">' in home.text
+            assert f'<option value="{slug}">' in home.text
+            assert f'<select id="{slug}" name="{slug}">' not in home.text
             assert refresh(db, slug, lambda: now, metadata["feed"])
             for cycle, ends_on in metadata["official_security_end"].items():
                 response = client.get("/upgrade-plan", params={slug: cycle, "lang": "en"})
@@ -120,6 +121,23 @@ def test_language_switch_carries_versions_through_comparison_and_planner(tmp_pat
         assert "ผลการเปรียบเทียบ" in client.get("/compare?ubuntu=22.04").text
         assert "Choose a PHP version" in client.get("/compare?php=unknown&lang=en").text
         assert 'value="8.5" selected' in client.get("/?lang=en&php=8.5").text
+
+
+def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypatch):
+    original = PRODUCTS["php"]
+    for i in range(200 - len(PRODUCTS)):
+        monkeypatch.setitem(PRODUCTS, f"sample-{i}", replace(original, name=f"Sample {i}"))
+
+    with TestClient(create_app(tmp_path / "large-catalog.sqlite")) as client:
+        home = client.get("/")
+        assert home.text.count('class="picker-row" data-product=') == 3
+        assert '<option value="sample-193">Sample 193</option>' in home.text
+        native = client.get("/", params={"selection": "custom", "add": "sample-193", "lang": "en"})
+        assert native.text.count('class="picker-row" data-product=') == 1
+        assert '<select id="sample-193" name="sample-193">' in native.text
+        assert 'value="8.4" selected' in native.text
+        removed = client.get("/", params={"selection": "custom", "remove": "sample-193", "sample-193": "8.4"})
+        assert 'class="picker-row" data-product=' not in removed.text
 
 
 @pytest.mark.parametrize("case", STATUS_CASES, ids=lambda case: case["id"])
