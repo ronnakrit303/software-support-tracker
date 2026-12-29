@@ -1,14 +1,14 @@
 .planner {
   padding-block: clamp(1.5rem, 3vw, 3rem) 4rem;
   --axis-column: minmax(9.5rem, 22%);
-  --standard: #95c5a3;
-  --security: #9dbdd6;
-  --extended: #bfaadb;
-  --month: #a4aaaa;
-  --warning-window: #675936;
+  --standard: #3f9681;
+  --security: #5277bf;
+  --extended: #a386d0;
+  --month: #797186;
+  --warning-window: #ffedc7;
 }
 
-.planner-nav { margin-bottom: 1rem; }
+.planner-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
 .planner-title {
   display: flex;
   flex-wrap: wrap;
@@ -26,7 +26,7 @@
   padding: 1rem clamp(0.75rem, 3vw, 1.25rem);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0.65rem;
+  border-radius: 0.9rem;
 }
 .timeline-row {
   display: grid;
@@ -82,7 +82,7 @@
 .timeline .standard, .timeline .active { background: var(--standard); }
 .timeline .security { background: var(--security); }
 .timeline .extended {
-  background: repeating-linear-gradient(135deg, var(--extended) 0 2px, #514861 2px 5px);
+  background: repeating-linear-gradient(135deg, var(--extended) 0 2px, #ebdff9 2px 5px);
 }
 .timeline .month { background: var(--month); }
 .timeline .warning { background: var(--warning-window); }

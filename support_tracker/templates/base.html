@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Software Support Tracker{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=catalog-motion">
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=orbit">
   {% block head %}{% endblock %}
 </head>
 <body>
@@ -12,13 +12,16 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="{{ home_url }}">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
         Software Support Tracker
       </a>
       <nav class="masthead-nav" aria-label="{{ t('เมนูหลัก', 'Main navigation') }}">
-        {% set navigation_base = '' if has_stack_picker and choices else home_url %}
-        <a href="{{ navigation_base }}#stack">{{ t('เลือกเวอร์ชัน', 'Choose versions') }}</a>
-        <a href="{{ navigation_base }}#catalog">{{ t('รายการซอฟต์แวร์', 'Software catalog') }}</a>
+        <a href="{{ home_url }}"{% if view == 'index' %} aria-current="page"{% endif %}>{{ t('หน้าแรก', 'Home') }}</a>
+        <a href="{{ catalog_url }}"{% if view == 'catalog' %} aria-current="page"{% endif %}>{{ t('เลือกซอฟต์แวร์', 'Software') }}</a>
+        {% if view == 'compare' and compare_url %}
+        <a href="{{ compare_url }}" aria-current="page">{{ t('ผลเปรียบเทียบ', 'Comparison') }}</a>
+        {% endif %}
+        <a class="planner-link" href="{{ planner_url }}"{% if view == 'planner' %} aria-current="page"{% endif %}>{{ t('แผนอัปเกรด', 'Upgrade planner') }}</a>
         <a class="locale-link" href="{{ switch_url }}" lang="{{ t('en', 'th') }}" hreflang="{{ t('en', 'th') }}">{{ t('English', 'ไทย') }}</a>
       </nav>
     </div>

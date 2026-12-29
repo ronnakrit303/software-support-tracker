@@ -8,7 +8,7 @@ from functools import partial
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -107,8 +107,14 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
     templates = Jinja2Templates(directory=ROOT / "templates")
 
     @app.get("/", response_class=HTMLResponse)
-    def index(request: Request) -> HTMLResponse:
+    def index(request: Request) -> Response:
+        if request.query_params.keys() & (PRODUCTS.keys() | {"selection", "add", "remove"}):
+            return RedirectResponse(request.url_for("catalog").replace(query=request.url.query))
         return render_page(request, view="index")
+
+    @app.get("/catalog", response_class=HTMLResponse)
+    def catalog(request: Request) -> HTMLResponse:
+        return render_page(request, view="catalog")
 
     @app.get("/compare", response_class=HTMLResponse)
     def compare(request: Request) -> HTMLResponse:
@@ -135,11 +141,13 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
 
     def render_page(request: Request, view: str) -> HTMLResponse:
         planner = view == "planner"
-        template = "upgrade_plan.html" if planner else "index.html"
+        editing = view == "catalog"
+        route = "upgrade_plan" if planner else view
+        template = f"{route}.html"
         lang = "en" if request.query_params.get("lang") == "en" else "th"
         t = partial(translate, lang)
         locale = {"lang": "en"} if lang == "en" else {}
-        route = "upgrade_plan" if planner else view
+        defaults = {slug: PRODUCTS[slug].default_cycle for slug in CORE_PRODUCTS}
         versions = {slug: request.query_params[slug] for slug in PRODUCTS if slug in request.query_params}
         switch_params = versions if lang == "en" else {**versions, "lang": "en"}
         language_context = {
@@ -147,9 +155,15 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             "t": t,
             "date_text": partial(date_text, lang),
             "timestamp_text": partial(timestamp_text, lang),
+            "view": view,
             "home_url": request.url_for("index").include_query_params(**locale),
+            "catalog_url": request.url_for("catalog").include_query_params(**locale),
+            "planner_url": request.url_for("upgrade_plan").include_query_params(**defaults, **locale),
             "switch_url": request.url_for(route).include_query_params(**switch_params),
         }
+        if view == "index":
+            return templates.TemplateResponse(request=request, name=template, context=language_context)
+
         try:
             snapshots = read_snapshots(db)
         except (sqlite3.Error, ValueError):
@@ -165,13 +179,12 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             )
 
         choices = version_picker(snapshots)
-        requesting_results = view != "index"
         selected = dict.fromkeys(PRODUCTS, "")
-        if requesting_results:
+        if not editing:
             selected.update(versions)
         else:
             if request.query_params.get("selection") != "custom":
-                selected.update({slug: PRODUCTS[slug].default_cycle for slug in CORE_PRODUCTS})
+                selected.update(defaults)
             for choice in choices:
                 slug = choice["slug"]
                 if slug in versions and versions[slug] in ["", *choice["reviewed"], *choice["unreviewed"]]:
@@ -182,7 +195,7 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 selected[removed] = ""
             elif added in PRODUCTS and not selected[added]:
                 selected[added] = PRODUCTS[added].default_cycle
-            language_context["switch_url"] = request.url_for("index").include_query_params(**{
+            language_context["switch_url"] = request.url_for("catalog").include_query_params(**{
                 **{slug: cycle for slug, cycle in selected.items() if cycle},
                 "selection": "custom",
                 **({"lang": "en"} if lang == "th" else {}),
@@ -191,7 +204,7 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
         error = None
         now = clock()
         as_of = now.astimezone(BANGKOK).date()
-        if requesting_results:
+        if not editing:
             for choice in choices:
                 slug = choice["slug"]
                 cycle = selected[slug]
@@ -207,6 +220,8 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
         if error:
             rows = []
         query = {**{slug: cycle for slug, cycle in selected.items() if cycle}, **locale}
+        if not editing and versions:
+            language_context["catalog_url"] = request.url_for("catalog").include_query_params(selection="custom", **query)
         if view == "compare":
             rows.sort(key=lambda item: STATUS_PRIORITY[item["standard"].status])
 
@@ -219,7 +234,9 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 "selected": selected,
                 "rows": rows,
                 "compare_url": request.url_for("compare").include_query_params(**query),
-                "planner_url": request.url_for("upgrade_plan").include_query_params(**query),
+                "planner_url": request.url_for("upgrade_plan").include_query_params(
+                    **(query if any(selected.values()) and not error else {**defaults, **locale})
+                ),
                 "plan": build_upgrade_plan(rows, as_of, lang) if planner and rows else None,
                 "labels": {status: t(*labels) for status, labels in STATUS_LABELS.items()},
                 "error": error,

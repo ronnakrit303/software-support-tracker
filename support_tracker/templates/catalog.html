@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ t('เลือกซอฟต์แวร์', 'Choose software') }} | Software Support Tracker{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=orbit" defer></script>{% endblock %}
+{% block content %}
+  <main id="main" class="wrap workspace">
+    <header class="page-heading">
+      <h1 id="catalog-title">{{ t('เลือกซอฟต์แวร์และเวอร์ชัน', 'Choose your software versions') }}</h1>
+      <p>{{ t('ค้นหาและเพิ่มเฉพาะซอฟต์แวร์ที่คุณใช้ แล้วเลือกเวอร์ชันก่อนเปรียบเทียบ',
+              'Add the software you use, then pick each version before comparing.') }}</p>
+    </header>
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    {% if choices %}
+    <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="catalog-title">
+      {% if lang == 'en' %}<input type="hidden" name="lang" value="en">{% endif %}
+      <div class="catalog-library">
+        <section id="product-search" class="product-search" aria-labelledby="product-search-label" hidden>
+          <div class="library-title">
+            <h2>{{ t('แค็ตตาล็อก', 'Catalog') }}</h2>
+            <span>{{ t('%s ผลิตภัณฑ์', '%s products') | format(choices | length) }}</span>
+          </div>
+          <label class="sr-only" for="catalog-filter" id="product-search-label">{{ t('ค้นหาซอฟต์แวร์', 'Find software') }}</label>
+          <input type="search" id="catalog-filter" placeholder="{{ t('เช่น Python', 'For example: Python') }}" autocomplete="off" aria-controls="catalog-list">
+          <ul id="catalog-list" class="search-results" aria-labelledby="product-search-label"></ul>
+          <div class="search-navigation">
+            <p id="catalog-count" role="status" data-empty="{{ t('ไม่พบซอฟต์แวร์ที่เพิ่มได้', 'No matching software to add') }}" data-range="{{ t('รายการ {first}–{last} จาก {total}', '{first}–{last} of {total}') }}"></p>
+            <div class="search-pages" hidden>
+              <button type="button" data-page="previous">{{ t('ก่อนหน้า', 'Previous') }}</button>
+              <button type="button" data-page="next">{{ t('ถัดไป', 'Next') }}</button>
+            </div>
+          </div>
+        </section>
+        <noscript>
+          <input type="hidden" name="selection" value="custom">
+          <div class="native-picker"><h2>{{ t('แค็ตตาล็อก', 'Catalog') }}</h2>
+            <label for="add-product">{{ t('เพิ่มซอฟต์แวร์', 'Add software') }}</label>
+            <select id="add-product" name="add">
+              <option value="">{{ t('เลือกรายการ', 'Choose a product') }}</option>
+              {% for choice in choices if not selected[choice.slug] %}<option value="{{ choice.slug }}">{{ choice.name }}</option>{% endfor %}
+            </select>
+            <button type="submit" formaction="{{ url_for('catalog') }}#stack">{{ t('เพิ่ม', 'Add') }}</button>
+          </div>
+        </noscript>
+      </div>
+      <section class="stack-panel" aria-labelledby="pick-heading">
+        <div class="library-title">
+          <h2 id="pick-heading">{{ t('ซอฟต์แวร์ที่เลือก', 'Your stack') }}</h2>
+          <span class="stack-count" data-format="{{ t('{count} รายการ', '{count} selected') }}" role="status"></span>
+        </div>
+        <p class="picker-empty"{% if selected.values() | select | list %} hidden{% endif %}>{{ t('เพิ่มซอฟต์แวร์อย่างน้อยหนึ่งรายการเพื่อเปรียบเทียบ', 'Add at least one product to compare versions.') }}</p>
+        <div class="picker">
+          {% for choice in choices if selected[choice.slug] %}
+          <div class="picker-row" data-product="{{ choice.slug }}">
+            <label for="{{ choice.slug }}">{{ choice.name }}</label>
+            <select id="{{ choice.slug }}" name="{{ choice.slug }}">
+              {% for cycle in choice.reviewed %}
+              <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
+              {% endfor %}
+              {% if choice.unreviewed %}
+              <optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}">
+                {% for cycle in choice.unreviewed %}
+                <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
+                {% endfor %}
+              </optgroup>
+              {% endif %}
+            </select>
+            <button type="submit" class="remove-product" name="remove" value="{{ choice.slug }}" formaction="{{ url_for('catalog') }}#stack" aria-label="{{ t('เอา %s ออก', 'Remove %s') | format(choice.name) }}">{{ t('เอาออก', 'Remove') }}</button>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="stack-form-actions">
+          <button class="button button-primary" type="submit">{{ t('เปรียบเทียบเวอร์ชัน', 'Compare versions') }}</button>
+          <button class="button button-secondary" type="submit" formaction="{{ url_for('upgrade_plan') }}">{{ t('เปิดแผนอัปเกรด', 'Open upgrade planner') }}</button>
+        </div>
+      </section>
+      <script type="application/json" id="catalog-data">{{ choices | tojson }}</script>
+      <template id="product-row">
+        <div class="picker-row">
+          <label></label>
+          <select></select>
+          <button type="button" class="remove-product" data-label="{{ t('เอา {name} ออก', 'Remove {name}') }}">{{ t('เอาออก', 'Remove') }}</button>
+        </div>
+      </template>
+      <template id="unconfirmed-versions"><optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}"></optgroup></template>
+    </form>
+    {% endif %}
+  </main>
+{% endblock %}

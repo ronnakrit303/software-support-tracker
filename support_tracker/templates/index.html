@@ -1,159 +1,47 @@
 {% extends "base.html" %}
-{% set has_stack_picker = true %}
-{% macro stack_picker() %}
-    <form id="stack" class="stack-form" action="{{ url_for('compare') }}" method="get" aria-labelledby="pick-heading"{% if request.url.path == url_for('index').path %} data-home{% endif %}>
-      {% if lang == 'en' %}<input type="hidden" name="lang" value="en">{% endif %}
-      <div class="stack-form-head">
-        <div>
-          <h2 id="pick-heading">{{ t('ซอฟต์แวร์ที่เลือก', 'Your stack') }}</h2>
-          <p>{{ t('เพิ่มซอฟต์แวร์แล้วเลือกเวอร์ชันที่ใช้งาน', 'Add software and choose the versions you use.') }}</p>
-        </div>
-        <button type="button" class="picker-toggle" aria-expanded="false" aria-controls="product-search" hidden><span aria-hidden="true">+</span> {{ t('เพิ่มซอฟต์แวร์', 'Add software') }}</button>
-      </div>
-      <div id="catalog">
-        <section id="product-search" class="product-search" aria-labelledby="product-search-label" hidden>
-          <label for="catalog-filter" id="product-search-label">{{ t('ค้นหาซอฟต์แวร์', 'Find software') }}</label>
-          <input type="search" id="catalog-filter" placeholder="{{ t('เช่น Python', 'For example: Python') }}" autocomplete="off" aria-controls="catalog-list">
-          <ul id="catalog-list" class="search-results" aria-labelledby="product-search-label"></ul>
-          <div class="search-navigation">
-            <p id="catalog-count" role="status" data-empty="{{ t('ไม่พบซอฟต์แวร์ที่เพิ่มได้', 'No matching software to add') }}" data-range="{{ t('รายการ {first}–{last} จาก {total}', '{first}–{last} of {total}') }}"></p>
-            <div class="search-pages" hidden>
-              <button type="button" data-page="previous">{{ t('ก่อนหน้า', 'Previous') }}</button>
-              <button type="button" data-page="next">{{ t('ถัดไป', 'Next') }}</button>
-            </div>
-          </div>
-        </section>
-        <noscript>
-          <input type="hidden" name="selection" value="custom">
-          <div class="native-picker">
-            <label for="add-product">{{ t('เพิ่มซอฟต์แวร์', 'Add software') }}</label>
-            <select id="add-product" name="add">
-              <option value="">{{ t('เลือกรายการ', 'Choose a product') }}</option>
-              {% for choice in choices if not selected[choice.slug] %}<option value="{{ choice.slug }}">{{ choice.name }}</option>{% endfor %}
-            </select>
-            <button type="submit" formaction="{{ url_for('index') }}#stack">{{ t('เพิ่ม', 'Add') }}</button>
-          </div>
-        </noscript>
-      </div>
-      <p class="picker-empty"{% if selected.values() | select | list %} hidden{% endif %}>{{ t('เพิ่มซอฟต์แวร์อย่างน้อยหนึ่งรายการเพื่อเปรียบเทียบ', 'Add at least one product to compare versions.') }}</p>
-      <div class="picker">
-        {% for choice in choices if selected[choice.slug] %}
-        <div class="picker-row" data-product="{{ choice.slug }}">
-          <label for="{{ choice.slug }}">{{ choice.name }}</label>
-          <select id="{{ choice.slug }}" name="{{ choice.slug }}">
-            {% for cycle in choice.reviewed %}
-            <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
-            {% endfor %}
-            {% if choice.unreviewed %}
-            <optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}">
-              {% for cycle in choice.unreviewed %}
-              <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
-              {% endfor %}
-            </optgroup>
-            {% endif %}
-          </select>
-          <button type="submit" class="remove-product" name="remove" value="{{ choice.slug }}" formaction="{{ url_for('index') }}#stack" aria-label="{{ t('เอา %s ออก', 'Remove %s') | format(choice.name) }}">{{ t('เอาออก', 'Remove') }}</button>
-        </div>
-        {% endfor %}
-      </div>
-      <div class="stack-form-actions"><button type="submit">{{ t('เปรียบเทียบเวอร์ชัน', 'Compare versions') }}</button></div>
-      <script type="application/json" id="catalog-data">{{ choices | tojson }}</script>
-      <template id="product-row">
-        <div class="picker-row">
-          <label></label>
-          <select></select>
-          <button type="button" class="remove-product" data-label="{{ t('เอา {name} ออก', 'Remove {name}') }}">{{ t('เอาออก', 'Remove') }}</button>
-        </div>
-      </template>
-      <template id="unconfirmed-versions"><optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}"></optgroup></template>
-    </form>
-{% endmacro %}
-{% block head %}<script src="{{ url_for('static', path='catalog.js') }}?v=catalog-motion" defer></script>{% endblock %}
+{% block head %}<script src="{{ url_for('static', path='orbit.js') }}?v=orbit" defer></script>{% endblock %}
 {% block content %}
-  <div class="wrap workspace{% if not rows %} workspace--intro{% endif %}">
-  <main id="main" class="workspace-main">
-    {% if not rows %}
-    <section class="stack-intro" aria-labelledby="stack-title">
-      <div class="stack-intro-copy">
-        <h1 id="stack-title">{{ t('เช็กระยะซัพพอร์ต', 'Check support dates') }}<br>{{ t('ก่อนวางแผนอัปเกรด', 'before you upgrade') }}</h1>
-        <p>{{ t('เทียบวันหมดอัปเดตความปลอดภัยของซอฟต์แวร์ที่คุณใช้ แล้วดูว่าควรเริ่มอัปเกรดตัวไหนก่อน',
-                'Compare security support deadlines across your stack and see what to upgrade first.') }}</p>
-        <button type="button" class="scene-play" hidden><span aria-hidden="true">▶</span> {{ t('เล่นภาพเคลื่อนไหว', 'Play animation') }}</button>
+  <main id="main" class="wrap home">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">{{ t('รู้วันหมดซัพพอร์ต', 'Know when support') }}<br>{{ t('ก่อนถึงเวลาอัปเกรด', 'runs out.') }}</h1>
+        <p>{{ t('ติดตามวันสิ้นสุดอัปเดตความปลอดภัยของซอฟต์แวร์ที่คุณใช้ แล้วตัดสินใจว่าควรเริ่มอัปเกรดตัวไหนก่อน',
+                'Track when security updates end across your stack and decide what to upgrade first.') }}</p>
+        <a class="button button-primary hero-cta" href="{{ catalog_url }}">{{ t('เริ่มเลือกซอฟต์แวร์', 'Choose your software') }} <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="lifecycle-scene" aria-hidden="true">
-        <div class="lifecycle-axis"><span></span></div>
-        <div class="lifecycle-stack"><i></i><i></i><i></i><i></i></div>
+      <div class="orbit-panel">
+        <div class="orbit-scene" aria-hidden="true">
+          <div class="orbit-glow"></div>
+          <div class="orbit-system">
+            <div class="orbit-ring orbit-ring-outer"><i></i></div>
+            <div class="orbit-ring orbit-ring-mid"><i></i></div>
+            <div class="orbit-ring orbit-ring-inner"><i></i></div>
+            <div class="orbit-core"></div>
+          </div>
+        </div>
+        <button class="orbit-control" type="button" data-play="{{ t('เล่นภาพเคลื่อนไหว', 'Play animation') }}"
+                data-pause="{{ t('พักภาพเคลื่อนไหว', 'Pause animation') }}" hidden>
+          <span aria-hidden="true">Ⅱ</span> <span>{{ t('พักภาพเคลื่อนไหว', 'Pause animation') }}</span>
+        </button>
       </div>
     </section>
-    {% endif %}
-    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
 
-    {% if rows %}
-    <section aria-labelledby="results">
-      <div class="results-heading">
-        <div>
-          <h1 id="results">{{ t('ผลการเปรียบเทียบ', 'Comparison results') }}</h1>
-          <p>{{ t('ประเมินวันที่', 'As of') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time> {{ t('ตามเวลาไทย', 'Bangkok time') }}</p>
-        </div>
-        <div class="results-actions">
-          <a href="#stack">{{ t('แก้เวอร์ชัน', 'Edit versions') }}</a>
-          <a class="action-link" href="{{ planner_url }}">{{ t('ดูแผนอัปเกรด', 'Open upgrade planner') }}</a>
-        </div>
+    <nav class="home-workflow" aria-label="{{ t('ขั้นตอนใช้งาน', 'How it works') }}">
+      <a class="workflow-step" href="{{ catalog_url }}">
+        <span class="step-number" aria-hidden="true">01</span>
+        <span><strong>{{ t('เลือกซอฟต์แวร์', 'Choose software') }}</strong>
+          <span>{{ t('ค้นหาชื่อและเลือกรุ่นที่ใช้งาน', 'Find your software and pick the versions you run.') }}</span></span>
+      </a>
+      <div class="workflow-step">
+        <span class="step-number" aria-hidden="true">02</span>
+        <span><strong>{{ t('เปรียบเทียบ', 'Compare support') }}</strong>
+          <span>{{ t('ดูว่าวันสิ้นสุดซัพพอร์ตของแต่ละรุ่นต่างกันอย่างไร', 'See how support deadlines differ across your stack.') }}</span></span>
       </div>
-      <div class="comparison">
-        {% for row in rows %}
-        <article class="release" data-product="{{ row.slug }}" data-support-status="{{ row.standard.status }}" data-freshness="{{ row.freshness }}">
-          <div class="release-title">
-            <h3>{{ row.name }} <span>{{ row.cycle }}</span></h3>
-            <p class="status">{{ labels[row.standard.status] }}</p>
-          </div>
-          <div>
-            <dl>
-              <div>
-                <dt>{{ t('สิ้นสุดการสนับสนุนมาตรฐาน', 'Standard support ends') }}</dt>
-                <dd>
-                  {% if row.standard.ends_on %}
-                  <time datetime="{{ row.standard.ends_on }}">{{ date_text(row.standard.ends_on) }}</time>
-                  {% if row.standard.days_to_cutoff == 0 %}<span class="detail">{{ t('วันสุดท้าย', 'Final day') }}</span>
-                  {% elif row.standard.status == 'near_eol' and row.standard.days_to_cutoff is not none %}<span class="detail">{{ t('เหลือ %s วัน', '%s days left') | format(row.standard.days_to_cutoff) }}</span>
-                  {% elif row.standard.status == 'unknown' %}<span class="detail">{{ t('แหล่งทางการระบุเฉพาะเดือน', 'The vendor specifies a month only') }}</span>
-                  {% endif %}
-                  {% else %}{{ t('ยังไม่มีวันที่ที่ยืนยันได้', 'No confirmed date yet') }}{% endif %}
-                </dd>
-              </div>
-              {% if row.extended %}
-              <div data-support="extended">
-                <dt>{{ 'Debian LTS' if row.slug == 'debian' else 'Ubuntu Pro ESM' }}</dt>
-                <dd>
-                  <time datetime="{{ row.extended.ends_on }}">{{ date_text(row.extended.ends_on) }}</time>
-                  {% if row.slug == 'debian' %}
-                  <span class="detail">{{ t('ขึ้นกับแพ็กเกจและสถาปัตยกรรมที่รองรับ', 'Coverage depends on the package and architecture') }}</span>
-                  <a href="{{ row.extended.source_url }}">{{ t('ดูขอบเขต LTS', 'See LTS coverage') }}</a>
-                  {% else %}
-                  <span class="detail">{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตของแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage') }}</span>
-                  <a href="{{ row.extended.source_url }}">{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}</a>
-                  {% endif %}
-                </dd>
-              </div>
-              {% endif %}
-              {% if row.snapshot.last_success_at %}
-              <div>
-                <dt>{{ t('อัปเดตสำเร็จล่าสุด', 'Last successful refresh') }}</dt>
-                <dd><time datetime="{{ row.snapshot.last_success_at.isoformat() }}">{{ timestamp_text(row.snapshot.last_success_at) }}</time></dd>
-              </div>
-              {% endif %}
-            </dl>
-            <p class="source"><a href="{{ row.official_url }}">{{ t('เอกสารทางการของ %s', 'Official %s documentation') | format(row.name) }}</a></p>
-            {% if row.freshness == 'unavailable' %}<p class="notice" data-notice="waiting">{{ t('รอข้อมูล · ยังไม่มีการอัปเดตสำเร็จ', 'Waiting for the first successful refresh') }}</p>{% endif %}
-            {% if row.snapshot.refresh_failed %}<p class="notice" data-notice="refresh-failed">{{ t('ดึงข้อมูลล่าสุดไม่สำเร็จ', 'The latest refresh failed') }}{% if row.snapshot.last_success_at %} · {{ t('กำลังแสดงข้อมูลชุดก่อนหน้า', 'Showing the previous snapshot') }}{% endif %}</p>{% endif %}
-            {% if row.freshness == 'stale' %}<p class="notice" data-notice="stale">{{ t('ข้อมูลล้าสมัย · Snapshot มีอายุอย่างน้อย 48 ชั่วโมง', 'Stale data · Snapshot is at least 48 hours old') }}</p>{% endif %}
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
-    {% if choices %}{{ stack_picker() }}{% endif %}
+      <a class="workflow-step" href="{{ planner_url }}">
+        <span class="step-number" aria-hidden="true">03</span>
+        <span><strong>{{ t('ดูแผนอัปเกรดตัวอย่าง', 'See an example upgrade plan') }}</strong>
+          <span>{{ t('ดูไทม์ไลน์และลำดับอัปเกรด', 'See the timeline and which upgrades to prioritize.') }}</span></span>
+      </a>
+    </nav>
   </main>
-  </div>
 {% endblock %}

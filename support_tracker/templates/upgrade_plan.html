@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 {% block title %}{{ t('แผนอัปเกรด', 'Upgrade planner') }} | Software Support Tracker{% endblock %}
 {% block head %}
-  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}?v=graphite-catalog">
+  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}?v=orbit">
 {% endblock %}
 {% block content %}
   <main id="main" class="wrap planner">
     <nav class="planner-nav" aria-label="{{ t('การนำทาง', 'Planner navigation') }}">
       {% if plan %}
-      <a href="{{ compare_url }}">{{ t('กลับไปยังผลเปรียบเทียบ', 'Back to comparison') }}</a>
+      <a class="button button-secondary" href="{{ compare_url }}">{{ t('กลับไปยังผลเปรียบเทียบ', 'Back to comparison') }}</a>
+      <a class="button button-secondary" href="{{ catalog_url }}">{{ t('แก้เวอร์ชัน', 'Edit versions') }}</a>
       {% else %}
-      <a href="{{ home_url }}">{{ t('กลับไปเลือกเวอร์ชัน', 'Back to version selection') }}</a>
+      <a class="button button-secondary" href="{{ catalog_url }}">{{ t('กลับไปเลือกเวอร์ชัน', 'Back to version selection') }}</a>
       {% endif %}
     </nav>
     <div class="planner-title">

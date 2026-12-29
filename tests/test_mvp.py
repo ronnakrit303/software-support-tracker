@@ -62,7 +62,7 @@ def test_comparison_with_three_products_and_no_account(tmp_path):
     now = datetime.fromisoformat("2027-06-01T02:00:00Z")
     seed_all(db, now)
     with TestClient(create_app(db, clock=lambda: now)) as client:
-        picker = client.get("/")
+        picker = client.get("/catalog")
         assert picker.status_code == 200
         assert 'lang="th"' in picker.text
         assert 'name="ubuntu"' in picker.text
@@ -91,7 +91,7 @@ def test_new_products_with_reviewed_dates_leave_existing_monitoring_intact(tmp_p
     seed_all(db, now)
     products = fixture("expanded-releases.json")["products"]
     with TestClient(create_app(db, clock=lambda: now)) as client:
-        home = client.get("/")
+        home = client.get("/catalog")
         tracked = ("ubuntu", "python", "postgresql")
         for slug, metadata in products.items():
             assert f'<option value="{slug}">' in home.text
@@ -134,6 +134,22 @@ def test_language_switch_carries_versions_through_comparison_and_planner(tmp_pat
         assert 'value="8.5" selected' in client.get("/?lang=en&php=8.5").text
 
 
+def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
+    with TestClient(create_app(tmp_path / "separate-views.sqlite3")) as client:
+        home = client.get("/?lang=en")
+        assert 'class="orbit-panel"' in home.text
+        assert '<form id="stack"' not in home.text and '/catalog?lang=en' in home.text
+        legacy = client.get("/?php=8.5&lang=en", follow_redirects=False)
+        assert legacy.status_code == 307
+        assert legacy.headers["location"].endswith("/catalog?php=8.5&lang=en")
+        assert '<form id="stack"' in client.get(legacy.headers["location"]).text
+        for path in ("/compare", "/upgrade-plan"):
+            view = client.get(path, params={"php": "8.5", "lang": "en"})
+            assert view.status_code == 200
+            assert '/catalog?selection=custom&amp;php=8.5&amp;lang=en' in view.text
+            assert '<form id="stack"' not in view.text and 'class="orbit-panel"' not in view.text
+
+
 def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypatch):
     original = PRODUCTS["php"]
     sample_count = 200 - len(PRODUCTS)
@@ -142,14 +158,14 @@ def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypat
 
     last = f"sample-{sample_count - 1}"
     with TestClient(create_app(tmp_path / "large-catalog.sqlite")) as client:
-        home = client.get("/")
+        home = client.get("/catalog")
         assert home.text.count('class="picker-row" data-product=') == 3
         assert f'<option value="{last}">Sample {sample_count - 1}</option>' in home.text
-        native = client.get("/", params={"selection": "custom", "add": last, "lang": "en"})
+        native = client.get("/catalog", params={"selection": "custom", "add": last, "lang": "en"})
         assert native.text.count('class="picker-row" data-product=') == 1
         assert f'<select id="{last}" name="{last}">' in native.text
         assert 'value="8.4" selected' in native.text
-        removed = client.get("/", params={"selection": "custom", "remove": last, last: "8.4"})
+        removed = client.get("/catalog", params={"selection": "custom", "remove": last, last: "8.4"})
         assert 'class="picker-row" data-product=' not in removed.text
 
 
@@ -255,7 +271,7 @@ def test_empty_start_unreviewed_versions_and_invalid_input(tmp_path):
             VENDORS["python-3.11"]["feed_release"],
             {"name": "99.1", "eolFrom": "2028-10-31"},
         ])
-        assert 'value="99.1"' in client.get("/").text
+        assert 'value="99.1"' in client.get("/catalog").text
         result = client.get("/compare?python=99.1")
         assert result.status_code == 200
         assert 'data-support-status="unknown"' in result.text
@@ -282,7 +298,7 @@ def test_database_failure_returns_unavailable(tmp_path):
     with TestClient(create_app(db)) as client:
         db.unlink()
         assert client.get("/health").status_code == 503
-        page = client.get("/")
+        page = client.get("/catalog")
         assert page.status_code == 503
         assert "เปิดข้อมูลไม่ได้" in page.text
 

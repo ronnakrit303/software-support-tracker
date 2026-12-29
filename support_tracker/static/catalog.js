@@ -1,27 +1,7 @@
 const form = document.querySelector('#stack');
-const playScene = document.querySelector('.scene-play');
-
-if (playScene) {
-  const intro = playScene.closest('.stack-intro');
-  const plates = intro.querySelector('.lifecycle-stack');
-
-  function play() {
-    intro.classList.remove('is-playing');
-    void plates.offsetWidth;
-    intro.classList.add('is-playing');
-  }
-
-  playScene.hidden = false;
-  playScene.addEventListener('click', play);
-  plates.addEventListener('animationend', event => {
-    if (event.target === plates) intro.classList.remove('is-playing');
-  });
-  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) play();
-}
 
 if (form) {
   const picker = form.querySelector('.picker');
-  const toggle = form.querySelector('.picker-toggle');
   const panel = form.querySelector('#product-search');
   const search = panel.querySelector('input');
   const results = panel.querySelector('.search-results');
@@ -30,8 +10,11 @@ if (form) {
   const previous = pages.querySelector('[data-page="previous"]');
   const next = pages.querySelector('[data-page="next"]');
   const empty = form.querySelector('.picker-empty');
-  const compare = form.querySelector('.stack-form-actions button');
+  const actions = form.querySelectorAll('.stack-form-actions button');
+  const selectionCount = form.querySelector('.stack-count');
   const language = document.querySelector('.locale-link');
+  const plannerLink = document.querySelector('.planner-link');
+  const initialPlan = plannerLink.href;
   const rowTemplate = form.querySelector('#product-row');
   const versionGroup = form.querySelector('#unconfirmed-versions');
   const pageSize = 8;
@@ -58,6 +41,10 @@ if (form) {
       button.type = 'button';
       button.dataset.add = product.slug;
       button.textContent = product.name;
+      const plus = document.createElement('span');
+      plus.textContent = '+';
+      plus.setAttribute('aria-hidden', 'true');
+      button.append(plus);
       item.append(button);
       return item;
     }));
@@ -70,28 +57,20 @@ if (form) {
     next.disabled = start + pageSize >= matches.length;
   }
 
-  function setPanel(open) {
-    panel.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open) {
-      search.value = '';
-      page = 0;
-      renderResults();
-      search.focus();
-    }
-  }
-
   function updateStack() {
     empty.hidden = stack.size !== 0;
-    compare.disabled = stack.size === 0;
-    if (form.hasAttribute('data-home')) {
-      const target = new URL(language.href);
-      target.search = '';
-      target.searchParams.set('selection', 'custom');
-      if (language.hreflang === 'en') target.searchParams.set('lang', 'en');
-      for (const [slug, row] of stack) target.searchParams.set(slug, row.querySelector('select').value);
-      language.href = target.href;
-    }
+    actions.forEach(button => { button.disabled = stack.size === 0; });
+    selectionCount.textContent = selectionCount.dataset.format.replace('{count}', stack.size);
+    const query = new URLSearchParams([...stack].map(([slug, row]) => [slug, row.querySelector('select').value]));
+    const plan = new URL(initialPlan);
+    plan.search = query.toString();
+    if (document.documentElement.lang === 'en') plan.searchParams.set('lang', 'en');
+    plannerLink.href = stack.size ? plan.href : initialPlan;
+    const target = new URL(language.href);
+    target.search = query.toString();
+    target.searchParams.set('selection', 'custom');
+    if (language.hreflang === 'en') target.searchParams.set('lang', 'en');
+    language.href = target.href;
   }
 
   function addProduct(slug) {
@@ -116,13 +95,12 @@ if (form) {
     remove.setAttribute('aria-label', remove.dataset.label.replace('{name}', product.name));
     picker.append(row);
     stack.set(slug, row);
-    setPanel(false);
+    renderResults();
     updateStack();
     select.focus();
   }
 
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => setPanel(panel.hidden));
+  panel.hidden = false;
   search.addEventListener('input', () => {
     page = 0;
     renderResults();
@@ -130,8 +108,10 @@ if (form) {
   panel.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       event.preventDefault();
-      setPanel(false);
-      toggle.focus();
+      search.value = '';
+      page = 0;
+      renderResults();
+      search.focus();
     } else if (event.target === search && (event.key === 'Enter' || event.key === 'ArrowDown')) {
       event.preventDefault();
       results.querySelector('button')?.focus();
@@ -157,15 +137,10 @@ if (form) {
     stack.delete(row.dataset.product);
     row.remove();
     updateStack();
-    if (!panel.hidden) renderResults();
-    (neighbor?.querySelector('select') ?? toggle).focus();
+    renderResults();
+    (neighbor?.querySelector('select') ?? search).focus();
   });
   picker.addEventListener('change', updateStack);
-  document.querySelector('.masthead-nav a[href="#catalog"]')?.addEventListener('click', event => {
-    event.preventDefault();
-    setPanel(true);
-    panel.scrollIntoView({ block: 'nearest' });
-  });
-  if (window.location.hash === '#catalog') setPanel(true);
+  renderResults();
   updateStack();
 }
