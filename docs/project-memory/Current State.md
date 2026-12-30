@@ -70,10 +70,11 @@
 
 - Public Monitoring pilot ของ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) จบตามกำหนด แล้ว Deploy Probe จาก [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) ตรวจ HTTPS ทั้งสามเส้นทางผ่านและ Alarm ทั้งสามเป็น `OK` หลังเรียก Probe 3 คาบ ณ 04:36:10 น. วันที่ 31 ธันวาคม 2026 ตามเวลาไทย Schedule พ้นกำหนดและ Actions ปิดครบ ดู [[Public Monitoring Plan]]
 
+- ซ้อม [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) บน Staging ผ่านแล้ว เหตุ `AccessDenied` จาก CloudTrail ถึง SQS ใน 29.6 วินาที กรณีควบคุมไม่แจ้งเตือน และถอดทรัพยากรชั่วคราวครบ ดู [[Staging Live Alert Rehearsal]]
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- เปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) เพื่อซ้อม CloudTrail จริงผ่าน EventBridge บน Staging ประเมินค่ารอบสั้นต่ำกว่า US$0.01 ก่อนเครดิต รอ Session ของ Staging Deploy Role ก่อนเริ่มซ้อม ดู [[Deployment Security Events]]
 
 ## ขั้นถัดไป
 

@@ -49,6 +49,6 @@ CloudTrail Event History อ่านได้โดยไม่มีค่า�
 
 ตรวจวันที่ 31 ธันวาคม 2026 พบ Free plan Active และไม่มี Trail เดิม การส่ง Management Events สำเนาแรกไป S3 ไม่มีค่า CloudTrail และ AWS Management Events บน default bus ไม่มีค่ารับเข้า ประมาณการต่ำกว่า **US$0.01** ก่อนเครดิตและภาษีสำหรับการซ้อมหนึ่งรอบ โดยเผื่อ S3 1,000 PUT/LIST ที่ US$0.0045 และข้อมูล 100 MB หนึ่งชั่วโมง กับ SQS Standard 1,000 requests ที่ US$0.00034 ตาม AWS Price List ของ Region Trail เก็บ Write Management Events ระดับบัญชีใน Region นี้ชั่วคราว ส่วนกฎแจ้งเตือนเจาะจงบทบาท Staging เก็บเฉพาะสรุปที่ตัดข้อมูลอ่อนไหวก่อนถอดทรัพยากร
 
-เตรียมการซ้อมแล้ว รอ Session ของ Staging Deploy Role ก่อนเปิด Trail และกฎแจ้งเตือน ตรวจ #8 จากสถานะตัวนับผ่าน SSM แล้วว่ายังพักอยู่ หลักฐานการประเมินอยู่ที่ `data/staging-live-alert-70/cost.md` ใน workspace
+ผลซ้อมจริงวันที่ 31 ธันวาคม 2026 ยืนยันว่า `AccessDenied` ถึง SQS ใน 29.6 วินาที กรณีควบคุมผ่านโดยไม่แจ้งเตือน ปิดกฎ หยุด Trail และถอดทรัพยากรชั่วคราวแล้ว ดู [[Staging Live Alert Rehearsal]] หลักฐานการประเมินอยู่ที่ `data/staging-live-alert-70/cost.md` ใน workspace
 
 [CloudTrail](https://aws.amazon.com/cloudtrail/pricing/) · [EventBridge](https://aws.amazon.com/eventbridge/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [SQS](https://aws.amazon.com/sqs/pricing/)

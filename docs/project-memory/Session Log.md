@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ซ้อมแจ้งเตือนจาก CloudTrail จริงบน Staging
+
+- [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ทดสอบ `SendCommand` ที่ Staging Deploy Role ถูกปฏิเสธ พบเหตุใน CloudTrail และจับคู่ Event ID กับข้อความจาก EventBridge ที่ถึง SQS ใน 29.6 วินาที กรณี no-op ที่ได้รับอนุญาตจบสำเร็จและไม่เข้าเงื่อนไขแจ้งเตือน
+- ปิด Rule และหยุด Trail แล้ว ตรวจจาก AWS ว่าถอด Rule, Trail, Queue, Bucket และ SSM Document ชั่วคราวครบทั้งสองรอบ ตรวจตัวนับ #8 ผ่าน SSM ว่ายังพักและ hash ฐานเท่าก่อนซ้อม รายงานอังกฤษอยู่ที่ [[Staging Live Alert Rehearsal]]
+
 ## 2026-12-31 · ตรวจแผนซ้อมแจ้งเตือนจาก CloudTrail จริง
 
 - เปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ต่อจากรอบ Event จำลองใน #39 ตรวจบัญชี Trail เดิม และราคา AWS Thailand ประเมินต่ำกว่า US$0.01 ก่อนเครดิต ทดสอบ matcher เดิมผ่าน 2 กรณี
