@@ -8,6 +8,8 @@ Local MVP ผ่านการทดสอบการเก็บ Snapshot เ
 
 Build #2 หมดเวลาที่ Stage รอผล Staging หลัง Jenkins หยุดกลางงาน เปิด Controller และ Release Agent กลับแล้วซ้อมใหม่ใน Build #3 ฝั่ง Windows พบ Schannel ตรวจสถานะการเพิกถอนใบรับรอง Internal CA ไม่ได้ จึงใช้ Python TLS ที่ระบุ CA และตรวจชื่อโฮสต์ ตัวรับผล Jenkins อ่าน Input ID ที่ API รายงานก่อนเรียกยืนยัน เพราะ Jenkins ใช้ตัวพิมพ์ใหญ่ใน ID ที่สร้างขึ้น ดู [[Staging Rehearsal]]
 
+เมื่อหน้าแรกนิ่งบนเครื่องพัฒนา ตรวจพบว่า Windows ปิด Animation effects เปิดกลับและตรวจค่าได้แล้ว Chrome ใน Preview วาด SVG และ WebGL ต่อเนื่องเมื่อเบราว์เซอร์ให้เล่น และหยุดในโหมดลดการเคลื่อนไหว ดู [[Session Log]]
+
 ## ประเด็นที่ยังต้องแก้หรือยืนยัน
 
 | ประเด็น | วิธีตรวจหรือเกณฑ์ปิดประเด็น |

@@ -46,7 +46,7 @@
 
 ## คิวงาน
 
-- [ ] **T31 · ปรับ UI หน้าเลือกเวอร์ชันและ Planner** [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) หน้าแรกและ Planner ใช้กราฟวันสิ้นสุดแบบย่อ หน้าแรกมี Aurora, SVG waves, mesh gradient, mouse parallax, GSAP และ WebGL shader ตรวจแล้วว่าโหมดลดการเคลื่อนไหวเริ่มแบบนิ่งและเลือกเล่นเองได้ รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+- [ ] **T31 · ปรับ UI หน้าเลือกเวอร์ชันและ Planner** [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) กราฟแท่งในหน้าแรกและ Planner ใช้จำนวนวันจากวันนี้ สื่อวันที่แน่นอนและช่วงของกำหนดระดับเดือนด้วยรูปแบบต่างกัน ตรวจ Chrome เดสก์ท็อปและ 390 px แล้วว่าอ่านได้ และ Aurora เล่นเองเมื่อเบราว์เซอร์อนุญาต รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #38–#41 สำหรับ Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 - [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิด pilot แล้วหลังยืนยันอีเมลและ Probe ผ่าน 3 คาบ Alarm actions เปิดครบ งานใน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ครอบคลุมการตั้งค่าและผลเปิดใช้งาน คง Issue เปิดจนตรวจและบันทึกผลที่ AWS หยุดตามกำหนดใน [[Public Monitoring Plan]]
