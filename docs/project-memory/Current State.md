@@ -64,7 +64,7 @@
 
 ## รอตัดสินใจ
 
-- [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) เตรียมปล่อย UI ของ PR #60 ขึ้น Staging ใช้ Jenkins Release Build #8 ที่ `777f9c8` ผ่าน Trivy Gate และตรวจ checksum ของ S3 Object Version แล้ว รอ Session ผู้ดูแลสำหรับปรับ Smoke Test บนเครื่อง Staging ก่อนเรียก SSM ดู [[Session Log]] และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62)
+- UI จาก PR #60 ใช้งานบน Staging แล้วตาม [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) Jenkins Release Build #8 ที่ `777f9c8` จบ `SUCCESS` หลังติดตั้งผ่าน S3 และ SSM ใช้ 10 วินาทีจน Healthy ตรวจ HTTPS, Snapshot สดครบ และเส้นทางค้นหา → Compare → Planner ที่ 390 พิกเซลผ่าน รอเจ้าของตรวจผลและอนุมัติ Public ดู [[Staging Rehearsal]] และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62)
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 

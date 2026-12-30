@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ปล่อย Build #8 บน Staging และตรวจ UI บนมือถือ
+
+- หลังยืนยัน AWS CLI ผู้ดูแล อัปเดต Smoke Test ของ Staging ให้ตรวจ Compare ได้ทั้งสองรูปแบบ แล้วใช้ STS Deploy Role ติดตั้ง Build #8 ผ่าน S3 Object Version และ SSM Document ของ Staging ใช้ 10 วินาทีจน Healthy Image ID และ Snapshot ตรงกับผลที่ตรวจ
+- Chrome พบ URL ของไฟล์และลิงก์เป็น HTTP บนหน้า HTTPS เพราะ Uvicorn ได้รับคำขอผ่าน Docker gateway ตั้งให้เชื่อถือเฉพาะ gateway ที่ Caddy ใช้กับ Staging และคงพอร์ตแอปที่ loopback ตรวจบน Image เดิมแล้วว่า URL เป็น HTTPS
+- Chrome ที่ 390 พิกเซลตรวจค้นหา กรณีไม่พบผล เลือก Node.js 22 ไป Compare และ Planner เปิดไทม์ไลน์กับตารางได้ และคงเวอร์ชันเมื่อสลับไทยผ่าน Jenkins Build #8 จบ `SUCCESS` ตรวจว่า Staging ปิดตัวนับไว้ ดู [[Staging Rehearsal]] และหลักฐานใน `data/staging-pr60/` ส่วน #38 และ #8 เปิดอยู่และพักเก็บยอด #8
+
 ## 2026-12-30 · เตรียม Release UI ของ PR #60 สำหรับ Staging
 
 - เปิด [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) แก้ Smoke Test ให้ตรวจชื่อและเวอร์ชันเดิมได้ทั้ง HTML หัวข้อเก่าและใหม่ ตรวจ Bash syntax และกรณีเวอร์ชันผิด พร้อม pytest 84 กรณีและ Ruff ผ่าน
