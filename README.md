@@ -1,42 +1,53 @@
 # Software Support Tracker
 
-เว็บไทย–อังกฤษสำหรับคนดูแลระบบที่ต้องเช็กว่า **ซอฟต์แวร์ที่ใช้อยู่จะหมดอัปเดตความปลอดภัยเมื่อไร และควรเริ่มวางแผนอัปเกรดตัวไหนก่อน** เลือกเทียบได้ 10 ผลิตภัณฑ์ ได้แก่ Ubuntu, Python, PostgreSQL, Node.js, PHP, Django, Debian, .NET, Ruby และ Kubernetes
+เช็กว่าเวอร์ชันที่คุณใช้อยู่จะได้รับอัปเดตความปลอดภัยถึงเมื่อไร แล้วดูว่าควรวางแผนอัปเกรดตัวไหนก่อน เว็บใช้ได้ทั้งภาษาไทยและอังกฤษโดยไม่ต้องสมัครบัญชี
 
-**[ทดลองใช้เว็บ](https://software-support-tracker.duckdns.org/)**
+**[เปิดเว็บไซต์](https://software-support-tracker.duckdns.org/)** · [ดูตัวอย่างแผนอัปเกรด](https://software-support-tracker.duckdns.org/upgrade-plan?ubuntu=22.04&python=3.11&postgresql=15&nodejs=22)
 
-## จากการเทียบเวอร์ชันสู่แผนอัปเกรด
+## วิธีใช้
 
-จากหน้าแรก กด **เริ่มเลือกซอฟต์แวร์** เพื่อค้นหาและเลือกรุ่นในหน้าแค็ตตาล็อก ผลเปรียบเทียบแสดงวันสิ้นสุดการสนับสนุนและแหล่งอ้างอิงของผู้ผลิต จากนั้นเปิด **Upgrade Planner** เพื่อดูไทม์ไลน์และเหตุผลที่แต่ละเวอร์ชันควรเร่งตรวจ วางแผนในรอบนี้ หรือติดตามตามกำหนด
+1. กด **เลือกซอฟต์แวร์** ค้นหาชื่อในแค็ตตาล็อก แล้วเพิ่มเฉพาะซอฟต์แวร์ที่คุณใช้
+2. เลือกเวอร์ชันแล้วกด **เปรียบเทียบเวอร์ชัน** เพื่อดูสถานะ วันสิ้นสุดซัพพอร์ต และลิงก์อ้างอิง
+3. กด **ดูแผนอัปเกรด** เพื่อดูจำนวนวันที่เหลือและเหตุผลที่ควรตรวจแต่ละเวอร์ชันก่อนหรือหลัง
 
-![ไทม์ไลน์ Upgrade Planner สำหรับ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15](docs/assets/upgrade-planner-preview.png)
+เลือกได้ 10 ผลิตภัณฑ์ ได้แก่ Ubuntu, Python, PostgreSQL, Node.js, PHP, Django, Debian, .NET, Ruby และ Kubernetes
 
-*ภาพจากแอปในเครื่องที่ใช้ข้อมูลตัวอย่างและวันที่จำลอง 4 สิงหาคม 2027*
+![กราฟแผนอัปเกรดภาษาไทยบนเว็บจริง แสดงจำนวนวันที่เหลือของ Node.js 22, Ubuntu 22.04, Python 3.11 และ PostgreSQL 15](docs/assets/upgrade-planner-preview.png)
 
-Updater ดึงข้อมูลจาก endoflife.date API v1 แล้วตรวจความถูกต้องก่อนบันทึก หากดึงข้อมูลรอบล่าสุดล้มเหลว เว็บยังอ่าน Snapshot ล่าสุดที่ตรวจผ่านได้ พร้อมแสดงเวลาอัปเดตครั้งล่าสุด ดู [กฎ Lifecycle และแหล่งอ้างอิง](docs/project-memory/Lifecycle%20Rules.md)
+*ภาพจากเว็บ Public วันที่ 30 ธันวาคม 2026 แกนศูนย์คือวันนี้ ลายเฉียงแสดงช่วงวันที่ที่เป็นไปได้เมื่อผู้ผลิตระบุเพียงเดือน*
 
-## สถาปัตยกรรม
+## ข้อมูลมาจากไหน
 
-Caddy รับ HTTPS แล้วส่งต่อไปยัง FastAPI และ Jinja2 ใน Docker Compose ส่วน Web และ Updater ใช้ Image เดียวกันและเก็บ SQLite บน EBS เว็บ Public และ Staging ใช้ EC2 เครื่องเดียวใน AWS Thailand โดยแยก Container, พอร์ต และไฟล์ SQLite ส่วน Kubernetes `kind` เป็น lab บนเครื่องสำหรับซ้อมเปลี่ยนรุ่นและกู้ Pod
+Updater ดึงข้อมูลจาก [endoflife.date](https://endoflife.date/) วันละครั้งและตรวจความถูกต้องก่อนบันทึกลง SQLite วันที่สิ้นสุดการอัปเดตความปลอดภัยที่เว็บใช้ประเมินอ้างอิงข้อมูลที่ตรวจจากผู้ผลิต หากยังยืนยันวันที่ของรุ่นใดไม่ได้ เว็บจะแสดงสถานะให้ตรวจสอบ ถ้าดึงข้อมูลไม่สำเร็จ เว็บยังใช้ข้อมูลล่าสุดที่บันทึกไว้และแสดงเวลาอัปเดตครั้งล่าสุด
 
-![Architecture แสดงลำดับการใช้งานเว็บ อัปเดตข้อมูล CI/CD และ Monitoring พร้อมขอบเขต EC2 และ kind ในเครื่อง](docs/project-memory/assets/software-support-tracker-architecture.png)
+[กฎการประเมินและแหล่งอ้างอิงรายผลิตภัณฑ์](docs/project-memory/Lifecycle%20Rules.md)
 
-อ่าน [รายละเอียด Architecture](docs/project-memory/Architecture.md) และ [Threat Model](docs/project-memory/Threat%20Model.md)
+## ระบบทำงานอย่างไร
 
-## หลักฐานด้าน Platform Security
+Caddy รับ HTTPS แล้วส่งคำขอให้ FastAPI และ Jinja2 ใน Docker Compose เว็บกับตัวอัปเดตใช้ Docker Image เดียวกัน โดยเก็บ SQLite บน EBS เว็บ Public และ Staging อยู่บน EC2 เครื่องเดียวใน AWS Thailand แต่ละสภาพแวดล้อมมี Container, พอร์ต, ฐานข้อมูล และรอบอัปเดตของตัวเอง ส่วน Kubernetes `kind` ใช้สำหรับทดสอบ rollout, rollback และการคงข้อมูลหลังเปลี่ยน Pod ในเครื่อง
 
-| สิ่งที่ทดสอบ | ผลที่ตรวจได้ | หลักฐาน |
-| --- | --- | --- |
-| ป้องกันปัญหาก่อน Merge | Jenkins ส่งผลกลับ GitHub ทดสอบแล้วว่า `pip-audit` และ `gitleaks` บล็อก Merge ได้ ส่วน Bandit รายงานผล SAST | [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md) · [Python SAST](docs/project-memory/Python%20SAST.md) |
-| ตรวจ Image ก่อนและหลัง Deploy | Trivy ตรวจ Image ก่อนปล่อย มี SBOM และผลสแกนก่อน–หลังแก้ finding จากนั้นเทียบ Image ที่รันจริงบน Staging กับ Jenkins และสแกนซ้ำ | [Release Security](docs/project-memory/Release%20Security.md) · [Deployed Release Inventory](docs/project-memory/Deployed%20Release%20Inventory.md) |
-| จำกัดสิทธิ์และตามรอยการปล่อย | ซ้อมใช้ STS Session ชั่วคราวที่จำกัดสิทธิ์ S3 และ SSM บน Staging ตามรอยจาก Jenkins Build ถึง S3 Object Version และผล SSM | [Staging Deploy Role](docs/project-memory/Staging%20Deploy%20Role.md) · [Deploy Audit](docs/project-memory/Deployment%20Security%20Events.md) |
-| กู้บริการและคงข้อมูล | ซ้อม rollback และ restore บน AWS Staging ส่วน kind lab ยืนยันว่า Pod ใหม่อ่าน SQLite จาก PVC เดิมและ checksum ตรงกัน | [Staging Rehearsal](docs/project-memory/Staging%20Rehearsal.md) · [Kubernetes Lab](docs/project-memory/Kubernetes%20Lab.md) |
-| ตรวจเว็บและความสดของข้อมูล | ซ้อมเว็บล่ม, Snapshot เก่า และ Probe หยุดส่งผลบน Staging พร้อมตรวจการแจ้งเตือนและการกลับ `OK` | [Staging Monitoring Rehearsal](docs/project-memory/Staging%20Monitoring%20Rehearsal.md) |
+![สถาปัตยกรรม Software Support Tracker แสดงเส้นทางเว็บ การอัปเดตข้อมูล CI/CD บน AWS และ Kubernetes lab](docs/project-memory/assets/software-support-tracker-architecture.png)
 
-ผลหลังจบ Public Monitoring pilot ติดตามใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ส่วนการเก็บยอดและจับเวลาผู้ใช้ยังพักไว้ใน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+[รายละเอียดสถาปัตยกรรม](docs/project-memory/Architecture.md) · [Threat Model](docs/project-memory/Threat%20Model.md)
 
-## รันด้วย Docker Compose
+## การปล่อยเว็บและหลักฐานการทดสอบ
 
-เปิด Docker Desktop ในโหมด Linux Containers แล้วรันจากราก Repo
+UI รุ่นปัจจุบันมาจาก [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) Jenkins Release Build #8 สร้าง Image จาก `777f9c8` แล้วใช้ Image เดียวกันบน Staging และ Public ผ่าน S3 และ SSM หลังปล่อย ตรวจ HTTPS และ `/health` ผ่าน และลองค้นหา เปรียบเทียบ และเปิด Planner บนจอ 390 พิกเซลแล้ว [ผลตรวจรับและปล่อยรุ่นใน PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62)
+
+| เรื่อง | สิ่งที่ตรวจแล้ว |
+| --- | --- |
+| ก่อน Merge | Jenkins ส่งผลกลับ GitHub โดยใช้ `pip-audit` และ `gitleaks` เป็น Required Checks ส่วน Bandit รายงานผลตรวจโค้ด Python [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md) · [Python SAST](docs/project-memory/Python%20SAST.md) |
+| ก่อนและหลัง Deploy | Trivy ตรวจ Docker Image และสร้าง SBOM มีผลเทียบ Image ที่รันบน Staging กับ Jenkins และผลสแกนซ้ำ [Release Security](docs/project-memory/Release%20Security.md) · [Deployed Release Inventory](docs/project-memory/Deployed%20Release%20Inventory.md) |
+| สิทธิ์ Deploy และการกู้คืน | Staging ใช้สิทธิ์ STS ชั่วคราวที่จำกัด S3 และ SSM ตามรอยได้จาก Jenkins ถึงผล Deploy และเคยทดสอบย้อน Image กับกู้ SQLite [Staging Deploy Role](docs/project-memory/Staging%20Deploy%20Role.md) · [Staging Rehearsal](docs/project-memory/Staging%20Rehearsal.md) |
+| Monitoring | ทดสอบแจ้งเตือนบน Staging เมื่อเว็บล่ม ข้อมูลเก่า หรือ Probe หยุดส่งผล และติดตามผลการเปิด Monitoring แบบ pilot บน Public [ผลซ้อมบน Staging](docs/project-memory/Staging%20Monitoring%20Rehearsal.md) · [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) |
+
+การเก็บยอดเปรียบเทียบและจับเวลาผู้ใช้พักอยู่ตาม [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8)
+
+## รันในเครื่อง
+
+### Docker Compose
+
+เปิด Docker Desktop ในโหมด Linux Containers แล้วรันคำสั่ง PowerShell จากราก repository
 
 ```powershell
 New-Item -ItemType Directory -Force -Path .\data\compose | Out-Null
@@ -46,17 +57,11 @@ docker compose run --rm -T --no-deps updater
 Invoke-RestMethod http://127.0.0.1:8000/health
 ```
 
-เปิด [หน้าเลือกซอฟต์แวร์](http://127.0.0.1:8000/catalog) หลัง updater ทำงานเสร็จ ทั้งสองบริการใช้ Image `software-support-tracker:local` และอ่านหรือเขียน SQLite ที่ `data/compose/lifecycle.sqlite3` บน Host ตั้ง `SUPPORT_TRACKER_PORT` ก่อนรันหากต้องใช้พอร์ตอื่น และเปลี่ยนไดเรกทอรีได้ด้วย `SUPPORT_TRACKER_DATA_DIR`
+จากนั้นเปิด [หน้าเลือกซอฟต์แวร์](http://127.0.0.1:8000/catalog) ข้อมูลอยู่ใน `data/compose/lifecycle.sqlite3` บนเครื่องและยังอยู่หลัง `docker compose down` หากใช้ Docker บน Linux ให้สร้างไดเรกทอรี Bind Mount ล่วงหน้าและให้ UID/GID `10001:10001` เขียนได้ เปลี่ยนพอร์ตด้วย `SUPPORT_TRACKER_PORT` หรือพาธข้อมูลด้วย `SUPPORT_TRACKER_DATA_DIR`
 
-- บน Linux ให้สร้างไดเรกทอรีของ Bind Mount ล่วงหน้าและให้ UID/GID `10001:10001` เขียนไดเรกทอรีและไฟล์ SQLite ที่มีอยู่ได้
-- สร้าง Web Container ใหม่ด้วย `docker compose up -d --no-build --force-recreate --wait web` แล้วตรวจ `/health` และเวลาอัปเดตสำเร็จบนหน้าเปรียบเทียบอีกครั้ง ข้อมูลคงอยู่ที่ Bind Mount
-- ใช้ `docker compose down` เพื่อหยุดเว็บและลบ Container ของ Compose ไฟล์ SQLite ยังคงอยู่ในไดเรกทอรีบน Host
+### Python บน Windows
 
-ดูผลวัดขนาด Image และหลักฐานทดสอบการคงข้อมูลใน [Container Verification](docs/project-memory/Container%20Verification.md)
-
-## รัน Local MVP บน Windows
-
-ใช้ Python 3.13 เปิด PowerShell ที่ราก Repo แล้วรัน
+ใช้ Python 3.13 แล้วรันจากราก repository
 
 ```powershell
 python -m venv .venv
@@ -65,21 +70,15 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn support_tracker.web:app --host 127.0.0.1 --port 8000
 ```
 
-เปิด [หน้าเลือกซอฟต์แวร์](http://127.0.0.1:8000/catalog) เลือกเวอร์ชันแล้วกด **เปรียบเทียบเวอร์ชัน** ดูสถานะการอ่าน Snapshot ได้ที่ [Health](http://127.0.0.1:8000/health)
+เปิด [เว็บในเครื่อง](http://127.0.0.1:8000/) หรือดูสถานะที่ [`/health`](http://127.0.0.1:8000/health) ค่าเริ่มต้นของฐานข้อมูลคือ `data/lifecycle.sqlite3` หากตั้ง `SUPPORT_TRACKER_DB` ให้ updater และเว็บใช้พาธเดียวกัน
 
-- Updater ดึงข้อมูลจาก endoflife.date และเขียน SQLite ที่ `data/lifecycle.sqlite3` เปลี่ยนพาธได้ด้วยตัวแปร `SUPPORT_TRACKER_DB` โดยให้เว็บและ updater ใช้พาธเดียวกัน
-- รัน updater ซ้ำเพื่อดึงข้อมูลล่าสุด ถ้ารอบนั้นล้มเหลว Updater จะคืน exit code 1 และเว็บยังแสดงข้อมูลที่บันทึกสำเร็จครั้งล่าสุดของแต่ละผลิตภัณฑ์ หากยังไม่มี Snapshot จะขึ้น **รอข้อมูล**
-- วันที่ที่ยืนยันจากผู้ดูแลอยู่ใน `support_tracker/catalog.py` รุ่นอื่นที่พบจาก API เลือกเปรียบเทียบได้และจะแสดง **ยังยืนยันไม่ได้** จนมีข้อมูลทางการที่ตรวจแล้ว
+### รันชุดทดสอบ
 
-## รัน Tests
+ใช้ virtual environment จากขั้นตอน Python ด้านบน
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Fixtures จำลองวันที่และผลจาก API จึงรัน Tests ได้โดยไม่ต้องเชื่อมต่อ endoflife.date ดู [Lifecycle Rules](docs/project-memory/Lifecycle%20Rules.md), [Measurement Baseline](docs/project-memory/Measurement%20Baseline.md) และ [GitHub Issues](https://github.com/ronnakrit303/software-support-tracker/issues) สำหรับรายละเอียดของโครงการ
-
-## Jenkins PR CI
-
-ดูวิธีเปิด Jenkins Controller, รัน PR Agent และตรวจ Required Checks ใน [Jenkins PR CI](docs/project-memory/Jenkins%20PR%20CI.md) ดูบันทึกการออกแบบ การซ้อม และสถานะล่าสุดจาก [Project Memory](docs/project-memory/Project%20Index.md)
+ชุดทดสอบใช้ข้อมูลจำลองและรันได้โดยไม่ต้องเรียก endoflife.date อ่านบันทึกการออกแบบและวิธีทดสอบส่วนอื่นได้ใน [Project Memory](docs/project-memory/Project%20Index.md)
