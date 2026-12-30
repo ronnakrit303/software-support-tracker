@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · อัปเดต GitHub About และร่าง Release Notes
+
+- [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) อัปเดต About เป็นคำอธิบายการเปรียบเทียบกำหนดซัพพอร์ตของ 10 ผลิตภัณฑ์และการวางแผนอัปเกรด พร้อมใส่ URL เว็บจริง
+- ตรวจ Jenkins Build #8 กับ [[Public Launch and Measurement]] แล้วบันทึก [Draft Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/untagged-1a92cf88cf75acdf1c99) ที่ Commit `777f9c8` ตรวจผ่าน GitHub API ว่าสถานะเป็น draft และยังไม่มี Git tag
+- หน้า GitHub Packages สาธารณะที่กรอง Repo แสดง 0 packages Docker Archive สำหรับ Deploy อยู่บน S3 ตามกระบวนการเดิม ส่วน #38 และ #8 คงเปิดและพักเก็บยอด #8
+
 ## 2026-12-30 · ตรวจรับ README ใน PR #65
 
 - ตรวจครบ 5 เกณฑ์ของ [Issue #64](https://github.com/ronnakrit303/software-support-tracker/issues/64) ที่ `3fcd903` เทียบข้อความกับ Release Build #8 และตัวอย่าง Planner บน Public ตรวจลิงก์ภายใน 13 รายการ รัน pytest ผ่าน 84 กรณี และยืนยันว่า GitHub แสดงภาพ Planner กับ Architecture ในหน้า README

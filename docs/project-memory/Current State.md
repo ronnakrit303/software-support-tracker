@@ -68,6 +68,7 @@
 
 ## รอตัดสินใจ
 
+- [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) อัปเดต GitHub About และลิงก์เว็บ Public แล้ว เตรียม Release Notes เป็นร่าง `v0.1.0` จาก Commit `777f9c8` ที่ตรงกับ Jenkins Release Build #8 รอตรวจร่าง หน้า GitHub Packages สาธารณะของ Repo แสดง 0 รายการ ดู [[Session Log]]
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 
