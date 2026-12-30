@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ตรวจรับผลซ้อมแจ้งเตือนใน PR #71
+
+- ตรวจครบ 4 เกณฑ์ของ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) เทียบค่าใช้จ่ายก่อนเปิด ผลส่งถึง SQS และกรณีควบคุมกับรายงาน [[Staging Live Alert Rehearsal]] คำนวณจากเวลา AWS ได้ 29.622 วินาที ทดสอบ matcher ซ้ำผ่าน 2 กรณี
+- Jenkins Build #92 ผ่านทั้ง 6 checks บน `dd0cda1` รวม `jenkins/pr/pip-audit` และ `jenkins/pr/gitleaks` ดูผลของ commit สุดท้ายใน [PR #71](https://github.com/ronnakrit303/software-support-tracker/pull/71) ตรวจซ้ำว่า Rule และ Trail ชั่วคราวยังถูกถอด ส่วน #8 ยังเปิดและพักเก็บยอดโดย hash ฐานตัวนับเท่าเดิม
+
 ## 2026-12-31 · ซ้อมแจ้งเตือนจาก CloudTrail จริงบน Staging
 
 - [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ทดสอบ `SendCommand` ที่ Staging Deploy Role ถูกปฏิเสธ พบเหตุใน CloudTrail และจับคู่ Event ID กับข้อความจาก EventBridge ที่ถึง SQS ใน 29.6 วินาที กรณี no-op ที่ได้รับอนุญาตจบสำเร็จและไม่เข้าเงื่อนไขแจ้งเตือน
