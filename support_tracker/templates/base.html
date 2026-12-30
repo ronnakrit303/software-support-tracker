@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Software Support Tracker{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=timeline">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @view-transition { navigation: auto; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='tracker-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=ledger">
   {% block head %}{% endblock %}
 </head>
-<body>
+<body{% if view == 'index' %} class="home-page"{% endif %}>
   <a class="skip-link" href="#main">{{ t('ข้ามไปยังเนื้อหา', 'Skip to content') }}</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="{{ home_url }}">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <img class="brand-mark" src="{{ url_for('static', path='tracker-mark.svg') }}" alt="" width="34" height="34">
         Software Support Tracker
       </a>
       <nav class="masthead-nav" aria-label="{{ t('เมนูหลัก', 'Main navigation') }}">

@@ -1,11 +1,11 @@
 .planner {
   padding-block: clamp(1.5rem, 3vw, 3rem) 4rem;
   --axis-column: minmax(9.5rem, 22%);
-  --standard: #3f9681;
-  --security: #5277bf;
-  --extended: #a386d0;
-  --month: #797186;
-  --warning-window: #ffedc7;
+  --standard: #286577;
+  --security: #457761;
+  --extended: #527989;
+  --month: #63747b;
+  --warning-window: #fae9bf;
 }
 
 .planner-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
@@ -69,7 +69,7 @@
 .timeline-marks { position: absolute; inset: 0; overflow: hidden; }
 .timeline-gridline, .timeline-today, .timeline-warning { position: absolute; inset-block: 0; }
 .timeline-gridline { left: var(--left); width: 1px; background: var(--line); }
-.timeline-today { left: var(--today); border-inline-start: 1px dashed var(--ink); }
+.timeline-today { left: var(--today); border-inline-start: 2px dashed var(--marker); }
 .timeline-warning { left: var(--today); width: var(--warning-width); background: var(--warning-window); }
 .timeline-bar {
   position: absolute;
@@ -82,7 +82,7 @@
 .timeline .standard, .timeline .active { background: var(--standard); }
 .timeline .security { background: var(--security); }
 .timeline .extended {
-  background: repeating-linear-gradient(135deg, var(--extended) 0 2px, #ebdff9 2px 5px);
+  background: repeating-linear-gradient(135deg, var(--extended) 0 2px, #dbe7e7 2px 5px);
 }
 .timeline .month { background: var(--month); }
 .timeline .warning { background: var(--warning-window); }
