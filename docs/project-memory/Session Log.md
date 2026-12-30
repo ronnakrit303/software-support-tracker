@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · เตรียม Release UI ของ PR #60 สำหรับ Staging
+
+- เปิด [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) แก้ Smoke Test ให้ตรวจชื่อและเวอร์ชันเดิมได้ทั้ง HTML หัวข้อเก่าและใหม่ ตรวจ Bash syntax และกรณีเวอร์ชันผิด พร้อม pytest 84 กรณีและ Ruff ผ่าน
+- ปรับ Jenkins Release Job เฉพาะ Smoke Test แล้ว Build #8 สร้าง Image จาก `777f9c8` ผ่าน Trivy Release Gate และเก็บ SBOM ใช้ Deploy Role อัปโหลด Archive ไป Prefix ของ Staging และตรวจ S3 Object Version กับ SHA-256 แล้ว เก็บหลักฐานใน `data/staging-pr60/`
+- ตรวจ Staging รุ่นเดิมผ่าน HTTPS และ `/health` มี Snapshot สดครบสามตัว รอ Session ผู้ดูแลสำหรับอัปเดต wrapper ที่ยังตรวจเฉพาะ HTML เดิม จากนั้นใช้ Deploy Role เรียก SSM และตรวจ Chrome 390 px ก่อนจบ Stage ยืนยันของ Jenkins ส่วน #38 และ #8 ยังคงเปิดและพักเก็บยอด #8
+
 ## 2026-12-30 · ตรวจรับ UI ใน PR #60
 
 - ตรวจ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) กับโค้ดและหลักฐานของ [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ที่ `eda64a6` pytest ผ่าน 84 กรณีและ Ruff ผ่าน Jenkins Build #82 ผ่าน 6 Checks รวม Required Checks `pip-audit` และ `gitleaks`
