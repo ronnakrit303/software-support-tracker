@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ตรวจแผนซ้อมแจ้งเตือนจาก CloudTrail จริง
+
+- เปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ต่อจากรอบ Event จำลองใน #39 ตรวจบัญชี Trail เดิม และราคา AWS Thailand ประเมินต่ำกว่า US$0.01 ก่อนเครดิต ทดสอบ matcher เดิมผ่าน 2 กรณี
+- เตรียมตัวรับ SQS และการวัดเวลาตาม [[Deployment Security Events]] รอ Session ของ Staging Deploy Role ก่อนเริ่มเปิดและวัดผล ยืนยันผ่าน SSM ว่าตัวนับ #8 ยังพัก
+
 ## 2026-12-31 · Deploy Probe บน Public และตรวจผลจบ pilot
 
 - ยืนยันเวลาปิด Alarm actions ใน CloudTrail และ Alarm History ที่ 04:14:07 น. ก่อนสิ้นสุด pilot เวลา 04:15:23 น. ตามเวลาไทย Heartbeat สุดท้ายจาก Schedule อยู่ที่ 04:15 น. และคาบหลังจบที่ 04:20 น. ไม่มีค่า

@@ -41,4 +41,14 @@ CloudTrail Event History อ่านได้โดยไม่มีค่า�
 
 ผลซ้อมอยู่ที่ `data/deployment-security-events/alert-rehearsal.json` และ pytest ผ่าน 77 กรณี รวมทดสอบว่า local alert มีเฉพาะชื่อสัญญาณ, case, Event ID จำลอง และผู้รับผิดชอบ [AWS TestEventPattern](https://docs.aws.amazon.com/cli/latest/reference/events/test-event-pattern.html)
 
-หลักฐานรอบนี้ตอบได้ว่า Build ใดสร้าง Image, STS Session ใดสั่ง Deploy, Release ใดถูกส่งเข้า SSM, คำสั่งจบอย่างไร และ event แบบไหนจะถูกจัดเป็นเหตุสิทธิ์ผิดปกติ การทำ SIEM ต่อเนื่องต้องมี Event Forwarding ที่เปิดใช้งานจริง การทดสอบส่งถึงผู้รับ และหลักฐาน S3 Data Events หากต้องการตามรอยผู้เข้าถึง Object ตรวจเพิ่มเติมใน Staging ก่อนเสนอเปิดใช้งาน ส่วน Issue #38 และ #8 คงเปิดตามเดิม
+หลักฐานรอบนี้ตอบได้ว่า Build ใดสร้าง Image, STS Session ใดสั่ง Deploy, Release ใดถูกส่งเข้า SSM, คำสั่งจบอย่างไร และ event แบบไหนจะถูกจัดเป็นเหตุสิทธิ์ผิดปกติ การทำ SIEM ต่อเนื่องต้องมี Event Forwarding ที่เปิดใช้งานจริง การทดสอบส่งถึงผู้รับ และหลักฐาน S3 Data Events หากต้องการตามรอยผู้เข้าถึง Object ดูผลจบ #38 ใน [[Public Monitoring Plan]] และคง #8 เปิดพร้อมพักเก็บยอด
+
+## ตรวจค่าใช้จ่ายก่อนซ้อม CloudTrail จริง
+
+[Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ใช้ CloudTrail แบบ single-region ที่บันทึกเฉพาะ Write Management Events ชั่วคราวใน AWS Thailand และใช้กฎ EventBridge คัดเฉพาะการปฏิเสธ `SendCommand` ของ Staging Deploy Role ส่งเฉพาะชื่อสัญญาณ รหัสเหตุ เวลา และประเภทข้อผิดพลาดเข้าคิว SQS ที่จำกัดผู้ส่งไว้ที่กฎนี้ ตัวรับใช้ `SentTimestamp` และเวลาอ่านครั้งแรกของ SQS เทียบกับเวลา CloudTrail เพื่อแยกเวลาส่งจากเวลาที่ผู้รับอ่าน
+
+ตรวจวันที่ 31 ธันวาคม 2026 พบ Free plan Active และไม่มี Trail เดิม การส่ง Management Events สำเนาแรกไป S3 ไม่มีค่า CloudTrail และ AWS Management Events บน default bus ไม่มีค่ารับเข้า ประมาณการต่ำกว่า **US$0.01** ก่อนเครดิตและภาษีสำหรับการซ้อมหนึ่งรอบ โดยเผื่อ S3 1,000 PUT/LIST ที่ US$0.0045 และข้อมูล 100 MB หนึ่งชั่วโมง กับ SQS Standard 1,000 requests ที่ US$0.00034 ตาม AWS Price List ของ Region Trail เก็บ Write Management Events ระดับบัญชีใน Region นี้ชั่วคราว ส่วนกฎแจ้งเตือนเจาะจงบทบาท Staging เก็บเฉพาะสรุปที่ตัดข้อมูลอ่อนไหวก่อนถอดทรัพยากร
+
+เตรียมการซ้อมแล้ว รอ Session ของ Staging Deploy Role ก่อนเปิด Trail และกฎแจ้งเตือน ตรวจ #8 จากสถานะตัวนับผ่าน SSM แล้วว่ายังพักอยู่ หลักฐานการประเมินอยู่ที่ `data/staging-live-alert-70/cost.md` ใน workspace
+
+[CloudTrail](https://aws.amazon.com/cloudtrail/pricing/) · [EventBridge](https://aws.amazon.com/eventbridge/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [SQS](https://aws.amazon.com/sqs/pricing/)

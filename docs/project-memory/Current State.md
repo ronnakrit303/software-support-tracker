@@ -73,6 +73,7 @@
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
+- เปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) เพื่อซ้อม CloudTrail จริงผ่าน EventBridge บน Staging ประเมินค่ารอบสั้นต่ำกว่า US$0.01 ก่อนเครดิต รอ Session ของ Staging Deploy Role ก่อนเริ่มซ้อม ดู [[Deployment Security Events]]
 
 ## ขั้นถัดไป
 
