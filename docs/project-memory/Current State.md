@@ -60,7 +60,7 @@
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
 
-- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใช้กราฟแท่งจำนวนวันจากวันนี้บนแกนร่วมในหน้าแรกและ Planner แสดงช่วงวันเมื่อผู้ผลิตให้เพียงเดือน และใช้สีแยกปุ่มหลัก กราฟ และสถานะ Aurora เล่นเองตามการตั้งค่าการเคลื่อนไหวของเบราว์เซอร์ ปุ่มเล่นและพักถูกถอดแล้ว เปิด Preview ที่ `http://127.0.0.1:51978/` ด้วย SQLite แยก ดู [[Lifecycle Rules]] และ [[Session Log]]
+- ตรวจรับ UI ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใน [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ครอบคลุมการค้นหาและเลือกเวอร์ชันจาก 10 ผลิตภัณฑ์ การคงค่าที่เลือกเมื่อสลับภาษา กราฟแท่งจำนวนวันในหน้าแรกและ Planner กับ Aurora ที่เล่นตามการตั้งค่าของเบราว์เซอร์ ตรวจ Preview ด้วย SQLite แยก ผลตรวจอยู่ใน [[Session Log]] สถานะ Deploy ให้ดูจาก Release ของ Staging และ Public
 
 ## รอตัดสินใจ
 

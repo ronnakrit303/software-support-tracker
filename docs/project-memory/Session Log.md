@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ตรวจรับ UI ใน PR #60
+
+- ตรวจ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) กับโค้ดและหลักฐานของ [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ที่ `eda64a6` pytest ผ่าน 84 กรณีและ Ruff ผ่าน Jenkins Build #82 ผ่าน 6 Checks รวม Required Checks `pip-audit` และ `gitleaks`
+- รัน `data/issue-59-versions-preview/check-acceptance.py` กับ Preview ในเครื่อง ตรวจค้นหา เพิ่ม ลบ และเลือกเวอร์ชันด้วยคีย์บอร์ด คงค่าที่เลือกเมื่อสลับภาษาใน Planner ใช้ตัวเลือกได้เมื่อปิด JavaScript และ `/health` ตอบ 200 พร้อมคีย์ Snapshot เดิมทั้งสาม ตรวจสเกลกราฟและการเล่น Aurora บนเดสก์ท็อปกับมือถือ 390 px แล้ว
+- Issue #38 รอตรวจหลังจบ pilot และ Issue #8 เปิดอยู่พร้อมพักเก็บยอด การตรวจ UI ใช้ SQLite ของ Preview ถ้าจะทดสอบ Release ให้เริ่มที่ Staging
+
 ## 2026-12-30 · เปิด Animation effects และเปลี่ยนกราฟเป็นจำนวนวัน
 
 - เปิด Windows Animation effects ตามคำขอและอ่านค่ากลับได้ว่าเปิดอยู่ ถอดปุ่มเล่นและพักจากหน้าแรก ให้ Aurora เล่นเองเมื่อหน้าอยู่ในมุมมองและเบราว์เซอร์อนุญาต ตรวจผลสลับ reduced motion ระหว่างเปิดหน้าแล้ว
