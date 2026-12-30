@@ -68,17 +68,15 @@
 
 - ตรวจรับ GitHub About และ [Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/v0.1.0) ตาม [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) ใน [PR #67](https://github.com/ronnakrit303/software-support-tracker/pull/67) Release อ้างอิง Commit `777f9c8` ที่ใช้สร้าง Image ของ Jenkins Release Build #8 และหน้า GitHub Packages สาธารณะของ Repo แสดง 0 รายการ ดู [[Session Log]]
 
+- Public Monitoring pilot ของ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) จบตามกำหนด แล้ว Deploy Probe จาก [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) ตรวจ HTTPS ทั้งสามเส้นทางผ่านและ Alarm ทั้งสามเป็น `OK` หลังเรียก Probe 3 คาบ ณ 04:36:10 น. วันที่ 31 ธันวาคม 2026 ตามเวลาไทย Schedule พ้นกำหนดและ Actions ปิดครบ ดู [[Public Monitoring Plan]]
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
-- [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
-- ตรวจรับ Probe ฉบับแก้สำหรับ #38 ใน [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) แล้ว ผลบน Staging ยืนยันว่า Probe แยกเว็บล่มกับ Snapshot เก่าและอ่านค่าปกติได้หลังคืนระบบ คง #38 เปิดรอตรวจผลบน Public ดู [[Public Probe Incident 2026-12-30]]
 
 ## ขั้นถัดไป
 
 ใช้ [README](../../README.md) เป็นจุดเริ่มต้นสำหรับดู Portfolio และตามไปยังหลักฐานใน [[Enterprise Security Assessment]]
-
-หลังเวลาจบ pilot วันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้ตรวจว่า Alarm actions ปิดครบและไม่มีคาบ Probe ใหม่ แล้วบันทึกผลใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิดงาน ดูหลักฐานที่ต้องตรวจใน [[Public Monitoring Plan]]
 
 เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
 

@@ -1,6 +1,6 @@
 # Incident report — Public probe misclassified the redesigned homepage
 
-30 December 2026 · Fix verified on Staging. Public rollout awaits review. [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38)
+30 December 2026 · Fix verified on Staging and deployed to Public on 31 December. [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38)
 
 ## Detection and impact
 
@@ -27,4 +27,4 @@ The rehearsal captured metric batches locally. Staging recovered with its origin
 
 ## Follow-up
 
-Review the candidate and confirm the original pilot shuts down as scheduled. After Public approval, verify scheduled metric delivery and all three alarm states before enabling notifications for a new pilot. Include the probe route contract in future UI release reviews.
+The original pilot stopped on schedule. After deploying the corrected ZIP from `f143e2b`, three manual Lambda invocations recorded nine healthy datapoints. All three alarms were `OK` at 04:36:10 ICT, with alarm actions disabled. The schedule remains expired. See [[Public Monitoring Plan]] for shutdown and rollout evidence. Include the probe route contract in future UI release reviews.
