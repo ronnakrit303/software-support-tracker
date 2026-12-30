@@ -1,15 +1,29 @@
 const home = document.querySelector('.home');
 const control = home.querySelector('.preview-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const preferenceKey = 'sst-home-motion';
 let visible = false;
-let paused = false;
 let started = false;
+let choice = null;
+
+try {
+  const saved = sessionStorage.getItem(preferenceKey);
+  if (saved === 'play' || saved === 'pause') choice = saved;
+} catch {
+  // Playback still works for the current page when browser storage is unavailable.
+}
+
+function wantsPlayback() {
+  return choice === null ? !reducedMotion.matches : choice === 'play';
+}
 
 function updateMotion() {
-  const allowed = !reducedMotion.matches;
-  const running = allowed && !paused && visible && !document.hidden;
-  control.hidden = !allowed;
-  home.classList.toggle('motion-enabled', allowed);
+  const play = wantsPlayback();
+  const running = play && visible && !document.hidden;
+  const keepPausedFrame = choice === 'pause' && home.classList.contains('motion-enabled');
+  control.textContent = play ? control.dataset.pause : control.dataset.play;
+  control.hidden = false;
+  home.classList.toggle('motion-enabled', play || keepPausedFrame);
   home.classList.toggle('motion-running', running);
   if (running && !started) {
     started = true;
@@ -20,8 +34,12 @@ function updateMotion() {
 }
 
 control.addEventListener('click', () => {
-  paused = !paused;
-  control.textContent = paused ? control.dataset.play : control.dataset.pause;
+  choice = wantsPlayback() ? 'pause' : 'play';
+  try {
+    sessionStorage.setItem(preferenceKey, choice);
+  } catch {
+    // The choice remains valid until this page is reloaded.
+  }
   updateMotion();
 });
 

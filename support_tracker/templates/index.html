@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "deadlines.html" import deadlines with context %}
 {% block head %}
-  <link rel="stylesheet" href="{{ url_for('static', path='aurora.css') }}?v=2">
-  <script type="module" src="{{ url_for('static', path='timeline-preview.js') }}?v=aurora"></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='aurora.css') }}?v=3">
+  <script type="module" src="{{ url_for('static', path='timeline-preview.js') }}?v=motion-control"></script>
 {% endblock %}
 {% block content %}
   <main id="main" class="home">
@@ -25,7 +25,7 @@
         <div class="hero-actions">
           <a class="button button-primary hero-cta" href="{{ catalog_url }}">{{ t('เลือกซอฟต์แวร์', 'Choose software') }}</a>
           <button class="preview-motion" type="button" data-play="{{ t('เล่นภาพเคลื่อนไหว', 'Play motion') }}"
-                  data-pause="{{ t('พักภาพเคลื่อนไหว', 'Pause motion') }}" hidden>{{ t('พักภาพเคลื่อนไหว', 'Pause motion') }}</button>
+                  data-pause="{{ t('พักภาพเคลื่อนไหว', 'Pause motion') }}" hidden>{{ t('เล่นภาพเคลื่อนไหว', 'Play motion') }}</button>
         </div>
       </div>
 

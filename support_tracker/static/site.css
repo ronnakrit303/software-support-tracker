@@ -382,6 +382,18 @@ dd { margin: 0; }
 .notice { margin-top: 0.6rem; padding: 0.55rem 0.75rem; border-inline-start: 3px solid var(--near); background: #3b3124; }
 .error { margin-block: 0.75rem 1rem; border-inline-start-color: var(--expired); background: #432c35; }
 
+.motion-enabled .preview-highlight {
+  animation: preview-sweep 6.4s ease-in-out var(--delay) infinite;
+}
+.home:not(.motion-running) .preview-highlight { animation-play-state: paused; }
+
+@keyframes preview-sweep {
+  0% { opacity: 0; transform: translateX(-85%); }
+  5% { opacity: 0.72; }
+  25% { opacity: 0.72; transform: translateX(85%); }
+  27%, 100% { opacity: 0; transform: translateX(85%); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
   html { scroll-behavior: smooth; }
@@ -392,20 +404,7 @@ dd { margin: 0; }
   .button:active:not(:disabled), .search-results button:active, .remove-product:active, .preview-motion:active {
     transform: translateY(1px) scale(0.97);
   }
-  .motion-enabled .preview-highlight {
-    animation: preview-sweep 6.4s ease-in-out var(--delay) infinite;
-  }
-  .home:not(.motion-running) .preview-highlight {
-    animation-play-state: paused;
-  }
   .picker-row { animation: enter-row 220ms ease-out both; }
-
-  @keyframes preview-sweep {
-    0% { opacity: 0; transform: translateX(-85%); }
-    5% { opacity: 0.72; }
-    25% { opacity: 0.72; transform: translateX(85%); }
-    27%, 100% { opacity: 0; transform: translateX(85%); }
-  }
   @keyframes enter-row {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }

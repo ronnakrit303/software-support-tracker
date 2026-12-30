@@ -35,20 +35,18 @@
 .aurora-waves path { vector-effect: non-scaling-stroke; }
 .aurora-shader { opacity: 0.8; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .motion-enabled .aurora-mesh { animation: aurora-mesh-drift 16s ease-in-out infinite alternate; }
-  .motion-enabled .aurora-waves { animation: aurora-wave-drift 11s ease-in-out infinite alternate; }
-  .home:not(.motion-running) :is(.aurora-mesh, .aurora-waves) { animation-play-state: paused; }
+.motion-enabled .aurora-mesh { animation: aurora-mesh-drift 16s ease-in-out infinite alternate; }
+.motion-enabled .aurora-waves { animation: aurora-wave-drift 11s ease-in-out infinite alternate; }
+.home:not(.motion-running) :is(.aurora-mesh, .aurora-waves) { animation-play-state: paused; }
 
-  @keyframes aurora-mesh-drift {
-    from { transform: translate(-4%, -2%) scale(1.08); }
-    to { transform: translate(4%, 3%) scale(1.16); }
-  }
+@keyframes aurora-mesh-drift {
+  from { transform: translate(-4%, -2%) scale(1.08); }
+  to { transform: translate(4%, 3%) scale(1.16); }
+}
 
-  @keyframes aurora-wave-drift {
-    from { transform: translateY(3%) scaleX(1.06); }
-    to { transform: translateY(-4%) scaleX(1.03); }
-  }
+@keyframes aurora-wave-drift {
+  from { transform: translateY(3%) scaleX(1.06); }
+  to { transform: translateY(-4%) scaleX(1.03); }
 }
 
 @media (max-width: 45rem) {
