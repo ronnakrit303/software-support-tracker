@@ -6,6 +6,7 @@ volume=/var/lib/software-support-tracker
 original="$volume/sqlite"
 work=/run/sst-monitoring-drill
 fixture="$volume/sst-monitoring-drill-sqlite"
+source "$base/staging.env"
 image=$(cat "$base/active-image")
 mode=$1
 

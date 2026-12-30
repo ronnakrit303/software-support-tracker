@@ -12,13 +12,13 @@ EVENT = {"scheduled_at": SLOT.isoformat()}
 
 def test_probe_publishes_stale_snapshot_and_heartbeat_in_one_batch():
     snapshots = {"ubuntu": "fresh", "python": "stale", "postgresql": "fresh"}
-    get = Mock(side_effect=[b'<form id="stack">', json.dumps({
+    get = Mock(side_effect=[b"<h1>Home</h1>", b'<form id="stack">', json.dumps({
         "status": "ok", "database": "readable", "snapshots": snapshots,
     }).encode()])
     cloudwatch = Mock()
     result = run_probe(EVENT, SLOT + timedelta(seconds=60), get, cloudwatch)
 
-    assert [call.args[0] for call in get.call_args_list] == ["/", "/health"]
+    assert [call.args[0] for call in get.call_args_list] == ["/", "/catalog", "/health"]
     assert result["snapshots"] == snapshots
     assert result["metrics"] == {"WebAvailable": 1, "SnapshotsFresh": 0, "ProbeCompleted": 1}
     cloudwatch.put_metric_data.assert_called_once()
@@ -35,6 +35,7 @@ def test_probe_sends_heartbeat_without_snapshot_result_when_https_fails():
     cloudwatch = Mock()
     result = run_probe(EVENT, SLOT, get, cloudwatch)
     assert result["metrics"] == {"WebAvailable": 0, "ProbeCompleted": 1}
+    assert result["path"] == "/"
     assert result["reason"] == "TimeoutError"
     assert "detail" not in result
 
