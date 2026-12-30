@@ -2,10 +2,15 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ตรวจรับ About และ GitHub Release v0.1.0
+
+- ตรวจครบ 3 เกณฑ์ของ [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) ใน [PR #67](https://github.com/ronnakrit303/software-support-tracker/pull/67) ยืนยันคำอธิบายและ URL ใน About, Release Notes และ Commit `777f9c8` ตรงกับ Manifest, Image ID และ SHA-256 ที่ใช้ปล่อย Jenkins Build #8 ตรวจ Trivy และ CycloneDX SBOM แล้ว ส่วน GitHub Packages สาธารณะแสดง 0 รายการ
+- เจ้าของอนุมัติให้ Publish [Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/v0.1.0) หลัง Required Checks ผ่าน ดูผลตรวจบน Commit สุดท้ายใน PR ตรวจ Public แบบ read-only ว่าตัวนับยังพักและยอดรายวันคงเดิม ส่วน #38 และ #8 ให้เปิดไว้
+
 ## 2026-12-30 · อัปเดต GitHub About และร่าง Release Notes
 
 - [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) อัปเดต About เป็นคำอธิบายการเปรียบเทียบกำหนดซัพพอร์ตของ 10 ผลิตภัณฑ์และการวางแผนอัปเกรด พร้อมใส่ URL เว็บจริง
-- ตรวจ Jenkins Build #8 กับ [[Public Launch and Measurement]] แล้วบันทึก [Draft Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/untagged-1a92cf88cf75acdf1c99) ที่ Commit `777f9c8` ตรวจผ่าน GitHub API ว่าสถานะเป็น draft และยังไม่มี Git tag
+- ตรวจ Jenkins Build #8 กับ [[Public Launch and Measurement]] แล้วบันทึกร่าง [Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/v0.1.0) ที่ Commit `777f9c8` ตรวจผ่าน GitHub API ว่าสถานะขณะนั้นเป็น draft และยังไม่มี Git tag
 - หน้า GitHub Packages สาธารณะที่กรอง Repo แสดง 0 packages Docker Archive สำหรับ Deploy อยู่บน S3 ตามกระบวนการเดิม ส่วน #38 และ #8 คงเปิดและพักเก็บยอด #8
 
 ## 2026-12-30 · ตรวจรับ README ใน PR #65
