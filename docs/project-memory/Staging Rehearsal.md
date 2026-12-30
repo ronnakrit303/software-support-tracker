@@ -94,4 +94,4 @@ SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817
 
 - Image ID `sha256:4187a5fb982475f3da3aed29a9ae8ca080ef97f6c78ba5b1270dd0e3f9142f38`
 - SHA-256 ของ Archive `bfe1224c9371b9859c6d85102acac4e2dbf9bbf2533ac4647c7a7f875c7e8d6f`
-- หลักฐาน S3, SSM และ Chrome อยู่ใน `data/staging-pr60/` รอตรวจ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) และขออนุมัติ Public แยก
+- หลักฐาน S3, SSM และ Chrome อยู่ใน `data/staging-pr60/` ดูผลตรวจรับใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) และผลหลังอนุมัติปล่อย Image เดียวกันใน [[Public Launch and Measurement]]

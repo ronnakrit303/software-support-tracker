@@ -62,7 +62,7 @@
 
 - ตรวจรับ UI ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใน [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ครอบคลุมการค้นหาและเลือกเวอร์ชันจาก 10 ผลิตภัณฑ์ การคงค่าที่เลือกเมื่อสลับภาษา กราฟแท่งจำนวนวันในหน้าแรกและ Planner กับ Aurora ที่เล่นตามการตั้งค่าของเบราว์เซอร์ ตรวจ Preview ด้วย SQLite แยก ผลตรวจอยู่ใน [[Session Log]] สถานะ Deploy ให้ดูจาก Release ของ Staging และ Public
 
-- UI จาก PR #60 ใช้งานทั้ง Staging และ Public จาก Jenkins Release Build #8 ที่ `777f9c8` ตรวจ Image เดียวกันผ่าน S3 และ SSM ตาม [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) Public Healthy ใน 7 วินาที ตรวจ HTTPS, `/health`, ค้นหา, Compare และ Planner จากภายนอกด้วย Chrome 390 พิกเซลผ่าน ยอดรายวันคงเดิมตลอดการปล่อย ดู [[Public Launch and Measurement]] และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62)
+- UI จาก PR #60 ใช้งานทั้ง Staging และ Public จาก Jenkins Release Build #8 ที่ `777f9c8` ตรวจรับ [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) ใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) เทียบ Image เดียวกันผ่าน S3 และ SSM, HTTPS, `/health` และเส้นทางค้นหา → Compare → Planner ด้วย Chrome 390 พิกเซล Public Healthy ใน 7 วินาที ยอดรายวันคงเดิมและตัวนับพักอยู่ ดู [[Public Launch and Measurement]] และ [[Staging Rehearsal]]
 
 ## รอตัดสินใจ
 

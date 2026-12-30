@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ตรวจรับการปล่อย Build #8 ใน PR #62
+
+- ตรวจครบ 5 เกณฑ์ของ [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ 4 เกณฑ์ของ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) เทียบ Jenkins Release Build #8, Trivy, SBOM, Image ID และ SHA-256 กับ S3 Object Version และผล SSM ของทั้งสองระบบ ตรวจหลักฐาน HTTPS และ Chrome ที่ 390 พิกเซลใน `data/staging-pr60/` และ `data/public-pr60/`
+- รัน pytest ผ่าน 84 กรณีและ Ruff ผ่านบน `65b66e1` ตรวจ Public `/health` ซ้ำและอ่านยอดรายวันแบบ read-only ยืนยันว่าตัวนับพักอยู่ ยอดคงเดิม และ Public กับ Staging ใช้ Container เดิมตั้งแต่ปล่อย ดู [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) สำหรับ Required Checks บน Commit สุดท้าย ส่วน #38 และ #8 เปิดอยู่
+
 ## 2026-12-30 · ปล่อย Build #8 ขึ้น Public
 
 - เปิด [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) หลังเจ้าของอนุมัติปล่อย Public ตรวจ Jenkins Build #8, Trivy, SBOM, Image ID และ SHA-256 ตรงกับ Staging ส่ง Archive ไป S3 แบบมี Version แล้วสั่ง SSM สลับ Public Container จน Healthy ใน 7 วินาที
