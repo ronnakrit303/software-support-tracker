@@ -54,5 +54,6 @@
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #38–#41 สำหรับ Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
 - [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิด pilot แล้วหลังยืนยันอีเมลและ Probe ผ่าน 3 คาบ Alarm actions เปิดครบ งานใน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ครอบคลุมการตั้งค่าและผลเปิดใช้งาน คง Issue เปิดจนตรวจและบันทึกผลที่ AWS หยุดตามกำหนดใน [[Public Monitoring Plan]]
+- [ ] **T36 · แก้ Public Probe ให้ตรงกับหน้าเว็บปัจจุบัน** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ทำซ้ำ false alarm และตรวจฉบับแก้บน Staging ผ่านแล้ว มี regression tests และ [[Public Probe Incident 2026-12-30]] รอเจ้าของตรวจผลก่อนติดตั้งบน Public
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS

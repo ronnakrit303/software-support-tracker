@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · แก้ Probe ที่แจ้งเว็บล่มหลังเปลี่ยน UI
+
+- ทำซ้ำ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) บน Staging โดย HTTPS ทั้งสามหน้าได้ 200 แต่ Probe เดิมส่ง `WebAvailable=0` เพราะฟอร์มย้ายไป `/catalog` ปรับ Probe และเพิ่ม regression test ที่ใช้ route จริง จากเดิมที่ทดสอบแล้วล้มเหลวเป็นผ่านทั้งชุด 87 กรณี Ruff ผ่าน
+- ซ้อมบน Staging โดยหยุดเฉพาะ Web Container และใช้ SQLite สำเนาที่ทำให้ Python เก่า 49 ชม. เก็บ Metric Batch ในเครื่อง เว็บล่มได้ `WebAvailable=0` ส่วนข้อมูลเก่าได้ `WebAvailable=1, SnapshotsFresh=0` หลังคืน Image และข้อมูลเดิมผลกลับเป็น 1 ทั้งสามค่า
+- ตรวจ Public `/health` ระหว่างซ้อม ตรวจ Container และ hash ไฟล์ยอดก่อน–หลังตรงกัน หลักฐานก่อน–หลังอยู่ใน `data/issue-38-probe-evidence/` รายงานอยู่ใน [[Public Probe Incident 2026-12-30]] รอเจ้าของตรวจผลก่อนอัปเดต Public Monitoring และคง #8 เปิดพร้อมพักเก็บยอด
+
 ## 2026-12-30 · ตรวจรับ About และ GitHub Release v0.1.0
 
 - ตรวจครบ 3 เกณฑ์ของ [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) ใน [PR #67](https://github.com/ronnakrit303/software-support-tracker/pull/67) ยืนยันคำอธิบายและ URL ใน About, Release Notes และ Commit `777f9c8` ตรงกับ Manifest, Image ID และ SHA-256 ที่ใช้ปล่อย Jenkins Build #8 ตรวจ Trivy และ CycloneDX SBOM แล้ว ส่วน GitHub Packages สาธารณะแสดง 0 รายการ

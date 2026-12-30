@@ -14,6 +14,7 @@ Build #2 หมดเวลาที่ Stage รอผล Staging หลัง 
 
 | ประเด็น | วิธีตรวจหรือเกณฑ์ปิดประเด็น |
 | --- | --- |
+| Public Probe ของ pilot เดิมรายงานเว็บล่มเมื่อแบบฟอร์มย้ายไป `/catalog` | ทำซ้ำด้วย HTTPS บน Staging และตรวจฉบับแก้ผ่านแล้ว รอตรวจผลก่อนเปิดใช้ Public ตาม [[Public Monitoring Plan]] ดู [[Public Probe Incident 2026-12-30]] |
 | Feed ระบุวันละเอียดกว่าข้อมูลทางการ หรือระบุคนละช่วง | มีตัวอย่าง Ubuntu 22.04 และ Python 3.11 ใน [[Lifecycle Rules]] ใช้ Fixtures ตรวจว่า classifier ใช้ความละเอียดจากผู้ดูแล |
 | แหล่งข้อมูลภายนอกอาจล่มหรือเปลี่ยน schema | ซ้อม Read Timeout บน Staging แล้ว ยืนยันว่า HTTPS ยังแสดง Snapshot เดิมทั้งสามผลิตภัณฑ์ ดู [[Staging Rehearsal]] |
 | EC2 เครื่องเดียวมีช่วงหยุดเมื่อโฮสต์ล้ม | ซ้อมสร้างเครื่องทดแทนและ Restore จาก S3 ใน Staging แล้ววัดเวลา |

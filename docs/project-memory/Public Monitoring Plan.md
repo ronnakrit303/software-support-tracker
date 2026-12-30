@@ -8,7 +8,8 @@
 
 | Endpoint | ผลที่ตรวจได้ |
 | --- | --- |
-| `GET /` | HTTP `200` และพบช่องเลือก Ubuntu, Python และ PostgreSQL |
+| `GET /` | HTTP `200` ผ่าน HTTPS |
+| `GET /catalog` | HTTP `200` และพบฟอร์มเปรียบเทียบ `id="stack"` |
 | `GET /health` | HTTP `200`, `status=ok`, `database=readable` และ Snapshot ของทั้งสามผลิตภัณฑ์เป็น `fresh` |
 
 การตรวจทั้งสองเส้นทางเป็นแบบอ่านอย่างเดียว เจ้าของพักการเก็บยอด [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ต่อ รอบนี้ไม่ได้เรียก `/compare` หรืออ่านตัวนับผู้ใช้
@@ -18,12 +19,12 @@
 ```mermaid
 flowchart LR
     scheduler["EventBridge Scheduler\nทุก 5 นาที"] --> probe["Python Lambda\nแยกจาก EC2"]
-    probe -->|"HTTPS GET / และ /health"| public["Public DNS → Caddy → FastAPI"]
+    probe -->|"HTTPS GET /, /catalog, /health"| public["Public DNS → Caddy → FastAPI"]
     probe -->|"3 metrics และ log เหตุผล"| alarms["CloudWatch\n3 alarms"]
     alarms -->|"ALARM และ OK"| sns["SNS Email\nผู้รับ 1 ราย"]
 ```
 
-- ใช้ AWS Thailand (`ap-southeast-7`) กับ Lambda Python 128 MB นอก VPC ของ Public ตรวจจากนอก EC2 ผ่าน DNS จริง ใช้ HTTPS และ hostname verification จาก trust store มาตรฐาน จำกัดเป้าหมายให้เป็น Public hostname ที่อนุมัติและสอง path ข้างต้น ปฏิเสธ redirect, จำกัดการอ่าน response body 64 KiB ต่อเส้นทาง และใช้ Lambda timeout 10 วินาทีรวมเวลาส่ง Metrics
+- ใช้ AWS Thailand (`ap-southeast-7`) กับ Lambda Python 128 MB นอก VPC ของ Public ตรวจจากนอก EC2 ผ่าน DNS จริง ใช้ HTTPS และ hostname verification จาก trust store มาตรฐาน จำกัดเป้าหมายให้เป็น Public hostname ที่อนุมัติและสาม path ข้างต้น ปฏิเสธ redirect, จำกัดการอ่าน response body 64 KiB ต่อเส้นทาง และใช้ Lambda timeout 10 วินาทีรวมเวลาส่ง Metrics
 - ใช้ `cron(0/5 * * * ? *)` ตาม UTC และปิด Flexible Time Window กำหนดเวลาอายุ event สั้นและปิดการ retry ทั้ง Scheduler target และ Lambda asynchronous invoke เพื่อไม่ให้การรันซ้ำทำให้ผลช่วงที่ขาดดูเหมือนปกติ ใช้เวลา scheduled slot กำกับผลเมื่อสร้าง Probe ฉบับ Public และทดสอบเหตุที่ schedule หายหรือส่งช้า [EventBridge Scheduler timing](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html)
 - ใช้ `PutMetricData` ครั้งเดียวต่อรอบ ใน namespace `SoftwareSupportTracker/PublicMonitoring` ใช้ dimension เดียว `Environment=public` Lambda เขียนได้เฉพาะ namespace และ Log Group ที่กำหนด Scheduler เรียกได้เฉพาะ Probe Lambda และ SNS อนุญาตส่งจาก Alarm ARNs ของ Public เท่านั้น
 - SNS ส่ง `ALARM` กับ `OK` ให้ผู้ดูแลทางอีเมลหนึ่งรายจาก Topic สำหรับ Public ต้องยืนยัน Subscription ก่อนเปิด actions ดูกราฟและประวัติใน CloudWatch หน้า Metrics/Alarms ที่มีอยู่โดยไม่สร้าง Dashboard แบบเสียค่าใช้จ่ายในรอบแรก
@@ -35,7 +36,7 @@ flowchart LR
 
 | เหตุ | Metrics | เงื่อนไขเริ่มเตือน |
 | --- | --- | --- |
-| เว็บล่ม | `WebAvailable` | ส่ง `0` เมื่อ DNS/TLS ล้มเหลว, timeout, HTTP ต่างจาก `200`, หน้าแรกไม่ตรงกับแอป หรือ `/health` คืน schema ผิดหรืออ่าน SQLite ไม่ได้ ส่ง `1` เมื่อผ่านทั้งสอง endpoint ใช้ 2 จาก 2 จุดต่ำกว่า 1 และ `treat_missing_data=missing` |
+| เว็บล่ม | `WebAvailable` | ส่ง `0` เมื่อ DNS/TLS ล้มเหลว, timeout, HTTP ต่างจาก `200`, `/catalog` ไม่มีฟอร์ม หรือ `/health` คืน schema ผิดหรืออ่าน SQLite ไม่ได้ ส่ง `1` เมื่อผ่านทั้งสามเส้นทาง ใช้ 2 จาก 2 จุดต่ำกว่า 1 และ `treat_missing_data=missing` |
 | Snapshot เก่าหรือไม่มี | `SnapshotsFresh` | เมื่อเว็บตอบครบ ส่ง `0` หากผลิตภัณฑ์ใดเป็น `stale` หรือ `unavailable` ส่ง `1` เมื่อสดครบทั้งสาม เกณฑ์แอปเริ่ม `stale` เมื่ออัปเดตสำเร็จครั้งล่าสุดผ่านไปอย่างน้อย 48 ชั่วโมง ใช้ 2 จาก 2 จุดต่ำกว่า 1 และ `treat_missing_data=missing` |
 | Probe หยุดส่งผล | `ProbeCompleted` | ส่ง `1` พร้อมผลของรอบที่ประเมินและส่ง Metrics ได้ แม้รอบนั้นพบเว็บล่ม หากขาดสัญญาณใช้ 3 จาก 3 จุดต่ำกว่า 1 โดย `treat_missing_data=breaching` แยกตรวจ Scheduler, Lambda และสิทธิ์ `PutMetricData` |
 
@@ -106,3 +107,7 @@ Grafana Cloud Free เป็นทางเลือกเมื่ออยา�
 - หลังวันที่ 31 ธันวาคม 2026 เวลา 04:15:23 น. ตามเวลาไทย ให้เทียบ Alarm History กับเวลาปิดที่ตั้งไว้ ยืนยัน `ActionsEnabled=false` ทั้งสามตัว ตรวจ `EndDate` ของ Schedule และตรวจว่า `ProbeCompleted` ไม่มีจุดจากคาบหลังเวลาสิ้นสุด โดยเผื่อเวลาที่ CloudWatch ใช้แสดงข้อมูล
 - เก็บผลการหยุดใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ก่อนปิด Issue ตรวจ Snapshot และ Billing เพื่อประกอบการตัดสินใจรอบถัดไป หลังครบเวลา Terraform ยังเก็บ State และทรัพยากรของ Public Monitoring เพื่อทบทวนและจัดการต่อ
 - ผลตรวจเก็บไว้ใน `data/public-monitoring/pilot-schedule-receipt.json`, `pilot-warmup-receipt.json` และ `pilot-activation-receipt.json` ใน workspace ตรวจเฉพาะหน้าแรกกับ `/health` ส่วน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดและพักเก็บยอด
+
+## Probe ที่แก้ให้รองรับ UI ปัจจุบัน
+
+Public pilot ใช้ Probe ที่หา `id="stack"` บนหน้าแรก หลัง UI ย้ายฟอร์มไป `/catalog` Alarm `web-down` จึงแจ้งผิดพลาด ดู [[Public Probe Incident 2026-12-30]] โค้ดฉบับแก้ตรวจสามเส้นทางตามแผนด้านบนและบันทึก path ที่ตรวจไม่ผ่าน ผลบน Staging แยกเว็บล่มจาก Snapshot เก่าได้และตรวจผ่านหลังคืนข้อมูลเดิม ทั้งสองเหตุทดสอบด้วย HTTPS จริงและเก็บ Metric Batch ในเครื่อง รอตรวจผลก่อนเปลี่ยน Public
