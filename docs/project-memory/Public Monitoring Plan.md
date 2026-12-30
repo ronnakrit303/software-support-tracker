@@ -112,4 +112,11 @@ Grafana Cloud Free เป็นทางเลือกเมื่ออยา�
 
 ## Probe ที่แก้ให้รองรับ UI ปัจจุบัน
 
-Public pilot ใช้ Probe ที่หา `id="stack"` บนหน้าแรก หลัง UI ย้ายฟอร์มไป `/catalog` Alarm `web-down` จึงแจ้งผิดพลาด ดู [[Public Probe Incident 2026-12-30]] โค้ดฉบับแก้ตรวจสามเส้นทางตามแผนด้านบนและบันทึก path ที่ตรวจไม่ผ่าน ผลบน Staging แยกเว็บล่มจาก Snapshot เก่าได้และตรวจผ่านหลังคืนข้อมูลเดิม ทั้งสองเหตุทดสอบด้วย HTTPS จริงและเก็บ Metric Batch ในเครื่อง รอตรวจผลก่อนเปลี่ยน Public
+Public pilot ใช้ Probe ที่หา `id="stack"` บนหน้าแรก หลัง UI ย้ายฟอร์มไป `/catalog` Alarm `web-down` จึงแจ้งผิดพลาด ดู [[Public Probe Incident 2026-12-30]] โค้ดฉบับแก้ตรวจสามเส้นทางตามแผนด้านบนและบันทึก path ที่ตรวจไม่ผ่าน ผลบน Staging แยกเว็บล่มจาก Snapshot เก่าได้และตรวจผ่านหลังคืนข้อมูลเดิม ทั้งสองเหตุทดสอบด้วย HTTPS จริงและเก็บ Metric Batch ในเครื่อง
+
+## ผลจบ pilot และ Deploy ฉบับแก้
+
+- วันที่ 31 ธันวาคม 2026 ตามเวลาไทย CloudTrail บันทึก `DisableAlarmActions` จาก role ของ Schedule ปิดแจ้งเตือนเวลา 04:14:07 น. CloudWatch Alarm History ยืนยันว่า Actions ปิดครบสามตัว ก่อน `EndDate` เวลา 04:15:23 น. พบ Heartbeat สุดท้ายจาก Schedule ในคาบ 04:15 น. และคาบ 04:20 น. ไม่มี Heartbeat ตามกำหนด เงื่อนไข SNS สำหรับ CloudWatch หมดอายุ ณ `EndDate` เดียวกัน
+- Deploy Probe จาก [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) ที่ Merge Commit `f143e2b` เสร็จเวลา 04:24:46 น. ด้วย Terraform Plan แบบเจาะจง `aws_lambda_function.probe` เพิ่ม 0 เปลี่ยน 1 ลบ 0 ตรวจ SHA-256 ของ ZIP ที่ Lambda ตรงกับไฟล์จาก commit ดังกล่าว และยืนยันว่า Alarm actions ปิดตลอดช่วงตรวจ
+- ตรวจ HTTPS `/`, `/catalog` และ `/health` ได้ 200 ครบ พบฟอร์มที่ `/catalog` และ Snapshot สดทั้งสามตัว เรียก Lambda ด้วยตนเองคาบ 04:25, 04:30 และ 04:35 น. CloudWatch รับ 9 จุด ค่าทั้งสามเป็น 1 ทุกคาบ และ `web-down`, `snapshots-stale`, `probe-silent` เป็น `OK` ณ 04:36:10 น. Alarm History ไม่มี Action หลังช่วงปิด pilot
+- Schedule เดิมพ้น `EndDate` แล้ว เมื่อค่าจากการทดสอบพ้นช่วงประเมิน CloudWatch จะประเมินตามกติกา Missing Data และ `probe-silent` อาจเป็น `ALARM` ตามที่ตั้งไว้ โดย Actions ยังปิดอยู่ ยืนยันผ่าน SSM ว่าตัวนับ #8 ยังพักและ hash ฐานนับยอดก่อน–หลังตรงกัน หลักฐานใน workspace อยู่ที่ `data/public-monitoring/pr68-verification.json`, `pr68-pilot-stop-cloudtrail.json` และ `pr68-alarm-actions.json`

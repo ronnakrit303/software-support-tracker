@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · Deploy Probe บน Public และตรวจผลจบ pilot
+
+- ยืนยันเวลาปิด Alarm actions ใน CloudTrail และ Alarm History ที่ 04:14:07 น. ก่อนสิ้นสุด pilot เวลา 04:15:23 น. ตามเวลาไทย Heartbeat สุดท้ายจาก Schedule อยู่ที่ 04:15 น. และคาบหลังจบที่ 04:20 น. ไม่มีค่า
+- Deploy โค้ดจาก [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) ที่ `f143e2b` แล้ว ตรวจ SHA-256 ตรงกับ Lambda ตรวจ HTTPS ทั้งสามเส้นทางผ่าน และเรียก Probe เอง 3 คาบ CloudWatch ได้ 9 จุดและ Alarm ทั้งสามเป็น `OK` ณ 04:36:10 น.
+- คง Actions ปิดครบ History ไม่มี Action หลังจบ pilot ยืนยัน hash ฐานยอดก่อน–หลังตรงกันและยังพักเก็บยอด #8 บันทึกผลสำหรับปิด [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ใน [[Public Monitoring Plan]]
+
 ## 2026-12-31 · ตรวจรับการแก้ Probe ใน PR #68
 
 - ตรวจ commit `03588a2` เทียบเกณฑ์แก้ Probe ใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ผ่านครบ รวม regression บน route จริง ผลเว็บล่มและ Snapshot เก่าที่แยกกัน ผลหลังคืน Staging และรายงานภาษาอังกฤษ [[Public Probe Incident 2026-12-30]] รัน pytest ผ่าน 87 กรณีและ Ruff ผ่าน

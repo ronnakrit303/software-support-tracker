@@ -44,6 +44,9 @@
 
 - [x] **T30 · แสดงภาพ Architecture ฉบับที่เลือก** ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ เทียบ PNG และ SVG กับภาพที่เลือก และยืนยันการแสดงภาพทันทีใน [README](../../README.md) และ [[Architecture]] ดู [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58)
 
+- [x] **T23 · ซ้อมและตรวจการหยุด Public Monitoring pilot** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ยืนยันการรับอีเมลตอนเปิด pilot แล้ว ตรวจ CloudTrail, Alarm History และ Heartbeat หลังครบกำหนดแล้ว ดู [[Public Monitoring Plan]]
+- [x] **T36 · แก้ Public Probe ให้ตรงกับหน้าเว็บปัจจุบัน** [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) มี regression tests และผลซ้อมบน Staging ฉบับแก้ Deploy บน Public แล้ว CloudWatch รับผล 3 คาบครบและ Alarm ทั้งสามผ่านโดยปิด Actions ตาม [[Public Monitoring Plan]]
+
 ## คิวงาน
 
 - [x] **T31 · ปรับ UI หน้าเลือกเวอร์ชันและ Planner** ตรวจครบตาม [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใน [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ตรวจการค้นหาด้วยคีย์บอร์ด Compare และ Planner ทั้งสองภาษา กราฟเชิงเส้น และ Aurora บนเดสก์ท็อปกับมือถือ ดู [[Session Log]]
@@ -53,7 +56,5 @@
 - [x] **T35 · ปรับ About และเตรียม GitHub Release** ตรวจครบ 3 เกณฑ์ของ [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) ใน [PR #67](https://github.com/ronnakrit303/software-support-tracker/pull/67) About ชี้ไปเว็บ Public, [Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/v0.1.0) อ้างอิง Commit ของ Jenkins Build #8 และ GitHub Packages สาธารณะแสดง 0 รายการ
 - [ ] **T09 · เปิดเว็บและเก็บผล** Deploy และตรวจจากภายนอกผ่านแล้ว มีขั้นตอน Export ใน [[Public Launch and Measurement]] และเตรียม [[Paired Timing Study]] ไว้แล้ว เจ้าของขอพักการเก็บผลผู้ใช้ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ยังเปิดอยู่
 - [ ] **T18 · ต่อยอด Platform Security** ติดตาม Issue #38–#41 สำหรับ Public Monitoring, Security Events, การประเมิน Enterprise Controls และการติดตามช่องโหว่ของ Image ที่ Deploy แล้ว ดูเกณฑ์ในแต่ละ Issue จาก [[Release Security]]
-- [ ] **T23 · เปิด Monitoring สำหรับ Public** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิด pilot แล้วหลังยืนยันอีเมลและ Probe ผ่าน 3 คาบ Alarm actions เปิดครบ งานใน [PR #47](https://github.com/ronnakrit303/software-support-tracker/pull/47) ครอบคลุมการตั้งค่าและผลเปิดใช้งาน คง Issue เปิดจนตรวจและบันทึกผลที่ AWS หยุดตามกำหนดใน [[Public Monitoring Plan]]
-- [ ] **T36 · แก้ Public Probe ให้ตรงกับหน้าเว็บปัจจุบัน** ตรวจรับโค้ด ผล regression และผลซ้อมบน Staging ใน [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) ดู [[Public Probe Incident 2026-12-30]] คง [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) เปิดจนตรวจผลบน Public
 
 เจ้าของโปรเจกต์ตรวจ Terraform Plan และอนุมัติ Apply ใน T08 ก่อนสร้างทรัพยากร AWS
