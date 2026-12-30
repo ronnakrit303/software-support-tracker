@@ -33,9 +33,9 @@ https() {
 smoke() {
     https /health | grep -q '"database":"readable"' &&
         https "/compare?$query" >"$tmp/response" &&
-        grep -Fq '<h3>Ubuntu <span>22.04</span></h3>' "$tmp/response" &&
-        grep -Fq '<h3>Python <span>3.11</span></h3>' "$tmp/response" &&
-        grep -Fq '<h3>PostgreSQL <span>15</span></h3>' "$tmp/response"
+        grep -Fq -e '<h2>Ubuntu <span>22.04</span></h2>' -e '<h3>Ubuntu <span>22.04</span></h3>' "$tmp/response" &&
+        grep -Fq -e '<h2>Python <span>3.11</span></h2>' -e '<h3>Python <span>3.11</span></h3>' "$tmp/response" &&
+        grep -Fq -e '<h2>PostgreSQL <span>15</span></h2>' -e '<h3>PostgreSQL <span>15</span></h3>' "$tmp/response"
 }
 
 running_id() {

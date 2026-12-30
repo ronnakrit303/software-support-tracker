@@ -2,6 +2,29 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ตรวจรับการปล่อย Build #8 ใน PR #62
+
+- ตรวจครบ 5 เกณฑ์ของ [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ 4 เกณฑ์ของ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) เทียบ Jenkins Release Build #8, Trivy, SBOM, Image ID และ SHA-256 กับ S3 Object Version และผล SSM ของทั้งสองระบบ ตรวจหลักฐาน HTTPS และ Chrome ที่ 390 พิกเซลใน `data/staging-pr60/` และ `data/public-pr60/`
+- รัน pytest ผ่าน 84 กรณีและ Ruff ผ่านบน `65b66e1` ตรวจ Public `/health` ซ้ำและอ่านยอดรายวันแบบ read-only ยืนยันว่าตัวนับพักอยู่ ยอดคงเดิม และ Public กับ Staging ใช้ Container เดิมตั้งแต่ปล่อย ดู [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) สำหรับ Required Checks บน Commit สุดท้าย ส่วน #38 และ #8 เปิดอยู่
+
+## 2026-12-30 · ปล่อย Build #8 ขึ้น Public
+
+- เปิด [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) หลังเจ้าของอนุมัติปล่อย Public ตรวจ Jenkins Build #8, Trivy, SBOM, Image ID และ SHA-256 ตรงกับ Staging ส่ง Archive ไป S3 แบบมี Version แล้วสั่ง SSM สลับ Public Container จน Healthy ใน 7 วินาที
+- พักตัวนับก่อนทดสอบ และตรวจยอดรายวันก่อนสลับ ก่อนทดสอบ และหลังทดสอบแบบ read-only ตรงกัน ตรวจ HTTP redirect, TLS 1.3, `/health` และ Chrome 390 พิกเซลบน Public URL จริงครบ ค้นหา Node.js 22 และตรวจวันสิ้นสุดใน Compare กับ Planner ผ่าน
+- Public updater timer ยัง Active และ Staging Container คงเดิม หลักฐานอยู่ใน `data/public-pr60/` และ [[Public Launch and Measurement]] รอตรวจ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) คง #38 และ #8 เปิดและพักเก็บยอด #8
+
+## 2026-12-30 · ปล่อย Build #8 บน Staging และตรวจ UI บนมือถือ
+
+- หลังยืนยัน AWS CLI ผู้ดูแล อัปเดต Smoke Test ของ Staging ให้ตรวจ Compare ได้ทั้งสองรูปแบบ แล้วใช้ STS Deploy Role ติดตั้ง Build #8 ผ่าน S3 Object Version และ SSM Document ของ Staging ใช้ 10 วินาทีจน Healthy Image ID และ Snapshot ตรงกับผลที่ตรวจ
+- Chrome พบ URL ของไฟล์และลิงก์เป็น HTTP บนหน้า HTTPS เพราะ Uvicorn ได้รับคำขอผ่าน Docker gateway ตั้งให้เชื่อถือเฉพาะ gateway ที่ Caddy ใช้กับ Staging และคงพอร์ตแอปที่ loopback ตรวจบน Image เดิมแล้วว่า URL เป็น HTTPS
+- Chrome ที่ 390 พิกเซลตรวจค้นหา กรณีไม่พบผล เลือก Node.js 22 ไป Compare และ Planner เปิดไทม์ไลน์กับตารางได้ และคงเวอร์ชันเมื่อสลับไทย Jenkins Build #8 จบ `SUCCESS` ตรวจว่า Staging ปิดตัวนับไว้ หลังรัน Updater ปกติหนึ่งรอบเพื่อเติม Snapshot ของผลิตภัณฑ์ใหม่ ตรวจ Chrome ซ้ำแล้วว่า Node.js 22 แสดงวันสิ้นสุด 30 เม.ย. 2027 ดู [[Staging Rehearsal]] และหลักฐานใน `data/staging-pr60/` ส่วน #38 และ #8 เปิดอยู่และพักเก็บยอด #8
+
+## 2026-12-30 · เตรียม Release UI ของ PR #60 สำหรับ Staging
+
+- เปิด [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) แก้ Smoke Test ให้ตรวจชื่อและเวอร์ชันเดิมได้ทั้ง HTML หัวข้อเก่าและใหม่ ตรวจ Bash syntax และกรณีเวอร์ชันผิด พร้อม pytest 84 กรณีและ Ruff ผ่าน
+- ปรับ Jenkins Release Job เฉพาะ Smoke Test แล้ว Build #8 สร้าง Image จาก `777f9c8` ผ่าน Trivy Release Gate และเก็บ SBOM ใช้ Deploy Role อัปโหลด Archive ไป Prefix ของ Staging และตรวจ S3 Object Version กับ SHA-256 แล้ว เก็บหลักฐานใน `data/staging-pr60/`
+- ตรวจ Staging รุ่นเดิมผ่าน HTTPS และ `/health` มี Snapshot สดครบสามตัว รอ Session ผู้ดูแลสำหรับอัปเดต wrapper ที่ยังตรวจเฉพาะ HTML เดิม จากนั้นใช้ Deploy Role เรียก SSM และตรวจ Chrome 390 px ก่อนจบ Stage ยืนยันของ Jenkins ส่วน #38 และ #8 ยังคงเปิดและพักเก็บยอด #8
+
 ## 2026-12-30 · ตรวจรับ UI ใน PR #60
 
 - ตรวจ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) กับโค้ดและหลักฐานของ [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ที่ `eda64a6` pytest ผ่าน 84 กรณีและ Ruff ผ่าน Jenkins Build #82 ผ่าน 6 Checks รวม Required Checks `pip-audit` และ `gitleaks`

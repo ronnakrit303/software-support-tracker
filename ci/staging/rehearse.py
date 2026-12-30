@@ -178,7 +178,8 @@ class Staging:
         compare = self.https(certificate, COMPARE)
         versions = (("Ubuntu", "22.04"), ("Python", "3.11"), ("PostgreSQL", "15"))
         if health.get("database") != "readable" or not all(
-            f"<h3>{name} <span>{version}</span></h3>" in compare for name, version in versions
+            any(f"<{tag}>{name} <span>{version}</span></{tag}>" in compare for tag in ("h2", "h3"))
+            for name, version in versions
         ):
             raise RuntimeError("External HTTPS health or comparison check failed")
         return health

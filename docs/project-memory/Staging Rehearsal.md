@@ -77,3 +77,21 @@ SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817
 | Public pilot | Public web Container ยังตรงกับก่อนซ้อม และ Issue #8 ยังเปิดรอผลจากผู้ใช้จริง |
 
 ผลตัวเลขอยู่ใน `data/staging-rehearsal/catalog-interface/result.json` พรีวิว `127.0.0.1:18135` ส่งคำขอไปยัง Staging ผ่านการตรวจ CA และชื่อโฮสต์ ดูผลหลังเจ้าของอนุมัติปล่อยใน [[Public Launch and Measurement]]
+
+## UI จาก PR #60 · 2026-12-30
+
+[Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) ปล่อย Jenkins Release Build #8 จาก `777f9c8` ขึ้น Staging พร้อม Trivy Gate และ CycloneDX SBOM ใช้ Deploy Role ส่ง Archive ไปยัง S3 และเรียก `SST-Staging-DeployRelease` ด้วย Object Version ที่ตรวจ checksum แล้ว Build จบ `SUCCESS` หลังตรวจ HTTPS และเบราว์เซอร์
+
+| การตรวจ | ผล |
+| --- | --- |
+| SSM Deploy | `Success` และ Healthy ใน **10 วินาที** จากเริ่มโหลด Release จาก S3 Image ID ที่รันตรงกับ Jenkins |
+| HTTPS และ `/health` | TLS 1.3 ผ่าน Internal CA และชื่อโฮสต์ `/health` ตอบ 200 SQLite อ่านได้และ Snapshot ของ Ubuntu, Python และ PostgreSQL เป็น `fresh` ครบ |
+| ค้นหาบนมือถือ | Chrome 390 พิกเซลแสดงผลเมื่อค้น Node.js และข้อความเมื่อไม่พบผล เลือก Node.js 22 ได้ |
+| Compare และ Planner | ทั้งสองหน้า 200 ส่งเวอร์ชัน Node.js 22 ครบ สลับไทยแล้วยังคงเวอร์ชัน แสดงกราฟ ช่วงซัพพอร์ตเต็ม และตารางโดยไม่ล้นแนวนอน หลังรัน Updater ตรวจซ้ำได้วันสิ้นสุดของ Node.js 22 เป็น 30 เม.ย. 2027 |
+| Snapshot และตัวนับ | Fingerprint ของ Snapshot หลักคงเดิมระหว่างการสลับ Image จากนั้นรัน Updater ปกติบน Staging หนึ่งรอบเพื่อเติมข้อมูลผลิตภัณฑ์ใหม่ Timer ยัง Active และ Container พักตัวนับไว้ |
+
+เบราว์เซอร์รอบแรกพบ URL แบบ HTTP บนหน้า HTTPS จึงเพิ่มตัวเลือก Compose `SUPPORT_TRACKER_FORWARDED_ALLOW_IPS` และตั้งค่าใน `/opt/software-support-tracker/staging.env` เฉพาะ Docker gateway ที่ Uvicorn เห็นจริง พอร์ตของแอปยัง bind ที่ loopback ใช้ Image เดิมหลังเริ่ม Container ใหม่ หากสร้างเครือข่าย Staging ใหม่หรือเขียน `staging.env` ใหม่หลัง Bootstrap ให้ตรวจ gateway และ URL ของ assets ผ่าน HTTPS อีกครั้ง การใช้ forwarded headers ที่เชื่อถือได้ให้ดู [Caddy reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
+
+- Image ID `sha256:4187a5fb982475f3da3aed29a9ae8ca080ef97f6c78ba5b1270dd0e3f9142f38`
+- SHA-256 ของ Archive `bfe1224c9371b9859c6d85102acac4e2dbf9bbf2533ac4647c7a7f875c7e8d6f`
+- หลักฐาน S3, SSM และ Chrome อยู่ใน `data/staging-pr60/` ดูผลตรวจรับใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) และผลหลังอนุมัติปล่อย Image เดียวกันใน [[Public Launch and Measurement]]

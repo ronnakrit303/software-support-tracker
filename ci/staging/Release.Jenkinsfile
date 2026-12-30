@@ -64,9 +64,9 @@ timeout(time: 55, unit: 'MINUTES') {
                                 test "$ok" = 1
                                 curl -fsS --max-time 5 \
                                     "http://$address/compare?ubuntu=22.04&python=3.11&postgresql=15" >../release/smoke.html
-                                grep -Fq '<h3>Ubuntu <span>22.04</span></h3>' ../release/smoke.html
-                                grep -Fq '<h3>Python <span>3.11</span></h3>' ../release/smoke.html
-                                grep -Fq '<h3>PostgreSQL <span>15</span></h3>' ../release/smoke.html
+                                grep -Fq -e '<h2>Ubuntu <span>22.04</span></h2>' -e '<h3>Ubuntu <span>22.04</span></h3>' ../release/smoke.html
+                                grep -Fq -e '<h2>Python <span>3.11</span></h2>' -e '<h3>Python <span>3.11</span></h3>' ../release/smoke.html
+                                grep -Fq -e '<h2>PostgreSQL <span>15</span></h2>' -e '<h3>PostgreSQL <span>15</span></h3>' ../release/smoke.html
                                 test "$(docker inspect --format '{{.Image}}' "$candidate")" = \
                                      "$(docker image inspect --format '{{.Id}}' "$image")"
                                 cleanup
