@@ -6,7 +6,7 @@
 
 - หลังยืนยัน AWS CLI ผู้ดูแล อัปเดต Smoke Test ของ Staging ให้ตรวจ Compare ได้ทั้งสองรูปแบบ แล้วใช้ STS Deploy Role ติดตั้ง Build #8 ผ่าน S3 Object Version และ SSM Document ของ Staging ใช้ 10 วินาทีจน Healthy Image ID และ Snapshot ตรงกับผลที่ตรวจ
 - Chrome พบ URL ของไฟล์และลิงก์เป็น HTTP บนหน้า HTTPS เพราะ Uvicorn ได้รับคำขอผ่าน Docker gateway ตั้งให้เชื่อถือเฉพาะ gateway ที่ Caddy ใช้กับ Staging และคงพอร์ตแอปที่ loopback ตรวจบน Image เดิมแล้วว่า URL เป็น HTTPS
-- Chrome ที่ 390 พิกเซลตรวจค้นหา กรณีไม่พบผล เลือก Node.js 22 ไป Compare และ Planner เปิดไทม์ไลน์กับตารางได้ และคงเวอร์ชันเมื่อสลับไทยผ่าน Jenkins Build #8 จบ `SUCCESS` ตรวจว่า Staging ปิดตัวนับไว้ ดู [[Staging Rehearsal]] และหลักฐานใน `data/staging-pr60/` ส่วน #38 และ #8 เปิดอยู่และพักเก็บยอด #8
+- Chrome ที่ 390 พิกเซลตรวจค้นหา กรณีไม่พบผล เลือก Node.js 22 ไป Compare และ Planner เปิดไทม์ไลน์กับตารางได้ และคงเวอร์ชันเมื่อสลับไทย Jenkins Build #8 จบ `SUCCESS` ตรวจว่า Staging ปิดตัวนับไว้ หลังรัน Updater ปกติหนึ่งรอบเพื่อเติม Snapshot ของผลิตภัณฑ์ใหม่ ตรวจ Chrome ซ้ำแล้วว่า Node.js 22 แสดงวันสิ้นสุด 30 เม.ย. 2027 ดู [[Staging Rehearsal]] และหลักฐานใน `data/staging-pr60/` ส่วน #38 และ #8 เปิดอยู่และพักเก็บยอด #8
 
 ## 2026-12-30 · เตรียม Release UI ของ PR #60 สำหรับ Staging
 

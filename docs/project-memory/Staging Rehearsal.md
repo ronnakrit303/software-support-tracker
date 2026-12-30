@@ -87,8 +87,8 @@ SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817
 | SSM Deploy | `Success` และ Healthy ใน **10 วินาที** จากเริ่มโหลด Release จาก S3 Image ID ที่รันตรงกับ Jenkins |
 | HTTPS และ `/health` | TLS 1.3 ผ่าน Internal CA และชื่อโฮสต์ `/health` ตอบ 200 SQLite อ่านได้และ Snapshot ของ Ubuntu, Python และ PostgreSQL เป็น `fresh` ครบ |
 | ค้นหาบนมือถือ | Chrome 390 พิกเซลแสดงผลเมื่อค้น Node.js และข้อความเมื่อไม่พบผล เลือก Node.js 22 ได้ |
-| Compare และ Planner | ทั้งสองหน้า 200 ส่งเวอร์ชัน Node.js 22 ครบ สลับไทยแล้วยังคงเวอร์ชัน แสดงกราฟ ช่วงซัพพอร์ตเต็ม และตารางโดยไม่ล้นแนวนอน |
-| Snapshot และตัวนับ | Fingerprint ของ Snapshot หลักคงเดิมหลัง Deploy และตรวจ Container ว่า Staging พักตัวนับไว้ |
+| Compare และ Planner | ทั้งสองหน้า 200 ส่งเวอร์ชัน Node.js 22 ครบ สลับไทยแล้วยังคงเวอร์ชัน แสดงกราฟ ช่วงซัพพอร์ตเต็ม และตารางโดยไม่ล้นแนวนอน หลังรัน Updater ตรวจซ้ำได้วันสิ้นสุดของ Node.js 22 เป็น 30 เม.ย. 2027 |
+| Snapshot และตัวนับ | Fingerprint ของ Snapshot หลักคงเดิมระหว่างการสลับ Image จากนั้นรัน Updater ปกติบน Staging หนึ่งรอบเพื่อเติมข้อมูลผลิตภัณฑ์ใหม่ Timer ยัง Active และ Container พักตัวนับไว้ |
 
 เบราว์เซอร์รอบแรกพบ URL แบบ HTTP บนหน้า HTTPS จึงเพิ่มตัวเลือก Compose `SUPPORT_TRACKER_FORWARDED_ALLOW_IPS` และตั้งค่าใน `/opt/software-support-tracker/staging.env` เฉพาะ Docker gateway ที่ Uvicorn เห็นจริง พอร์ตของแอปยัง bind ที่ loopback ใช้ Image เดิมหลังเริ่ม Container ใหม่ หากสร้างเครือข่าย Staging ใหม่หรือเขียน `staging.env` ใหม่หลัง Bootstrap ให้ตรวจ gateway และ URL ของ assets ผ่าน HTTPS อีกครั้ง การใช้ forwarded headers ที่เชื่อถือได้ให้ดู [Caddy reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 
