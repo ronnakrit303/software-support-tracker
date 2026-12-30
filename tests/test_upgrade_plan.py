@@ -71,6 +71,12 @@ def test_existing_study_url_links_to_the_plan_without_counting_the_plan(tmp_path
         assert re.findall(r'data-product="([^"]+)" data-action="([^"]+)"', plan.text) == [
             ("ubuntu", "expired"), ("python", "supported"), ("postgresql", "supported"),
         ]
+        assert re.findall(r'data-chart-product="([^"]+)" data-chart-action="([^"]+)"', plan.text) == [
+            ("ubuntu", "expired"), ("python", "supported"), ("postgresql", "supported"),
+        ]
+        assert '<details class="support-details">' in plan.text
+        assert plan.text.count('class="deadline-mark deadline-month"') == 2
+        assert plan.text.count('class="deadline-mark"') == 1
         assert 'datetime="2027-05"' in plan.text and "การเปิดใช้ Ubuntu Pro" in plan.text
         assert 'datetime="2032-05"' in plan.text and 'class="timeline-bar extended"' in plan.text
         assert 'class="timeline-bar security"' in plan.text and 'datetime="2024-04-02"' in plan.text
@@ -91,6 +97,8 @@ def test_stale_data_and_unreviewed_cycles_are_flagged_without_inventing_a_date(t
             ("postgresql", "supported"), ("ubuntu", "review"), ("python", "review"),
         ]
         assert "รอช่วงซัพพอร์ตที่ยืนยันได้" in partial.text
+        assert "ข้อมูลเก่า ควรยืนยันกับผู้ผลิต" in partial.text
+        assert "ยังไม่มีวันสิ้นสุดที่ยืนยันได้" in partial.text
         assert 'datetime="2027-05"' in partial.text
         assert 'datetime="2027-10"' not in partial.text
 

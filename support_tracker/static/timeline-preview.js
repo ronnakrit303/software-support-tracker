@@ -1,23 +1,35 @@
-const preview = document.querySelector('.support-preview');
-const control = preview.querySelector('.preview-motion');
+const home = document.querySelector('.home');
+const control = home.querySelector('.preview-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let visible = false;
+let paused = false;
+let started = false;
 
 function updateMotion() {
-  control.hidden = reducedMotion.matches;
-  preview.classList.toggle('has-motion', !reducedMotion.matches);
+  const allowed = !reducedMotion.matches;
+  const running = allowed && !paused && visible && !document.hidden;
+  control.hidden = !allowed;
+  home.classList.toggle('motion-enabled', allowed);
+  home.classList.toggle('motion-running', running);
+  if (running && !started) {
+    started = true;
+    import('./aurora.js').then(({ mountAurora }) => mountAurora(home)).catch(() => {
+      // CSS waves and the deadline graph still work if the optional effect cannot load.
+    });
+  }
 }
 
 control.addEventListener('click', () => {
-  const paused = preview.classList.toggle('is-paused');
+  paused = !paused;
   control.textContent = paused ? control.dataset.play : control.dataset.pause;
+  updateMotion();
 });
 
 const visibility = new IntersectionObserver(([entry]) => {
-  preview.classList.toggle('is-offscreen', !entry.isIntersecting);
+  visible = entry.isIntersecting;
+  updateMotion();
 });
-visibility.observe(preview);
-document.addEventListener('visibilitychange', () => {
-  preview.classList.toggle('is-hidden', document.hidden);
-});
+visibility.observe(home);
+document.addEventListener('visibilitychange', updateMotion);
 reducedMotion.addEventListener('change', updateMotion);
 updateMotion();

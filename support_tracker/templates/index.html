@@ -1,63 +1,41 @@
 {% extends "base.html" %}
-{% set show_chart = plan['items'] | selectattr('segments') | list %}
+{% from "deadlines.html" import deadlines with context %}
 {% block head %}
-  {% if show_chart %}<script src="{{ url_for('static', path='timeline-preview.js') }}" defer></script>{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', path='aurora.css') }}?v=2">
+  <script type="module" src="{{ url_for('static', path='timeline-preview.js') }}?v=aurora"></script>
 {% endblock %}
 {% block content %}
-  <main id="main" class="wrap home">
-    <section class="home-hero" aria-labelledby="home-title">
+  <main id="main" class="home">
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-art">
+        <div class="aurora-mesh"></div>
+        <svg class="aurora-waves" viewBox="0 0 1440 560" preserveAspectRatio="none">
+          <path d="M-140 449C98 486 305 296 573 342S926 496 1188 286s313-211 413-174"/>
+          <path d="M-140 478C115 506 303 336 574 369S918 528 1185 321s309-207 416-173"/>
+          <path d="M-140 507C122 529 319 368 573 397S929 550 1186 357s314-210 415-166"/>
+          <path d="M-140 536C132 559 352 398 599 424s333 159 590-31 312-206 412-178"/>
+        </svg>
+      </div>
+    </div>
+    <section class="wrap home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <h1 id="home-title">{{ t('ซอฟต์แวร์ของคุณหมดอัปเดตเมื่อไร', 'When do security updates end?') }}</h1>
         <p>{{ t('เทียบวันสิ้นสุดอัปเดตความปลอดภัยของเวอร์ชันที่ใช้อยู่ เพื่อดูว่าควรวางแผนอัปเกรดตัวไหนก่อน',
                 'Compare the versions you run and see which upgrade to plan first.') }}</p>
-        <a class="button button-primary hero-cta" href="{{ catalog_url }}">{{ t('เลือกซอฟต์แวร์', 'Choose software') }}</a>
+        <div class="hero-actions">
+          <a class="button button-primary hero-cta" href="{{ catalog_url }}">{{ t('เลือกซอฟต์แวร์', 'Choose software') }}</a>
+          <button class="preview-motion" type="button" data-play="{{ t('เล่นภาพเคลื่อนไหว', 'Play motion') }}"
+                  data-pause="{{ t('พักภาพเคลื่อนไหว', 'Pause motion') }}" hidden>{{ t('พักภาพเคลื่อนไหว', 'Pause motion') }}</button>
+        </div>
       </div>
 
-      <section class="support-preview" aria-labelledby="support-preview-title" style="--today:{{ plan.today }}%">
+      <section class="support-preview deadline-panel" aria-labelledby="support-preview-title">
         <header class="preview-header">
-          <div>
-            <h2 id="support-preview-title">{{ t('ไทม์ไลน์ซัพพอร์ต', 'Support timeline') }}</h2>
-            <p>{{ t('วันสิ้นสุดการอัปเดตความปลอดภัยมาตรฐาน', 'End of standard security updates') }}</p>
-          </div>
-          {% if show_chart %}
-          <button class="preview-motion" type="button" data-play="{{ t('เล่นไฮไลต์', 'Play highlight') }}"
-                  data-pause="{{ t('พักไฮไลต์', 'Pause highlight') }}" hidden>{{ t('พักไฮไลต์', 'Pause highlight') }}</button>
-          {% endif %}
+          <h2 id="support-preview-title">{{ t('วันสิ้นสุดซัพพอร์ต', 'Support deadlines') }}</h2>
+          <p>{{ t('กำหนดอัปเดตความปลอดภัยมาตรฐานของรุ่นตัวอย่าง', 'Standard security deadlines for example versions') }}</p>
         </header>
-        {% if show_chart %}
-        <div class="preview-axis" aria-hidden="true">
-          {% for tick in plan.ticks %}<span style="--left:{{ tick.left }}%">{{ tick.year }}</span>{% endfor %}
-        </div>
-        {% endif %}
-        <ul class="preview-rows">
-          {% for item in plan['items'] %}
-          <li class="preview-row" data-product="{{ item.slug }}" data-action="{{ item.action }}">
-            <div class="preview-row-heading">
-              <strong>{{ item.name }} <span>{{ item.cycle }}</span></strong>
-              {% if item.standard.ends_on %}
-              <time datetime="{{ item.standard.ends_on }}">{{ date_text(item.standard.ends_on) }}</time>
-              {% else %}
-              <span>{{ t('รอข้อมูล', 'Awaiting data') }}</span>
-              {% endif %}
-            </div>
-            {% if item.segments %}
-            <div class="preview-track" aria-hidden="true" style="--delay:{{ loop.index0 * 1.6 }}s">
-              {% for tick in plan.ticks %}<i class="preview-gridline" style="--left:{{ tick.left }}%"></i>{% endfor %}
-              {% for segment in item.segments %}
-              <i class="preview-bar {{ segment.kind }}" style="--left:{{ segment.left }}%;--width:{{ segment.width }}%"></i>
-              {% endfor %}
-              <i class="preview-today-line"></i>
-              <i class="preview-highlight"></i>
-            </div>
-            {% endif %}
-            {% if item.freshness == 'stale' or item.freshness == 'unavailable' %}
-            <p class="preview-note">{{ item.reason }}</p>
-            {% endif %}
-          </li>
-          {% endfor %}
-        </ul>
+        {{ deadlines(plan, animated=true) }}
         <footer class="preview-footer">
-          <span{% if show_chart %} class="preview-today-key"{% endif %}>{{ t('วันนี้', 'Today') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time></span>
           <a href="{{ planner_url }}">{{ t('ดูแผนอัปเกรดตัวอย่าง', 'View example upgrade plan') }}</a>
         </footer>
       </section>

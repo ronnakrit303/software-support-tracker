@@ -1,0 +1,57 @@
+.home { position: relative; isolation: isolate; }
+
+.aurora {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 13%, #000 67%, transparent);
+}
+
+.aurora-art {
+  position: absolute;
+  inset: -24px;
+  mask-image: linear-gradient(90deg, #0003, #000 73%);
+}
+
+.aurora-mesh, .aurora-waves, .aurora-shader { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.aurora-mesh {
+  background:
+    radial-gradient(ellipse at 87% 24%, #257d9173, transparent 47%),
+    radial-gradient(ellipse at 65% 81%, #1c977359, transparent 48%),
+    radial-gradient(ellipse at 48% 20%, #34477d45, transparent 52%);
+}
+
+.aurora-waves {
+  fill: none;
+  stroke: #85dbd0;
+  stroke-width: 1.15;
+  opacity: 0.34;
+}
+
+.aurora-waves path:nth-child(even) { stroke: #86addd; }
+.aurora-waves path { vector-effect: non-scaling-stroke; }
+.aurora-shader { opacity: 0.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enabled .aurora-mesh { animation: aurora-mesh-drift 16s ease-in-out infinite alternate; }
+  .motion-enabled .aurora-waves { animation: aurora-wave-drift 11s ease-in-out infinite alternate; }
+  .home:not(.motion-running) :is(.aurora-mesh, .aurora-waves) { animation-play-state: paused; }
+
+  @keyframes aurora-mesh-drift {
+    from { transform: translate(-4%, -2%) scale(1.08); }
+    to { transform: translate(4%, 3%) scale(1.16); }
+  }
+
+  @keyframes aurora-wave-drift {
+    from { transform: translateY(3%) scaleX(1.06); }
+    to { transform: translateY(-4%) scaleX(1.03); }
+  }
+}
+
+@media (max-width: 45rem) {
+  .aurora-art { mask-image: linear-gradient(110deg, #0005, #000 85%); }
+  .aurora-waves { inset: 4rem 0 auto; height: 20rem; opacity: 0.26; }
+}

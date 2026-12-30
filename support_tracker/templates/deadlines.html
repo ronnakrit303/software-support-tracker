@@ -1,0 +1,57 @@
+{% macro deadlines(plan, animated=false) %}
+  {% if plan.deadline_axis %}
+  <div class="deadline-axis" aria-hidden="true">
+    <span>{{ date_text(plan.deadline_axis.start) }}</span>
+    <span>{{ date_text(plan.deadline_axis.end) }}</span>
+  </div>
+  {% endif %}
+  <ul class="deadline-rows"{% if plan.deadline_axis %} style="--today:{{ plan.deadline_axis.today }}%"{% endif %}>
+    {% for item in plan['items'] %}
+    <li class="deadline-row" data-chart-product="{{ item.slug }}" data-chart-action="{{ item.action }}">
+      <div class="deadline-summary">
+        {% if animated %}
+        <strong>{{ item.name }} {{ item.cycle }}</strong>
+        {% else %}
+        <a href="#plan-{{ item.slug }}">{{ item.name }} {{ item.cycle }}</a>
+        {% endif %}
+        <span class="deadline-action">{{ item.action_label }}</span>
+      </div>
+      <div class="deadline-date">
+        {% if item.standard.ends_on %}
+        <time datetime="{{ item.standard.ends_on }}">{{ date_text(item.standard.ends_on) }}</time>
+        {% if item.freshness == 'stale' %}
+        <span>{{ t('ข้อมูลเก่า ควรยืนยันกับผู้ผลิต', 'Stale data. Verify with the vendor.') }}</span>
+        {% elif item.standard.days_to_cutoff is none %}
+        <span>{{ t('ผู้ผลิตระบุเฉพาะเดือน', 'Vendor specifies a month only') }}</span>
+        {% elif item.standard.days_to_cutoff > 0 %}
+        <span>{{ t('เหลือ %s วัน', '%s days left') | format(item.standard.days_to_cutoff) }}</span>
+        {% elif item.standard.days_to_cutoff == 0 %}
+        <span>{{ t('วันสุดท้าย', 'Final day') }}</span>
+        {% else %}
+        <span>{{ t('สิ้นสุดแล้ว %s วัน', 'Ended %s days ago') | format(-item.standard.days_to_cutoff) }}</span>
+        {% endif %}
+        {% else %}
+        <span>{{ t('ยังไม่มีวันสิ้นสุดที่ยืนยันได้', 'End date unconfirmed') }}</span>
+        {% endif %}
+      </div>
+      {% if plan.deadline_axis %}
+      <div class="deadline-track" aria-hidden="true"{% if animated %} style="--delay:{{ loop.index0 * 1.6 }}s"{% endif %}>
+        <i class="deadline-today"></i>
+        {% if item.deadline_mark %}
+        <i class="deadline-mark{% if item.deadline_mark.month %} deadline-month{% endif %}"
+           style="--left:{{ item.deadline_mark.left }}%;--width:{{ item.deadline_mark.width }}%"></i>
+        {% if animated %}<i class="preview-highlight"></i>{% endif %}
+        {% endif %}
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if plan.deadline_axis %}
+  <ul class="deadline-key">
+    <li><i class="key-today" aria-hidden="true"></i>{{ t('วันนี้', 'Today') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time></li>
+    <li><i class="key-exact" aria-hidden="true"></i>{{ t('วันสิ้นสุด', 'End date') }}</li>
+    <li><i class="key-month" aria-hidden="true"></i>{{ t('ระบุเพียงเดือน', 'Month only') }}</li>
+  </ul>
+  {% endif %}
+{% endmacro %}

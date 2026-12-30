@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% from "deadlines.html" import deadlines with context %}
 {% block title %}{{ t('แผนอัปเกรด', 'Upgrade planner') }} | Software Support Tracker{% endblock %}
 {% block head %}
-  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}?v=dark-ledger">
+  <link rel="stylesheet" href="{{ url_for('static', path='planner.css') }}?v=deadlines">
 {% endblock %}
 {% block content %}
   <main id="main" class="wrap planner">
@@ -21,47 +22,53 @@
     {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
     {% if plan %}
     <section class="planner-section" aria-labelledby="timeline-heading">
-      <h2 id="timeline-heading">{{ t('กำหนดซัพพอร์ตบนไทม์ไลน์', 'Support timeline') }}</h2>
-      <div class="timeline" style="--today:{{ plan.today }}%;--warning-width:{{ plan.warning_width }}%">
-        <div class="timeline-row timeline-axis" aria-hidden="true">
-          <span>{{ t('ซอฟต์แวร์ที่เลือก', 'Selected software') }}</span>
-          <div class="timeline-scale">
-            <span class="timeline-today-label">{{ t('วันนี้', 'Today') }}</span>
-            {% for tick in plan.ticks %}
-            <span class="timeline-tick" style="--left:{{ tick.left }}%">{{ tick.year }}</span>
-            {% endfor %}
-          </div>
-        </div>
-        {% for item in plan['items'] %}
-        <div class="timeline-row" data-action="{{ item.action }}">
-          <div class="timeline-product">
-            <a href="#plan-{{ item.slug }}">{{ item.name }} <span>{{ item.cycle }}</span></a>
-            <span class="planner-status">{{ item.action_label }}</span>
-          </div>
-          <div class="timeline-track">
-            <div class="timeline-marks" aria-hidden="true">
-              <div class="timeline-warning"></div>
+      <h2 id="timeline-heading">{{ t('อัปเดตความปลอดภัยสิ้นสุดเมื่อไร', 'When security updates end') }}</h2>
+      <p class="timeline-intro">{{ t('เรียงรุ่นที่ควรตรวจอัปเกรดก่อนขึ้นบนสุด กดชื่อรุ่นเพื่อดูเหตุผลและแหล่งอ้างอิง',
+                                    'Versions that need attention come first. Select a version to see why and check its sources.') }}</p>
+      <div class="deadline-panel">{{ deadlines(plan) }}</div>
+      <details class="support-details">
+        <summary>{{ t('ดูช่วงซัพพอร์ตทั้งหมด รวมซัพพอร์ตขยาย', 'Show all support phases, including extensions') }}</summary>
+        <div class="timeline" style="--today:{{ plan.today }}%;--warning-width:{{ plan.warning_width }}%">
+          <div class="timeline-row timeline-axis" aria-hidden="true">
+            <span>{{ t('ซอฟต์แวร์ที่เลือก', 'Selected software') }}</span>
+            <div class="timeline-scale">
+              <span class="timeline-today-label">{{ t('วันนี้', 'Today') }}</span>
               {% for tick in plan.ticks %}
-              <i class="timeline-gridline" style="--left:{{ tick.left }}%"></i>
+              <span class="timeline-tick" style="--left:{{ tick.left }}%">{{ tick.year }}</span>
               {% endfor %}
-              {% for segment in item.segments %}
-              <i class="timeline-bar {{ segment.kind }}"
-                style="--left:{{ segment.left }}%;--width:{{ segment.width }}%"></i>
-              {% endfor %}
-              <i class="timeline-today"></i>
             </div>
-            {% if not item.segments %}<span class="timeline-empty">{{ t('รอช่วงซัพพอร์ตที่ยืนยันได้', 'Waiting for a confirmed support window') }}</span>{% endif %}
           </div>
+          {% for item in plan['items'] %}
+          <div class="timeline-row" data-action="{{ item.action }}">
+            <div class="timeline-product">
+              <a href="#plan-{{ item.slug }}">{{ item.name }} <span>{{ item.cycle }}</span></a>
+              <span class="planner-status">{{ item.action_label }}</span>
+            </div>
+            <div class="timeline-track">
+              <div class="timeline-marks" aria-hidden="true">
+                <div class="timeline-warning"></div>
+                {% for tick in plan.ticks %}
+                <i class="timeline-gridline" style="--left:{{ tick.left }}%"></i>
+                {% endfor %}
+                {% for segment in item.segments %}
+                <i class="timeline-bar {{ segment.kind }}"
+                  style="--left:{{ segment.left }}%;--width:{{ segment.width }}%"></i>
+                {% endfor %}
+                <i class="timeline-today"></i>
+              </div>
+              {% if not item.segments %}<span class="timeline-empty">{{ t('รอช่วงซัพพอร์ตที่ยืนยันได้', 'Waiting for a confirmed support window') }}</span>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+          <ul class="timeline-key" aria-label="{{ t('คำอธิบายไทม์ไลน์', 'Timeline legend') }}">
+            <li><span class="standard" aria-hidden="true"></span> {{ t('ซัพพอร์ตมาตรฐาน', 'Standard / active support') }}</li>
+            <li><span class="security" aria-hidden="true"></span> {{ t('ดูแลความปลอดภัยเป็นหลัก', 'Security maintenance') }}</li>
+            <li><span class="extended" aria-hidden="true"></span> {{ t('ซัพพอร์ตขยายตามเงื่อนไข', 'Conditional extended support') }}</li>
+            <li><span class="month" aria-hidden="true"></span> {{ t('กำหนดระดับเดือน', 'Month-only deadline') }}</li>
+            <li><span class="warning" aria-hidden="true"></span> {{ t('%s วันข้างหน้า', 'Next %s days') | format(plan.warning_days) }}</li>
+          </ul>
         </div>
-        {% endfor %}
-        <ul class="timeline-key" aria-label="{{ t('คำอธิบายไทม์ไลน์', 'Timeline legend') }}">
-          <li><span class="standard" aria-hidden="true"></span> {{ t('ซัพพอร์ตมาตรฐาน', 'Standard / active support') }}</li>
-          <li><span class="security" aria-hidden="true"></span> {{ t('ดูแลความปลอดภัยเป็นหลัก', 'Security maintenance') }}</li>
-          <li><span class="extended" aria-hidden="true"></span> {{ t('ซัพพอร์ตขยายตามเงื่อนไข', 'Conditional extended support') }}</li>
-          <li><span class="month" aria-hidden="true"></span> {{ t('กำหนดระดับเดือน', 'Month-only deadline') }}</li>
-          <li><span class="warning" aria-hidden="true"></span> {{ t('%s วันข้างหน้า', 'Next %s days') | format(plan.warning_days) }}</li>
-        </ul>
-      </div>
+      </details>
     </section>
 
     <section class="planner-section" aria-labelledby="queue-heading">

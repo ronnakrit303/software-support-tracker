@@ -140,8 +140,10 @@ def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
     seed_all(db, now)
     with TestClient(create_app(db, clock=lambda: now)) as client:
         home = client.get("/?lang=en")
-        assert 'class="support-preview"' in home.text
-        assert home.text.count('class="preview-today-line"') == len(CORE_PRODUCTS)
+        assert 'class="support-preview deadline-panel"' in home.text
+        assert home.text.count('class="deadline-today"') == len(CORE_PRODUCTS)
+        assert home.text.count('class="deadline-mark deadline-month"') == 2
+        assert home.text.count('class="deadline-mark"') == 1
         assert 'datetime="2027-06-01"' in home.text
         for vendor in VENDORS.values():
             ends_on = vendor["official"]["standard"]["ends_on"]
@@ -156,7 +158,7 @@ def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
             view = client.get(path, params={"php": "8.5", "lang": "en"})
             assert view.status_code == 200
             assert '/catalog?selection=custom&amp;php=8.5&amp;lang=en' in view.text
-            assert '<form id="stack"' not in view.text and 'class="support-preview"' not in view.text
+            assert '<form id="stack"' not in view.text and 'class="support-preview deadline-panel"' not in view.text
 
 
 def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypatch):
@@ -308,8 +310,8 @@ def test_database_failure_returns_unavailable(tmp_path):
         db.unlink()
         assert client.get("/health").status_code == 503
         home = client.get("/?lang=en")
-        assert home.status_code == 200 and "Awaiting data" in home.text
-        assert 'class="preview-bar' not in home.text and 'timeline-preview.js' not in home.text
+        assert home.status_code == 200 and "End date unconfirmed" in home.text
+        assert 'class="deadline-mark' not in home.text
         page = client.get("/catalog")
         assert page.status_code == 503
         assert "เปิดข้อมูลไม่ได้" in page.text

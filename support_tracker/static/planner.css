@@ -21,6 +21,15 @@
 .planner-title p, #queue-description { color: var(--muted); }
 .planner-section { margin-top: 1.9rem; }
 .planner-section h2 { margin-bottom: 0.65rem; }
+.timeline-intro { margin-bottom: 0.75rem; color: var(--muted); }
+.support-details { margin-top: 0.85rem; }
+.support-details summary {
+  width: fit-content;
+  margin-bottom: 0.55rem;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
 
 .timeline {
   padding: 1rem clamp(0.75rem, 3vw, 1.25rem);

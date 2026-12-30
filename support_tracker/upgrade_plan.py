@@ -69,6 +69,32 @@ def cutoff_interval(window: SupportWindow) -> tuple[date, date]:
     return first, first.replace(day=monthrange(first.year, first.month)[1])
 
 
+def build_deadline_axis(items: list[dict], as_of: date) -> dict | None:
+    intervals = {
+        item["slug"]: cutoff_interval(item["official"].standard)
+        for item in items if item["official"] and item["official"].standard
+    }
+    if not intervals:
+        return None
+
+    earliest = min(as_of - timedelta(days=30), *(first for first, _ in intervals.values()))
+    latest = max(as_of + timedelta(days=90), *(last for _, last in intervals.values()))
+    start = earliest.replace(day=1)
+    end = latest.replace(day=monthrange(latest.year, latest.month)[1]) + DAY
+    axis = Timeline(start, end)
+    for item in items:
+        if item["slug"] in intervals:
+            first, last = intervals[item["slug"]]
+            month = first != last
+            left = axis.position(first)
+            item["deadline_mark"] = {
+                "left": left,
+                "width": round(axis.position(last + DAY) - left, 4) if month else 0,
+                "month": month,
+            }
+    return {"start": start.isoformat()[:7], "end": latest.isoformat()[:7], "today": axis.position(as_of)}
+
+
 def timeline_segments(
     official: OfficialRelease | None, timeline: Timeline, *, include_extended: bool = True,
 ) -> list[dict]:
@@ -148,6 +174,7 @@ def build_upgrade_plan(
     years = [*range(start_year, end_year, tick_step), end_year]
     return {
         "items": items,
+        "deadline_axis": build_deadline_axis(items, as_of),
         "ticks": [{"year": year, "left": timeline.position(date(year, 1, 1))} for year in years],
         "today": timeline.position(as_of),
         "warning_width": round(timeline.position(warning_end) - timeline.position(as_of), 4),
