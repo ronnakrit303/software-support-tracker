@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · เปลี่ยนโลโก้ ธีม และพื้นหลัง
+
+- เจ้าของรับทิศทางไทม์ไลน์จากข้อมูลจริงและขอปรับอัตลักษณ์เว็บใน [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) วาด `tracker-mark.svg` เป็นแถบช่วงซัพพอร์ตกับเส้นวันอ้างอิง ใช้เป็นโลโก้และ favicon
+- แยกสีพื้น สีองค์ประกอบ และสีสถานะตามแนวทาง [IBM Carbon](https://carbondesignsystem.com/guidelines/color/overview/) ใช้หัวเว็บกรมท่า พื้นกระดาษโทนอุ่น กริดจางบนหน้าแรก และสีอำพันสำหรับเส้น «วันนี้» ในหน้าแรกกับ Planner
+- pytest ผ่าน 83 กรณี Ruff ผ่าน ตรวจ Preview `http://127.0.0.1:51978/` ใน Chromium ผ่านหน้าแรก แค็ตตาล็อก ผลเปรียบเทียบ และ Planner รวมทั้งการเล่นไฮไลต์และ reduced motion ภาพ `identity-desktop.png` และ `identity-mobile.png` อยู่ใต้ `data/issue-59-versions-preview/` รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
 ## 2026-12-30 · ใช้ไทม์ไลน์ซัพพอร์ตจริงบนหน้าแรก
 
 - หลังตรวจหน้าแรก เจ้าของเลือกไทม์ไลน์แบบเครื่องมือสำหรับ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) หน้าแรกใช้ `compare_release` และ `build_upgrade_plan` กับ Snapshot ของ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 แสดงช่วงมาตรฐาน วันสิ้นสุดจากผู้ผลิต และเส้นวันนี้ ส่วนรายละเอียดช่วงซัพพอร์ตขยายอยู่ใน Planner
