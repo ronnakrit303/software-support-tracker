@@ -66,6 +66,7 @@
 
 ## รอตัดสินใจ
 
+- [Issue #64](https://github.com/ronnakrit303/software-support-tracker/issues/64) ปรับ [README](../../README.md) ให้เริ่มจากวิธีลองใช้เว็บและตัวอย่าง Planner ต่อด้วยที่มาข้อมูล สถาปัตยกรรม หลักฐานการปล่อย และวิธีรันในเครื่อง ภาพ Planner มาจาก UI ที่ใช้งานบน Public รอตรวจร่าง
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 
