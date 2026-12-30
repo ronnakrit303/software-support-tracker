@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · กราฟวันสิ้นสุดแบบย่อและฉาก Aurora
+
+- ปรับกราฟตาม [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ให้เห็นวันและสถานะต่อแถว จุดคือวันแน่นอน กรอบคือกำหนดระดับเดือน จัดช่วงแกนตามวันและรุ่นที่เลือก และเปิดกราฟ Full Support จาก Planner ได้ วันที่ ข้อมูลเก่า และลำดับยังใช้กฎเดิม
+- หน้าแรกใช้ SVG waves, mesh gradient และ GSAP สำหรับพาดหัวและ mouse parallax พร้อม Three.js shader ที่ตอบสนองต่อเมาส์ เอฟเฟกต์อยู่หลังส่วนเนื้อหา ใช้ปุ่มพักร่วมกัน เคารพ reduced motion มี CSS/SVG สำรองเมื่อ WebGL ใช้ไม่ได้ และให้กราฟอ่านได้เมื่อปิด JavaScript รายละเอียดไลบรารีและวิธีสร้างไฟล์อยู่ใน `support_tracker/static/vendor/README.md`
+- ตรวจ Chromium เดสก์ท็อปและมือถือ รวมการวาด WebGL ใน SwiftShader, parallax, ปุ่มพัก, reduced motion, WebGL ไม่พร้อม และ JavaScript ปิด ผ่านสคริปต์ `data/issue-59-versions-preview/check-aurora.py` ภาพ `aurora-desktop.png`, `aurora-mobile.png`, `deadlines-desktop.png` และ `deadlines-mobile.png` ในโฟลเดอร์เดียวกัน pytest 83 กรณีและ Ruff ผ่าน รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
 ## 2026-12-30 · เปลี่ยนเป็นธีมมืด
 
 - เปลี่ยนชุดสีที่ใช้ร่วมกันและ `color-scheme` เป็นมืดทั้งสี่หน้าใน [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ปรับสีข้อความ ปุ่ม ช่องเลือกเวอร์ชัน และสถานะให้ชัดบนพื้นกรมท่า ใช้สีอำพันกับโลโก้และเส้น «วันนี้»
