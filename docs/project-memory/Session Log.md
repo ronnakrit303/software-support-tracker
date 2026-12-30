@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ตรวจรับการแก้ Probe ใน PR #68
+
+- ตรวจ commit `03588a2` เทียบเกณฑ์แก้ Probe ใน [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ผ่านครบ รวม regression บน route จริง ผลเว็บล่มและ Snapshot เก่าที่แยกกัน ผลหลังคืน Staging และรายงานภาษาอังกฤษ [[Public Probe Incident 2026-12-30]] รัน pytest ผ่าน 87 กรณีและ Ruff ผ่าน
+- GitHub ยืนยันว่า Jenkins Build #89 ผ่านบน commit ที่ตรวจโค้ด รวม Required Checks `jenkins/pr/pip-audit` และ `jenkins/pr/gitleaks` ดูผล CI ของ commit สุดท้ายใน [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68)
+- คง #38 เปิดสำหรับตรวจการหยุดตามกำหนดของ pilot และผล Probe บน Public ส่วน #8 เปิดและพักเก็บยอด
+
 ## 2026-12-31 · แก้ Probe ที่แจ้งเว็บล่มหลังเปลี่ยน UI
 
 - ทำซ้ำ [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) บน Staging โดย HTTPS ทั้งสามหน้าได้ 200 แต่ Probe เดิมส่ง `WebAvailable=0` เพราะฟอร์มย้ายไป `/catalog` ปรับ Probe และเพิ่ม regression test ที่ใช้ route จริง จากเดิมที่ทดสอบแล้วล้มเหลวเป็นผ่านทั้งชุด 87 กรณี Ruff ผ่าน
