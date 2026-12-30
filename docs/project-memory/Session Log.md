@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ปล่อย Build #8 ขึ้น Public
+
+- เปิด [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) หลังเจ้าของอนุมัติปล่อย Public ตรวจ Jenkins Build #8, Trivy, SBOM, Image ID และ SHA-256 ตรงกับ Staging ส่ง Archive ไป S3 แบบมี Version แล้วสั่ง SSM สลับ Public Container จน Healthy ใน 7 วินาที
+- พักตัวนับก่อนทดสอบ และตรวจยอดรายวันก่อนสลับ ก่อนทดสอบ และหลังทดสอบแบบ read-only ตรงกัน ตรวจ HTTP redirect, TLS 1.3, `/health` และ Chrome 390 พิกเซลบน Public URL จริงครบ ค้นหา Node.js 22 และตรวจวันสิ้นสุดใน Compare กับ Planner ผ่าน
+- Public updater timer ยัง Active และ Staging Container คงเดิม หลักฐานอยู่ใน `data/public-pr60/` และ [[Public Launch and Measurement]] รอตรวจ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) คง #38 และ #8 เปิดและพักเก็บยอด #8
+
 ## 2026-12-30 · ปล่อย Build #8 บน Staging และตรวจ UI บนมือถือ
 
 - หลังยืนยัน AWS CLI ผู้ดูแล อัปเดต Smoke Test ของ Staging ให้ตรวจ Compare ได้ทั้งสองรูปแบบ แล้วใช้ STS Deploy Role ติดตั้ง Build #8 ผ่าน S3 Object Version และ SSM Document ของ Staging ใช้ 10 วินาทีจน Healthy Image ID และ Snapshot ตรงกับผลที่ตรวจ

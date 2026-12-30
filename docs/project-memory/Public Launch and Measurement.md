@@ -2,6 +2,14 @@
 
 หลักฐานและแผนวัดผลสำหรับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เจ้าของอนุมัติเปิดเว็บไซต์บน EC2 เดิมแล้ว [Software Support Tracker](https://software-support-tracker.duckdns.org/)
 
+## Public Release ของ UI จาก PR #60 · 2026-12-30
+
+- ปล่อยตาม [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) ใช้ Image เดียวกับที่ผ่าน [[Staging Rehearsal]] จาก Jenkins Release Build #8 ที่ `777f9c8` ตรวจ Trivy และ SBOM จาก Jenkins เทียบ Image ID กับ Staging และตรวจ SHA-256 ของ Archive `bfe1224c9371b9859c6d85102acac4e2dbf9bbf2533ac4647c7a7f875c7e8d6f` ก่อนส่งไป S3 prefix ของ Public
+- SSM ดึง Archive ด้วย Object Version ตรวจ checksum และ Image ID แล้วสลับเฉพาะ Public web จน Healthy ใน **7 วินาที** ตรวจ Container ของ Staging ว่าเป็นตัวเดิม Public ใช้ Docker gateway ที่กำหนดไว้และพอร์ต backend ที่ loopback รัน Updater ปกติหนึ่งรอบและยืนยัน Timer ยัง Active
+- จากภายนอก HTTP เปลี่ยนเป็น HTTPS ด้วย `308` ใช้ TLS 1.3 ผ่าน trust store ปกติและตรวจชื่อโฮสต์ `/health` ตอบ `200` ฐานข้อมูลอ่านได้และ Snapshot ของ Ubuntu, Python และ PostgreSQL สดครบ
+- Chrome ที่ 390 พิกเซลตรวจหน้าแรก ค้นหา กรณีไม่พบผล และส่ง Node.js 22 ไป Compare และ Planner ทั้งสี่หน้าตอบ `200` วันที่ 30 เม.ย. 2027 แสดงทั้ง Compare และ Planner สลับไทยแล้วยังคงเวอร์ชัน สเกลกราฟและตารางอ่านได้โดยไม่ล้นจอ
+- พักตัวนับก่อนทดสอบ `/compare` ตรวจว่า Container ใช้ตัวแปร Host ว่างและยืนยันแบบ read-only ว่าไฟล์ SQLite เดิมกับยอดรายวันเท่ากันก่อนสลับ Image ก่อนเริ่มทดสอบ และหลังทดสอบ Issue #38 และ #8 ยังเปิดอยู่ หลักฐานรวมถึงภาพมือถือเก็บที่ `data/public-pr60/`
+
 ## Public Release ของ UI จาก PR #26 · 2026-12-28
 
 - ใช้ Image เดียวกับที่ผ่าน [[Staging Rehearsal]] จาก Jenkins Release Build #6 ที่ `8a0ef66` ตาม [Issue #30](https://github.com/ronnakrit303/software-support-tracker/issues/30) SSM โหลด S3 Object Version ที่ตรวจ SHA-256 `1904036b85e24cae01f66c27f9ce0ed82c6e65dde4b5b47a373edea7c0dba34c` แล้วตรวจ Image ID ใช้ **7 วินาที** ตั้งแต่สลับ Public web จน Healthy
@@ -47,7 +55,7 @@
 
 5. ตั้ง A record ให้ชี้ Elastic IP ตรวจ AAAA ให้ตรงกับเส้นทางที่รองรับ ใช้ `ops/public/public.Caddyfile.example` เป็นตัวอย่าง Site Block โดยแทน `tracker.example.com` ด้วยชื่อที่อนุมัติและเก็บ Site Block ของ Staging ไว้ ตรวจ Caddy config ก่อน reload และให้ Caddy ออกใบรับรองสาธารณะ เว็บรับ HTTPS ที่ Caddy ส่วน Uvicorn รับจาก Loopback [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https)
 6. จากเครือข่ายภายนอก ตรวจ Certificate ด้วย Trust Store ปกติ, HTTP Redirect, HTTPS `/health` อ่านฐานข้อมูลได้และ Snapshots ครบและเป็น `fresh` และ `/compare?ubuntu=22.04&python=3.11&postgresql=15` แสดงสถานะและกำหนดตาม [[Lifecycle Rules]] ตรวจว่า Caddy ไม่เปิด Access Log สำหรับ Site นี้ และ Public Overlay ใช้ `--no-access-log` สำหรับ Uvicorn [Caddy log](https://caddyserver.com/docs/caddyfile/directives/log) · [Docker Compose merge](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/)
-7. เมื่อ Smoke Test ผ่าน ให้ตั้ง `SUPPORT_TRACKER_USAGE_HOST` เป็นชื่อจริง สร้าง Public web Container ใหม่ด้วย Compose ชุดเดิม แล้วบันทึกเวลาเริ่มสังเกตตาม `Asia/Bangkok` จากนั้นส่ง URL ให้กลุ่มทดลอง เมื่อจบรอบ ให้ Export ยอดและบันทึกเวลาตัดยอด สำรองไฟล์ข้อมูลของ Public ตามแผน แล้วหยุดหรือเปิดต่อภายในขอบเขตที่เจ้าของอนุมัติ
+7. เมื่อเจ้าของอนุมัติให้เริ่มเก็บผลหลัง Smoke Test ให้ตั้ง `SUPPORT_TRACKER_USAGE_HOST` เป็นชื่อจริง สร้าง Public web Container ใหม่ด้วย Compose ชุดเดิม แล้วบันทึกเวลาเริ่มสังเกตตาม `Asia/Bangkok` จากนั้นส่ง URL ให้กลุ่มทดลอง เมื่อจบรอบ ให้ Export ยอดและบันทึกเวลาตัดยอด สำรองไฟล์ข้อมูลของ Public ตามแผน แล้วหยุดหรือเปิดต่อภายในขอบเขตที่เจ้าของอนุมัติ
 
 ถ้า Release มีปัญหา ให้ใช้ Image ก่อนหน้าของ `sst-public` บนฐานข้อมูล Public เดิมแล้วตรวจ HTTPS ซ้ำ หากต้องหยุดเปิดเว็บ ให้ถอดเฉพาะ Public Site Block ออกจาก Caddy ตรวจ Config และ Reload แล้วหยุด Public web และ Timer ตามแผน เก็บผลวัดและหลักฐานไว้สำหรับตรวจสอบ
 

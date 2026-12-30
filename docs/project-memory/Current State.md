@@ -62,9 +62,10 @@
 
 - ตรวจรับ UI ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใน [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ครอบคลุมการค้นหาและเลือกเวอร์ชันจาก 10 ผลิตภัณฑ์ การคงค่าที่เลือกเมื่อสลับภาษา กราฟแท่งจำนวนวันในหน้าแรกและ Planner กับ Aurora ที่เล่นตามการตั้งค่าของเบราว์เซอร์ ตรวจ Preview ด้วย SQLite แยก ผลตรวจอยู่ใน [[Session Log]] สถานะ Deploy ให้ดูจาก Release ของ Staging และ Public
 
+- UI จาก PR #60 ใช้งานทั้ง Staging และ Public จาก Jenkins Release Build #8 ที่ `777f9c8` ตรวจ Image เดียวกันผ่าน S3 และ SSM ตาม [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) Public Healthy ใน 7 วินาที ตรวจ HTTPS, `/health`, ค้นหา, Compare และ Planner จากภายนอกด้วย Chrome 390 พิกเซลผ่าน ยอดรายวันคงเดิมตลอดการปล่อย ดู [[Public Launch and Measurement]] และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62)
+
 ## รอตัดสินใจ
 
-- UI จาก PR #60 ใช้งานบน Staging แล้วตาม [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) Jenkins Release Build #8 ที่ `777f9c8` จบ `SUCCESS` หลังติดตั้งผ่าน S3 และ SSM ใช้ 10 วินาทีจน Healthy ตรวจ HTTPS, Snapshot สดครบ และเส้นทางค้นหา → Compare → Planner ที่ 390 พิกเซลผ่าน รอเจ้าของตรวจผลและอนุมัติ Public ดู [[Staging Rehearsal]] และ [Draft PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62)
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
 
