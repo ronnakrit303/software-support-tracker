@@ -2,10 +2,10 @@
   padding-block: clamp(1.5rem, 3vw, 3rem) 4rem;
   --axis-column: minmax(9.5rem, 22%);
   --standard: var(--support-bar);
-  --security: #80aa94;
-  --extended: #96a7c5;
-  --month: #8b9aa3;
-  --warning-window: #6e542d;
+  --security: #c298eb;
+  --extended: #c0b5da;
+  --month: #a6a0b6;
+  --warning-window: #795332;
 }
 
 .planner-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }

@@ -71,28 +71,41 @@ def cutoff_interval(window: SupportWindow) -> tuple[date, date]:
 
 def build_deadline_axis(items: list[dict], as_of: date) -> dict | None:
     intervals = {
-        item["slug"]: cutoff_interval(item["official"].standard)
+        item["slug"]: tuple((day - as_of).days for day in cutoff_interval(item["official"].standard))
         for item in items if item["official"] and item["official"].standard
     }
     if not intervals:
         return None
 
-    earliest = min(as_of - timedelta(days=30), *(first for first, _ in intervals.values()))
-    latest = max(as_of + timedelta(days=90), *(last for _, last in intervals.values()))
-    start = earliest.replace(day=1)
-    end = latest.replace(day=monthrange(latest.year, latest.month)[1]) + DAY
-    axis = Timeline(start, end)
+    earliest = min(0, *(first for first, _ in intervals.values()))
+    latest = max(0, *(last for _, last in intervals.values()))
+    target_step = max(1, (latest - earliest + 3) // 4)
+    magnitude = 10 ** (len(str(target_step)) - 1)
+    step = next(multiple * magnitude for multiple in (1, 2, 5, 10) if multiple * magnitude >= target_step)
+    start = earliest // step * step
+    end = max(start + step, (latest + step - 1) // step * step)
+
+    def position(days: int) -> float:
+        return round(100 * (days - start) / (end - start), 4)
+
+    def span(left: int, right: int) -> dict:
+        return {"left": position(left), "width": round(position(right) - position(left), 4)}
+
     for item in items:
         if item["slug"] in intervals:
             first, last = intervals[item["slug"]]
-            month = first != last
-            left = axis.position(first)
-            item["deadline_mark"] = {
-                "left": left,
-                "width": round(axis.position(last + DAY) - left, 4) if month else 0,
-                "month": month,
+            # Draw a solid bar only over the days shared by every possible deadline.
+            nearest = first if first > 0 else min(0, last)
+            item["deadline_days"] = {
+                "first": first,
+                "last": last,
+                "solid": span(min(0, nearest), max(0, nearest)),
+                "range": span(first, last) if first != last else None,
             }
-    return {"start": start.isoformat()[:7], "end": latest.isoformat()[:7], "today": axis.position(as_of)}
+    return {
+        "today": position(0),
+        "ticks": [{"days": days, "left": position(days)} for days in range(start, end + 1, step)],
+    }
 
 
 def timeline_segments(

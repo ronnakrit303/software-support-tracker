@@ -9,7 +9,7 @@
     @view-transition { navigation: auto; }
   </style>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='tracker-mark.svg') }}">
-  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=motion-control">
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=days">
   {% block head %}{% endblock %}
 </head>
 <body{% if view == 'index' %} class="home-page"{% endif %}>

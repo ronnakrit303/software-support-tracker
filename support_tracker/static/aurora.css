@@ -19,9 +19,9 @@
 
 .aurora-mesh {
   background:
-    radial-gradient(ellipse at 87% 24%, #257d9173, transparent 47%),
-    radial-gradient(ellipse at 65% 81%, #1c977359, transparent 48%),
-    radial-gradient(ellipse at 48% 20%, #34477d45, transparent 52%);
+    radial-gradient(ellipse at 88% 22%, #7047ba9e, transparent 46%),
+    radial-gradient(ellipse at 78% 86%, #278f8399, transparent 46%),
+    radial-gradient(ellipse at 39% 69%, #9d543a45, transparent 44%);
 }
 
 .aurora-waves {
@@ -31,7 +31,7 @@
   opacity: 0.34;
 }
 
-.aurora-waves path:nth-child(even) { stroke: #86addd; }
+.aurora-waves path:nth-child(even) { stroke: #c3a2f2; }
 .aurora-waves path { vector-effect: non-scaling-stroke; }
 .aurora-shader { opacity: 0.8; }
 

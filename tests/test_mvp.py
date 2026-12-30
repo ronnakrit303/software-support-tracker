@@ -142,8 +142,8 @@ def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
         home = client.get("/?lang=en")
         assert 'class="support-preview deadline-panel"' in home.text
         assert home.text.count('class="deadline-today"') == len(CORE_PRODUCTS)
-        assert home.text.count('class="deadline-mark deadline-month"') == 2
-        assert home.text.count('class="deadline-mark"') == 1
+        assert home.text.count('class="deadline-range"') == 2
+        assert home.text.count('class="deadline-solid"') == 3
         assert 'datetime="2027-06-01"' in home.text
         for vendor in VENDORS.values():
             ends_on = vendor["official"]["standard"]["ends_on"]
@@ -311,7 +311,7 @@ def test_database_failure_returns_unavailable(tmp_path):
         assert client.get("/health").status_code == 503
         home = client.get("/?lang=en")
         assert home.status_code == 200 and "End date unconfirmed" in home.text
-        assert 'class="deadline-mark' not in home.text
+        assert 'class="deadline-solid"' not in home.text
         page = client.get("/catalog")
         assert page.status_code == 503
         assert "เปิดข้อมูลไม่ได้" in page.text
