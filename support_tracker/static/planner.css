@@ -1,11 +1,11 @@
 .planner {
   padding-block: clamp(1.5rem, 3vw, 3rem) 4rem;
   --axis-column: minmax(9.5rem, 22%);
-  --standard: #286577;
-  --security: #457761;
-  --extended: #527989;
-  --month: #63747b;
-  --warning-window: #fae9bf;
+  --standard: var(--support-bar);
+  --security: #80aa94;
+  --extended: #96a7c5;
+  --month: #8b9aa3;
+  --warning-window: #6e542d;
 }
 
 .planner-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
@@ -82,7 +82,7 @@
 .timeline .standard, .timeline .active { background: var(--standard); }
 .timeline .security { background: var(--security); }
 .timeline .extended {
-  background: repeating-linear-gradient(135deg, var(--extended) 0 2px, #dbe7e7 2px 5px);
+  background: repeating-linear-gradient(135deg, var(--extended) 0 2px, var(--surface) 2px 5px);
 }
 .timeline .month { background: var(--month); }
 .timeline .warning { background: var(--warning-window); }
