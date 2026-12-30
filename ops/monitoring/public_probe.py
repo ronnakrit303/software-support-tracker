@@ -39,7 +39,7 @@ def run_probe(event, now, get, cloudwatch):
         ],
     )
     # Logs omit response bodies and raw network errors.
-    result = {key: detail[key] for key in ("snapshots", "reason") if key in detail}
+    result = {key: detail[key] for key in ("snapshots", "path", "reason") if key in detail}
     return {"scheduled_at": slot.isoformat(), "metrics": signals, **result}
 
 

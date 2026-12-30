@@ -1,6 +1,6 @@
 # Current State
 
-อัปเดต 2026-12-30 เขตเวลา Asia/Bangkok
+อัปเดต 2026-12-31 เขตเวลา Asia/Bangkok
 
 ## ยืนยันแล้ว
 
@@ -72,6 +72,7 @@
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 - [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) อยู่ระหว่าง pilot ที่อนุมัติแล้ว งบ Monitoring ส่วนเพิ่ม US$2 ต่อเดือน เทียบประมาณการ US$1.61 ต่อเดือน รอผลเมื่อครบช่วงและทบทวนความต่อเนื่องของ Free account plan ก่อนใช้งานระยะยาว
+- ตรวจรับ Probe ฉบับแก้สำหรับ #38 ใน [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) แล้ว ผลบน Staging ยืนยันว่า Probe แยกเว็บล่มกับ Snapshot เก่าและอ่านค่าปกติได้หลังคืนระบบ คง #38 เปิดรอตรวจผลบน Public ดู [[Public Probe Incident 2026-12-30]]
 
 ## ขั้นถัดไป
 

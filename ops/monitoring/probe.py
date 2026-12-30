@@ -30,10 +30,14 @@ def fetch(address, hostname, context, path):
 
 
 def evaluate(get):
+    path = "/"
     try:
-        if b'id="stack"' not in get("/"):
-            raise ValueError("Home page did not contain the comparison form")
-        health = json.loads(get("/health"))
+        get(path)
+        path = "/catalog"
+        if b'id="stack"' not in get(path):
+            raise ValueError("Catalog did not contain the comparison form")
+        path = "/health"
+        health = json.loads(get(path))
         if not isinstance(health, dict) or health.get("database") != "readable" or health.get("status") != "ok":
             raise ValueError("Health response did not confirm a readable database")
         snapshots = health.get("snapshots")
@@ -41,7 +45,9 @@ def evaluate(get):
                 or any(not isinstance(state, str) or state not in SNAPSHOT_STATES for state in snapshots.values())):
             raise ValueError("Health response had an unexpected snapshot schema")
     except (OSError, HTTPException, ValueError) as error:
-        return {"WebAvailable": 0, "ProbeCompleted": 1}, {"reason": type(error).__name__, "detail": str(error)}
+        return {"WebAvailable": 0, "ProbeCompleted": 1}, {
+            "path": path, "reason": type(error).__name__, "detail": str(error),
+        }
 
     fresh = all(state == "fresh" for state in snapshots.values())
     return {"WebAvailable": 1, "SnapshotsFresh": int(fresh), "ProbeCompleted": 1}, {"snapshots": snapshots}
