@@ -64,6 +64,8 @@
 
 - UI จาก PR #60 ใช้งานทั้ง Staging และ Public จาก Jenkins Release Build #8 ที่ `777f9c8` ตรวจรับ [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) ใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) เทียบ Image เดียวกันผ่าน S3 และ SSM, HTTPS, `/health` และเส้นทางค้นหา → Compare → Planner ด้วย Chrome 390 พิกเซล Public Healthy ใน 7 วินาที ยอดรายวันคงเดิมและตัวนับพักอยู่ ดู [[Public Launch and Measurement]] และ [[Staging Rehearsal]]
 
+- ตรวจรับ [README](../../README.md) ฉบับปรับตาม [Issue #64](https://github.com/ronnakrit303/software-support-tracker/issues/64) ใน [PR #65](https://github.com/ronnakrit303/software-support-tracker/pull/65) เริ่มจากวิธีลองใช้และภาพ Planner จาก Public ตามด้วยที่มาข้อมูล สถาปัตยกรรม หลักฐาน Release Build #8 และวิธีรันในเครื่อง ตรวจว่าภาพทั้งสองแสดงใน GitHub แล้ว
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่

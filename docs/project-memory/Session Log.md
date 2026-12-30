@@ -2,6 +2,16 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ตรวจรับ README ใน PR #65
+
+- ตรวจครบ 5 เกณฑ์ของ [Issue #64](https://github.com/ronnakrit303/software-support-tracker/issues/64) ที่ `3fcd903` เทียบข้อความกับ Release Build #8 และตัวอย่าง Planner บน Public ตรวจลิงก์ภายใน 13 รายการ รัน pytest ผ่าน 84 กรณี และยืนยันว่า GitHub แสดงภาพ Planner กับ Architecture ในหน้า README
+- ตรวจพอร์ต 8000, health check และบริการ updater ใน Compose ตรวจ Public `/health` ผ่านและยอดรายวันยังคงเดิมจากการอ่านแบบ read-only ดู Required Checks ของ Commit สุดท้ายใน [PR #65](https://github.com/ronnakrit303/software-support-tracker/pull/65) ส่วน #38 และ #8 คงเปิดและพักเก็บยอด #8
+
+## 2026-12-30 · ปรับ README ให้ตรงกับ UI บน Public
+
+- [Issue #64](https://github.com/ronnakrit303/software-support-tracker/issues/64) ปรับข้อความสำหรับผู้อ่านใหม่และเปลี่ยนภาพตัวอย่างเป็น Planner ภาษาไทยจากเว็บ Public วันที่ 30 ธ.ค. 2026 ตรวจว่า Node.js 22 แสดงกำหนด 30 เม.ย. 2027 คงภาพ Architecture แบบแสดงทันทีและเชื่อมหลักฐานการปล่อย Build #8
+- ตรวจลิงก์และไฟล์ภาพภายใน Repo 13 รายการ ตรวจ Docker Compose ว่ามี web, updater, health check และพอร์ต 8000 รัน pytest ผ่าน 84 กรณี การถ่ายภาพใช้หน้า Planner ส่วน #38 และ #8 ยังเปิดและพักเก็บยอด #8
+
 ## 2026-12-30 · ตรวจรับการปล่อย Build #8 ใน PR #62
 
 - ตรวจครบ 5 เกณฑ์ของ [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) และ 4 เกณฑ์ของ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) เทียบ Jenkins Release Build #8, Trivy, SBOM, Image ID และ SHA-256 กับ S3 Object Version และผล SSM ของทั้งสองระบบ ตรวจหลักฐาน HTTPS และ Chrome ที่ 390 พิกเซลใน `data/staging-pr60/` และ `data/public-pr60/`
