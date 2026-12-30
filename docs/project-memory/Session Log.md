@@ -2,6 +2,12 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · เปลี่ยนเป็นธีมมืด
+
+- เปลี่ยนชุดสีที่ใช้ร่วมกันและ `color-scheme` เป็นมืดทั้งสี่หน้าใน [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ปรับสีข้อความ ปุ่ม ช่องเลือกเวอร์ชัน และสถานะให้ชัดบนพื้นกรมท่า ใช้สีอำพันกับโลโก้และเส้น «วันนี้»
+- ตรวจ Chromium ที่ 360, 390, 768 และ 1440 px ทั้งการเปลี่ยนหน้า วันที่จริง ไฮไลต์เล่นวน ปุ่มพัก และ reduced motion เปิด Preview ใหม่ที่ `http://127.0.0.1:51978/` ด้วยฐานข้อมูลแยก ภาพ `dark-desktop.png` และ `dark-mobile.png` อยู่ใต้ `data/issue-59-versions-preview/`
+- pytest ผ่าน 83 กรณี Ruff ผ่าน และ `/health` ตอบพร้อม Snapshot สามรายการที่สด รอตรวจธีมใน [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
 ## 2026-12-30 · เปลี่ยนโลโก้ ธีม และพื้นหลัง
 
 - เจ้าของรับทิศทางไทม์ไลน์จากข้อมูลจริงและขอปรับอัตลักษณ์เว็บใน [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) วาด `tracker-mark.svg` เป็นแถบช่วงซัพพอร์ตกับเส้นวันอ้างอิง ใช้เป็นโลโก้และ favicon
