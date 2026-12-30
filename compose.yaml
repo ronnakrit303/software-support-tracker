@@ -13,6 +13,8 @@ services:
     <<: *runtime
     build:
       context: .
+    environment:
+      FORWARDED_ALLOW_IPS: ${SUPPORT_TRACKER_FORWARDED_ALLOW_IPS:-127.0.0.1}
     ports:
       - "127.0.0.1:${SUPPORT_TRACKER_PORT:-8000}:8000"
     healthcheck:
