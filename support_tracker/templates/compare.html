@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ t('ผลการเปรียบเทียบ', 'Comparison results') }} | Software Support Tracker{% endblock %}
+{% block content %}
+  <main id="main" class="wrap workspace">
+    {% if error %}
+    <div class="page-heading"><h1>{{ t('ผลการเปรียบเทียบ', 'Comparison results') }}</h1></div>
+    <p class="notice error" role="alert">{{ error }}</p>
+    <a class="button button-primary" href="{{ catalog_url }}">{{ t('กลับไปเลือกเวอร์ชัน', 'Back to version selection') }}</a>
+    {% endif %}
+    {% if rows %}
+    <section aria-labelledby="results">
+      <div class="results-heading">
+        <div>
+          <h1 id="results">{{ t('ผลการเปรียบเทียบ', 'Comparison results') }}</h1>
+          <p>{{ t('ประเมินวันที่', 'As of') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time> {{ t('ตามเวลาไทย', 'Bangkok time') }}</p>
+        </div>
+        <div class="results-actions">
+          <a class="button button-secondary" href="{{ catalog_url }}">{{ t('แก้เวอร์ชัน', 'Edit versions') }}</a>
+          <a class="button button-primary" href="{{ planner_url }}">{{ t('ดูแผนอัปเกรด', 'Open upgrade planner') }}</a>
+        </div>
+      </div>
+      <div class="comparison">
+        {% for row in rows %}
+        <article class="release" data-product="{{ row.slug }}" data-support-status="{{ row.standard.status }}" data-freshness="{{ row.freshness }}">
+          <div class="release-title">
+            <h2>{{ row.name }} <span>{{ row.cycle }}</span></h2>
+            <p class="status">{{ labels[row.standard.status] }}</p>
+          </div>
+          <div>
+            <dl>
+              <div>
+                <dt>{{ t('สิ้นสุดการสนับสนุนมาตรฐาน', 'Standard support ends') }}</dt>
+                <dd>
+                  {% if row.standard.ends_on %}
+                  <time datetime="{{ row.standard.ends_on }}">{{ date_text(row.standard.ends_on) }}</time>
+                  {% if row.standard.days_to_cutoff == 0 %}<span class="detail">{{ t('วันสุดท้าย', 'Final day') }}</span>
+                  {% elif row.standard.status == 'near_eol' and row.standard.days_to_cutoff is not none %}<span class="detail">{{ t('เหลือ %s วัน', '%s days left') | format(row.standard.days_to_cutoff) }}</span>
+                  {% elif row.standard.status == 'unknown' %}<span class="detail">{{ t('แหล่งทางการระบุเฉพาะเดือน', 'The vendor specifies a month only') }}</span>
+                  {% endif %}
+                  {% else %}{{ t('ยังไม่มีวันที่ที่ยืนยันได้', 'No confirmed date yet') }}{% endif %}
+                </dd>
+              </div>
+              {% if row.extended %}
+              <div data-support="extended">
+                <dt>{{ 'Debian LTS' if row.slug == 'debian' else 'Ubuntu Pro ESM' }}</dt>
+                <dd>
+                  <time datetime="{{ row.extended.ends_on }}">{{ date_text(row.extended.ends_on) }}</time>
+                  {% if row.slug == 'debian' %}
+                  <span class="detail">{{ t('ขึ้นกับแพ็กเกจและสถาปัตยกรรมที่รองรับ', 'Coverage depends on the package and architecture') }}</span>
+                  <a href="{{ row.extended.source_url }}">{{ t('ดูขอบเขต LTS', 'See LTS coverage') }}</a>
+                  {% else %}
+                  <span class="detail">{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตของแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage') }}</span>
+                  <a href="{{ row.extended.source_url }}">{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}</a>
+                  {% endif %}
+                </dd>
+              </div>
+              {% endif %}
+              {% if row.snapshot.last_success_at %}
+              <div>
+                <dt>{{ t('อัปเดตสำเร็จล่าสุด', 'Last successful refresh') }}</dt>
+                <dd><time datetime="{{ row.snapshot.last_success_at.isoformat() }}">{{ timestamp_text(row.snapshot.last_success_at) }}</time></dd>
+              </div>
+              {% endif %}
+            </dl>
+            <p class="source"><a href="{{ row.official_url }}">{{ t('เอกสารทางการของ %s', 'Official %s documentation') | format(row.name) }}</a></p>
+            {% if row.freshness == 'unavailable' %}<p class="notice" data-notice="waiting">{{ t('รอข้อมูล · ยังไม่มีการอัปเดตสำเร็จ', 'Waiting for the first successful refresh') }}</p>{% endif %}
+            {% if row.snapshot.refresh_failed %}<p class="notice" data-notice="refresh-failed">{{ t('ดึงข้อมูลล่าสุดไม่สำเร็จ', 'The latest refresh failed') }}{% if row.snapshot.last_success_at %} · {{ t('กำลังแสดงข้อมูลชุดก่อนหน้า', 'Showing the previous snapshot') }}{% endif %}</p>{% endif %}
+            {% if row.freshness == 'stale' %}<p class="notice" data-notice="stale">{{ t('ข้อมูลล้าสมัย · Snapshot มีอายุอย่างน้อย 48 ชั่วโมง', 'Stale data · Snapshot is at least 48 hours old') }}</p>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+{% endblock %}

@@ -7,7 +7,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from support_tracker.catalog import PRODUCTS
+from support_tracker.catalog import CORE_PRODUCTS, PRODUCTS
 from support_tracker.lifecycle import assess
 from support_tracker.storage import initialize, read_snapshots, record_refresh
 from support_tracker.updater import refresh_product
@@ -62,7 +62,7 @@ def test_comparison_with_three_products_and_no_account(tmp_path):
     now = datetime.fromisoformat("2027-06-01T02:00:00Z")
     seed_all(db, now)
     with TestClient(create_app(db, clock=lambda: now)) as client:
-        picker = client.get("/")
+        picker = client.get("/catalog")
         assert picker.status_code == 200
         assert 'lang="th"' in picker.text
         assert 'name="ubuntu"' in picker.text
@@ -81,8 +81,103 @@ def test_comparison_with_three_products_and_no_account(tmp_path):
         assert client.get("/health").json() == {
             "status": "ok",
             "database": "readable",
-            "snapshots": {slug: "fresh" for slug in PRODUCTS},
+            "snapshots": {slug: "fresh" for slug in CORE_PRODUCTS},
         }
+
+
+def test_new_products_with_reviewed_dates_leave_existing_monitoring_intact(tmp_path):
+    now = datetime.fromisoformat("2026-12-29T08:00:00Z")
+    db = tmp_path / "expanded.sqlite"
+    seed_all(db, now)
+    products = fixture("expanded-releases.json")["products"]
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        home = client.get("/catalog")
+        tracked = ("ubuntu", "python", "postgresql")
+        for slug, metadata in products.items():
+            assert f'<option value="{slug}">' in home.text
+            assert f'<select id="{slug}" name="{slug}">' not in home.text
+            assert refresh(db, slug, lambda: now, metadata["feed"])
+            for cycle, ends_on in metadata["official_security_end"].items():
+                response = client.get("/upgrade-plan", params={slug: cycle, "lang": "en"})
+                assert response.status_code == 200
+                if ends_on:
+                    assert f'datetime="{ends_on}"' in response.text
+                else:
+                    assert 'data-action="review"' in response.text
+                    assert "no confirmed support end date" in response.text
+                assert f'id="plan-{slug}"' in response.text
+        for route in ("/compare", "/upgrade-plan"):
+            debian = client.get(route, params={"debian": "12", "lang": "en"})
+            assert 'datetime="2026-07-11"' in debian.text
+            assert 'datetime="2028-06-30"' in debian.text
+            assert "Debian LTS" in debian.text and "Ubuntu Pro" not in debian.text
+        ruby = client.get("/compare", params={"ruby": "1.9.3", "lang": "en"})
+        assert ruby.status_code == 200 and 'data-support-status="unknown"' in ruby.text
+        assert client.get("/health").json()["snapshots"] == dict.fromkeys(tracked, "fresh")
+
+
+def test_language_switch_carries_versions_through_comparison_and_planner(tmp_path):
+    now = datetime.fromisoformat("2027-06-01T02:00:00Z")
+    db = tmp_path / "languages.sqlite"
+    seed_all(db, now)
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        english = client.get("/compare", params={"ubuntu": "22.04", "lang": "en"})
+        assert english.status_code == 200
+        assert 'lang="en"' in english.text
+        assert "Comparison results" in english.text
+        assert "1 June 2027" in english.text
+        assert '/upgrade-plan?ubuntu=22.04&amp;lang=en' in english.text
+        assert '/compare?ubuntu=22.04" lang="th"' in english.text
+        assert "Stack upgrade planner" in client.get("/upgrade-plan?ubuntu=22.04&lang=en").text
+        assert "ผลการเปรียบเทียบ" in client.get("/compare?ubuntu=22.04").text
+        assert "Choose a PHP version" in client.get("/compare?php=unknown&lang=en").text
+        assert 'value="8.5" selected' in client.get("/?lang=en&php=8.5").text
+
+
+def test_home_catalog_comparison_and_planner_have_separate_views(tmp_path):
+    db = tmp_path / "separate-views.sqlite3"
+    now = datetime.fromisoformat("2027-06-01T02:00:00Z")
+    seed_all(db, now)
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        home = client.get("/?lang=en")
+        assert 'class="support-preview deadline-panel"' in home.text
+        assert home.text.count('class="deadline-today"') == len(CORE_PRODUCTS)
+        assert home.text.count('class="deadline-range"') == 2
+        assert home.text.count('class="deadline-solid"') == 3
+        assert 'datetime="2027-06-01"' in home.text
+        for vendor in VENDORS.values():
+            ends_on = vendor["official"]["standard"]["ends_on"]
+            assert f'datetime="{ends_on}"' in home.text
+        assert 'class="preview-bar extended"' not in home.text
+        assert '<form id="stack"' not in home.text and '/catalog?lang=en' in home.text
+        legacy = client.get("/?php=8.5&lang=en", follow_redirects=False)
+        assert legacy.status_code == 307
+        assert legacy.headers["location"].endswith("/catalog?php=8.5&lang=en")
+        assert '<form id="stack"' in client.get(legacy.headers["location"]).text
+        for path in ("/compare", "/upgrade-plan"):
+            view = client.get(path, params={"php": "8.5", "lang": "en"})
+            assert view.status_code == 200
+            assert '/catalog?selection=custom&amp;php=8.5&amp;lang=en' in view.text
+            assert '<form id="stack"' not in view.text and 'class="support-preview deadline-panel"' not in view.text
+
+
+def test_picker_renders_only_selected_rows_with_200_products(tmp_path, monkeypatch):
+    original = PRODUCTS["php"]
+    sample_count = 200 - len(PRODUCTS)
+    for i in range(sample_count):
+        monkeypatch.setitem(PRODUCTS, f"sample-{i}", replace(original, name=f"Sample {i}"))
+
+    last = f"sample-{sample_count - 1}"
+    with TestClient(create_app(tmp_path / "large-catalog.sqlite")) as client:
+        home = client.get("/catalog")
+        assert home.text.count('class="picker-row" data-product=') == 3
+        assert f'<option value="{last}">Sample {sample_count - 1}</option>' in home.text
+        native = client.get("/catalog", params={"selection": "custom", "add": last, "lang": "en"})
+        assert native.text.count('class="picker-row" data-product=') == 1
+        assert f'<select id="{last}" name="{last}">' in native.text
+        assert 'value="8.4" selected' in native.text
+        removed = client.get("/catalog", params={"selection": "custom", "remove": last, last: "8.4"})
+        assert 'class="picker-row" data-product=' not in removed.text
 
 
 @pytest.mark.parametrize("case", STATUS_CASES, ids=lambda case: case["id"])
@@ -185,10 +280,10 @@ def test_empty_start_unreviewed_versions_and_invalid_input(tmp_path):
         assert client.get("/compare?python=99.99").status_code == 400
         assert refresh(db, "python", lambda: now, [
             VENDORS["python-3.11"]["feed_release"],
-            {"name": "3.12", "eolFrom": "2028-10-31"},
+            {"name": "99.1", "eolFrom": "2028-10-31"},
         ])
-        assert 'value="3.12"' in client.get("/").text
-        result = client.get("/compare?python=3.12")
+        assert 'value="99.1"' in client.get("/catalog").text
+        result = client.get("/compare?python=99.1")
         assert result.status_code == 200
         assert 'data-support-status="unknown"' in result.text
         assert "2028-10-31" not in result.text
@@ -214,7 +309,10 @@ def test_database_failure_returns_unavailable(tmp_path):
     with TestClient(create_app(db)) as client:
         db.unlink()
         assert client.get("/health").status_code == 503
-        page = client.get("/")
+        home = client.get("/?lang=en")
+        assert home.status_code == 200 and "End date unconfirmed" in home.text
+        assert 'class="deadline-solid"' not in home.text
+        page = client.get("/catalog")
         assert page.status_code == 503
         assert "เปิดข้อมูลไม่ได้" in page.text
 

@@ -1,6 +1,6 @@
 # Project Index
 
-Software Support Tracker เป็นเว็บสาธารณะภาษาไทยสำหรับเปรียบเทียบสถานะการสนับสนุนด้านความปลอดภัยของ Ubuntu, Python และ PostgreSQL ในหน้าเดียว
+Software Support Tracker เป็นเว็บสาธารณะสำหรับเปรียบเทียบสถานะซัพพอร์ตและจัดลำดับแผนอัปเกรด ดูชุดผลิตภัณฑ์ใน [[Lifecycle Rules]] และสถานะการปล่อยใน [[Current State]]
 
 เริ่มที่ [[Current State]] ทุก Session แล้วเปิดเฉพาะโน้ตที่เกี่ยวข้องกับงานปัจจุบัน
 

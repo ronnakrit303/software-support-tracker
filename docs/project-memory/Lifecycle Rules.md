@@ -42,9 +42,29 @@
 - เมื่อดึงข้อมูลล้มเหลวและมี snapshot ให้คง snapshot กับ `last_success_at` เดิม คำนวณสถานะจากวันปัจจุบัน และแสดงว่าดึงข้อมูลล่าสุดไม่สำเร็จ ถ้า snapshot stale ให้แสดงทั้งเวลาที่อัปเดตสำเร็จและคำเตือนข้อมูลล้าสมัย
 - เมื่อดึงข้อมูลล้มเหลวและยังไม่มี snapshot ให้แสดง `unavailable` สำหรับความสดของข้อมูล ข้อความ **รอข้อมูล** กับสถานะ `unknown` และไม่แสดงเวลาอัปเดตสำเร็จ ความล้มเหลวของผลิตภัณฑ์หนึ่งไม่ขัดขวางการบันทึก snapshot ของอีกผลิตภัณฑ์
 
+## ผลิตภัณฑ์ที่เพิ่มใน PR #60
+
+ตรวจแหล่งผู้ผลิตและ Feed วันที่ 29 ธันวาคม 2026 โค้ดใน `support_tracker/catalog.py` ใช้วันที่สิ้นสุด Security Support ที่ตรวจจากผู้ผลิต ส่วน cycle อื่นใน Feed รอยืนยันกำหนดตามกฎเดิม
+
+| ผลิตภัณฑ์ | วันสิ้นสุดซัพพอร์ตที่ตรวจแล้ว | แหล่ง |
+| --- | --- | --- |
+| Node.js | 22 ถึง `2027-04-30` และ 24 ถึง `2028-04-30` | วันสุดท้ายของ Active อยู่ก่อนวันเริ่ม Maintenance หนึ่งวัน [Node.js Release Schedule](https://github.com/nodejs/Release/blob/main/schedule.json) |
+| PHP | 8.4 ถึง `2028-12-31` และ 8.5 ถึง `2029-12-31` | ใช้คอลัมน์ Security Support [PHP Supported Versions](https://www.php.net/supported-versions.php) |
+| Django | 5.2 LTS ถึง `2028-04` และ 6.0 ถึง `2027-04` | ใช้ช่วง Extended ของ Django เป็นกำหนด Security Support และคงความละเอียดระดับเดือน [Django Support Schedule](https://www.djangoproject.com/download/#supported-versions) |
+
+ตัวเลือกเริ่มต้นและ `snapshots` ของ `/health` ใช้ Ubuntu, Python และ PostgreSQL ตามเดิมเพื่อให้ Monitoring pilot และโจทย์ #8 ใช้ชุดเดิม ผลิตภัณฑ์เพิ่มเลือกได้จากแบบฟอร์ม โดยสถานะความสดแสดงเมื่อเปรียบเทียบหรือเปิด Planner ตรวจ SQLite Backup ด้วยชุดข้อมูลหกรายการแล้ว fingerprint ตรงกัน
+
+## แค็ตตาล็อก 10 ผลิตภัณฑ์ · 30 ธันวาคม 2026
+
+- ตรวจ Feed ทั้ง 10 ผลิตภัณฑ์ผ่าน Updater ได้ 260 release cycles ขณะตรวจ มี 46 รุ่นที่เปิดให้เลือกได้จาก Catalog แม้ยังไม่มี Snapshot ของรุ่นนั้น ในจำนวนนี้ 42 รุ่นมีวันหรือเดือนสิ้นสุดจากเอกสารผู้ผลิต
+- เพิ่มรุ่นที่ใช้งานอยู่และรุ่นเก่าของ Ubuntu, Python, PostgreSQL, Node.js, PHP และ Django ใช้วันหรือเดือนตามเอกสารใน `support_tracker/catalog.py` หน้าเลือกเวอร์ชันเรียงแบบตัวเลขจากรุ่นใหม่ไปเก่าภายในแต่ละกลุ่ม
+- Debian แยกวันสิ้นสุด Standard กับ Debian LTS และระบุว่าขอบเขตขึ้นกับแพ็กเกจและสถาปัตยกรรม [.NET](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) และ [Kubernetes](https://kubernetes.io/releases/) ใช้กำหนดจากโครงการโดยตรง [Debian Releases](https://www.debian.org/releases/)
+- Ruby 4.1, 4.0, 3.4 และ 3.3 แสดงว่าไม่มีวันสิ้นสุดที่ยืนยันได้ แหล่งทางการระบุ TBD หรือวันที่คาดการณ์ Feed มีทั้งรูปแบบเลขสองและสามส่วน เช่น `1.9.3` [Ruby Maintenance Branches](https://www.ruby-lang.org/en/downloads/branches/)
+- Updater ตรวจ schema, ชื่อผลิตภัณฑ์, cycle, วัน และรุ่นเริ่มต้นก่อนเขียน Snapshot การขาดรุ่นประวัติรุ่นอื่นจาก Feed จะยังดึงข้อมูลได้ เพราะวันที่ที่ตรวจแล้วอยู่ใน Catalog ดู [[Decision Log]]
+
 ## Test Fixtures
 
-ใน [`tests/fixtures/lifecycle/`](../../tests/fixtures/lifecycle/) มี `vendor-releases.json` สำหรับเทียบข้อมูลจาก Feed กับแหล่งทางการ, `status-cases.json` สำหรับผลตามวันที่อ้างอิง และ `refresh-cases.json` สำหรับผลที่หน้าเว็บควรแสดงเมื่อดึงข้อมูลสำเร็จหรือล้มเหลว
+ใน [`tests/fixtures/lifecycle/`](../../tests/fixtures/lifecycle/) มี `vendor-releases.json` และ `expanded-releases.json` สำหรับเทียบ Feed กับแหล่งทางการ, `status-cases.json` สำหรับผลตามวันที่อ้างอิง และ `refresh-cases.json` สำหรับผลที่หน้าเว็บควรแสดงเมื่อดึงข้อมูลสำเร็จหรือล้มเหลว
 
 - `release` อ้างถึงคีย์ใน `vendor-releases.json` ค่าของ `override.official_standard` และ `override.feed_eol_from` ใช้แทน `official.standard` และ `feed_release.eolFrom` ในกรณีจำลองตามลำดับ ระบุ `null` เพื่อจำลองว่าแหล่งนั้นไม่มีวันที่
 - ในกรณี refresh ให้ใช้ release เดิมเป็นข้อมูลใน snapshot ถ้ามี `previous_last_success_at` และใช้ `feed_override` แก้เฉพาะฟิลด์ใน response ที่จำลอง `expected.display` ระบุสิ่งที่หน้าเว็บต้องแสดง

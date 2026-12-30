@@ -4,15 +4,16 @@ import sqlite3
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from datetime import datetime
+from functools import partial
 from pathlib import Path
-from urllib.parse import urlencode
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from support_tracker.catalog import PRODUCTS
+from support_tracker.catalog import CORE_PRODUCTS, PRODUCTS
+from support_tracker.i18n import date_text, timestamp_text, translate
 from support_tracker.lifecycle import BANGKOK, STATUS_PRIORITY, assess
 from support_tracker.storage import (
     Snapshot,
@@ -32,42 +33,30 @@ from support_tracker.usage import (
 ROOT = Path(__file__).parent
 LOG = logging.getLogger(__name__)
 EMPTY_SNAPSHOT = Snapshot({}, None, False)
-MONTHS = (
-    "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
-    "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม",
-)
 STATUS_LABELS = {
-    "supported": "ยังได้รับการสนับสนุน",
-    "near_eol": "ใกล้หมดการสนับสนุน",
-    "expired": "หมดการสนับสนุน",
-    "unknown": "ยังยืนยันไม่ได้",
+    "supported": ("ยังได้รับการสนับสนุน", "Supported"),
+    "near_eol": ("ใกล้หมดการสนับสนุน", "Support ends soon"),
+    "expired": ("หมดการสนับสนุน", "Support ended"),
+    "unknown": ("ยังยืนยันไม่ได้", "Support date unconfirmed"),
 }
 
 
-def thai_date(raw: str) -> str:
-    year, month, *day = raw.split("-")
-    label = f"{MONTHS[int(month) - 1]} {year}"
-    return f"{int(day[0])} {label}" if day else label
-
-
-def thai_timestamp(value: datetime) -> str:
-    local = value.astimezone(BANGKOK)
-    return f"{thai_date(local.date().isoformat())} · {local:%H:%M} น."
-
-
 def version_picker(snapshots: dict[str, Snapshot]) -> list[dict]:
-    return [
-        {
+    def release_number(cycle: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in cycle.split("."))
+
+    choices = []
+    for slug, product in PRODUCTS.items():
+        reviewed = product.releases.keys()
+        unreviewed = snapshots.get(slug, EMPTY_SNAPSHOT).releases.keys() - reviewed
+        choices.append({
             "slug": slug,
             "name": product.name,
-            "reviewed": list(product.releases),
-            "unreviewed": [
-                cycle for cycle in snapshots.get(slug, EMPTY_SNAPSHOT).releases
-                if cycle not in product.releases
-            ],
-        }
-        for slug, product in PRODUCTS.items()
-    ]
+            "default": product.default_cycle,
+            "reviewed": sorted(reviewed, key=release_number, reverse=True),
+            "unreviewed": sorted(unreviewed, key=release_number, reverse=True),
+        })
+    return choices
 
 
 def compare_release(slug: str, cycle: str, snapshot: Snapshot, now: datetime) -> dict:
@@ -116,11 +105,16 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
 
     app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
     templates = Jinja2Templates(directory=ROOT / "templates")
-    templates.env.filters.update(thai_date=thai_date, thai_timestamp=thai_timestamp)
 
     @app.get("/", response_class=HTMLResponse)
-    def index(request: Request) -> HTMLResponse:
+    def index(request: Request) -> Response:
+        if request.query_params.keys() & (PRODUCTS.keys() | {"selection", "add", "remove"}):
+            return RedirectResponse(request.url_for("catalog").replace(query=request.url.query))
         return render_page(request, view="index")
+
+    @app.get("/catalog", response_class=HTMLResponse)
+    def catalog(request: Request) -> HTMLResponse:
+        return render_page(request, view="catalog")
 
     @app.get("/compare", response_class=HTMLResponse)
     def compare(request: Request) -> HTMLResponse:
@@ -141,48 +135,109 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             "status": "ok",
             "database": "readable",
             "snapshots": {
-                slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in PRODUCTS
+                slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in CORE_PRODUCTS
             },
         })
 
     def render_page(request: Request, view: str) -> HTMLResponse:
         planner = view == "planner"
-        template = "upgrade_plan.html" if planner else "index.html"
+        editing = view == "catalog"
+        route = "upgrade_plan" if planner else view
+        template = f"{route}.html"
+        lang = "en" if request.query_params.get("lang") == "en" else "th"
+        t = partial(translate, lang)
+        locale = {"lang": "en"} if lang == "en" else {}
+        defaults = {slug: PRODUCTS[slug].default_cycle for slug in CORE_PRODUCTS}
+        versions = {slug: request.query_params[slug] for slug in PRODUCTS if slug in request.query_params}
+        switch_params = versions if lang == "en" else {**versions, "lang": "en"}
+        language_context = {
+            "lang": lang,
+            "t": t,
+            "date_text": partial(date_text, lang),
+            "timestamp_text": partial(timestamp_text, lang),
+            "view": view,
+            "home_url": request.url_for("index").include_query_params(**locale),
+            "catalog_url": request.url_for("catalog").include_query_params(**locale),
+            "planner_url": request.url_for("upgrade_plan").include_query_params(**defaults, **locale),
+            "switch_url": request.url_for(route).include_query_params(**switch_params),
+        }
         try:
             snapshots = read_snapshots(db)
         except (sqlite3.Error, ValueError):
+            if view != "index":
+                return templates.TemplateResponse(
+                    request=request,
+                    name=template,
+                    context={
+                        **language_context,
+                        "error": t("เปิดข้อมูลไม่ได้ในขณะนี้ ลองโหลดหน้าใหม่อีกครั้ง",
+                                   "The data is temporarily unavailable. Reload this page to try again."),
+                    },
+                    status_code=503,
+                )
+            snapshots = {}
+
+        if view == "index":
+            now = clock()
+            as_of = now.astimezone(BANGKOK).date()
+            examples = [
+                compare_release(slug, cycle, snapshots.get(slug, EMPTY_SNAPSHOT), now)
+                for slug, cycle in defaults.items()
+            ]
             return templates.TemplateResponse(
                 request=request,
                 name=template,
-                context={"error": "เปิดข้อมูลไม่ได้ในขณะนี้ ลองโหลดหน้าใหม่อีกครั้ง"},
-                status_code=503,
+                context={
+                    **language_context,
+                    "plan": build_upgrade_plan(examples, as_of, lang, include_extended=False),
+                    "as_of": as_of.isoformat(),
+                },
             )
 
         choices = version_picker(snapshots)
-        requesting_results = view != "index"
-        selected = {
-            slug: request.query_params.get(slug, "") if requesting_results else product.default_cycle
-            for slug, product in PRODUCTS.items()
-        }
+        selected = dict.fromkeys(PRODUCTS, "")
+        if not editing:
+            selected.update(versions)
+        else:
+            if request.query_params.get("selection") != "custom":
+                selected.update(defaults)
+            for choice in choices:
+                slug = choice["slug"]
+                if slug in versions and versions[slug] in ["", *choice["reviewed"], *choice["unreviewed"]]:
+                    selected[slug] = versions[slug]
+            removed = request.query_params.get("remove")
+            added = request.query_params.get("add")
+            if removed in PRODUCTS:
+                selected[removed] = ""
+            elif added in PRODUCTS and not selected[added]:
+                selected[added] = PRODUCTS[added].default_cycle
+            language_context["switch_url"] = request.url_for("catalog").include_query_params(**{
+                **{slug: cycle for slug, cycle in selected.items() if cycle},
+                "selection": "custom",
+                **({"lang": "en"} if lang == "th" else {}),
+            })
         rows = []
         error = None
         now = clock()
         as_of = now.astimezone(BANGKOK).date()
-        if requesting_results:
+        if not editing:
             for choice in choices:
                 slug = choice["slug"]
                 cycle = selected[slug]
                 if not cycle:
                     continue
                 if cycle not in choice["reviewed"] and cycle not in choice["unreviewed"]:
-                    error = f"เลือกเวอร์ชัน {choice['name']} จากรายการแล้วลองอีกครั้ง"
+                    error = t(f"เลือกเวอร์ชัน {choice['name']} จากรายการแล้วลองอีกครั้ง",
+                              f"Choose a {choice['name']} version from the list and try again.")
                     break
                 rows.append(compare_release(slug, cycle, snapshots.get(slug, EMPTY_SNAPSHOT), now))
             if not rows and not error:
-                error = "เลือกอย่างน้อยหนึ่งเวอร์ชันเพื่อเปรียบเทียบ"
+                error = t("เลือกอย่างน้อยหนึ่งเวอร์ชันเพื่อเปรียบเทียบ", "Choose at least one version to compare.")
         if error:
             rows = []
-        query = urlencode({slug: cycle for slug, cycle in selected.items() if cycle}) if rows else ""
+        query = {**{slug: cycle for slug, cycle in selected.items() if cycle}, **locale}
+        if not editing and versions:
+            language_context["catalog_url"] = request.url_for("catalog").include_query_params(selection="custom", **query)
         if view == "compare":
             rows.sort(key=lambda item: STATUS_PRIORITY[item["standard"].status])
 
@@ -190,12 +245,16 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             request=request,
             name=template,
             context={
+                **language_context,
                 "choices": choices,
                 "selected": selected,
                 "rows": rows,
-                "selected_query": query,
-                "plan": build_upgrade_plan(rows, as_of) if planner and rows else None,
-                "labels": STATUS_LABELS,
+                "compare_url": request.url_for("compare").include_query_params(**query),
+                "planner_url": request.url_for("upgrade_plan").include_query_params(
+                    **(query if any(selected.values()) and not error else {**defaults, **locale})
+                ),
+                "plan": build_upgrade_plan(rows, as_of, lang) if planner and rows else None,
+                "labels": {status: t(*labels) for status, labels in STATUS_LABELS.items()},
                 "error": error,
                 "as_of": as_of.isoformat(),
             },

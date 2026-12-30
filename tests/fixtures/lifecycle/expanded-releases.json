@@ -1,0 +1,124 @@
+{
+  "checked_on": "2026-12-30",
+  "products": {
+    "nodejs": {
+      "feed": [
+        {
+          "name": "24",
+          "eoasFrom": "2026-10-20",
+          "eolFrom": "2028-04-30",
+          "eoesFrom": null
+        },
+        {
+          "name": "22",
+          "eoasFrom": "2025-10-21",
+          "eolFrom": "2027-04-30",
+          "eoesFrom": null
+        }
+      ],
+      "official_security_end": {
+        "24": "2028-04-30",
+        "22": "2027-04-30"
+      }
+    },
+    "php": {
+      "feed": [
+        {
+          "name": "8.5",
+          "eoasFrom": "2027-12-31",
+          "eolFrom": "2029-12-31",
+          "eoesFrom": null
+        },
+        {
+          "name": "8.4",
+          "eoasFrom": "2026-12-31",
+          "eolFrom": "2028-12-31",
+          "eoesFrom": null
+        }
+      ],
+      "official_security_end": {
+        "8.4": "2028-12-31",
+        "8.5": "2029-12-31"
+      }
+    },
+    "django": {
+      "feed": [
+        {
+          "name": "6.0",
+          "eoasFrom": "2026-08-04",
+          "eolFrom": "2027-04-30",
+          "eoesFrom": null
+        },
+        {
+          "name": "5.2",
+          "eoasFrom": "2025-12-03",
+          "eolFrom": "2028-04-30",
+          "eoesFrom": null
+        }
+      ],
+      "official_security_end": {
+        "6.0": "2027-04",
+        "5.2": "2028-04"
+      }
+    },
+    "debian": {
+      "feed": [
+        {"name": "13", "eolFrom": "2030-06-30"},
+        {"name": "12", "eolFrom": "2028-06-30"},
+        {"name": "11", "eolFrom": "2026-08-31"}
+      ],
+      "official_security_end": {
+        "13": "2028-08-09",
+        "12": "2026-07-11",
+        "11": "2024-08-14"
+      }
+    },
+    "dotnet": {
+      "feed": [
+        {"name": "10", "eolFrom": "2028-11-14"},
+        {"name": "11", "eolFrom": "2028-11-14"},
+        {"name": "9", "eolFrom": "2026-11-10"},
+        {"name": "8", "eolFrom": "2026-11-10"}
+      ],
+      "official_security_end": {
+        "10": "2028-11-14",
+        "11": "2028-11-14",
+        "9": "2026-11-10",
+        "8": "2026-11-10"
+      }
+    },
+    "ruby": {
+      "feed": [
+        {"name": "4.1", "eolFrom": null},
+        {"name": "4.0", "eolFrom": null},
+        {"name": "3.4", "eolFrom": null},
+        {"name": "3.3", "eolFrom": null},
+        {"name": "3.2", "eolFrom": "2026-04-01"},
+        {"name": "1.9.3", "eolFrom": "2015-02-23"}
+      ],
+      "official_security_end": {
+        "4.1": null,
+        "4.0": null,
+        "3.4": null,
+        "3.3": null,
+        "3.2": "2026-04-01"
+      }
+    },
+    "kubernetes": {
+      "feed": [
+        {"name": "1.38", "eolFrom": "2028-02-28"},
+        {"name": "1.37", "eolFrom": "2027-10-28"},
+        {"name": "1.36", "eolFrom": "2027-06-28"},
+        {"name": "1.35", "eolFrom": "2027-02-28"},
+        {"name": "1.34", "eolFrom": "2026-10-27"}
+      ],
+      "official_security_end": {
+        "1.38": "2028-02-28",
+        "1.37": "2027-10-28",
+        "1.36": "2027-06-28",
+        "1.35": "2027-02-28",
+        "1.34": "2026-10-27"
+      }
+    }
+  }
+}

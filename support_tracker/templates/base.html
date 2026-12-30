@@ -1,24 +1,33 @@
 <!doctype html>
-<html lang="th">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>{% block title %}Software Support Tracker{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=catalog-refresh">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @view-transition { navigation: auto; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='tracker-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v=days">
   {% block head %}{% endblock %}
 </head>
-<body>
-  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+<body{% if view == 'index' %} class="home-page"{% endif %}>
+  <a class="skip-link" href="#main">{{ t('ข้ามไปยังเนื้อหา', 'Skip to content') }}</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="brand" href="{{ url_for('index') }}">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="brand" href="{{ home_url }}">
+        <img class="brand-mark" src="{{ url_for('static', path='tracker-mark.svg') }}" alt="" width="34" height="34">
         Software Support Tracker
       </a>
-      <nav class="masthead-nav" aria-label="เมนูหลัก">
-        {% set navigation_base = '' if has_stack_picker and choices else url_for('index') %}
-        <a href="{{ navigation_base }}#stack">เลือกเวอร์ชัน</a>
-        <a href="{{ navigation_base }}#catalog">รายการซอฟต์แวร์</a>
+      <nav class="masthead-nav" aria-label="{{ t('เมนูหลัก', 'Main navigation') }}">
+        <a href="{{ home_url }}"{% if view == 'index' %} aria-current="page"{% endif %}>{{ t('หน้าแรก', 'Home') }}</a>
+        <a href="{{ catalog_url }}"{% if view == 'catalog' %} aria-current="page"{% endif %}>{{ t('เลือกซอฟต์แวร์', 'Software') }}</a>
+        {% if view == 'compare' and compare_url %}
+        <a href="{{ compare_url }}" aria-current="page">{{ t('ผลเปรียบเทียบ', 'Comparison') }}</a>
+        {% endif %}
+        <a class="planner-link" href="{{ planner_url }}"{% if view == 'planner' %} aria-current="page"{% endif %}>{{ t('แผนอัปเกรด', 'Upgrade planner') }}</a>
+        <a class="locale-link" href="{{ switch_url }}" lang="{{ t('en', 'th') }}" hreflang="{{ t('en', 'th') }}">{{ t('English', 'ไทย') }}</a>
       </nav>
     </div>
   </header>

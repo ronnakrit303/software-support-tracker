@@ -7,10 +7,15 @@ import pytest
 from fastapi.testclient import TestClient
 
 from support_tracker import web
-from support_tracker.catalog import PRODUCTS
+from support_tracker.catalog import PRODUCTS, OfficialRelease, SupportWindow
 from support_tracker.lifecycle import assess
 from support_tracker.storage import initialize, record_refresh
-from support_tracker.upgrade_plan import Timeline, next_action, timeline_segments
+from support_tracker.upgrade_plan import (
+    Timeline,
+    build_deadline_axis,
+    next_action,
+    timeline_segments,
+)
 from support_tracker.usage import counter_path, summarize
 
 STACK = {"ubuntu": "22.04", "python": "3.11", "postgresql": "15"}
@@ -55,6 +60,28 @@ def test_month_cutoff_and_conditional_extension_are_separate_segments():
     }
 
 
+def test_signed_day_axis_is_linear_and_preserves_month_uncertainty():
+    items = [
+        {"slug": slug, "official": OfficialRelease(SupportWindow(ends_on, precision, ""))}
+        for slug, ends_on, precision in (
+            ("overdue", "2027-05-05", "day"),
+            ("month", "2027-05", "month"),
+            ("future", "2027-06-04", "day"),
+        )
+    ]
+    axis = build_deadline_axis(items, date(2027, 5, 15))
+    assert axis["today"] == 50
+    assert [(tick["days"], tick["left"]) for tick in axis["ticks"]] == [
+        (-20, 0), (-10, 25), (0, 50), (10, 75), (20, 100),
+    ]
+    overdue, month, future = [item["deadline_days"] for item in items]
+    assert overdue["solid"] == {"left": 25, "width": 25}
+    assert future["solid"] == {"left": 50, "width": 50}
+    assert (month["first"], month["last"]) == (-14, 16)
+    assert month["solid"]["width"] == 0
+    assert month["range"] == {"left": 15, "width": 75}
+
+
 def test_existing_study_url_links_to_the_plan_without_counting_the_plan(tmp_path, monkeypatch):
     monkeypatch.setenv("SUPPORT_TRACKER_USAGE_HOST", PUBLIC_HOST)
     database = tmp_path / "previous.sqlite3"
@@ -71,6 +98,12 @@ def test_existing_study_url_links_to_the_plan_without_counting_the_plan(tmp_path
         assert re.findall(r'data-product="([^"]+)" data-action="([^"]+)"', plan.text) == [
             ("ubuntu", "expired"), ("python", "supported"), ("postgresql", "supported"),
         ]
+        assert re.findall(r'data-chart-product="([^"]+)" data-chart-action="([^"]+)"', plan.text) == [
+            ("ubuntu", "expired"), ("python", "supported"), ("postgresql", "supported"),
+        ]
+        assert '<details class="support-details">' in plan.text
+        assert plan.text.count('class="deadline-range"') == 2
+        assert plan.text.count('class="deadline-solid"') == 3
         assert 'datetime="2027-05"' in plan.text and "การเปิดใช้ Ubuntu Pro" in plan.text
         assert 'datetime="2032-05"' in plan.text and 'class="timeline-bar extended"' in plan.text
         assert 'class="timeline-bar security"' in plan.text and 'datetime="2024-04-02"' in plan.text
@@ -83,14 +116,16 @@ def test_stale_data_and_unreviewed_cycles_are_flagged_without_inventing_a_date(t
     database = tmp_path / "stale.sqlite3"
     now = datetime.fromisoformat("2027-06-01T02:00:00Z")
     seed_snapshots(database, now, stale="ubuntu")
-    record_refresh(database, "python", now + timedelta(minutes=1), now + timedelta(minutes=1), {"3.12": {}})
+    record_refresh(database, "python", now + timedelta(minutes=1), now + timedelta(minutes=1), {"99.1": {}})
     with TestClient(web.create_app(database, clock=lambda: now + timedelta(minutes=1))) as client:
-        partial = client.get("/upgrade-plan", params={"ubuntu": "22.04", "python": "3.12", "postgresql": "15"})
+        partial = client.get("/upgrade-plan", params={"ubuntu": "22.04", "python": "99.1", "postgresql": "15"})
         assert partial.status_code == 200
         assert re.findall(r'data-product="([^"]+)" data-action="([^"]+)"', partial.text) == [
             ("postgresql", "supported"), ("ubuntu", "review"), ("python", "review"),
         ]
         assert "รอช่วงซัพพอร์ตที่ยืนยันได้" in partial.text
+        assert "ข้อมูลเก่า ควรยืนยันกับผู้ผลิต" in partial.text
+        assert "ยังไม่มีวันสิ้นสุดที่ยืนยันได้" in partial.text
         assert 'datetime="2027-05"' in partial.text
         assert 'datetime="2027-10"' not in partial.text
 

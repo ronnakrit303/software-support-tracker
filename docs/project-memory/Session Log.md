@@ -2,6 +2,78 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-30 · ตรวจรับ UI ใน PR #60
+
+- ตรวจ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) กับโค้ดและหลักฐานของ [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ที่ `eda64a6` pytest ผ่าน 84 กรณีและ Ruff ผ่าน Jenkins Build #82 ผ่าน 6 Checks รวม Required Checks `pip-audit` และ `gitleaks`
+- รัน `data/issue-59-versions-preview/check-acceptance.py` กับ Preview ในเครื่อง ตรวจค้นหา เพิ่ม ลบ และเลือกเวอร์ชันด้วยคีย์บอร์ด คงค่าที่เลือกเมื่อสลับภาษาใน Planner ใช้ตัวเลือกได้เมื่อปิด JavaScript และ `/health` ตอบ 200 พร้อมคีย์ Snapshot เดิมทั้งสาม ตรวจสเกลกราฟและการเล่น Aurora บนเดสก์ท็อปกับมือถือ 390 px แล้ว
+- Issue #38 รอตรวจหลังจบ pilot และ Issue #8 เปิดอยู่พร้อมพักเก็บยอด การตรวจ UI ใช้ SQLite ของ Preview ถ้าจะทดสอบ Release ให้เริ่มที่ Staging
+
+## 2026-12-30 · เปิด Animation effects และเปลี่ยนกราฟเป็นจำนวนวัน
+
+- เปิด Windows Animation effects ตามคำขอและอ่านค่ากลับได้ว่าเปิดอยู่ ถอดปุ่มเล่นและพักจากหน้าแรก ให้ Aurora เล่นเองเมื่อหน้าอยู่ในมุมมองและเบราว์เซอร์อนุญาต ตรวจผลสลับ reduced motion ระหว่างเปิดหน้าแล้ว
+- `build_deadline_axis` ใช้ผลต่างของวันจากวันที่ประเมินตามเวลาไทย กราฟหน้าแรกและ Planner ใช้แกนเชิงเส้นเดียวกันต่อกราฟ และแสดงช่วงแรกถึงสิ้นเดือนเมื่อขาดวันที่แน่นอน ตัวอย่าง Preview วันที่ 30 ธ.ค. 2026 แสดง Ubuntu 22.04 เหลือ 122–152 วัน และ PostgreSQL 15 เหลือ 316 วัน ปรับตัวอักษร ลิงก์ ปุ่มและสถานะให้แยกสีชัดขึ้น
+- pytest 84 กรณีและ Ruff ผ่าน ตรวจ Preview ด้วย `data/issue-59-versions-preview/check-days.py` รวม Chrome เดสก์ท็อปและ 390 px, SVG, WebGL บน SwiftShader, parallax, reduced motion และปิด JavaScript `/health` ตอบ 200 ภาพอยู่ในโฟลเดอร์ Preview รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
+## 2026-12-30 · เพิ่มปุ่มเล่นสำหรับโหมดลดการเคลื่อนไหว
+
+- ตรวจซ้ำจากภาพ Preview ที่นิ่ง พบว่า Windows ของเครื่องพัฒนาปิด client-area animation และโค้ดเดิมซ่อนปุ่มเมื่อเบราว์เซอร์รายงาน reduced motion Chrome ในบริบททดสอบอีกชุดรายงานค่าปกติ จึงบันทึกผลแยกจากสถานะของแท็บผู้ใช้
+- ปรับ `timeline-preview.js` ให้แสดงปุ่มเล่นในโหมดลดการเคลื่อนไหวหลังโหลดหน้า แยกจังหวะเล่นของ Aurora ออกจาก transition ทั่วเว็บ และเก็บเฉพาะค่าเล่นหรือพักใน `sessionStorage` ทดสอบ Chromium ว่ากดเล่นแล้ว SVG, mesh, shader และไฮไลต์ทำงาน พักได้และจำค่าหลังรีเฟรช พร้อมทดสอบค่าเริ่มต้นปกติและ fallback
+- pytest ผ่าน 83 กรณีและ Ruff ผ่าน เปิด Preview ที่ `http://127.0.0.1:51978/` สำหรับตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
+## 2026-12-30 · กราฟวันสิ้นสุดแบบย่อและฉาก Aurora
+
+- ปรับกราฟตาม [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ให้เห็นวันและสถานะต่อแถว จุดคือวันแน่นอน กรอบคือกำหนดระดับเดือน จัดช่วงแกนตามวันและรุ่นที่เลือก และเปิดกราฟ Full Support จาก Planner ได้ วันที่ ข้อมูลเก่า และลำดับยังใช้กฎเดิม
+- หน้าแรกใช้ SVG waves, mesh gradient และ GSAP สำหรับพาดหัวและ mouse parallax พร้อม Three.js shader ที่ตอบสนองต่อเมาส์ เอฟเฟกต์อยู่หลังส่วนเนื้อหา ใช้ปุ่มพักร่วมกัน เคารพ reduced motion มี CSS/SVG สำรองเมื่อ WebGL ใช้ไม่ได้ และให้กราฟอ่านได้เมื่อปิด JavaScript รายละเอียดไลบรารีและวิธีสร้างไฟล์อยู่ใน `support_tracker/static/vendor/README.md`
+- ตรวจ Chromium เดสก์ท็อปและมือถือ รวมการวาด WebGL ใน SwiftShader, parallax, ปุ่มพัก, reduced motion, WebGL ไม่พร้อม และ JavaScript ปิด ผ่านสคริปต์ `data/issue-59-versions-preview/check-aurora.py` ภาพ `aurora-desktop.png`, `aurora-mobile.png`, `deadlines-desktop.png` และ `deadlines-mobile.png` ในโฟลเดอร์เดียวกัน pytest 83 กรณีและ Ruff ผ่าน รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
+## 2026-12-30 · เปลี่ยนเป็นธีมมืด
+
+- เปลี่ยนชุดสีที่ใช้ร่วมกันและ `color-scheme` เป็นมืดทั้งสี่หน้าใน [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ปรับสีข้อความ ปุ่ม ช่องเลือกเวอร์ชัน และสถานะให้ชัดบนพื้นกรมท่า ใช้สีอำพันกับโลโก้และเส้น «วันนี้»
+- ตรวจ Chromium ที่ 360, 390, 768 และ 1440 px ทั้งการเปลี่ยนหน้า วันที่จริง ไฮไลต์เล่นวน ปุ่มพัก และ reduced motion เปิด Preview ใหม่ที่ `http://127.0.0.1:51978/` ด้วยฐานข้อมูลแยก ภาพ `dark-desktop.png` และ `dark-mobile.png` อยู่ใต้ `data/issue-59-versions-preview/`
+- pytest ผ่าน 83 กรณี Ruff ผ่าน และ `/health` ตอบพร้อม Snapshot สามรายการที่สด รอตรวจธีมใน [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
+## 2026-12-30 · เปลี่ยนโลโก้ ธีม และพื้นหลัง
+
+- เจ้าของรับทิศทางไทม์ไลน์จากข้อมูลจริงและขอปรับอัตลักษณ์เว็บใน [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) วาด `tracker-mark.svg` เป็นแถบช่วงซัพพอร์ตกับเส้นวันอ้างอิง ใช้เป็นโลโก้และ favicon
+- แยกสีพื้น สีองค์ประกอบ และสีสถานะตามแนวทาง [IBM Carbon](https://carbondesignsystem.com/guidelines/color/overview/) ใช้หัวเว็บกรมท่า พื้นกระดาษโทนอุ่น กริดจางบนหน้าแรก และสีอำพันสำหรับเส้น «วันนี้» ในหน้าแรกกับ Planner
+- pytest ผ่าน 83 กรณี Ruff ผ่าน ตรวจ Preview `http://127.0.0.1:51978/` ใน Chromium ผ่านหน้าแรก แค็ตตาล็อก ผลเปรียบเทียบ และ Planner รวมทั้งการเล่นไฮไลต์และ reduced motion ภาพ `identity-desktop.png` และ `identity-mobile.png` อยู่ใต้ `data/issue-59-versions-preview/` รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60)
+
+## 2026-12-30 · ใช้ไทม์ไลน์ซัพพอร์ตจริงบนหน้าแรก
+
+- หลังตรวจหน้าแรก เจ้าของเลือกไทม์ไลน์แบบเครื่องมือสำหรับ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) หน้าแรกใช้ `compare_release` และ `build_upgrade_plan` กับ Snapshot ของ Ubuntu 22.04, Python 3.11 และ PostgreSQL 15 แสดงช่วงมาตรฐาน วันสิ้นสุดจากผู้ผลิต และเส้นวันนี้ ส่วนรายละเอียดช่วงซัพพอร์ตขยายอยู่ใน Planner
+- เปลี่ยนพาดหัวเป็นคำถามตรงและใช้ปุ่ม “เลือกซอฟต์แวร์” แยกลิงก์ไปแผนตัวอย่างออกจากปุ่มหลัก แถบไฮไลต์เล่นวนเองและพักได้ วันและเส้นอ้างอิงคงที่ อ่านได้ในโหมดลดการเคลื่อนไหวและเมื่อปิด JavaScript
+- Preview ที่ `http://127.0.0.1:51978/` ใช้ SQLite แยก ตรวจ Chromium ที่ 360, 390, 768 และ 1440 px รวมถึงวันที่จาก Snapshot การเล่นข้ามรอบ ปุ่มพัก และลิงก์ Catalog กับ Planner pytest ผ่าน 83 กรณีและ Ruff ผ่าน ภาพหน้าจอบันทึกใน `data/issue-59-versions-preview/` รอเจ้าของตรวจร่างก่อนซ้อม Deploy
+
+## 2026-12-30 · แยกหน้าและออกแบบธีมใหม่
+
+- ปรับ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ตาม [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) หน้าแรกพาไป `/catalog` สำหรับค้นหาและเลือกเวอร์ชัน ส่วน `/compare` และ `/upgrade-plan` แสดงผลแยกกัน การย้อนกลับเก็บเวอร์ชันที่เลือกและภาษา ลิงก์หน้าแรกเดิมที่มี query ส่งต่อไปแค็ตตาล็อก
+- ใช้พื้นสว่างอมม่วงกับ TH Sarabun New โดยศึกษาการแยกหน้าข้อมูลและการนำทางจาก [endoflife.date](https://endoflife.date/python) และ [Linear](https://linear.app/) ฉากวงโคจร CSS 3D เล่นวนอัตโนมัติ มีปุ่มพัก และหยุดเมื่อระบบขอลดการเคลื่อนไหว เพิ่ม transition ของปุ่ม ตัวเลือก และการนำทางบนเบราว์เซอร์ที่รองรับ
+- pytest ผ่าน 83 กรณีและ Ruff ผ่าน ตรวจ Preview บน Chromium ที่ 360, 390, 768 และ 1440 พิกเซล วัดการหมุนข้ามรอบ การพักและเล่นต่อ และค่าสีช่วง hover รวมทั้งลองเลือกเวอร์ชันโดยปิด JavaScript ตรวจ `/health` ผ่านด้วย SQLite แยกในเครื่อง
+- รอเจ้าของตรวจที่ `http://127.0.0.1:51978/` ก่อนซ้อม Deploy ส่วน #38 และ #8 เปิดอยู่และพักเก็บยอด #8 เมื่อกลับมาทดลอง Issue #8 ให้เริ่มจากหน้าแรกตาม [[Paired Timing Study]] ซึ่งจะรวมการกดเข้าแค็ตตาล็อกถ้าใช้ UI รุ่นนี้
+
+## 2026-12-30 · ขยายแค็ตตาล็อกและเพิ่มปุ่มเล่นภาพเคลื่อนไหวซ้ำ
+
+- [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) เพิ่ม Debian, .NET, Ruby และ Kubernetes พร้อมรุ่นย้อนหลังและรุ่นใหม่ของผลิตภัณฑ์เดิม รวม 10 ผลิตภัณฑ์และ 46 รุ่นใน Catalog ตรวจ Feed จริงได้ 260 รุ่น ใช้ SQLite แยกที่ `data/issue-59-versions-preview/preview.sqlite3` ดู [[Lifecycle Rules]]
+- ตรวจ Public `GET /` ได้ 200 แต่ HTML ยังไม่มีฉากไทม์ไลน์และตัวค้นหาของร่างนี้ ส่วน Preview เดิมไม่ตอบบนพอร์ต 51978 จึงเปิดใหม่ด้วย Uvicorn และเพิ่มปุ่มเล่นฉาก 2D/3D ซ้ำ อัตโนมัติหนึ่งครั้งเมื่อระบบอนุญาต และเล่นเมื่อกดปุ่มในโหมดลดการเคลื่อนไหว
+- `python -m pytest -q` ผ่าน 82 กรณีและ Ruff ผ่าน Chromium วัดตำแหน่งเส้น 2D, การหมุนและการแยกชั้น 3D จริง ทดสอบเล่นซ้ำจากคีย์บอร์ดและมือถือ 390 px เลือกเวอร์ชัน สลับภาษา Compare และ Planner ตรวจ `/health` บน Preview ได้ Snapshot เดิมสามคีย์ รอตรวจร่างก่อนซ้อม Deploy ส่วน #38 กับ #8 ยังเปิดและพักเก็บยอด #8
+
+## 2026-12-29 · เปลี่ยนการเลือก Stack ให้รองรับแค็ตตาล็อกขนาดใหญ่
+
+- ปรับ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ให้สร้างช่องเวอร์ชันเมื่อเลือกเท่านั้น และแสดงผลค้นหาทีละ 8 รายการ มีทางเลือกเมื่อปิด JavaScript ใช้ Query และชุดเริ่มต้นสามผลิตภัณฑ์เดิม
+- ใช้ Gradient โทนสเลตกับเขียวอ่อน และ CSS 2D/3D ในฉากไทม์ไลน์ รองรับ reduced motion ตรวจ Chromium ที่ 360, 390, 768 และ 1440 px ทั้งสองภาษา ทดสอบเพิ่ม ลบ สลับภาษาและเปรียบเทียบ รวมแค็ตตาล็อกจำลอง 200 รายการ pytest ผ่าน 82 กรณี
+- Preview ในเครื่องใช้ fixture หกผลิตภัณฑ์ ส่วน #38 และ #8 เปิดไว้และพักเก็บยอด #8
+
+## 2026-12-29 · ปรับ PR #60 ตามข้อเสนอแนะ
+
+- เปลี่ยนภาพเป็นกระจกซ้อนแบบนามธรรม เพิ่ม motion ที่ภาพกับ Timeline และปิดเอฟเฟกต์ตาม prefers-reduced-motion ทำปุ่มไทย–อังกฤษให้คงเวอร์ชันที่เลือกผ่านหน้าเลือกเวอร์ชัน ผลเปรียบเทียบ และ Planner
+- เพิ่ม Node.js, PHP และ Django พร้อมวันที่จากผู้ผลิตใน [[Lifecycle Rules]] คงชุด Monitor และแบบเลือกเริ่มต้นสามตัวเดิม ตรวจ API จริงเฉพาะ feed ของผลิตภัณฑ์ใหม่และตรวจ SQLite backup ด้วย fixture หกผลิตภัณฑ์
+- ตรวจด้วย Chromium ทั้งสองภาษาที่ 360, 390, 768 และ 1440 px ผ่านการใช้คีย์บอร์ด การสลับภาษา และ reduced motion pytest ผ่าน 81 กรณี รอตรวจ [Draft PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ส่วน #38 กับ #8 ยังเปิดพร้อมพักเก็บยอด #8
+
+## 2026-12-29 · ปรับ UI หน้าเลือกเวอร์ชัน ผลเปรียบเทียบ และ Planner
+
+- เปิด [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) จัดหน้าแรกให้ภาพอุปกรณ์อยู่ขวาและตัวเลือกเวอร์ชันอยู่ใต้หัวข้อในกรอบเดียวกัน ใช้พื้นกราไฟต์และสีเขียวอ่อนกับปุ่มหลัก ใช้ TH Sarabun New 1.35 แบบ self-hosted พร้อมใบอนุญาตใน `support_tracker/static/fonts/`
+- Chromium ใช้ fixture และวันที่จำลองตรวจที่ 360, 390, 768 และ 1440 px โหลดฟอนต์ทั้งสองน้ำหนักจาก localhost ค้นหาด้วยคีย์บอร์ด เปิดผลเปรียบเทียบและ Timeline ครบสามผลิตภัณฑ์ ไม่มีคำขอภายนอกและ pytest ผ่าน 79 กรณี รอตรวจ Draft PR ส่วน #38 และ #8 ยังเปิดและพักเก็บยอด #8
+
 ## 2026-12-29 · ตรวจรับภาพ Architecture ใน README และ Project Memory
 
 - ตรวจ [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) เทียบ Issue #57 ครบ 4 เกณฑ์บน `52fa568` ยืนยันว่า PNG ขนาด 3840 × 3072 และ SVG ต่างจากภาพที่เลือกเฉพาะข้อความท้ายภาพ และ GitHub เรนเดอร์ PNG ไฟล์เดียวกันใน [README](../../README.md) กับ [[Architecture]]

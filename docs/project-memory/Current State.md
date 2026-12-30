@@ -1,6 +1,6 @@
 # Current State
 
-อัปเดต 2026-12-28 เขตเวลา Asia/Bangkok
+อัปเดต 2026-12-30 เขตเวลา Asia/Bangkok
 
 ## ยืนยันแล้ว
 
@@ -59,6 +59,8 @@
 - ตรวจรับ [Issue #55](https://github.com/ronnakrit303/software-support-tracker/issues/55) ครบ 4 เกณฑ์ใน [PR #56](https://github.com/ronnakrit303/software-support-tracker/pull/56) [README](../../README.md) มีภาพ Planner จาก fixture, Architecture และหลักฐาน Platform Security พร้อมวิธีรันและทดสอบเดิม
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
+
+- ตรวจรับ UI ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใน [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ครอบคลุมการค้นหาและเลือกเวอร์ชันจาก 10 ผลิตภัณฑ์ การคงค่าที่เลือกเมื่อสลับภาษา กราฟแท่งจำนวนวันในหน้าแรกและ Planner กับ Aurora ที่เล่นตามการตั้งค่าของเบราว์เซอร์ ตรวจ Preview ด้วย SQLite แยก ผลตรวจอยู่ใน [[Session Log]] สถานะ Deploy ให้ดูจาก Release ของ Staging และ Public
 
 ## รอตัดสินใจ
 
