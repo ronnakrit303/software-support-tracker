@@ -47,8 +47,9 @@
 - [x] **T23 · ซ้อมและตรวจการหยุด Public Monitoring pilot** [Issue #38](https://github.com/ronnakrit303/software-support-tracker/issues/38) ยืนยันการรับอีเมลตอนเปิด pilot แล้ว ตรวจ CloudTrail, Alarm History และ Heartbeat หลังครบกำหนดแล้ว ดู [[Public Monitoring Plan]]
 - [x] **T36 · แก้ Public Probe ให้ตรงกับหน้าเว็บปัจจุบัน** [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) มี regression tests และผลซ้อมบน Staging ฉบับแก้ Deploy บน Public แล้ว CloudWatch รับผล 3 คาบครบและ Alarm ทั้งสามผ่านโดยปิด Actions ตาม [[Public Monitoring Plan]]
 
-## คิวงาน
+- [x] **T37 · ตรวจแจ้งเตือน CloudTrail จริงบน Staging** ตรวจรับ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ครบ 4 เกณฑ์ใน [PR #71](https://github.com/ronnakrit303/software-support-tracker/pull/71) ผลถึง SQS ใน 29.6 วินาที สรุป triage และยืนยันการถอดทรัพยากร ดู [[Staging Live Alert Rehearsal]]
 
+## คิวงาน
 - [x] **T31 · ปรับ UI หน้าเลือกเวอร์ชันและ Planner** ตรวจครบตาม [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใน [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ตรวจการค้นหาด้วยคีย์บอร์ด Compare และ Planner ทั้งสองภาษา กราฟเชิงเส้น และ Aurora บนเดสก์ท็อปกับมือถือ ดู [[Session Log]]
 - [x] **T32 · ปล่อย UI ใหม่บน Staging** ตรวจรับครบ 5 เกณฑ์ของ [Issue #61](https://github.com/ronnakrit303/software-support-tracker/issues/61) ใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) Jenkins Release Build #8 จบ `SUCCESS` เทียบผล Chrome 390 พิกเซลและ Image ใน [[Staging Rehearsal]]
 - [x] **T33 · ปล่อย UI ใหม่บน Public** ตรวจรับครบ 4 เกณฑ์ของ [Issue #63](https://github.com/ronnakrit303/software-support-tracker/issues/63) ใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) เทียบผลตรวจจากภายนอกและยืนยันยอดรายวันก่อนและหลังทดสอบเท่ากัน ยังพักการเก็บยอด ดู [[Public Launch and Measurement]]

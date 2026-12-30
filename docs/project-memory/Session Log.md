@@ -2,6 +2,21 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ตรวจรับผลซ้อมแจ้งเตือนใน PR #71
+
+- ตรวจครบ 4 เกณฑ์ของ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) เทียบค่าใช้จ่ายก่อนเปิด ผลส่งถึง SQS และกรณีควบคุมกับรายงาน [[Staging Live Alert Rehearsal]] คำนวณจากเวลา AWS ได้ 29.622 วินาที ทดสอบ matcher ซ้ำผ่าน 2 กรณี
+- Jenkins Build #92 ผ่านทั้ง 6 checks บน `dd0cda1` รวม `jenkins/pr/pip-audit` และ `jenkins/pr/gitleaks` ดูผลของ commit สุดท้ายใน [PR #71](https://github.com/ronnakrit303/software-support-tracker/pull/71) ตรวจซ้ำว่า Rule และ Trail ชั่วคราวยังถูกถอด ส่วน #8 ยังเปิดและพักเก็บยอดโดย hash ฐานตัวนับเท่าเดิม
+
+## 2026-12-31 · ซ้อมแจ้งเตือนจาก CloudTrail จริงบน Staging
+
+- [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ทดสอบ `SendCommand` ที่ Staging Deploy Role ถูกปฏิเสธ พบเหตุใน CloudTrail และจับคู่ Event ID กับข้อความจาก EventBridge ที่ถึง SQS ใน 29.6 วินาที กรณี no-op ที่ได้รับอนุญาตจบสำเร็จและไม่เข้าเงื่อนไขแจ้งเตือน
+- ปิด Rule และหยุด Trail แล้ว ตรวจจาก AWS ว่าถอด Rule, Trail, Queue, Bucket และ SSM Document ชั่วคราวครบทั้งสองรอบ ตรวจตัวนับ #8 ผ่าน SSM ว่ายังพักและ hash ฐานเท่าก่อนซ้อม รายงานอังกฤษอยู่ที่ [[Staging Live Alert Rehearsal]]
+
+## 2026-12-31 · ตรวจแผนซ้อมแจ้งเตือนจาก CloudTrail จริง
+
+- เปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ต่อจากรอบ Event จำลองใน #39 ตรวจบัญชี Trail เดิม และราคา AWS Thailand ประเมินต่ำกว่า US$0.01 ก่อนเครดิต ทดสอบ matcher เดิมผ่าน 2 กรณี
+- เตรียมตัวรับ SQS และการวัดเวลาตาม [[Deployment Security Events]] รอ Session ของ Staging Deploy Role ก่อนเริ่มเปิดและวัดผล ยืนยันผ่าน SSM ว่าตัวนับ #8 ยังพัก
+
 ## 2026-12-31 · Deploy Probe บน Public และตรวจผลจบ pilot
 
 - ยืนยันเวลาปิด Alarm actions ใน CloudTrail และ Alarm History ที่ 04:14:07 น. ก่อนสิ้นสุด pilot เวลา 04:15:23 น. ตามเวลาไทย Heartbeat สุดท้ายจาก Schedule อยู่ที่ 04:15 น. และคาบหลังจบที่ 04:20 น. ไม่มีค่า

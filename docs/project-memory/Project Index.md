@@ -27,6 +27,7 @@ Software Support Tracker เป็นเว็บสาธารณะสำห�
 | [[Public Probe Incident 2026-12-30]] | ต้องการอ่าน incident report ภาษาอังกฤษและผลแก้ Probe ที่แจ้งผิดหลังปรับ UI |
 | [[Staging Monitoring Rehearsal]] | ต้องการซ้อม Alarm ทั้งสามตามคาบของ Public วัดเวลาถึงกล่องเมลและตรวจการกู้คืน |
 | [[Deployment Security Events]] | ต้องการตามรอย Jenkins, STS, S3 และ SSM หรือตรวจผลซ้อมแจ้งเตือนเรื่องสิทธิ์ Deploy |
+| [[Staging Live Alert Rehearsal]] | ต้องการดูผลแจ้งเตือนจาก CloudTrail จริง เวลาถึง SQS ผล triage และการถอดทรัพยากรของ #70 |
 | [[Deployed Release Inventory]] | ต้องการยืนยัน Image ที่รันอยู่กับ Jenkins และ SBOM หรือดูผล Trivy rescan กับรายการที่ต้องติดตาม |
 | [[Enterprise Security Assessment]] | ต้องการเทียบ Kubernetes, WAF, CNAPP และ SSO กับงบและหลักฐาน Portfolio ก่อนเพิ่มบริการ |
 | [[Kubernetes Lab]] | ต้องการทำซ้ำการตรวจ readiness, rollout, rollback และ SQLite บน kind ในเครื่อง |
