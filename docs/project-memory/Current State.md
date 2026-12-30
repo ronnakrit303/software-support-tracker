@@ -66,6 +66,8 @@
 
 - ตรวจรับ [README](../../README.md) ฉบับปรับตาม [Issue #64](https://github.com/ronnakrit303/software-support-tracker/issues/64) ใน [PR #65](https://github.com/ronnakrit303/software-support-tracker/pull/65) เริ่มจากวิธีลองใช้และภาพ Planner จาก Public ตามด้วยที่มาข้อมูล สถาปัตยกรรม หลักฐาน Release Build #8 และวิธีรันในเครื่อง ตรวจว่าภาพทั้งสองแสดงใน GitHub แล้ว
 
+- ตรวจรับ GitHub About และ [Release v0.1.0](https://github.com/ronnakrit303/software-support-tracker/releases/tag/v0.1.0) ตาม [Issue #66](https://github.com/ronnakrit303/software-support-tracker/issues/66) ใน [PR #67](https://github.com/ronnakrit303/software-support-tracker/pull/67) Release อ้างอิง Commit `777f9c8` ที่ใช้สร้าง Image ของ Jenkins Release Build #8 และหน้า GitHub Packages สาธารณะของ Repo แสดง 0 รายการ ดู [[Session Log]]
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
