@@ -60,7 +60,7 @@
 
 - ตรวจรับ [Issue #57](https://github.com/ronnakrit303/software-support-tracker/issues/57) ครบ 4 เกณฑ์ใน [PR #58](https://github.com/ronnakrit303/software-support-tracker/pull/58) ภาพ Architecture ที่เจ้าของเลือกใช้ TH Sarabun New และมีเลขกำกับเส้นทางงาน แสดง PNG ไฟล์เดียวกันทันทีใน [README](../../README.md) และ [[Architecture]]
 
-- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใช้กราฟวันสิ้นสุดแบบย่อบนหน้าแรกและ Planner แสดงวัน สิ่งที่ควรทำ และการระบุเฉพาะเดือนด้วยข้อความ ส่วนกราฟช่วงซัพพอร์ตเต็มเปิดดูได้จาก Planner หน้าแรกมี Aurora, SVG waves, GSAP และ WebGL shader แบบพักได้ เปิด Preview ที่ `http://127.0.0.1:51978/` ด้วย SQLite แยก ดู [[Lifecycle Rules]] และ [[Session Log]]
+- Draft [PR #60](https://github.com/ronnakrit303/software-support-tracker/pull/60) ของ [Issue #59](https://github.com/ronnakrit303/software-support-tracker/issues/59) ใช้กราฟวันสิ้นสุดแบบย่อบนหน้าแรกและ Planner หน้าแรกมี Aurora, SVG waves, GSAP และ WebGL shader ผู้ใช้โหมดลดการเคลื่อนไหวจะเห็นภาพนิ่งพร้อมปุ่มเลือกเล่นซึ่งจำค่าในแท็บเดิม เปิด Preview ที่ `http://127.0.0.1:51978/` ด้วย SQLite แยก ดู [[Lifecycle Rules]] และ [[Session Log]]
 
 ## รอตัดสินใจ
 
