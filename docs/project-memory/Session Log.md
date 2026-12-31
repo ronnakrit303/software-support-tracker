@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD สาย SOC Manager ของ B.Grimm
+
+- เพิ่ม Cyber Security Manager / SOC Manager ใน [[Portfolio JD Tracker]] เทียบหลักฐานจาก #39 และ #70 กับการดูแล SIEM/SOAR และบันทึกช่องว่างด้าน KPI หลายรอบ playbook และการเดิน SOC ต่อเนื่อง อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เพิ่ม JD Cloud และ Platform Security ของ Agoda
 
 - เพิ่ม Agoda Security Engineer ใน [[Portfolio JD Tracker]] แยกประสบการณ์และใบรับรองที่ประกาศกำหนดจากหลักฐาน AWS/Terraform, kind, CI/CD และ Cloud Detection ของโปรเจกต์ บันทึกข้อเสนอ GitOps lab ต่อจาก #51 ใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)

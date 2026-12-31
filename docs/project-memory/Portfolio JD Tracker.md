@@ -126,9 +126,24 @@
 | CI/CD controls และ Security Tooling | **มีหลักฐานด้าน CI/CD** มี Jenkins PR checks, Bandit แบบรายงานผล, Trivy release gate, SBOM และเครื่องมือซ้อมที่เขียนด้วย Python [[Jenkins PR CI]] · [[Release Security]] · [[Staging Live Alert Rehearsal]] | ยังขาดตัวอย่าง Security Tooling ใน Go/TypeScript และการทดสอบ Policy-as-Code ด้วย OPA |
 | Cloud/Container Detection | **มีบางส่วน** #70 วัดเส้นทาง CloudTrail → EventBridge → SQS จากเหตุจริงบน Staging ได้ 29.6 วินาทีและยืนยันกรณีควบคุม [[Staging Live Alert Rehearsal]] | ยังขาดหลักฐาน detection จาก Container runtime และการดูแลกฎแจ้งเตือนต่อเนื่อง |
 
+## B.Grimm · Cyber Security Manager / SOC Manager
+
+แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ ทำงานที่สำนักงานย่านกรุงเทพกรีฑา กรุงเทพฯ
+
+- **หน้าที่** นำการติดตั้ง ตั้งค่า ปรับแต่ง และดูแล SIEM/SOAR เชื่อมข้อมูลจาก Endpoint, Network, Cloud และ Identity กับ EDR, Threat Intelligence, ระบบแจ้งเตือน และ Ticketing พัฒนา detection use cases, correlation rules, enrichment, Dashboard และ playbooks เพื่อลดงานซ้ำและผลบวกลวง ติดตามเวลาตรวจพบ (MTTD) และเวลาตอบสนอง (MTTR ตามคำที่ประกาศใช้)
+- **การดูแลทีมและกระบวนการ** ทำ threat hunting รวมถึงเคส APT และ insider threat ประสาน IT, Infrastructure, DevOps และทีมแอป โค้ชทีม SOC จัดทำรายงานและหลักฐาน Audit บันทึกขั้นตอนจัดการเหตุ ประเมินเครื่องมือ และสื่อสารกับผู้เกี่ยวข้องภายในและลูกค้าภายนอก
+- **คุณสมบัติหลัก** ปริญญาตรีสาขาที่เกี่ยวข้องหรือประสบการณ์เทียบเท่า และประสบการณ์ด้าน Cybersecurity อย่างน้อย **5 ปี** โดยเน้น SIEM, SOAR, XDR หรือเครื่องมือ Monitoring ที่เกี่ยวข้อง ประกาศยก Google SecOps, Splunk และ Microsoft Sentinel เป็นตัวอย่าง SIEM รวมถึง EDR, IDS/IPS, Firewall, Cloud Security (AWS/Azure/GCP), IAM, Incident Response, Threat Intelligence และความคุ้นเคยกับ YARA-L 2.0, PowerShell หรือ Python
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| SIEM/SOAR และการรวม telemetry | **มีบางส่วน** #39 ตามรอย Jenkins, STS, S3 และ SSM ได้ #70 ส่งเหตุ CloudTrail จริงผ่าน EventBridge ถึง SQS [[Deployment Security Events]] · [[Staging Live Alert Rehearsal]] | ยังขาดการดูแล SIEM/SOAR, การรวม Endpoint และ Network telemetry, การเติมบริบท Threat Intelligence และการเชื่อม Ticketing |
+| Detection engineering และ playbook | **มีบางส่วน** #39 ทดสอบเงื่อนไข EventBridge #70 มีทั้งเหตุปฏิเสธจริงและกรณีควบคุมที่ไม่แจ้งเตือน พร้อมผล triage [[Deployment Security Events]] · [[Staging Live Alert Rehearsal]] | ยังขาดผลเปรียบเทียบก่อนและหลัง tuning หลายกรณี และ playbook ที่สร้างเคส เก็บหลักฐาน และระบุผู้อนุมัติการตอบสนอง |
+| MTTD, MTTR และ Dashboard | **มีบางส่วน** 29.6 วินาทีของ #70 คือเวลาจากเหตุถึง SQS หนึ่งครั้ง #38 มีผลทดสอบ Alarm และการฟื้นสถานะของ Availability Probe [[Staging Live Alert Rehearsal]] · [[Public Monitoring Plan]] | กำหนดจุดเริ่มและสิ้นสุดของเวลาตรวจพบและเวลาตอบสนอง เก็บหลายรอบก่อนสรุปค่าเฉลี่ย ระบุจำนวนตัวอย่าง และแยกเวลาส่ง Alert จากเวลาที่คนเริ่มตอบสนอง |
+| Threat hunting, Audit และบทบาทผู้จัดการ | **มีบางส่วนด้านหลักฐาน** มี runbook, รายงาน triage และ Threat Model ที่โยงความเสี่ยงกับผลทดสอบ [[Staging Live Alert Rehearsal]] · [[Threat Model]] | ยังขาดเคส threat hunting, การเดิน SOC ต่อเนื่อง, การโค้ชทีมจริง และการประสานลูกค้าหรือผู้ตรวจระดับองค์กร |
+
 ## งานต่อยอดที่เสนอ
 
-1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง สำหรับงาน Analyst ให้เก็บ query, timeline, severity, ผลกระทบ และบันทึกส่งต่อ สำหรับสาย CSOC Platform ของ KBTG ให้เก็บผลตรวจการรับและจัดรูปแบบ log ผลกฎทดสอบ เส้นทางจาก Alert ถึงเคส และตัววัดเวลาถึง Alert
+1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง สำหรับงาน Analyst ให้เก็บ query, timeline, severity, ผลกระทบ และบันทึกส่งต่อ สำหรับสาย CSOC Platform ให้เก็บผลรับและจัดรูปแบบ log ผลกฎทดสอบ และเส้นทางจาก Alert ถึงเคส สำหรับสาย SOC Manager ของ B.Grimm ให้ซ้อมเคสเดิมหลายรอบเพื่อวัดเวลาตรวจพบ เวลาส่ง Alert และเวลาตอบสนองแยกกัน พร้อมจำนวนตัวอย่างและผลบวกลวง
 2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]] สำหรับสาย Kubernetes แบบ Agoda ให้ต่อยอด #51 ใน kind ด้วย Helm และ GitOps controller หนึ่งตัว เก็บผล sync, rollback และการตรวจนโยบายหนึ่งข้อกับ manifest ตัวอย่าง
 3. **ถ้าเน้น Governance** เลือก controls ที่มีผลทดสอบจริงจาก [[Threat Model]] แล้วจัดทำตารางข้อกำหนดอ้างอิง หลักฐาน เจ้าของ และรอบทบทวน เป็นหลักฐานใช้ร่วมกันสำหรับ LINE MAN Wongnai เมืองไทยประกันชีวิต และ CDG
 4. **ถ้าเน้น Associate และการรายงานผลแบบ PwC/CDG** ใช้หลักฐาน #33 หรือ #38 เขียน case study ไทยและอังกฤษ สรุปขอบเขต ความเสี่ยง ผลกระทบ วิธีแก้ ผลก่อน–หลัง และสิ่งที่ยังต้องติดตาม ให้ทั้งผู้ตรวจด้านเทคนิคและผู้อ่านทั่วไปใช้ได้
