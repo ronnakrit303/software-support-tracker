@@ -74,6 +74,8 @@
 
 - [PR #75](https://github.com/ronnakrit303/software-support-tracker/pull/75) Merge แล้วและ Deploy Jenkins Release Build #9 ที่ `e05a9dc` บน Staging และ Public ยืนยันประวัติ Updater, Snapshot สดครบ 10 ผลิตภัณฑ์ และ Timer ทำงาน CloudWatch รับผลครบสามคาบก่อนเปิดอีเมลแจ้งเตือนทั้งสี่ Alarm ของ [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) รอบทดลองสิ้นสุด 2 มกราคม 2027 เวลา 11:35:32 น. ตามเวลาไทย ดู [[Public Monitoring Plan]]
 
+- [Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) ยืนยัน Image ของ Public/Staging ตรงกับ Jenkins Build #9 และ SBOM 117 components สแกนซ้ำด้วยฐาน Trivy วันที่ 31 ธันวาคมพบ 303 รายการ เทียบกับ 297 เดิม กู้ Backup ใน Container แยกบน Staging ใช้ 3.541 วินาที ยืนยันครบ 10 Snapshots, 260 รุ่น และประวัติ Updater 1 แถว ดู [[Deployed Release Inventory]] และ [[Staging Rehearsal]]
+
 ## รอตัดสินใจ
 
 - AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิด Monitoring ต่อเนื่องหลัง pilot ต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
