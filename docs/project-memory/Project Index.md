@@ -11,6 +11,7 @@ Software Support Tracker เป็นเว็บสาธารณะสำห�
 | [[Requirements]] | ต้องการตรวจขอบเขต MVP และเงื่อนไขรับงาน |
 | [[Lifecycle Rules]] | ต้องการดูกฎ Lifecycle, แหล่งทางการ, เกณฑ์เวลาที่อนุมัติ และ Test Fixtures |
 | [[Measurement Baseline]] | ต้องการดูวิธีและผลจับเวลาเปิดเอกสารทางการสำหรับ Issue #8 |
+| [[Page Performance Benchmark]] | ต้องการดูวิธีวัดและผล p95, error rate, CPU และ RAM ของ Catalog, Compare และ Planner |
 | [[Public Launch and Measurement]] | ต้องการเปิด Public pilot ตรวจ HTTPS นับยอด และจับเวลาผู้ใช้เทียบกับการเปิดเอกสาร |
 | [[Paired Timing Study]] | ต้องการโจทย์ ขั้นตอนจับเวลา และเฉลยสำหรับรอบทดลองกับผู้ใช้ |
 | [[Upgrade Planner Plan]] | ต้องการดูขอบเขต กฎจัดลำดับ และแผนพัฒนา Stack Timeline |

@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · วัดประสิทธิภาพ Catalog, Compare และ Planner
+
+- วัดก่อน–หลังจาก `bee7892` ด้วย SQLite จำลองเดียวและโหลดตั้งไว้ 200 requests/วินาที ไม่พบ error และตรวจ HTML ตรงกันครบหกแบบ ลดงานเรียงตัวเลือกและ lookup ของเทมเพลต Ruff และ pytest 92 กรณีผ่าน ดูผลรายรอบและความผันผวนของ Planner ใน [[Page Performance Benchmark]] ติดตาม PR ใน [Issue #77](https://github.com/ronnakrit303/software-support-tracker/issues/77) การเพิ่มลง GitHub Project ยังติดสิทธิ์ของ CLI
+
 ## 2026-12-31 · ติดตามผล Updater รายรอบ
 
 - เปิด [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) จาก `main` ที่ `c6bc5ca` เพิ่มประวัติ Updater ใน SQLite เดิมและตรวจความสดทุกผลิตภัณฑ์ผ่าน Public Probe เพิ่ม Alarm แยกเมื่อไม่มีรอบจบใน 26 ชั่วโมง พร้อมคู่มือ [[Public Monitoring Plan]]
