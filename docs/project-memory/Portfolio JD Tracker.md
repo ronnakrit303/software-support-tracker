@@ -126,6 +126,21 @@
 | CI/CD controls และ Security Tooling | **มีหลักฐานด้าน CI/CD** มี Jenkins PR checks, Bandit แบบรายงานผล, Trivy release gate, SBOM และเครื่องมือซ้อมที่เขียนด้วย Python [[Jenkins PR CI]] · [[Release Security]] · [[Staging Live Alert Rehearsal]] | ยังขาดตัวอย่าง Security Tooling ใน Go/TypeScript และการทดสอบ Policy-as-Code ด้วย OPA |
 | Cloud/Container Detection | **มีบางส่วน** #70 วัดเส้นทาง CloudTrail → EventBridge → SQS จากเหตุจริงบน Staging ได้ 29.6 วินาทีและยืนยันกรณีควบคุม [[Staging Live Alert Rehearsal]] | ยังขาดหลักฐาน detection จาก Container runtime และการดูแลกฎแจ้งเตือนต่อเนื่อง |
 
+## Agoda · Security Analyst Intern, Security team (Cooperative Internship 2027)
+
+แหล่งอ้างอิงคือภาพหน้าประกาศ Agoda บน Greenhouse 8 ภาพที่ผู้ใช้ส่งมา ตำแหน่งสหกิจในกรุงเทพฯ ช่วง **มกราคม–พฤษภาคม 2027** ตามประกาศ
+
+- **งานที่จะได้ฝึก** เฝ้าระวัง Alert ด่านแรกและช่วย triage อ่าน log หารูปแบบผิดปกติ วิเคราะห์อีเมล phishing เรียนรู้การใช้ EDR และเครื่องมือ Email/Network Security ช่วยสืบสวนเหตุ ทำ automation เพื่อลดงานซ้ำ และจัดทำเอกสาร incident, policy, procedure และสื่อ Security Awareness
+- **คุณสมบัติหลัก** กำลังศึกษา Computer Science, IT หรือสาขาที่เกี่ยวข้อง มีพื้นฐาน IT Security, Windows, Linux และ Networking สนใจงาน Cyber Defense และใช้ภาษาอังกฤษได้คล่องทั้งพูดและเขียน
+- **คุณสมบัติเสริม** การเขียนโปรแกรมภาษาใดก็ได้ การอ่าน log หรือใช้เครื่องมือ Security ความรู้ Networking/Cybersecurity จากการเรียนหรือฝึกเอง ความพร้อมทำงานในสภาพแวดล้อมที่เปลี่ยนเร็ว และความคุ้นเคยกับเครื่องมือ Agentic AI สำหรับเขียนโค้ด เช่น Cursor, Codex, Claude Code หรือ Grok
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| L1 Monitoring, log analysis และ triage | **มีหลักฐานในขอบเขต Staging** #70 เทียบ Alert จาก SQS กับ CloudTrail Event ID และจำแนกว่าเป็นการปฏิเสธที่คาดไว้ #39 ตามรอยเหตุ Deploy ข้าม AWS และ Jenkins [[Staging Live Alert Rehearsal]] · [[Deployment Security Events]] | สรุปเป็นบันทึก L1 ที่มีหลักฐาน เหตุผลที่ปิดเคส และเงื่อนไขส่งต่อให้ L2 |
+| Automation และพื้นฐานระบบ | **มีบางส่วน** มีเครื่องมือ Python สำหรับทดสอบ EventBridge และ Probe และหลักฐานด้าน Linux, DNS, TLS/HTTPS และ AWS Security Group [[Deployment Security Events]] · [[Architecture]] · [[Public Monitoring Plan]] | แสดงสคริปต์ย่อยที่สรุป log ให้ผู้ตรวจใช้ตัดสินใจ และเพิ่มเคสวิเคราะห์ Windows Endpoint หากต้องการแสดงทักษะด้านนี้ |
+| Email Security, phishing analysis และ EDR | **ยังไม่มีหลักฐาน** การคัดกรอง phishing หรือใช้ EDR ในโปรเจกต์ | ทำแบบฝึกวิเคราะห์อีเมลด้วยข้อมูลจำลองที่ไม่มีลิงก์หรือไฟล์แนบใช้งานจริง แล้วบันทึกเหตุผลจำแนกและวิธีรายงาน |
+| Incident documentation และ Awareness | **มีบางส่วน** มีรายงานเหตุภาษาอังกฤษและ runbook [[Public Probe Incident 2026-12-30]] · [[Staging Live Alert Rehearsal]] | เพิ่มคู่มือสั้นสำหรับผู้ใช้ทั่วไปในการสังเกตและรายงานอีเมลน่าสงสัย ส่วนภาษาอังกฤษแบบพูดให้แสดงผ่านการอธิบายเคส |
+
 ## B.Grimm · Cyber Security Manager / SOC Manager
 
 แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ ทำงานที่สำนักงานย่านกรุงเทพกรีฑา กรุงเทพฯ
@@ -163,5 +178,6 @@
 2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]] สำหรับสาย Kubernetes แบบ Agoda ให้ต่อยอด #51 ใน kind ด้วย Helm และ GitOps controller หนึ่งตัว เก็บผล sync, rollback และการตรวจนโยบายหนึ่งข้อกับ manifest ตัวอย่าง
 3. **ถ้าเน้น Governance** เลือก controls ที่มีผลทดสอบจริงจาก [[Threat Model]] แล้วจัดทำตารางข้อกำหนดอ้างอิง หลักฐาน เจ้าของ และรอบทบทวน เป็นหลักฐานใช้ร่วมกันสำหรับ LINE MAN Wongnai เมืองไทยประกันชีวิต และ CDG
 4. **ถ้าเน้นงานที่ปรึกษาและการรายงานผล** ใช้หลักฐาน #33, #38 หรือ #70 เขียน case study ไทยและอังกฤษ สรุปขอบเขต ความเสี่ยง ผลกระทบ วิธีแก้ ผลก่อน–หลัง และสิ่งที่ยังต้องติดตาม สำหรับ Deloitte ให้เพิ่มสรุปเหตุสำหรับลูกค้าจำลอง พร้อม action items และเกณฑ์ตรวจยืนยันหลังแก้
+5. **ถ้าเน้นสหกิจ Agoda** ใช้หลักฐาน #70 ทำบันทึก L1 triage ภาษาอังกฤษหนึ่งหน้า แล้วเสริมตัวอย่างวิเคราะห์อีเมลจำลองอีกหนึ่งเคสพร้อมวิธีรายงาน เพื่อแสดงทั้งการอ่านหลักฐานและการสื่อสารให้ผู้ใช้เข้าใจ
 
 เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน
