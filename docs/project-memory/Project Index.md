@@ -30,6 +30,7 @@ Software Support Tracker เป็นเว็บสาธารณะสำห�
 | [[Staging Live Alert Rehearsal]] | ต้องการดูผลแจ้งเตือนจาก CloudTrail จริง เวลาถึง SQS ผล triage และการถอดทรัพยากรของ #70 |
 | [[Deployed Release Inventory]] | ต้องการยืนยัน Image ที่รันอยู่กับ Jenkins และ SBOM หรือดูผล Trivy rescan กับรายการที่ต้องติดตาม |
 | [[Enterprise Security Assessment]] | ต้องการเทียบ Kubernetes, WAF, CNAPP และ SSO กับงบและหลักฐาน Portfolio ก่อนเพิ่มบริการ |
+| [[Portfolio JD Tracker]] | ต้องการบันทึก JD รายบริษัท เทียบหลักฐานปัจจุบัน และจัดลำดับงานต่อยอด Portfolio |
 | [[Kubernetes Lab]] | ต้องการทำซ้ำการตรวจ readiness, rollout, rollback และ SQLite บน kind ในเครื่อง |
 | [[Release Security]] | ต้องการดู Trivy Release Gate, SBOM, หลักฐานแก้ช่องโหว่ และ Issue ด้าน Security ที่วางไว้ |
 | [[Threat Model]] | ต้องการดู Data Flow Diagram, trust boundaries, ความเสี่ยง, Control และหลักฐานที่ใช้ตรวจรับ |

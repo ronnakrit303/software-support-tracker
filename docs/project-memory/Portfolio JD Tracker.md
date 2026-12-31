@@ -1,0 +1,43 @@
+# Portfolio JD Tracker
+
+ใช้ประกาศงานเพื่อเทียบกับหลักฐานของ Software Support Tracker และเลือกงานต่อยอด ตรวจเทียบล่าสุดวันที่ 31 ธันวาคม 2026 กับ `main` ที่ `c6bc5ca` หลังปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70)
+
+สถานะ **มีหลักฐาน** หมายถึงมีผลที่ตรวจย้อนกลับได้ตามขอบเขตที่ระบุ **มีบางส่วน** หมายถึงครอบคลุมเพียงบางงานหรือเป็นผลจาก lab **ยังไม่มีหลักฐาน** หมายถึงยังไม่พบในโปรเจกต์ ณ วันที่ตรวจ ส่วนปีประสบการณ์และใบรับรองให้ประเมินจากประวัติผู้สมัคร
+
+## Accenture Southeast Asia · SOC Analyst L2
+
+แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ ทำงานที่สำนักงานในกรุงเทพฯ
+
+- **หน้าที่** ตรวจและสืบสวน Alert ผ่าน SIEM รับเคสที่ L1 ส่งต่อ ประสาน L3 และทีม Security ทำ triage, containment และ remediation วิเคราะห์ log, network traffic และ endpoint ทำ threat hunting และใช้ threat intelligence พัฒนากฎตรวจจับและขั้นตอนตอบสนอง พร้อมเขียนรายงาน
+- **คุณสมบัติหลัก** ประสบการณ์ SOC หรือ Incident Response อย่างน้อย 2 ปี ใช้ SIEM เช่น Microsoft Sentinel, Splunk หรือ IBM QRadar สืบสวน log และ IOC ได้ เข้าใจภัยคุกคามและพื้นฐาน TCP/IP, DNS, HTTP/HTTPS และ firewall คุ้นเคย EDR/XDR สื่อสารภาษาไทยและอังกฤษและทำงานร่วมกับทีมได้
+- **คุณสมบัติเสริม** Defender, CrowdStrike หรือระบบ endpoint อื่น, MITRE ATT&CK, threat intelligence, SOAR และ automation, การเฝ้าระวังบน AWS/Azure, Python หรือ PowerShell และใบรับรอง เช่น Security+, CEH หรือ CySA+
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Cloud detection และ tuning | **มีหลักฐาน** #39 ทดสอบ EventBridge matcher ด้วย Event จำลอง ส่วน #70 รับเหตุ CloudTrail จริงผ่าน EventBridge ถึง SQS ใน 29.6 วินาที พร้อมกรณีควบคุมและหลักฐานถอดทรัพยากร [[Deployment Security Events]] · [[Staging Live Alert Rehearsal]] | เพิ่มกรณีตรวจจับจากแหล่งข้อมูลอื่นและหลักฐานติดตามต่อเนื่องหากต้องการแสดงการเดินระบบ |
+| Triage, investigation และรายงาน | **มีบางส่วน** #70 ตาม Event ID และจัดเป็นการปฏิเสธตามคาด มีรายงานอังกฤษหนึ่งหน้า #38 มีรายงานเหตุ Availability และผลแก้หลัง Deploy [[Staging Live Alert Rehearsal]] · [[Public Probe Incident 2026-12-30]] | เพิ่มเคสรับช่วง L1 → L2 แบบ lab พร้อมระดับความรุนแรง เหตุผลส่งต่อ L3 และผล containment/remediation จากการซ้อม |
+| SIEM และการวิเคราะห์ log หลายแหล่ง | **มีบางส่วน** มี CloudTrail, Jenkins และ SSM สำหรับตามรอย Deploy [[Deployment Security Events]] | ยังไม่มีหลักฐานค้นหาและเชื่อมเหตุใน SIEM หรือการวิเคราะห์ network traffic และ endpoint telemetry |
+| Threat hunting, IOC และ threat intelligence | **ยังไม่มีหลักฐาน** ที่บันทึกเป็นเคสสืบค้นเชิงรุก | ตั้งสมมติฐานหนึ่งข้อ เก็บ query, IOC ตัวอย่าง, ผลบวก/ลบ และโยง MITRE ATT&CK เมื่อสัมพันธ์กับหลักฐาน |
+| EDR/XDR และ SOAR | **ยังไม่มีหลักฐาน** ด้าน EDR/XDR หรือแพลตฟอร์ม SOAR งาน #70 แสดงการส่งต่อ Alert แบบอัตโนมัติ | ถ้าต่อยอด ให้ใช้ lab แยกสำหรับ endpoint telemetry และ playbook ที่มีจุดให้ผู้ตรวจอนุมัติ |
+| พื้นฐาน Network และ scripting | **มีหลักฐาน** ด้าน DNS, TLS/HTTPS, AWS Security Group และเครื่องมือ Python ในการตรวจระบบ [[Architecture]] · [[Terraform Plan Review]] · [[Staging Live Alert Rehearsal]] | แยกหลักฐานการอ่าน network traffic ออกเป็นเคสของตัวเอง |
+
+## LINE MAN Wongnai · Senior/Staff Platform Security Engineer
+
+ประกาศนี้เน้น Security as Code, cloud/IAM, Secure SDLC, vulnerability lifecycle, การกำหนดมาตรฐานและหลักฐานตรวจสอบ รวมถึง incident detection และการทำงานกับ SRE, IT, Auditor และฝ่ายกฎหมาย [ประกาศ LINE MAN Wongnai](https://careers.lmwn.com/development/1929-senior-staff-platform-security-engineer)
+
+- **คุณสมบัติหลัก** ปริญญาหรือประสบการณ์เทียบเท่าและประสบการณ์วิชาชีพ Cloud Infrastructure หรือ Software Development อย่างน้อย 4 ปี รวมถึง scripting, cloud และ container security, Terraform, OAuth/OIDC/SAML, TLS/PKI/KMS, พื้นฐาน Linux, network และฐานข้อมูล และสื่อสารภาษาอังกฤษได้
+- **หลักฐานที่ช่วยเสริม** ใบรับรองด้าน Cloud Security, การสื่อสารความเสี่ยง, AI agent security, Non-Human Identity governance และเครื่องมือระดับองค์กร เช่น MDM, EDR และ DLP
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Secure CI/CD และจัดการช่องโหว่ | **มีหลักฐาน** Bandit แบบรายงานผล, ZAP Passive, Trivy gate และ SBOM มีเคสแก้ finding แล้วสแกนซ้ำ #41 ตรวจ Image ที่รันจริงของ Build #7 ส่วน Build #8 มีผลสแกนตอน Release [[Python SAST]] · [[Passive DAST]] · [[Release Security]] · [[Deployed Release Inventory]] | ตรวจ Image ที่รันจริงอีกครั้งและเทียบผลสแกนกับ SBOM ของ Build #8 พร้อมสถานะ เจ้าของรายการ และกำหนดทบทวน |
+| Cloud IAM, IaC และ container | **มีบางส่วน** MFA → STS → Deploy Role แบบจำกัดสิทธิ์, Terraform และการซ้อม Kubernetes บน kind [[Staging Deploy Role]] · [[Terraform Plan Review]] · [[Kubernetes Lab]] | ยังขาดหลักฐาน OIDC/SAML federation และการถอนสิทธิ์ รวมถึง WAF/CNAPP ที่วัดผลจากการทดลองจริง [[Enterprise Security Assessment]] |
+| Threat model, มาตรฐาน และ Audit | **มีบางส่วน** #35 เชื่อมความเสี่ยงกับ controls และผลทดสอบ มี runbook และหลักฐานตามรอย Deploy [[Threat Model]] · [[Deployment Security Events]] | ทำตารางเชื่อม control ที่มีหลักฐานกับ NIST SP 800-53 หรือ ISO 27001 พร้อมรอบทบทวน |
+| Monitoring และ Incident Response | **มีบางส่วน** #38 ปิดงานหลังยืนยันผล Availability pilot และ #70 ส่ง Alert จริงบน Staging พร้อม triage [[Public Monitoring Plan]] · [[Staging Live Alert Rehearsal]] | เพิ่มหลักฐานสืบค้นใน SIEM และการเดินระบบตอบสนองต่อเนื่อง |
+
+## งานต่อยอดที่เสนอ
+
+1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM investigation lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง เก็บ correlation query, timeline, severity, บันทึกส่งต่อ และผล triage ให้ตรวจซ้ำได้
+2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]]
+
+เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน

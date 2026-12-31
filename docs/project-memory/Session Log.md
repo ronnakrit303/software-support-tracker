@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เก็บ JD เพื่อจัดลำดับงาน Portfolio
+
+- บันทึก JD Accenture จากภาพแนบและเก็บผลเทียบ LINE MAN Wongnai ที่ [[Portfolio JD Tracker]] เทียบหลักฐานบน `c6bc5ca` และบันทึกช่องว่าง SIEM/triage กับการติดตามช่องโหว่หลัง Deploy เป็นข้อเสนอต่อยอด ติดตามเอกสารใน [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72)
+
 ## 2026-12-31 · ตรวจรับผลซ้อมแจ้งเตือนใน PR #71
 
 - ตรวจครบ 4 เกณฑ์ของ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) เทียบค่าใช้จ่ายก่อนเปิด ผลส่งถึง SQS และกรณีควบคุมกับรายงาน [[Staging Live Alert Rehearsal]] คำนวณจากเวลา AWS ได้ 29.622 วินาที ทดสอบ matcher ซ้ำผ่าน 2 กรณี

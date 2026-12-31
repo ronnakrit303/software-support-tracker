@@ -72,6 +72,8 @@
 
 - ตรวจรับ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ใน [PR #71](https://github.com/ronnakrit303/software-support-tracker/pull/71) เหตุ `AccessDenied` บน Staging จาก CloudTrail ถึง SQS ใน 29.6 วินาที กรณีควบคุมไม่แจ้งเตือน และถอดทรัพยากรชั่วคราวครบ ดู [[Staging Live Alert Rehearsal]]
 
+- เก็บ JD ของ Accenture และ LINE MAN Wongnai พร้อมหลักฐานที่มีและช่องว่างไว้ใน [[Portfolio JD Tracker]] สำหรับใช้เทียบ JD ถัดไปและเลือกงาน Portfolio
+
 ## รอตัดสินใจ
 
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
