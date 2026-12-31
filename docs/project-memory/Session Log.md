@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD สาย CSOC Platform ของ KBTG
+
+- เพิ่ม Cyber Security Analyst Engineer เป็นอีกตำแหน่งของ KBTG ใน [[Portfolio JD Tracker]] เทียบหลักฐาน log, detection และ Alert จาก #39/#70 กับช่องว่างด้าน SIEM onboarding, Case Management และ Dashboard/KPI อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เพิ่ม JD ของ CDG Group ใน Portfolio
 
 - เพิ่ม Cyber Security Engineer ใน [[Portfolio JD Tracker]] เทียบหลักฐานการประเมินช่องโหว่และความเสี่ยง การสืบสวน และการรายงาน พร้อมบันทึกช่องว่างด้าน Security Assessment และการโยง controls กับมาตรฐาน อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)

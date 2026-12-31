@@ -51,6 +51,21 @@
 | Threat hunting, Endpoint และเครื่องมือ SOC | **ยังไม่มีหลักฐาน** ของเคส hunting/IOC, endpoint telemetry, EDR/XDR, digital forensics, malware analysis หรือแพลตฟอร์ม SOAR | ใช้ข้อมูลตัวอย่างใน lab เพื่อบันทึกสมมติฐาน การค้นพบ และข้อจำกัดของข้อมูล |
 | Query, scripting และกรอบอ้างอิง | **มีบางส่วน** มี Python สำหรับตรวจและซ้อมกฎ EventBridge และ threat model ที่โยงความเสี่ยงกับผลทดสอบ [[Deployment Security Events]] · [[Threat Model]] | เพิ่ม KQL หรือ SPL ที่รันซ้ำได้ และโยงผลกับ MITRE ATT&CK หรือ NIST CSF ในจุดที่สัมพันธ์กับหลักฐาน |
 
+## KASIKORN Business-Technology Group (KBTG) · Cyber Security Analyst Engineer
+
+แหล่งอ้างอิงคือภาพประกาศ LinkedIn 9 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ แบบผสม ในปากเกร็ด นนทบุรี เก็บเป็นอีกตำแหน่งของ KBTG เพราะรายละเอียดงานชุดนี้เน้นการออกแบบ ติดตั้ง และดูแลแพลตฟอร์มของ Cyber Security Operation Center (CSOC) ในแต่ละวัน
+
+- **Log Management และ Platform Administration** ประเมินสถาปัตยกรรมและเครื่องมือให้เหมาะกับทีม SOC ดูแลการตั้งค่า แพตช์ อัปเดต ทดสอบและปรับแต่งระบบ รวมถึงจัดการข้อมูลที่ CSOC เก็บ
+- **SIEM, Threat Intelligence และ Case Management** ออกแบบ detection use case ร่วมกับทีม Threat Intelligence นำ use case และ playbook เข้า Case Management เชื่อม automation กับเครื่องมือ CSOC และสนับสนุนทีม Monitoring ในการตอบสนองเหตุและแก้ไข
+- **Reporting** พัฒนารายงาน Dashboard และ visualization ติดตาม KPI และประเมินเทคโนโลยีหรือภัยคุกคามใหม่ ภาพแนบไม่มีเกณฑ์ปีประสบการณ์แบบตัวเลข
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Log Management และการดูแลแพลตฟอร์ม | **มีบางส่วน** มี CloudTrail, Jenkins และ SSM สำหรับตามรอย Deploy และมีแผนเก็บ structured logs ของ CloudWatch ใน Public pilot [[Deployment Security Events]] · [[Public Monitoring Plan]] | ยังขาดระบบ ingest และจัดรูปแบบ log หลายแหล่งที่ค้นได้ในที่เดียว รวมถึงผลตรวจข้อมูลตกหล่น สิทธิ์อ่าน รอบเก็บข้อมูล และการอัปเดตแพลตฟอร์ม |
+| SIEM use case และ integration | **มีบางส่วน** #39 ทดสอบ EventBridge matcher ด้วย Event จำลอง #70 ส่งเหตุจริงผ่าน EventBridge ถึง SQS ใน 29.6 วินาที พร้อมกรณีควบคุม [[Deployment Security Events]] · [[Staging Live Alert Rehearsal]] | นำกฎตรวจจับเข้า SIEM ใน lab ทดสอบผลบวกและลบ เชื่อม Alert กับเคสเดียวกัน และบันทึกผลการปรับกฎ |
+| Threat Intelligence และ Case Management | **ยังไม่มีหลักฐาน** การเชื่อม Threat Intelligence Platform หรือ Case Management System แม้ #70 มีบันทึก triage และรายงานผล [[Staging Live Alert Rehearsal]] | เก็บหลักฐานเคสตั้งแต่รับ Alert กำหนดผู้รับผิดชอบ ทบทวนตาม playbook จนปิดเคส และระบุที่มาของบริบทภัยคุกคามที่นำมาใช้ |
+| Dashboard, KPI และคำแนะนำสถาปัตยกรรม | **มีบางส่วน** #38 มีผล CloudWatch และเกณฑ์ตรวจความพร้อม #70 มีเวลาส่งถึง SQS และ #40 มีเอกสารประเมินทางเลือกและค่าใช้จ่าย [[Public Monitoring Plan]] · [[Staging Live Alert Rehearsal]] · [[Enterprise Security Assessment]] | ยังขาด Dashboard สำหรับ SOC ที่แสดงสถานะการรับ log เวลาถึง Alert และจำนวนเคสตามสถานะ โดยนิยาม KPI และช่วงที่วัดชัดเจน |
+
 ## Muang Thai Life Assurance · IT Security (Red Team / Blue Team)
 
 แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ แบบผสม ในกรุงเทพฯ
@@ -98,7 +113,7 @@
 
 ## งานต่อยอดที่เสนอ
 
-1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** Accenture, LINE MAN Wongnai, KBTG และเมืองไทยประกันชีวิตให้ความสำคัญกับการสืบสวนหรือตอบสนองเหตุ งานต่อยอดที่ใช้ร่วมกันได้คือ SIEM investigation lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง เก็บ query, timeline, เหตุผลจัดลำดับตามความรุนแรง สินทรัพย์ สิทธิ์ และผลกระทบ พร้อมผล triage และบันทึกส่งต่อ
+1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง สำหรับงาน Analyst ให้เก็บ query, timeline, severity, ผลกระทบ และบันทึกส่งต่อ สำหรับสาย CSOC Platform ของ KBTG ให้เก็บผลตรวจการรับและจัดรูปแบบ log ผลกฎทดสอบ เส้นทางจาก Alert ถึงเคส และตัววัดเวลาถึง Alert
 2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]]
 3. **ถ้าเน้น Governance** เลือก controls ที่มีผลทดสอบจริงจาก [[Threat Model]] แล้วจัดทำตารางข้อกำหนดอ้างอิง หลักฐาน เจ้าของ และรอบทบทวน เป็นหลักฐานใช้ร่วมกันสำหรับ LINE MAN Wongnai เมืองไทยประกันชีวิต และ CDG
 4. **ถ้าเน้น Associate และการรายงานผลแบบ PwC/CDG** ใช้หลักฐาน #33 หรือ #38 เขียน case study ไทยและอังกฤษ สรุปขอบเขต ความเสี่ยง ผลกระทบ วิธีแก้ ผลก่อน–หลัง และสิ่งที่ยังต้องติดตาม ให้ทั้งผู้ตรวจด้านเทคนิคและผู้อ่านทั่วไปใช้ได้
