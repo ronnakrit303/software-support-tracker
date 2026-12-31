@@ -1,5 +1,5 @@
 {% macro days_remaining(interval) %}
-  {% set first, last = interval.first, interval.last %}
+  {% set first, last = interval['first'], interval['last'] %}
   {% if first == last %}
     {% if first > 0 %}{{ t('เหลือ %s วัน', '%s days left') | format(first) }}
     {% elif first < 0 %}{{ t('เลยกำหนด %s วัน', '%s days overdue') | format(-first) }}
@@ -14,51 +14,51 @@
 {% endmacro %}
 
 {% macro deadlines(plan, link_rows=false) %}
-  {% if plan.deadline_axis %}
+  {% if plan['deadline_axis'] %}
   <p class="deadline-scale-caption">{{ t('จำนวนวันจากวันนี้', 'Days from today') }}</p>
   <div class="deadline-axis" aria-hidden="true">
-    {% for tick in plan.deadline_axis.ticks %}
-    <span class="deadline-tick{% if tick.days == 0 %} tick-today{% endif %}" style="--left:{{ tick.left }}%">
-      {{ '%+d' | format(tick.days) if tick.days > 0 else tick.days }}
+    {% for tick in plan['deadline_axis'].ticks %}
+    <span class="deadline-tick{% if tick['days'] == 0 %} tick-today{% endif %}" style="--left:{{ tick['left'] }}%">
+      {{ '%+d' | format(tick['days']) if tick['days'] > 0 else tick['days'] }}
     </span>
     {% endfor %}
   </div>
   {% endif %}
-  <ul class="deadline-rows"{% if plan.deadline_axis %} style="--today:{{ plan.deadline_axis.today }}%"{% endif %}>
+  <ul class="deadline-rows"{% if plan['deadline_axis'] %} style="--today:{{ plan['deadline_axis'].today }}%"{% endif %}>
     {% for item in plan['items'] %}
-    <li class="deadline-row" data-chart-product="{{ item.slug }}" data-chart-action="{{ item.action }}">
+    <li class="deadline-row" data-chart-product="{{ item['slug'] }}" data-chart-action="{{ item['action'] }}">
       <div class="deadline-summary">
         {% if link_rows %}
-        <a href="#plan-{{ item.slug }}">{{ item.name }} {{ item.cycle }}</a>
+        <a href="#plan-{{ item['slug'] }}">{{ item['name'] }} {{ item['cycle'] }}</a>
         {% else %}
-        <strong>{{ item.name }} {{ item.cycle }}</strong>
+        <strong>{{ item['name'] }} {{ item['cycle'] }}</strong>
         {% endif %}
-        <span class="deadline-action">{{ item.action_label }}</span>
+        <span class="deadline-action">{{ item['action_label'] }}</span>
       </div>
       <div class="deadline-date">
-        {% if item.deadline_days %}
-        <strong class="deadline-days">{{ days_remaining(item.deadline_days) | trim }}</strong>
-        <time datetime="{{ item.standard.ends_on }}">{{ date_text(item.standard.ends_on) }}</time>
-        {% if item.freshness == 'stale' %}
+        {% if item['deadline_days'] %}
+        <strong class="deadline-days">{{ days_remaining(item['deadline_days']) | trim }}</strong>
+        <time datetime="{{ item['standard'].ends_on }}">{{ date_text(item['standard'].ends_on) }}</time>
+        {% if item['freshness'] == 'stale' %}
         <span>{{ t('ข้อมูลเก่า ควรยืนยันกับผู้ผลิต', 'Stale data. Verify with the vendor.') }}</span>
         {% endif %}
         {% else %}
         <span>{{ t('ยังไม่มีวันสิ้นสุดที่ยืนยันได้', 'End date unconfirmed') }}</span>
         {% endif %}
       </div>
-      {% if plan.deadline_axis %}
+      {% if plan['deadline_axis'] %}
       <div class="deadline-track" aria-hidden="true">
-        {% for tick in plan.deadline_axis.ticks if tick.days != 0 %}
-        <i class="deadline-gridline" style="--left:{{ tick.left }}%"></i>
+        {% for tick in plan['deadline_axis'].ticks if tick['days'] != 0 %}
+        <i class="deadline-gridline" style="--left:{{ tick['left'] }}%"></i>
         {% endfor %}
-        {% set days = item.deadline_days %}
+        {% set days = item['deadline_days'] %}
         {% if days %}
-        {% if days.solid.width %}
-        <i class="deadline-solid" style="--left:{{ days.solid.left }}%;--width:{{ days.solid.width }}%"></i>
+        {% if days['solid'].width %}
+        <i class="deadline-solid" style="--left:{{ days['solid'].left }}%;--width:{{ days['solid'].width }}%"></i>
         {% endif %}
-        {% if days.range %}
-        <i class="deadline-range" style="--left:{{ days.range.left }}%;--width:{{ days.range.width }}%"></i>
-        {% elif days.first == 0 %}
+        {% if days['range'] %}
+        <i class="deadline-range" style="--left:{{ days['range'].left }}%;--width:{{ days['range'].width }}%"></i>
+        {% elif days['first'] == 0 %}
         <i class="deadline-due"></i>
         {% endif %}
         {% endif %}
@@ -68,7 +68,7 @@
     </li>
     {% endfor %}
   </ul>
-  {% if plan.deadline_axis %}
+  {% if plan['deadline_axis'] %}
   <ul class="deadline-key">
     <li><i class="key-today" aria-hidden="true"></i>{{ t('0 คือวันนี้', '0 is today') }} <time datetime="{{ as_of }}">{{ date_text(as_of) }}</time></li>
     <li>{{ t('ค่าติดลบคือเลยกำหนด', 'Negative values are overdue') }}</li>
