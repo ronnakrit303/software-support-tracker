@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · กลับมาเก็บผล Issue #8
+
+- เปิดตัวนับ Public เดิมเวลา 16:38:55 น. ตามเวลาไทย ใช้ Image จาก Build #9 และตรวจว่า Staging ยังเป็น Container เดิม HTTPS ผ่านและยอดสะสมตั้งต้น 7 ครั้ง ดู [[Public Launch and Measurement]]
+- เพิ่มแบบจับเวลาในเบราว์เซอร์และผลต่างอัตราตอบถูกในเครื่องมือสรุปเดิม ตรวจทั้งสองลำดับและการดาวน์โหลดไฟล์ผลใน Chrome ด้วยข้อมูลทดสอบ Ruff และ pytest 91 กรณีผ่าน เมื่อเจ้าของยืนยันว่าผู้ร่วมทดลองยังไม่พร้อม ให้คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้ ผลจับเวลาจริงที่ตรวจในรอบนี้มี 0 คู่ ใช้ [[Paired Timing Study]] เมื่อเริ่มเก็บผล
+
 ## 2026-12-31 · ตรวจ Image ที่ Deploy และซ้อมกู้ Backup
 
 - [Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) เทียบ Image ของ Public และ Staging กับ Jenkins Release Build #9 และ CycloneDX SBOM สแกน Archive เดิมด้วยฐาน Trivy วันที่ 31 ธันวาคม พบ 303 รายการและเก็บผลต่างใน [[Deployed Release Inventory]]

@@ -79,12 +79,12 @@
 ## รอตัดสินใจ
 
 - AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิด Monitoring ต่อเนื่องหลัง pilot ต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
-- เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
+- เจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) แล้ว เปิดตัวนับ Public เวลา 16:38:55 น. วันที่ 31 ธันวาคม 2026 ตามเวลาไทย จากยอดตั้งต้น 7 ครั้ง แบบจับเวลาและวิธีให้คะแนนพร้อม อยู่ระหว่างรอผู้ร่วมทดลอง ดู [[Paired Timing Study]] และ [[Public Launch and Measurement]]
 
 ## ขั้นถัดไป
 
 ใช้ [README](../../README.md) เป็นจุดเริ่มต้นสำหรับดู Portfolio และตามไปยังหลักฐานใน [[Enterprise Security Assessment]]
 
-เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
+เมื่อมีผู้ร่วมทดลอง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้เก็บผลสองวิธีตาม [[Paired Timing Study]] และตัดยอดตาม [[Public Launch and Measurement]] ใช้ `/health` สำหรับตรวจบริการระหว่างเก็บยอด
 
 หากรอบจับเวลาคร่อมการปล่อย UI จาก PR #26 ให้บันทึกเวอร์ชัน UI ที่ผู้เข้าร่วมแต่ละรอบใช้กำกับผล
