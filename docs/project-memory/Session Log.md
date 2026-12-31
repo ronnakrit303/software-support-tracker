@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ติดตามผล Updater รายรอบ
+
+- เปิด [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) จาก `main` ที่ `c6bc5ca` เพิ่มประวัติ Updater ใน SQLite เดิมและตรวจความสดทุกผลิตภัณฑ์ผ่าน Public Probe เพิ่ม Alarm แยกเมื่อไม่มีรอบจบใน 26 ชั่วโมง พร้อมคู่มือ [[Public Monitoring Plan]]
+- Ruff และ pytest 91 กรณีผ่าน ตรวจรูปแบบและ Validate ของ Terraform ชุด Public Monitoring และ Mock Tests 7 กรณีผ่าน รวมกรณีข้อมูลเก่า การขาดรอบ และการกลับมาทำงาน ผลส่งอีเมลและการปล่อยรุ่นนี้ต้องตรวจบน Public ส่วนการเพิ่ม Issue ลง GitHub Project ถูก GitHub CLI ปฏิเสธเพราะ Token ขาดสิทธิ์ Project
+
 ## 2026-12-31 · ตรวจรับผลซ้อมแจ้งเตือนใน PR #71
 
 - ตรวจครบ 4 เกณฑ์ของ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) เทียบค่าใช้จ่ายก่อนเปิด ผลส่งถึง SQS และกรณีควบคุมกับรายงาน [[Staging Live Alert Rehearsal]] คำนวณจากเวลา AWS ได้ 29.622 วินาที ทดสอบ matcher ซ้ำผ่าน 2 กรณี
