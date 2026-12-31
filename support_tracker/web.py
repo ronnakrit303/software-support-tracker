@@ -3,7 +3,7 @@ import os
 import sqlite3
 from collections.abc import Callable
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import partial
 from pathlib import Path
 
@@ -19,6 +19,7 @@ from support_tracker.storage import (
     Snapshot,
     database_path,
     initialize,
+    last_updater_completion,
     read_snapshots,
     utc_now,
 )
@@ -33,6 +34,7 @@ from support_tracker.usage import (
 ROOT = Path(__file__).parent
 LOG = logging.getLogger(__name__)
 EMPTY_SNAPSHOT = Snapshot({}, None, False)
+UPDATER_MAX_AGE = timedelta(hours=26)
 STATUS_LABELS = {
     "supported": ("ยังได้รับการสนับสนุน", "Supported"),
     "near_eol": ("ใกล้หมดการสนับสนุน", "Support ends soon"),
@@ -128,15 +130,19 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
     def health() -> JSONResponse:
         try:
             snapshots = read_snapshots(db)
+            updater_completed = last_updater_completion(db)
         except (sqlite3.Error, ValueError):
             return JSONResponse({"status": "unavailable", "database": "unavailable"}, status_code=503)
         now = clock()
+        catalog_snapshots = {slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in PRODUCTS}
         return JSONResponse({
             "status": "ok",
             "database": "readable",
-            "snapshots": {
-                slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in CORE_PRODUCTS
-            },
+            "snapshots": {slug: catalog_snapshots[slug] for slug in CORE_PRODUCTS},
+            "catalog_snapshots": catalog_snapshots,
+            "updater_on_schedule": (
+                updater_completed is not None and timedelta(0) <= now - updater_completed < UPDATER_MAX_AGE
+            ),
         })
 
     def render_page(request: Request, view: str) -> HTMLResponse:

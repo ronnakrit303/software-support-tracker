@@ -82,6 +82,8 @@ def test_comparison_with_three_products_and_no_account(tmp_path):
             "status": "ok",
             "database": "readable",
             "snapshots": {slug: "fresh" for slug in CORE_PRODUCTS},
+            "catalog_snapshots": {slug: "fresh" if slug in CORE_PRODUCTS else "unavailable" for slug in PRODUCTS},
+            "updater_on_schedule": False,
         }
 
 

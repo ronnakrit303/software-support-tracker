@@ -1,3 +1,5 @@
+import argparse
+import json
 import logging
 import re
 from collections.abc import Callable
@@ -7,7 +9,15 @@ from pathlib import Path
 import httpx
 
 from support_tracker.catalog import PRODUCTS
-from support_tracker.storage import database_path, initialize, record_refresh, utc_now
+from support_tracker.storage import (
+    database_path,
+    finish_updater_run,
+    initialize,
+    read_updater_history,
+    record_refresh,
+    start_updater_run,
+    utc_now,
+)
 
 FEED_BASE = "https://endoflife.date/api/v1/products"
 DATE_FIELDS = ("eoasFrom", "eolFrom", "eoesFrom")
@@ -68,13 +78,22 @@ def refresh_product(
     return True
 
 
-def main() -> int:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Refresh lifecycle snapshots")
+    parser.add_argument("--history", action="store_true", help="Print the 30 most recent updater runs as JSON")
+    args = parser.parse_args(argv)
     path = database_path()
+    if args.history:
+        print(json.dumps(read_updater_history(path), indent=2))
+        return 0
+
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     initialize(path)
+    run_id = start_updater_run(path, utc_now())
     with httpx.Client(timeout=10.0) as client:
-        outcomes = [refresh_product(path, client, slug) for slug in PRODUCTS]
-    return 0 if all(outcomes) else 1
+        outcomes = {slug: refresh_product(path, client, slug, utc_now) for slug in PRODUCTS}
+    finish_updater_run(path, run_id, utc_now(), outcomes)
+    return 0 if all(outcomes.values()) else 1
 
 
 if __name__ == "__main__":
