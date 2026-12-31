@@ -6,6 +6,8 @@
 
 - เปิด [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) จาก `main` ที่ `c6bc5ca` เพิ่มประวัติ Updater ใน SQLite เดิมและตรวจความสดทุกผลิตภัณฑ์ผ่าน Public Probe เพิ่ม Alarm แยกเมื่อไม่มีรอบจบใน 26 ชั่วโมง พร้อมคู่มือ [[Public Monitoring Plan]]
 - Ruff และ pytest 91 กรณีผ่าน ตรวจรูปแบบและ Validate ของ Terraform ชุด Public Monitoring และ Mock Tests 7 กรณีผ่าน รวมกรณีข้อมูลเก่า การขาดรอบ และการกลับมาทำงาน ผลส่งอีเมลและการปล่อยรุ่นนี้ต้องตรวจบน Public ส่วนการเพิ่ม Issue ลง GitHub Project ถูก GitHub CLI ปฏิเสธเพราะ Token ขาดสิทธิ์ Project
+- Jenkins PR Build #94 ผ่านทั้ง 6 Checks และ [PR #75](https://github.com/ronnakrit303/software-support-tracker/pull/75) Merge ที่ `e05a9dc` Jenkins Release Build #9 จบ `SUCCESS` ตรวจ Image และประวัติ Updater บน Staging ก่อนปล่อย Public แล้วตรวจ Timer, Snapshot และตัวนับ เปิดรอบทดลองตามเวลาที่บันทึกใน [[Public Monitoring Plan]]
+- ยืนยัน Updater รอบ 1 บน Public สำเร็จครบ 10 ผลิตภัณฑ์ ตรวจผล CloudWatch สามคาบและเปิดอีเมลผ่าน SNS เดิม ตรวจ `OK` พร้อม `ActionsEnabled=true` ครบสี่ Alarm และวันหยุดรอบทดลองวันที่ 2 มกราคม 2027 ตาม [[Public Monitoring Plan]]
 
 ## 2026-12-31 · ตรวจรับผลซ้อมแจ้งเตือนใน PR #71
 

@@ -72,9 +72,11 @@
 
 - ตรวจรับ [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70) ใน [PR #71](https://github.com/ronnakrit303/software-support-tracker/pull/71) เหตุ `AccessDenied` บน Staging จาก CloudTrail ถึง SQS ใน 29.6 วินาที กรณีควบคุมไม่แจ้งเตือน และถอดทรัพยากรชั่วคราวครบ ดู [[Staging Live Alert Rehearsal]]
 
+- [PR #75](https://github.com/ronnakrit303/software-support-tracker/pull/75) Merge แล้วและ Deploy Jenkins Release Build #9 ที่ `e05a9dc` บน Staging และ Public ยืนยันประวัติ Updater, Snapshot สดครบ 10 ผลิตภัณฑ์ และ Timer ทำงาน CloudWatch รับผลครบสามคาบก่อนเปิดอีเมลแจ้งเตือนทั้งสี่ Alarm ของ [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) รอบทดลองสิ้นสุด 2 มกราคม 2027 เวลา 11:35:32 น. ตามเวลาไทย ดู [[Public Monitoring Plan]]
+
 ## รอตัดสินใจ
 
-- [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) มีประวัติ Updater และการตรวจ Snapshot ทั้งแค็ตตาล็อกในสาขางาน ผลทดสอบในเครื่องผ่าน ยังต้องตรวจการปล่อยและส่ง Alert บน Public บัญชี AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิดต่อเนื่องต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
+- AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิด Monitoring ต่อเนื่องหลัง pilot ต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 
 ## ขั้นถัดไป

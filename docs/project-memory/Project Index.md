@@ -23,7 +23,7 @@ Software Support Tracker เป็นเว็บสาธารณะสำห�
 | [[Terraform Plan Review]] | ต้องการตรวจรายการ Terraform ของ Staging และเงื่อนไขก่อน Apply |
 | [[Staging Rehearsal]] | ต้องการดูวิธีซ้อม Release, HTTPS และ Recovery บน AWS Staging |
 | [[Monitoring and Alerting]] | ต้องการดูการตรวจเว็บล่มและ Snapshot เก่า การแจ้งเตือนทางอีเมล งบ และผลซ้อม Staging |
-| [[Public Monitoring Plan]] | ต้องการตรวจแผน Public Monitoring กติกา Alarm ทั้งสาม ค่าใช้จ่าย และ runbook ก่อนเปิดใช้ |
+| [[Public Monitoring Plan]] | ต้องการตรวจกติกา Alarm ประวัติ Updater ผลรอบทดลอง ค่าใช้จ่าย และ runbook ของ Public Monitoring |
 | [[Public Probe Incident 2026-12-30]] | ต้องการอ่าน incident report ภาษาอังกฤษและผลแก้ Probe ที่แจ้งผิดหลังปรับ UI |
 | [[Staging Monitoring Rehearsal]] | ต้องการซ้อม Alarm ทั้งสามตามคาบของ Public วัดเวลาถึงกล่องเมลและตรวจการกู้คืน |
 | [[Deployment Security Events]] | ต้องการตามรอย Jenkins, STS, S3 และ SSM หรือตรวจผลซ้อมแจ้งเตือนเรื่องสิทธิ์ Deploy |
