@@ -74,6 +74,7 @@
 
 ## รอตัดสินใจ
 
+- [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) มีประวัติ Updater และการตรวจ Snapshot ทั้งแค็ตตาล็อกในสาขางาน ผลทดสอบในเครื่องผ่าน ยังต้องตรวจการปล่อยและส่ง Alert บน Public บัญชี AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิดต่อเนื่องต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
 - เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
 
 ## ขั้นถัดไป

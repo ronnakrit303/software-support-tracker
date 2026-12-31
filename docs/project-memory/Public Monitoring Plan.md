@@ -120,3 +120,29 @@ Public pilot ใช้ Probe ที่หา `id="stack"` บนหน้าแ�
 - Deploy Probe จาก [PR #68](https://github.com/ronnakrit303/software-support-tracker/pull/68) ที่ Merge Commit `f143e2b` เสร็จเวลา 04:24:46 น. ด้วย Terraform Plan แบบเจาะจง `aws_lambda_function.probe` เพิ่ม 0 เปลี่ยน 1 ลบ 0 ตรวจ SHA-256 ของ ZIP ที่ Lambda ตรงกับไฟล์จาก commit ดังกล่าว และยืนยันว่า Alarm actions ปิดตลอดช่วงตรวจ
 - ตรวจ HTTPS `/`, `/catalog` และ `/health` ได้ 200 ครบ พบฟอร์มที่ `/catalog` และ Snapshot สดทั้งสามตัว เรียก Lambda ด้วยตนเองคาบ 04:25, 04:30 และ 04:35 น. CloudWatch รับ 9 จุด ค่าทั้งสามเป็น 1 ทุกคาบ และ `web-down`, `snapshots-stale`, `probe-silent` เป็น `OK` ณ 04:36:10 น. Alarm History ไม่มี Action หลังช่วงปิด pilot
 - Schedule เดิมพ้น `EndDate` แล้ว เมื่อค่าจากการทดสอบพ้นช่วงประเมิน CloudWatch จะประเมินตามกติกา Missing Data และ `probe-silent` อาจเป็น `ALARM` ตามที่ตั้งไว้ โดย Actions ยังปิดอยู่ ยืนยันผ่าน SSM ว่าตัวนับ #8 ยังพักและ hash ฐานนับยอดก่อน–หลังตรงกัน หลักฐานใน workspace อยู่ที่ `data/public-monitoring/pr68-verification.json`, `pr68-pilot-stop-cloudtrail.json` และ `pr68-alarm-actions.json`
+
+## ติดตาม Updater และ Snapshot ทั้งแค็ตตาล็อก
+
+[Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) เพิ่มตาราง `updater_runs` ใน SQLite เดิม บันทึกเวลาเริ่มและเวลาจบ UTC พร้อมผลสำเร็จหรือผิดพลาดรายผลิตภัณฑ์ หากโปรเซสหยุดกลางรอบ จะเห็นเวลาเริ่มและค่าว่างในฟิลด์เวลาจบกับผลรายผลิตภัณฑ์ เมื่อดึง Feed ไม่สำเร็จ ระบบยังใช้ Snapshot ล่าสุดที่ผ่านการตรวจ และ Updater คืน exit status 1 เมื่อมีผลิตภัณฑ์ใดล้มเหลว
+
+ผู้ดูแลใช้คำสั่งด้านล่างจาก Compose project และ env-file ของสภาพแวดล้อมที่ต้องการตรวจ คำสั่งอ่าน 30 รอบล่าสุดจาก SQLite โดยไม่เรียก Feed หรือเขียนข้อมูล
+
+```sh
+docker compose exec -T web python -m support_tracker.updater --history
+```
+
+Public Probe ใช้ `/health` เดิมและส่ง Metrics ในคำขอเดียว เว็บไซต์ยังส่ง `snapshots` สำหรับ Probe รุ่นเดิมและเพิ่ม `catalog_snapshots` สำหรับทุกผลิตภัณฑ์ หากเว็บยังเป็นรุ่นก่อน ระบบจะตรวจ Snapshot หลักสามตัวตามเดิม ส่วนเวลารายรอบดูได้ผ่านคำสั่งผู้ดูแล
+
+| Alarm | เงื่อนไข | วิธีตรวจและยืนยันการฟื้นตัว |
+| --- | --- | --- |
+| `snapshots-stale` | ผลิตภัณฑ์ใดไม่มี Snapshot หรืออัปเดตสำเร็จล่าสุดผ่านมา 48 ชั่วโมงขึ้นไป 2 คาบติดกัน | ดูชื่อผลิตภัณฑ์ใน Probe Logs เทียบกับประวัติ Updater ตรวจ Feed ของผลิตภัณฑ์นั้นและยืนยันว่ากลับเป็น `fresh` |
+| `updater-overdue` | `UpdaterOnSchedule=0` เมื่อยังไม่มีรอบที่จบ หรือรอบล่าสุดจบผ่านมา 26 ชั่วโมงขึ้นไป 2 คาบติดกัน รอบที่จบแต่มีบาง Feed ล้มเหลวยังนับว่า Updater ทำงาน | ตรวจ timer และ service ของสภาพแวดล้อมนั้น ดูประวัติรอบที่เริ่มแล้วไม่จบ เมื่อแก้แล้วให้ยืนยันว่ามีรอบที่จบใหม่และ Alarm กลับ `OK` |
+
+ทั้งสอง Alarm ประเมินผลคาบละ 5 นาที ข้ามสัญญาณของ Updater เมื่อเว็บไซต์ตอบไม่ได้หรือยังไม่ส่งฟิลด์ใหม่ เพื่อคงการแยกเหตุจาก `web-down` และ `probe-silent`
+
+1. ปล่อย Image ที่เพิ่มประวัติ Updater บน Staging ก่อน ใช้ SQLite เดิมและรัน Updater รอบหนึ่ง ตรวจ `--history` และ `/health` จาก Image เดียวกัน ทดสอบกรณีข้อมูลเก่าหรือขาดรอบด้วย SQLite จำลอง
+2. หลังปล่อย Public ให้รัน Updater หนึ่งรอบและตรวจผลจริงก่อนเปิด Actions สร้าง Probe ZIP ด้วย `python -m ops.monitoring.public_probe` จากรุ่นเดียวกับ Terraform เปิด Schedule โดยยังปิด Actions และตรวจให้ทั้งสี่ Alarm เป็น `OK` ก่อนเปิดแจ้งเตือนผ่าน SNS topic เดิม
+3. เปิดรูปแบบมีวันสิ้นสุดด้วย `schedule_enabled=true` และ `pilot_end` ภายใน 48 ชั่วโมง เปิดรูปแบบต่อเนื่องด้วย `schedule_enabled=true`, `continuous_monitoring=true` และเว้น `pilot_end` ตรวจแผนบัญชี AWS และประมาณการรวมก่อนเลือกเปิดต่อเนื่อง ค่าเริ่มต้นของ Terraform ปิด Schedule และ Actions
+4. หากต้องย้อน Public ไปยัง Image ที่ยังไม่ส่งสัญญาณ Updater ให้ปิด Actions ก่อนย้อน ตรวจว่า HTTPS และข้อมูลยังกลับมาปกติ และเปิด Actions หลังตรวจครบสี่ Alarm อีกครั้ง
+
+เพิ่ม CloudWatch custom metric และ standard alarm อย่างละหนึ่งรายการ ประมาณการส่วนเพิ่มตามอัตราที่ใช้ในแผนเดิมคือ US$0.40 ต่อเดือนก่อนโควตาและเครดิต จึงต้องทบทวนเมื่อเทียบกรอบ US$2 ต่อเดือนของ pilot เดิม วันที่ 31 ธันวาคมตรวจบัญชีแบบอ่านอย่างเดียวพบ Free plan ยัง Active และกำหนดหมดอายุวันที่ 7 มกราคม 2027 เวลา 16:17 น. ตามเวลาไทย จัดการแผนบัญชีหรือโฮสต์ก่อนใช้ Monitoring ต่อเนื่องข้ามวันนั้น [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/) · [AWS Free account plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
