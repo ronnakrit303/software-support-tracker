@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD Cyber Operate (SOC) ของ Deloitte
+
+- เพิ่มบทบาท Consultant ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Detection, Triage, RCA และรายงานของโปรเจกต์ พร้อมบันทึกช่องว่างด้านการตอบสนองเหตุครบวงจรและการสื่อสารผลให้ลูกค้า อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เพิ่ม JD สาย SOC Manager ของ B.Grimm
 
 - เพิ่ม Cyber Security Manager / SOC Manager ใน [[Portfolio JD Tracker]] เทียบหลักฐานจาก #39 และ #70 กับการดูแล SIEM/SOAR และบันทึกช่องว่างด้าน KPI หลายรอบ playbook และการเดิน SOC ต่อเนื่อง อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
