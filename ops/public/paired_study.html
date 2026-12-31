@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดลองเทียบวิธีตรวจสถานะซอฟต์แวร์</title>
+<style>
+  body { margin: 0; background: #f5f7f8; color: #15262d; font: 1rem/1.6 system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  main { max-width: 43rem; margin: 1.5rem auto; padding: clamp(1rem, 4vw, 2rem); background: white; }
+  h1 { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.25; }
+  button, select, input { font: inherit; padding: .45rem .6rem; }
+  button { cursor: pointer; }
+  button[type=submit], #start, #download { background: #064e47; color: white; border: 1px solid #064e47; }
+  a { color: #095d80; }
+  fieldset { border: 1px solid #b8c6cc; margin: 1rem 0; }
+  label { display: block; margin: .2rem 0; }
+  fieldset input, fieldset select { display: block; max-width: 100%; }
+  #elapsed { font-variant-numeric: tabular-nums; }
+</style>
+<main>
+  <h1>ทดลองเทียบวิธีตรวจสถานะซอฟต์แวร์</h1>
+  <p>ตอบสถานะการอัปเดตความปลอดภัยมาตรฐานและวันสิ้นสุดของ Ubuntu 22.04 LTS, Python 3.11 และ PostgreSQL 15 ในแต่ละรอบ</p>
+  <p>ให้ตอบว่าใกล้หมดซัพพอร์ตเมื่อเหลือไม่เกิน 90 วัน หากเอกสารระบุเพียงเดือนให้ตอบเดือนและปี ค.ศ. รอบที่สองให้ปิดแท็บและเก็บคำตอบจากรอบแรกก่อนเริ่ม ใช้เครื่องและเครือข่ายเดิมทั้งสองรอบ</p>
+  <p>ไฟล์ผลมีเฉพาะวันที่ วิธี เวลา และคำตอบ ส่งไฟล์ให้ผู้จับเวลาหลังจบทั้งสองรอบ</p>
+  <label id="order-label">ลำดับที่ผู้จับเวลากำหนด
+    <select id="order">
+      <option value="docs-first">เอกสารผู้ผลิตก่อน</option>
+      <option value="tracker-first">Tracker ก่อน</option>
+    </select>
+  </label>
+  <p id="step" role="status"></p>
+  <button id="start" type="button">เริ่มรอบแรก</button>
+  <section id="round" hidden>
+    <p>วันอ้างอิง <time id="observed"></time> ตามเวลาไทย · <output id="elapsed" aria-label="เวลาที่ผ่านไป"></output></p>
+    <ul id="links"></ul>
+    <form id="answers">
+      <div id="products"></div>
+      <button type="submit">ส่งคำตอบและหยุดเวลา</button>
+      <button id="incomplete" type="button">จบรอบโดยทำไม่เสร็จ</button>
+    </form>
+  </section>
+  <button id="download" type="button" hidden>ดาวน์โหลดผลสองรอบ</button>
+</main>
+<script>
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const methods = {
+    docs: { name: "เอกสารผู้ผลิต", links: [
+      ["Ubuntu Release Cycle", "https://ubuntu.com/about/release-cycle"],
+      ["Python Release Status", "https://devguide.python.org/versions/"],
+      ["PostgreSQL Versioning Policy", "https://www.postgresql.org/support/versioning/"]
+    ] },
+    tracker: { name: "Software Support Tracker", links: [
+      ["หน้าแรก Software Support Tracker", "https://software-support-tracker.duckdns.org/"]
+    ] }
+  };
+  const products = ["Ubuntu 22.04 LTS", "Python 3.11", "PostgreSQL 15"];
+  const order = byId("order");
+  const answers = byId("answers");
+  const start = byId("start");
+  const round = byId("round");
+  const result = {};
+  let sequence, method, began, ticker;
+  let completed = 0;
+
+  for (const [index, name] of products.entries()) {
+    const fields = document.createElement("fieldset");
+    fields.innerHTML = `<legend>${name}</legend>
+      <label>สถานะ<select name="status-${index}" required>
+        <option value="">เลือกสถานะ</option><option value="supported">ยังได้รับการสนับสนุน</option>
+        <option value="near_eol">ใกล้หมดซัพพอร์ต</option><option value="expired">หมดซัพพอร์ตแล้ว</option>
+        <option value="unknown">ยังยืนยันไม่ได้</option>
+      </select></label>
+      <label>วันสิ้นสุดมาตรฐาน (YYYY-MM หรือ YYYY-MM-DD)
+        <input name="date-${index}" inputmode="text" placeholder="กรอกปี ค.ศ." required maxlength="10"
+          pattern="[0-9]{4}-[0-9]{2}(-[0-9]{2})?">
+      </label>`;
+    byId("products").append(fields);
+  }
+
+  function bangkokDate() {
+    const parts = new Intl.DateTimeFormat("en", {
+      timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    return ["year", "month", "day"].map((field) => parts.find((part) => part.type === field).value).join("-");
+  }
+
+  start.addEventListener("click", () => {
+    if (completed === 0) {
+      result.observed_on = bangkokDate();
+      result.order = order.value;
+      sequence = order.value === "docs-first" ? ["docs", "tracker"] : ["tracker", "docs"];
+      byId("order-label").hidden = true;
+    }
+    method = sequence[completed];
+    byId("step").textContent = `รอบ ${completed + 1} จาก 2 · ${methods[method].name}`;
+    byId("observed").textContent = result.observed_on;
+    byId("links").replaceChildren(...methods[method].links.map(([name, url]) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = name;
+      item.append(link);
+      return item;
+    }));
+    start.hidden = true;
+    round.hidden = false;
+    began = performance.now();
+    const update = () => { byId("elapsed").textContent = Math.floor((performance.now() - began) / 1000) + " วินาที"; };
+    update();
+    ticker = setInterval(update, 1000);
+  });
+
+  function finish(response) {
+    clearInterval(ticker);
+    result[method] = response;
+    completed += 1;
+    answers.reset();
+    round.hidden = true;
+    if (completed === 2) {
+      byId("step").textContent = "บันทึกทั้งสองรอบแล้ว ดาวน์โหลดผลเพื่อส่งให้ผู้จับเวลา";
+      byId("download").hidden = false;
+    } else {
+      byId("step").textContent = "จบรอบแรกแล้ว ปิดแท็บที่ใช้ในรอบแรกก่อนเริ่มรอบถัดไป";
+      start.textContent = "เริ่มรอบถัดไป";
+      start.hidden = false;
+    }
+  }
+
+  answers.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const elapsed = Math.max(0.001, Math.round(performance.now() - began) / 1000);
+    const values = new FormData(answers);
+    finish({ seconds: elapsed, answers: products.map((_, index) => ({
+      status: values.get(`status-${index}`), end: values.get(`date-${index}`)
+    })) });
+  });
+  byId("incomplete").addEventListener("click", () => finish({ seconds: null, answers: null }));
+  byId("download").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }));
+    const download = document.createElement("a");
+    download.href = url;
+    download.download = "paired-study-result.json";
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>
+</html>

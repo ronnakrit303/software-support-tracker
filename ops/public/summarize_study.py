@@ -54,14 +54,18 @@ def summarize(source: TextIO) -> dict:
         if docs_ok and tracker_ok and docs_seconds is not None and tracker_seconds is not None:
             pairs.append((docs_seconds, tracker_seconds))
 
+    attempts = len(dates)
     return {
         "first_day": min(dates).isoformat() if dates else None,
         "last_day": max(dates).isoformat() if dates else None,
-        "attempted_pairs": len(dates),
+        "attempted_pairs": attempts,
         "correct_pairs": len(pairs),
         "order_counts": order_counts,
         "docs_incorrect_or_incomplete": docs_incorrect,
         "tracker_incorrect_or_incomplete": tracker_incorrect,
+        "docs_accuracy_percent": round(100 * (attempts - docs_incorrect) / attempts, 1) if attempts else None,
+        "tracker_accuracy_percent": round(100 * (attempts - tracker_incorrect) / attempts, 1) if attempts else None,
+        "accuracy_difference_pp": round(100 * (docs_incorrect - tracker_incorrect) / attempts, 1) if attempts else None,
         "docs_median_seconds": round(median(doc for doc, _ in pairs), 3) if pairs else None,
         "tracker_median_seconds": round(median(web for _, web in pairs), 3) if pairs else None,
         "median_paired_reduction_percent": (
