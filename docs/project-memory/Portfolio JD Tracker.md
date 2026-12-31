@@ -51,9 +51,26 @@
 | Threat hunting, Endpoint และเครื่องมือ SOC | **ยังไม่มีหลักฐาน** ของเคส hunting/IOC, endpoint telemetry, EDR/XDR, digital forensics, malware analysis หรือแพลตฟอร์ม SOAR | ใช้ข้อมูลตัวอย่างใน lab เพื่อบันทึกสมมติฐาน การค้นพบ และข้อจำกัดของข้อมูล |
 | Query, scripting และกรอบอ้างอิง | **มีบางส่วน** มี Python สำหรับตรวจและซ้อมกฎ EventBridge และ threat model ที่โยงความเสี่ยงกับผลทดสอบ [[Deployment Security Events]] · [[Threat Model]] | เพิ่ม KQL หรือ SPL ที่รันซ้ำได้ และโยงผลกับ MITRE ATT&CK หรือ NIST CSF ในจุดที่สัมพันธ์กับหลักฐาน |
 
+## Muang Thai Life Assurance · IT Security (Red Team / Blue Team)
+
+แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ แบบผสม ในกรุงเทพฯ
+
+- **หน้าที่** นำงาน penetration testing, vulnerability assessment และ threat hunting สืบสวนเหตุซับซ้อนและทำ Root Cause Analysis (RCA) ออกแบบและทดสอบสถาปัตยกรรมความปลอดภัยของระบบและเครือข่าย ดูแลมาตรฐาน ISO 27001, NIST และ CIS เป็นผู้รับเคสที่ต้องยกระดับและโค้ชทีม ช่วยประเมินเทคโนโลยีและวางแผนร่วมกับผู้บริหาร ประกาศระบุการใช้เครื่องมือ AI/LLM ในงานประเมินความปลอดภัยและ Red Team ด้วย
+- **คุณสมบัติหลัก** ปริญญาตรีสาขาที่เกี่ยวข้องและประสบการณ์ด้าน Cybersecurity, Network Security หรือ Security Systems Analysis ระบุช่วง 5–7 ปี เชี่ยวชาญ Windows, Linux และ Unix รวมถึงโปรโตคอลเครือข่าย ใช้ Firewall, IPS, WAF และ VPN ได้ในระดับสูง เขียน Python, Ruby หรือ JavaScript เพื่อทำ automation และมีทักษะนำเสนอ สอนงาน และตัดสินใจภายใต้แรงกดดัน
+- **คุณสมบัติเสริมและเงื่อนไขการจ้าง** ให้ความสำคัญกับ OSCP หรือ HTB CPTS และประกาศระบุการตรวจประวัติอาชญากรรมก่อนพิจารณารับเข้าทำงาน
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Vulnerability assessment และ remediation | **มีบางส่วน** #33 มีการตรวจ Image แก้ finding แล้วสแกนซ้ำ #37 มี ZAP Passive และตรวจ header หลังแก้ #41 มีการเทียบ Image ที่รันจริงกับ SBOM [[Release Security]] · [[Passive DAST]] · [[Deployed Release Inventory]] | ยังไม่มีหลักฐานการรับผิดชอบ pentest หรือ Red Team ระดับองค์กร และยังต้องยืนยันผลติดตามช่องโหว่หลัง Deploy ของ Build #8 |
+| Incident investigation และ RCA | **มีบางส่วน** #38 มี timeline, RCA และผลยืนยันหลังแก้เหตุ Availability ส่วน #70 มีการยืนยัน Alert ด้านสิทธิ์และ triage บน Staging [[Public Probe Incident 2026-12-30]] · [[Staging Live Alert Rehearsal]] | ยังขาดเคสสืบสวนข้ามแหล่งข้อมูลและผลซ้อมตอบสนองเหตุ Security ที่แสดงเหตุผลในการตัดสินใจ |
+| Security architecture และ Network Controls | **มีบางส่วน** มี threat model, AWS Security Group, TLS/HTTPS และ Deploy Role แบบจำกัดสิทธิ์ ส่วน WAF มีเอกสารประเมินทางเลือก [[Architecture]] · [[Threat Model]] · [[Staging Deploy Role]] · [[Enterprise Security Assessment]] | ยังไม่มีผลทดสอบการทำงานของ WAF, IPS หรือ VPN |
+| Governance และการประเมินทางเลือก | **มีบางส่วน** #35 โยงความเสี่ยงกับ controls และผลทดสอบ #40 เปรียบเทียบทางเลือกและค่าใช้จ่าย [[Threat Model]] · [[Enterprise Security Assessment]] | ยังขาดการโยง control กับข้อกำหนดที่เลือกจาก ISO 27001, NIST หรือ CIS พร้อมเจ้าของและรอบทบทวน |
+| Leadership, mentoring และ AI | **มีบางส่วนด้านเอกสารและ automation** มี runbook และเครื่องมือ Python สำหรับการตรวจและซ้อม Alert [[Deployment Security Events]] | ยังไม่มีหลักฐานบทบาทโค้ชทีม ผู้รับเหตุยกระดับระดับองค์กร หรือการใช้ AI/LLM ในขอบเขต Red Team ตามประกาศ |
+
 ## งานต่อยอดที่เสนอ
 
-1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทั้ง Accenture, KBTG และ LINE MAN Wongnai ให้ความสำคัญกับการตรวจจับและสืบสวนเหตุ งานต่อยอดที่ใช้ร่วมกันได้คือ SIEM investigation lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง เก็บ query, timeline, เหตุผลจัดลำดับตามความรุนแรง สินทรัพย์ สิทธิ์ และผลกระทบ พร้อมผล triage และบันทึกส่งต่อ
+1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทั้งสี่บริษัทให้ความสำคัญกับการสืบสวนหรือตอบสนองเหตุ งานต่อยอดที่ใช้ร่วมกันได้คือ SIEM investigation lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง เก็บ query, timeline, เหตุผลจัดลำดับตามความรุนแรง สินทรัพย์ สิทธิ์ และผลกระทบ พร้อมผล triage และบันทึกส่งต่อ
 2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]]
+3. **ถ้าเน้น Governance** เลือก controls ที่มีผลทดสอบจริงจาก [[Threat Model]] แล้วจัดทำตารางข้อกำหนดอ้างอิง หลักฐาน เจ้าของ และรอบทบทวน เป็นหลักฐานใช้ร่วมกันสำหรับ LINE MAN Wongnai และเมืองไทยประกันชีวิต
 
 เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน

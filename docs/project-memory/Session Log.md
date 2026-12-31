@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD ของเมืองไทยประกันชีวิตใน Portfolio
+
+- เพิ่ม IT Security (Red Team / Blue Team) ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Vulnerability Assessment, RCA, Architecture และ Governance พร้อมสรุปช่องว่างและงานที่ใช้หลักฐานร่วมกับตำแหน่งอื่น บันทึกใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เพิ่ม JD ของ KBTG ใน Portfolio
 
 - เพิ่ม KBTG Security Analyst ใน [[Portfolio JD Tracker]] เทียบกับ #39 และ #70 แล้วปรับข้อเสนอ SIEM lab ให้ครอบคลุมการเชื่อมเหตุหลายแหล่งและ triage ตามผลกระทบธุรกิจ บันทึกต่อใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
