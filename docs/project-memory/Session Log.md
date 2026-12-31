@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD ของ KBTG ใน Portfolio
+
+- เพิ่ม KBTG Security Analyst ใน [[Portfolio JD Tracker]] เทียบกับ #39 และ #70 แล้วปรับข้อเสนอ SIEM lab ให้ครอบคลุมการเชื่อมเหตุหลายแหล่งและ triage ตามผลกระทบธุรกิจ บันทึกต่อใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เก็บ JD เพื่อจัดลำดับงาน Portfolio
 
 - บันทึก JD Accenture จากภาพแนบและเก็บผลเทียบ LINE MAN Wongnai ที่ [[Portfolio JD Tracker]] เทียบหลักฐานบน `c6bc5ca` และบันทึกช่องว่าง SIEM/triage กับการติดตามช่องโหว่หลัง Deploy เป็นข้อเสนอต่อยอด ติดตามเอกสารใน [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72)

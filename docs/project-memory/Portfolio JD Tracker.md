@@ -35,9 +35,25 @@
 | Threat model, มาตรฐาน และ Audit | **มีบางส่วน** #35 เชื่อมความเสี่ยงกับ controls และผลทดสอบ มี runbook และหลักฐานตามรอย Deploy [[Threat Model]] · [[Deployment Security Events]] | ทำตารางเชื่อม control ที่มีหลักฐานกับ NIST SP 800-53 หรือ ISO 27001 พร้อมรอบทบทวน |
 | Monitoring และ Incident Response | **มีบางส่วน** #38 ปิดงานหลังยืนยันผล Availability pilot และ #70 ส่ง Alert จริงบน Staging พร้อม triage [[Public Monitoring Plan]] · [[Staging Live Alert Rehearsal]] | เพิ่มหลักฐานสืบค้นใน SIEM และการเดินระบบตอบสนองต่อเนื่อง |
 
+## KASIKORN Business-Technology Group (KBTG) · Security Analyst
+
+แหล่งอ้างอิงคือภาพประกาศ LinkedIn 7 ภาพที่ผู้ใช้ส่งมา หัวประกาศใช้ชื่อ IT Security Engineer (Defense / Offensive / Validation / Analyst) ส่วนรายละเอียดในภาพระบุสาย Security Analyst ด้าน Security Monitoring, Threat Investigation และ Incident Response ตำแหน่งประจำ ทำงานที่สำนักงานในปากเกร็ด นนทบุรี
+
+- **หน้าที่** วิเคราะห์ Alert จากเครือข่าย Endpoint บัญชีผู้ใช้ แอป และ Cloud เชื่อมเหตุจากหลายแหล่งเพื่อแยกภัยจริงจากผลบวกลวง จัดลำดับเหตุจากความรุนแรง ความสำคัญของสินทรัพย์ สิทธิ์ของบัญชี และผลกระทบต่อธุรกิจ สืบสวนและทำ threat hunting จาก IOC หรือข้อมูลภัยคุกคาม ประสานการจำกัดเหตุ แก้ไข และกู้คืน พร้อมเขียน timeline สรุปสาเหตุและผลกระทบ และปรับกฎตรวจจับกับ playbook
+- **คุณสมบัติหลัก** ปริญญาตรีสาขาที่เกี่ยวข้องและประสบการณ์ลงมือด้าน Security Operations, Monitoring, Investigation หรือ Incident Response เข้าใจภัยคุกคาม โปรโตคอลเครือข่าย ระบบปฏิบัติการ และ Identity Security วิเคราะห์ log เชื่อมเหตุและตัดสินใจได้ภายใต้เวลาจำกัด รวมถึงอธิบายผลให้ผู้ฟังหลายกลุ่ม
+- **คุณสมบัติเสริม** SIEM, EDR/XDR หรือ SOAR การสืบสวนใน AWS/Azure/Google Cloud, threat hunting, digital forensics, malware analysis หรือ threat intelligence, KQL/SPL หรือ Python/PowerShell, MITRE ATT&CK และ NIST Cybersecurity Framework ประสบการณ์ภาคการเงินหรืออุตสาหกรรมที่มีข้อกำกับ และใบรับรอง เช่น Security+, CySA+, SC-200 หรือ GCIH
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Cloud/Identity monitoring และตรวจผลบวกลวง | **มีหลักฐานในขอบเขต Staging** #70 รับเหตุสิทธิ์ถูกปฏิเสธจาก CloudTrail ผ่าน EventBridge ถึง SQS ใน 29.6 วินาที และคำสั่งควบคุมที่ได้รับอนุญาตไม่แจ้งเตือน [[Staging Live Alert Rehearsal]] | เพิ่มตัวอย่าง Alert ที่ต้องเปลี่ยนระดับความเร่งด่วนหรือปรับกฎ หลังวัดผลกับกรณีที่ควรแจ้งและไม่ควรแจ้ง |
+| เชื่อมเหตุหลายแหล่งและจัดลำดับ triage | **มีบางส่วน** #39 ตามรอย Jenkins, STS, S3 และ SSM ย้อนหลังได้ #70 จัดเป็นการปฏิเสธตามคาดจากการซ้อม [[Deployment Security Events]] · [[Staging Live Alert Rehearsal]] | เก็บ SIEM query ที่เชื่อมอย่างน้อยสองแหล่ง พร้อมบันทึกเหตุผลจัดลำดับตาม severity, asset criticality, account privilege และ business impact |
+| Incident Response และการสื่อสารผลกระทบ | **มีบางส่วน** #38 มี timeline, สาเหตุ และผลแก้เหตุ Availability ส่วน #70 มีรายงานผล triage ภาษาอังกฤษ [[Public Probe Incident 2026-12-30]] · [[Staging Live Alert Rehearsal]] | ซ้อมเหตุ Security ใน lab ให้เห็นการตัดสินใจจำกัดเหตุ แก้ไข กู้คืน และสรุปผลกระทบสำหรับผู้เกี่ยวข้อง |
+| Threat hunting, Endpoint และเครื่องมือ SOC | **ยังไม่มีหลักฐาน** ของเคส hunting/IOC, endpoint telemetry, EDR/XDR, digital forensics, malware analysis หรือแพลตฟอร์ม SOAR | ใช้ข้อมูลตัวอย่างใน lab เพื่อบันทึกสมมติฐาน การค้นพบ และข้อจำกัดของข้อมูล |
+| Query, scripting และกรอบอ้างอิง | **มีบางส่วน** มี Python สำหรับตรวจและซ้อมกฎ EventBridge และ threat model ที่โยงความเสี่ยงกับผลทดสอบ [[Deployment Security Events]] · [[Threat Model]] | เพิ่ม KQL หรือ SPL ที่รันซ้ำได้ และโยงผลกับ MITRE ATT&CK หรือ NIST CSF ในจุดที่สัมพันธ์กับหลักฐาน |
+
 ## งานต่อยอดที่เสนอ
 
-1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM investigation lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง เก็บ correlation query, timeline, severity, บันทึกส่งต่อ และผล triage ให้ตรวจซ้ำได้
+1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทั้ง Accenture, KBTG และ LINE MAN Wongnai ให้ความสำคัญกับการตรวจจับและสืบสวนเหตุ งานต่อยอดที่ใช้ร่วมกันได้คือ SIEM investigation lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง เก็บ query, timeline, เหตุผลจัดลำดับตามความรุนแรง สินทรัพย์ สิทธิ์ และผลกระทบ พร้อมผล triage และบันทึกส่งต่อ
 2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]]
 
 เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน
