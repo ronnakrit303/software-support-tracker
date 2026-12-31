@@ -146,3 +146,11 @@ Public Probe ใช้ `/health` เดิมและส่ง Metrics ใน�
 4. หากต้องย้อน Public ไปยัง Image ที่ยังไม่ส่งสัญญาณ Updater ให้ปิด Actions ก่อนย้อน ตรวจว่า HTTPS และข้อมูลยังกลับมาปกติ และเปิด Actions หลังตรวจครบสี่ Alarm อีกครั้ง
 
 เพิ่ม CloudWatch custom metric และ standard alarm อย่างละหนึ่งรายการ ประมาณการส่วนเพิ่มตามอัตราที่ใช้ในแผนเดิมคือ US$0.40 ต่อเดือนก่อนโควตาและเครดิต จึงต้องทบทวนเมื่อเทียบกรอบ US$2 ต่อเดือนของ pilot เดิม วันที่ 31 ธันวาคมตรวจบัญชีแบบอ่านอย่างเดียวพบ Free plan ยัง Active และกำหนดหมดอายุวันที่ 7 มกราคม 2027 เวลา 16:17 น. ตามเวลาไทย จัดการแผนบัญชีหรือโฮสต์ก่อนใช้ Monitoring ต่อเนื่องข้ามวันนั้น [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/) · [AWS Free account plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)
+
+### ผลปล่อยและเริ่มทดลอง · 31 ธันวาคม 2026
+
+- [PR #75](https://github.com/ronnakrit303/software-support-tracker/pull/75) ผ่าน Jenkins PR Build #94 ทั้ง 6 Checks และ Merge ที่ `e05a9dc` Jenkins Release Build #9 จบ `SUCCESS` ตรวจ Trivy Gate, SBOM, checksum และ Image ID ตรงกันระหว่าง Jenkins, Staging และ Public
+- Staging Healthy ภายใน 10 วินาที รัน Updater และตรวจว่า `--history` แสดงผลสำเร็จและ HTTPS `/health` รายงาน Snapshot สดครบ 10 ผลิตภัณฑ์ Public ใช้ Image เดียวกัน Healthy ภายใน 6 วินาที รัน Updater และยืนยัน Timer ยัง Active และข้อมูลตัวนับ [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ตรงเดิม
+- เปิด Schedule ทดลองโดยปิด Alarm Actions ระหว่างอุ่นเครื่อง ตั้งจบวันที่ **2 มกราคม 2027 เวลา 11:35:32 น. ตามเวลาไทย** และตรวจว่าคำสั่งหยุดจะปิด Actions ของ Alarm ทั้งสี่เวลา **11:33:32 น.** SHA-256 ของ Lambda ZIP ตรงกับไฟล์ที่ทดสอบ SNS topic เดิมมีอีเมลยืนยันแล้วหนึ่งราย
+- อ่านประวัติจาก Container Public พบ Updater รอบ 1 จบเมื่อ 12:37:59 น. ตามเวลาไทย ผลสำเร็จครบ 10 ผลิตภัณฑ์ ทดสอบผลล้มเหลว ขาดรอบ และฟื้นตัวด้วยข้อมูลจำลองในชุดทดสอบ
+- CloudWatch รับ `WebAvailable`, `SnapshotsFresh`, `UpdaterOnSchedule` และ `ProbeCompleted` เป็น `1` ครบสามคาบต่อเนื่องที่ 15:05, 15:10 และ 15:15 น. ตามเวลาไทย เทียบ Terraform Plan เฟสเปิดอีเมล พบเฉพาะการเปิด Actions ของ Alarm สี่ตัว หลัง Apply ตรวจว่าอยู่ในสถานะ `OK` และ `ActionsEnabled=true` ครบทั้งสี่ ยืนยันเวลา EndDate และ Schedule ปิดแจ้งเตือนยังตรงเดิม
