@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD ของ PwC ใน Portfolio
+
+- เพิ่ม Cyber Security Associate – Fresh Graduate ใน [[Portfolio JD Tracker]] เพื่อเทียบหลักฐานด้านการปรับปรุงระบบ การจัดการข้อมูลและความเสี่ยง และการสื่อสารไทย–อังกฤษ บันทึกข้อเสนอ case study ที่ใช้ผลตรวจเดิม และอัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เพิ่ม JD ของเมืองไทยประกันชีวิตใน Portfolio
 
 - เพิ่ม IT Security (Red Team / Blue Team) ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Vulnerability Assessment, RCA, Architecture และ Governance พร้อมสรุปช่องว่างและงานที่ใช้หลักฐานร่วมกับตำแหน่งอื่น บันทึกใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
