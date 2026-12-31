@@ -20,6 +20,11 @@ variable "notifications_enabled" {
   default = false
 }
 
+variable "continuous_monitoring" {
+  type    = bool
+  default = false
+}
+
 variable "pilot_end" {
   type    = string
   default = null
@@ -43,9 +48,10 @@ locals {
   region    = "ap-southeast-7"
   namespace = "SoftwareSupportTracker/PublicMonitoring"
   alarms = {
-    WebAvailable   = { suffix = "web-down", periods = 2, missing = "missing" }
-    SnapshotsFresh = { suffix = "snapshots-stale", periods = 2, missing = "missing" }
-    ProbeCompleted = { suffix = "probe-silent", periods = 3, missing = "breaching" }
+    WebAvailable      = { suffix = "web-down", periods = 2, missing = "missing" }
+    SnapshotsFresh    = { suffix = "snapshots-stale", periods = 2, missing = "missing" }
+    ProbeCompleted    = { suffix = "probe-silent", periods = 3, missing = "breaching" }
+    UpdaterOnSchedule = { suffix = "updater-overdue", periods = 2, missing = "missing" }
   }
   alarm_names = [for alarm in local.alarms : "${local.name}-${alarm.suffix}"]
   alarm_arns  = [for name in local.alarm_names : "arn:aws:cloudwatch:${local.region}:${var.account_id}:alarm:${name}"]
@@ -157,18 +163,18 @@ resource "aws_scheduler_schedule" "probe" {
 
   lifecycle {
     precondition {
-      condition = !var.schedule_enabled || (
+      condition = !var.schedule_enabled || (var.continuous_monitoring ? var.pilot_end == null : (
         var.pilot_end == null ? false : try(
           timecmp(var.pilot_end, plantimestamp()) > 0 && timecmp(var.pilot_end, timeadd(plantimestamp(), "48h")) <= 0,
           false
         )
-      )
-      error_message = "An enabled pilot needs a valid end time within 48 hours."
+      ))
+      error_message = "Continuous monitoring must have no end time. An enabled pilot needs a valid end time within 48 hours."
     }
 
     precondition {
       condition     = !var.notifications_enabled || var.schedule_enabled
-      error_message = "Notifications require an enabled pilot schedule."
+      error_message = "Notifications require an enabled probe schedule."
     }
   }
 

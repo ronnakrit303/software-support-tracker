@@ -29,7 +29,7 @@ def scheduled_slot(event, now):
 
 def run_probe(event, now, get, cloudwatch):
     slot = scheduled_slot(event, now)
-    signals, detail = evaluate(get)
+    signals, detail = evaluate(get, track_updater=True)
     cloudwatch.put_metric_data(
         Namespace=NAMESPACE,
         MetricData=[

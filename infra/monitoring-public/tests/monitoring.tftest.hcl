@@ -34,10 +34,13 @@ run "dormant_plan" {
       aws_cloudwatch_metric_alarm.probe["WebAvailable"].treat_missing_data == "missing" &&
       aws_cloudwatch_metric_alarm.probe["SnapshotsFresh"].datapoints_to_alarm == 2 &&
       aws_cloudwatch_metric_alarm.probe["SnapshotsFresh"].treat_missing_data == "missing" &&
+      aws_cloudwatch_metric_alarm.probe["UpdaterOnSchedule"].datapoints_to_alarm == 2 &&
+      aws_cloudwatch_metric_alarm.probe["UpdaterOnSchedule"].treat_missing_data == "missing" &&
+      length(aws_cloudwatch_metric_alarm.probe["UpdaterOnSchedule"].ok_actions) == 1 &&
       aws_cloudwatch_metric_alarm.probe["ProbeCompleted"].datapoints_to_alarm == 3 &&
       aws_cloudwatch_metric_alarm.probe["ProbeCompleted"].treat_missing_data == "breaching"
     )
-    error_message = "Outage, stale data, and missing probes require separate alarm semantics."
+    error_message = "Outage, stale data, an overdue updater, and missing probes require separate alarm semantics."
   }
 }
 
@@ -56,16 +59,47 @@ run "pilot_stops_notifications_automatically" {
       aws_scheduler_schedule.stop_notifications[0].schedule_expression == "at(${formatdate("YYYY-MM-DD'T'hh:mm:ss", timeadd(replace(var.pilot_end, "+05:30", "Z"), "-5h32m"))})" &&
       aws_scheduler_schedule.stop_notifications[0].target[0].arn == "arn:aws:scheduler:::aws-sdk:cloudwatch:disableAlarmActions" &&
       toset(jsondecode(aws_scheduler_schedule.stop_notifications[0].target[0].input).AlarmNames) == toset([
-        "sst-public-monitoring-web-down", "sst-public-monitoring-snapshots-stale", "sst-public-monitoring-probe-silent"
+        "sst-public-monitoring-web-down", "sst-public-monitoring-snapshots-stale",
+        "sst-public-monitoring-updater-overdue", "sst-public-monitoring-probe-silent"
       ])
     )
-    error_message = "The stop schedule must disable the three public alarms two minutes before the pilot ends."
+    error_message = "The stop schedule must disable all public alarms two minutes before the pilot ends."
   }
 
   assert {
     condition     = alltrue([for alarm in aws_cloudwatch_metric_alarm.probe : !alarm.actions_enabled])
     error_message = "Starting the pilot must support a warm-up with notifications off."
   }
+}
+
+run "continuous_monitoring_requires_explicit_selection" {
+  command = plan
+
+  variables {
+    schedule_enabled      = true
+    continuous_monitoring = true
+  }
+
+  assert {
+    condition = (
+      aws_scheduler_schedule.probe.state == "ENABLED" &&
+      aws_scheduler_schedule.probe.end_date == null &&
+      length(aws_scheduler_schedule.stop_notifications) == 0
+    )
+    error_message = "Continuous monitoring must run without pilot-only scheduling or SNS expiration."
+  }
+}
+
+run "continuous_monitoring_with_deadline_is_rejected" {
+  command = plan
+
+  variables {
+    schedule_enabled      = true
+    continuous_monitoring = true
+    pilot_end             = "2099-01-01T00:00:00Z"
+  }
+
+  expect_failures = [aws_scheduler_schedule.probe]
 }
 
 run "activation_without_deadline_is_rejected" {
