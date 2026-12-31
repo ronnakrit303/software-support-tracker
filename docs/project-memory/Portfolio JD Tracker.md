@@ -172,6 +172,21 @@
 | DevOps และการปล่อยระบบ | **มีหลักฐาน** ใช้ Jenkins และ Docker ใน CI/CD ซ้อมสำรองและกู้คืน SQLite ผ่าน S3 บน Staging และตรวจ rollout, rollback กับข้อมูลคงอยู่หลังเปลี่ยน Pod ใน kind [[Jenkins PR CI]] · [[Staging Rehearsal]] · [[Kubernetes Lab]] | หลักฐาน Kubernetes อยู่ใน lab และ S3 ใช้สำหรับ Backup กับ Release Artifacts |
 | Data Lake Operations | **ยังขาดหลักฐาน** | ยังไม่มีผลดูแล Data Lake หรือระบบข้อมูลกระจายด้วย Kafka, Hadoop, Spark, Elasticsearch, Hive หรือ Iceberg |
 
+## Agoda · Infrastructure Internship BKK (Cooperative Internship 2027)
+
+แหล่งอ้างอิงคือภาพหน้าประกาศ Agoda บน Greenhouse 8 ภาพที่ผู้ใช้ส่งมา ตำแหน่ง Software Development Intern ในทีม Infrastructure Platform Development ที่กรุงเทพฯ ช่วง **มกราคม–พฤษภาคม 2027** หรือ **สิงหาคม–ธันวาคม 2027**
+
+- **งานที่จะได้ฝึก** พัฒนาระบบจัดการโครงสร้างพื้นฐานภายใน รวมถึงเครื่องมือและสคริปต์ที่ทำงานกับ OpenStack และ Kubernetes ช่วยแก้ปัญหาด้านการขยายระบบ ความเสถียร งานอัตโนมัติ และการตรวจหาคอขวดเพื่อปรับประสิทธิภาพ ทีมใช้ OpenTelemetry สำหรับ Monitoring และดูแลทั้ง Virtualization, Multi-tenant Compute, Software-defined Networking และ Storage
+- **คุณสมบัติหลัก** กำลังศึกษาปริญญาตรีหรือโทด้าน Computer Science หรือสาขาที่เกี่ยวข้อง เขียนโปรแกรมมาในระดับมหาวิทยาลัย โดยประกาศให้ความสำคัญกับ Go หรือ Python มีพื้นฐาน Git และ Docker ใช้ Linux command line และ Bash ได้ สื่อสารและทำงานร่วมกันเป็นภาษาอังกฤษ รับผิดชอบงานของตนเองและพร้อมเรียนรู้
+- **คุณสมบัติเสริม** GitLab CI/CD หรือ GitHub Actions และการกำหนด Pipeline ด้วยโค้ด เช่น YAML หรือ Bash การดูแลและปรับประสิทธิภาพ Kubernetes, OpenStack หรือ Virtualization การเขียน Dockerfile แบบ Multi-stage และแก้ปัญหา Container รวมถึงความเข้าใจโครงสร้างพื้นฐานที่รองรับความขัดข้องและพร้อมใช้งานสูง
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Python, Linux/Bash, Git และ Docker | **มีหลักฐาน** มี Python Updater, Bash สำหรับ Bootstrap และงาน Staging บน Linux, Git PR และ Dockerfile ที่ใช้สร้าง Image ของแอป [[Architecture]] · [[Container Verification]] · [[Staging Rehearsal]] | Dockerfile ของแอปมี Build Stage เดียว ยังไม่มีตัวอย่าง Multi-stage ที่วัดผลและอธิบายข้อแลกเปลี่ยนได้ |
+| CI/CD และ Provisioning | **มีหลักฐาน** มี Jenkinsfile สำหรับ CI/CD, Terraform สำหรับ AWS Staging และการซ้อม Deploy, Rollback และกู้ข้อมูลผ่าน S3/SSM [[Jenkins PR CI]] · [[Terraform Plan Review]] · [[Staging Rehearsal]] | หลักฐาน Pipeline อยู่บน Jenkins ส่วน OpenStack และการจัดเตรียม Bare Metal ยังไม่มีหลักฐานในโปรเจกต์ |
+| Kubernetes และความทนทาน | **มีบางส่วน** #51 ซ้อม readiness, rollout และ rollback บน kind หนึ่ง Node และยืนยันว่า SQLite บน PVC คงเดิมหลังเปลี่ยน Pod [[Kubernetes Lab]] | ยังขาดหลักฐาน Custom Operator, การดูแลหลาย Cluster และการทดสอบความพร้อมใช้งานเมื่อ Node ขัดข้อง |
+| Observability และ Performance Tuning | **มีบางส่วน** Public Monitoring pilot ตรวจ HTTPS, ความสดของ Snapshot และกรณี Probe ไม่ส่งสัญญาณ ส่วน kind lab บันทึกเวลา rollout และ rollback [[Public Monitoring Plan]] · [[Kubernetes Lab]] | ยังขาด OpenTelemetry Trace และผลวัดก่อนกับหลังแก้คอขวดภายใต้โหลดเดียวกัน |
+
 ## B.Grimm · Cyber Security Manager / SOC Manager
 
 แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ ทำงานที่สำนักงานย่านกรุงเทพกรีฑา กรุงเทพฯ
@@ -212,5 +227,6 @@
 5. **ถ้าเน้นสหกิจ Security Analyst ของ Agoda** ใช้หลักฐาน #70 ทำบันทึก L1 triage ภาษาอังกฤษหนึ่งหน้า แล้วเสริมตัวอย่างวิเคราะห์อีเมลจำลองอีกหนึ่งเคสพร้อมวิธีรายงาน เพื่อแสดงทั้งการอ่านหลักฐานและการสื่อสารให้ผู้ใช้เข้าใจ
 6. **ถ้าเน้นสหกิจ Back-end ของ Agoda** วัด throughput, p95 latency และ error rate ของหน้า Catalog ในเครื่องด้วย SQLite fixture เทียบรอบปกติกับรอบจำลอง Upstream Timeout ใน Updater ระบุโหลด ข้อมูลที่ใช้ และพฤติกรรมเมื่อเว็บใช้ Snapshot เดิม
 7. **ถ้าเน้นสหกิจ Data Platform ของ Agoda** เพิ่มสรุปผลรายรอบให้ Updater เพื่อดูจำนวนรายการที่ผ่านและไม่ผ่านการตรวจ ผลการดึงข้อมูล และอายุ Snapshot แสดงผลในตารางสำหรับตรวจสอบย้อนหลัง ใช้ fixture ทดสอบกรณีข้อมูลถูกต้อง ข้อมูลไม่ผ่านการตรวจ และ Upstream Timeout พร้อมยืนยันว่าเว็บยังอ่าน Snapshot ล่าสุดที่ผ่านการตรวจเมื่ออัปเดตล้มเหลว
+8. **ถ้าเน้นสหกิจ Infrastructure ของ Agoda** ใช้ [[Kubernetes Lab]] และโหลดหน้า Catalog จากข้อ 6 เพิ่ม OpenTelemetry Trace สำหรับหนึ่งเส้นทาง ใช้ Trace และ CPU/RAM ของ Pod หาคอขวดหนึ่งจุด แล้วเทียบ p95 latency, error rate และการใช้ทรัพยากรก่อนกับหลังปรับด้วย fixture และโหลดชุดเดียวกัน
 
 เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน
