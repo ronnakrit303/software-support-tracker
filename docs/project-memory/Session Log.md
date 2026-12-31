@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · เพิ่ม JD สหกิจ Back-end ของ Agoda
+
+- เพิ่ม Agoda Back-end Internship BKK สองช่วงสหกิจในปี 2027 ใน [[Portfolio JD Tracker]] เทียบหลักฐาน FastAPI, SQLite, CI/CD และการกู้คืน พร้อมบันทึกช่องว่างด้านการวัดผลภายใต้โหลด เสนอการวัดบนข้อมูลจำลองในเครื่องใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## 2026-12-31 · เพิ่ม JD สหกิจ Security Analyst ของ Agoda
 
 - เพิ่ม Agoda Security Analyst Intern รอบมกราคม–พฤษภาคม 2027 แยกจาก Agoda Security Engineer ใน [[Portfolio JD Tracker]] เทียบหลักฐาน L1 triage, Linux/Network, automation และรายงานอังกฤษ พร้อมเก็บช่องว่างด้าน Email Security, EDR และ Awareness อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
