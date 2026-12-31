@@ -2,6 +2,11 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2026-12-31 · ตรวจ Image ที่ Deploy และซ้อมกู้ Backup
+
+- [Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) เทียบ Image ของ Public และ Staging กับ Jenkins Release Build #9 และ CycloneDX SBOM สแกน Archive เดิมด้วยฐาน Trivy วันที่ 31 ธันวาคม พบ 303 รายการและเก็บผลต่างใน [[Deployed Release Inventory]]
+- พบตัวช่วย Backup บน Staging ใช้เกณฑ์สามผลิตภัณฑ์จากรุ่นเดิม ซิงก์ฉบับจาก `main` และเก็บไฟล์เดิมไว้ กู้ S3 Version ใน Container แยกใช้ 3.541 วินาที เทียบ logical SHA-256 และจำนวนแถวครบทั้ง SQLite ถอดสำเนาชั่วคราวแล้ว เก็บ Backup ต้นฉบับและตรวจทั้งสองบริการหลังซ้อม ดู [[Staging Rehearsal]] การเพิ่ม Issue ลง GitHub Project ติดสิทธิ์ CLI
+
 ## 2026-12-31 · ติดตามผล Updater รายรอบ
 
 - เปิด [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) จาก `main` ที่ `c6bc5ca` เพิ่มประวัติ Updater ใน SQLite เดิมและตรวจความสดทุกผลิตภัณฑ์ผ่าน Public Probe เพิ่ม Alarm แยกเมื่อไม่มีรอบจบใน 26 ชั่วโมง พร้อมคู่มือ [[Public Monitoring Plan]]

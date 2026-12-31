@@ -45,3 +45,27 @@ Image ID ที่ Docker รายงานเป็น OCI manifest digest ส
 3. ตรวจรายสัปดาห์และหลังเปลี่ยน Release หรือพบ advisory ที่เกี่ยวข้อง ให้ความสำคัญกับสิ่งที่กระทบทางรันจริงและมี fix ใช้ combined key `environment/ecosystem/package/CVE` ค้นในรายการนี้และ GitHub ก่อนเปิดงานแก้ อัปเดต finding เดิมเมื่อ Image, เวอร์ชัน, fix หรือความเสี่ยงเปลี่ยน และเปิด Issue แยกเมื่อมีขอบเขตแก้ที่ชัด
 
 การซ้อมรอบนี้อ่านและสแกนเฉพาะ Staging โดยใช้ Archive ที่ตรวจแล้ว ส่วน Issue #38 ยังเปิดรอตรวจจบ pilot และ Issue #8 ยังเปิดพร้อมพักเก็บยอด
+
+## Build #9 · ตรวจ Staging และ Public วันที่ 31 ธันวาคม 2026
+
+[Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) ตรวจผ่าน SSM ว่า Web Container ทั้งสองใช้ Jenkins Release Build #9 จาก `e05a9dc` และ Image ID `sha256:52048fbbd9b4d90414d6d677824bcb34ac90d5be28328aa09949a9a1cdf2a9a1` เดียวกัน อ่าน OCI manifest ใน Archive เพื่อยืนยันว่าอ้างถึง Config ID `sha256:b5e2599f919eb165dd661d7e9d308840812e07bbabd0b9a21335cea4e55e995b` ที่ Trivy รายงาน ตรวจ SHA-256 ของ Archive, รายงาน Trivy เดิมและ CycloneDX SBOM **117 components** กับ Jenkins manifest และ security summary แล้ว
+
+| รายการ | ตอนสร้าง Build #9 | สแกนซ้ำ |
+| --- | ---: | ---: |
+| Findings ที่ไม่ซ้ำกัน | 297 | 303 |
+| `CRITICAL` | 2 | 2 |
+| `HIGH` | 19 | 20 |
+| `MEDIUM` | 138 | 154 |
+| `LOW` | 104 | 104 |
+| `UNKNOWN` | 34 | 23 |
+| `CRITICAL` หรือ `HIGH` ที่ Trivy ระบุเวอร์ชันแก้ในรายการนี้ | 0 | 0 |
+
+ใช้ Trivy 0.77.0 digest เดียวกับ Jenkins สแกน Archive เดิมแบบ offline หลังอัปเดตฐาน advisory จาก 30 ธันวาคม เวลา 07:18 UTC เป็น 31 ธันวาคม เวลา 07:08 UTC ใช้ path `/input/good.tar.gz` เหมือนตอน Build เพื่อให้จับคู่ Target ในรายงานได้ถูกต้อง ผลต่างเป็นรายการใหม่ 6 รายการใน `libsqlite3-0` ทั้งหมดเป็น `UNKNOWN` และรายการเดิมเปลี่ยนจาก `UNKNOWN` เป็น `MEDIUM` 16 รายการกับ `HIGH` 1 รายการ รายงานอยู่ใน `data/reassess-build9-recovery/reassessment.json` และ `rescan.trivy.json` [วิธีสแกน Container Image ด้วย Trivy](https://trivy.dev/docs/latest/target/container_image/)
+
+| รายการติดตาม | ผลทบทวนสำหรับ Image ที่รันจริง |
+| --- | --- |
+| `CVE-2026-159452` · `libsqlite3-0` · เปลี่ยนเป็น `HIGH` | Debian ระบุ Bookworm `3.40.1-2+deb12u2` ว่ายังได้รับผลกระทบ สคีมาของแอปใช้ตาราง SQLite ทั่วไป ติดตามแพ็กเกจรุ่นแก้และตรวจซ้ำเมื่อเปลี่ยนฐาน Image [Debian Security Tracker](https://security-tracker.debian.org/tracker/CVE-2026-159452) |
+| `CVE-2025-7458` · `libsqlite3-0` · `CRITICAL` | Debian ยังระบุแพ็กเกจ Bookworm ที่ติดตั้งเป็น vulnerable และ Trivy ไม่ระบุเวอร์ชันแก้สำหรับรายการนี้ ตรวจซ้ำตามรอบทบทวนเดิมหรือหลังเปลี่ยน Image [Debian Security Tracker](https://security-tracker.debian.org/tracker/CVE-2025-7458) |
+| `CVE-2023-45853` · `zlib1g` · `CRITICAL` | Debian ระบุว่า zlib ของ Bookworm ไม่ build MiniZip และ SBOM ของ Build #9 ไม่พบ Minizip component คงรายการไว้เพื่อทบทวนเมื่อ SBOM เปลี่ยน [Debian Security Tracker](https://security-tracker.debian.org/tracker/CVE-2023-45853) |
+
+ผลกู้ Backup และผลตรวจหลังซ้อมอยู่ใน [[Staging Rehearsal]]
