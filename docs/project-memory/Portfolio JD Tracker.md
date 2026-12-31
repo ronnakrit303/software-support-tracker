@@ -156,6 +156,22 @@
 | Fault tolerance และการขยายโหลด | **มีบางส่วน** ซ้อม Upstream Timeout, Rollback และ Restore SQLite บน Staging และตรวจข้อมูลคงเดิมหลังเปลี่ยน Pod ใน kind [[Staging Rehearsal]] · [[Kubernetes Lab]] | ยังขาดผลวัด throughput, p95 latency และ error rate ภายใต้โหลดที่กำหนด รวมถึงหลักฐานปล่อยรุ่นโดยไม่มี downtime |
 | ภาษาและ data stack | **มีบางส่วน** มี Python/FastAPI, SQLite และ Git/Jenkins ที่ใช้งานจริง [[Architecture]] · [[Jenkins PR CI]] | ยังขาดหลักฐานลงมือกับ Scala/C#/Java, Kafka/Spark หรือ data platform ที่ระบุในประกาศ |
 
+## Agoda · Data Platform Intern, DevOps (Cooperative Internship 2027)
+
+แหล่งอ้างอิงคือภาพหน้าประกาศ Agoda บน Greenhouse 9 ภาพที่ผู้ใช้ส่งมา ตำแหน่งสหกิจในกรุงเทพฯ ช่วง **สิงหาคม–ธันวาคม 2027**
+
+- **งานที่จะได้ฝึก** เข้าหนึ่งในสี่ทีม ได้แก่ Data Pipeline สำหรับระบบส่งข้อมูลข้ามศูนย์ข้อมูล, Data Lake Operations สำหรับ Hadoop Data Lake, Data Applications สำหรับเครื่องมือ ETL และตรวจคุณภาพข้อมูล และ Data Experience สำหรับเว็บที่ช่วยพนักงานเข้าถึงข้อมูล มี onboarding และ mentor เพื่อทำโครงการตั้งแต่ต้นแบบ การทดสอบ และ dashboard ไปจนถึง Deploy, Debug และ Automation
+- **เทคโนโลยีที่ประกาศยกตัวอย่าง** Apache Kafka, Elasticsearch, Hadoop, Object Storage, Spark, Docker และ Kubernetes
+- **คุณสมบัติหลัก** เป็นนักศึกษาหรือผู้จบสาย IT, Computer Science หรือสาขาเทียบเท่า ใช้ **Go หรือ Python ได้อย่างน้อยหนึ่งภาษา** สื่อสารภาษาอังกฤษได้ดีทั้งพูดและเขียน เรียนรู้เร็ว และทำงานได้ทั้งด้วยตนเองและร่วมกับทีม
+- **คุณสมบัติเสริม** ความรู้หรือประสบการณ์กับ Kubernetes, Apache Hive และ Apache Iceberg
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Data Pipeline และคุณภาพข้อมูล | **มีหลักฐาน** Updater ใช้ Python ดึงข้อมูล Lifecycle จาก endoflife.date ตรวจข้อมูลก่อนเขียน SQLite และเว็บอ่าน Snapshot ล่าสุดที่ตรวจผ่านเมื่อดึงข้อมูลไม่ได้ [[Architecture]] · [[Lifecycle Rules]] | ยังขาดผลทดสอบ streaming หรือ distributed pipeline และรายงานคุณภาพข้อมูลแยกตามรอบนำเข้า |
+| Data Applications และ Data Experience | **มีบางส่วน** หน้า Catalog, Compare และ Planner ช่วยให้ผู้ใช้ค้นและเปรียบเทียบข้อมูล Lifecycle ได้เอง เคยตรวจความสดของ Snapshot ใน Public Monitoring pilot [[Architecture]] · [[Public Monitoring Plan]] | ยังขาดมุมมองที่แสดงผลนำเข้าและเหตุขัดข้องรายรอบให้ผู้ดูแลตรวจสอบ |
+| DevOps และการปล่อยระบบ | **มีหลักฐาน** ใช้ Jenkins และ Docker ใน CI/CD ซ้อมสำรองและกู้คืน SQLite ผ่าน S3 บน Staging และตรวจ rollout, rollback กับข้อมูลคงอยู่หลังเปลี่ยน Pod ใน kind [[Jenkins PR CI]] · [[Staging Rehearsal]] · [[Kubernetes Lab]] | หลักฐาน Kubernetes อยู่ใน lab และ S3 ใช้สำหรับ Backup กับ Release Artifacts |
+| Data Lake Operations | **ยังขาดหลักฐาน** | ยังไม่มีผลดูแล Data Lake หรือระบบข้อมูลกระจายด้วย Kafka, Hadoop, Spark, Elasticsearch, Hive หรือ Iceberg |
+
 ## B.Grimm · Cyber Security Manager / SOC Manager
 
 แหล่งอ้างอิงคือภาพประกาศ LinkedIn 5 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ ทำงานที่สำนักงานย่านกรุงเทพกรีฑา กรุงเทพฯ
@@ -195,5 +211,6 @@
 4. **ถ้าเน้นงานที่ปรึกษาและการรายงานผล** ใช้หลักฐาน #33, #38 หรือ #70 เขียน case study ไทยและอังกฤษ สรุปขอบเขต ความเสี่ยง ผลกระทบ วิธีแก้ ผลก่อน–หลัง และสิ่งที่ยังต้องติดตาม สำหรับ Deloitte ให้เพิ่มสรุปเหตุสำหรับลูกค้าจำลอง พร้อม action items และเกณฑ์ตรวจยืนยันหลังแก้
 5. **ถ้าเน้นสหกิจ Security Analyst ของ Agoda** ใช้หลักฐาน #70 ทำบันทึก L1 triage ภาษาอังกฤษหนึ่งหน้า แล้วเสริมตัวอย่างวิเคราะห์อีเมลจำลองอีกหนึ่งเคสพร้อมวิธีรายงาน เพื่อแสดงทั้งการอ่านหลักฐานและการสื่อสารให้ผู้ใช้เข้าใจ
 6. **ถ้าเน้นสหกิจ Back-end ของ Agoda** วัด throughput, p95 latency และ error rate ของหน้า Catalog ในเครื่องด้วย SQLite fixture เทียบรอบปกติกับรอบจำลอง Upstream Timeout ใน Updater ระบุโหลด ข้อมูลที่ใช้ และพฤติกรรมเมื่อเว็บใช้ Snapshot เดิม
+7. **ถ้าเน้นสหกิจ Data Platform ของ Agoda** เพิ่มสรุปผลรายรอบให้ Updater เพื่อดูจำนวนรายการที่ผ่านและไม่ผ่านการตรวจ ผลการดึงข้อมูล และอายุ Snapshot แสดงผลในตารางสำหรับตรวจสอบย้อนหลัง ใช้ fixture ทดสอบกรณีข้อมูลถูกต้อง ข้อมูลไม่ผ่านการตรวจ และ Upstream Timeout พร้อมยืนยันว่าเว็บยังอ่าน Snapshot ล่าสุดที่ผ่านการตรวจเมื่ออัปเดตล้มเหลว
 
 เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน
