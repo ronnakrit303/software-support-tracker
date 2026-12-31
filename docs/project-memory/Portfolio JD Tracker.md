@@ -111,10 +111,25 @@
 | Policy, Standards และการจัดการข้อมูล | **มีบางส่วน** มี Threat Model, การจำกัดสิทธิ์ Deploy, การปกปิดข้อมูลในหลักฐาน และการพักตัวนับผู้ใช้ [[Threat Model]] · [[Staging Deploy Role]] · [[Staging Live Alert Rehearsal]] | ยังขาดตารางเชื่อม control กับข้อกำหนดที่เลือกจาก ISO 27001/NIST และบันทึกวัตถุประสงค์ ขอบเขต และระยะเก็บข้อมูลสำหรับประกอบการประเมินด้าน PDPA |
 | การรายงานและติดตามผล | **มีหลักฐานในโปรเจกต์** รายงานอังกฤษ #38 และ #70 พร้อมผลตรวจและหลักฐานปิดงาน #41 มีบันทึกรายการช่องโหว่ที่ต้องทบทวน [[Public Probe Incident 2026-12-30]] · [[Staging Live Alert Rehearsal]] · [[Deployed Release Inventory]] | สรุปเจ้าของงาน ผลกระทบ และงานคงค้างให้ผู้ตรวจติดตามต่อได้จากรายงานฉบับเดียว |
 
+## Agoda · Security Engineer (Bangkok Based, Relocation Support)
+
+แหล่งอ้างอิงคือภาพประกาศ LinkedIn 9 ภาพที่ผู้ใช้ส่งมา ตำแหน่งประจำ แบบผสม ในกรุงเทพฯ พร้อมระบุการสนับสนุนการย้ายที่อยู่ รายละเอียดงานระบุระดับ Senior Security Engineer ด้าน Cloud และ Platform Security
+
+- **หน้าที่** ออกแบบและดูแลการ Deploy อย่างปลอดภัยบน AWS และ GCP ด้วย Terraform ดูแลเครื่องมือ Security บน Kubernetes ผ่าน GitOps และ Helm สร้างเครื่องมือด้วย Go และ TypeScript ตรวจหาและแก้ Cloud misconfiguration ให้คำแนะนำทีม Engineering และพัฒนากฎแจ้งเตือนสำหรับ Cloud และ Container workloads
+- **คุณสมบัติหลัก** ประสบการณ์ด้าน Security Engineering, Cloud Security หรือ Platform Engineering อย่างน้อย 8 ปี ประสบการณ์ป้องกัน production workloads ทั้ง AWS และ GCP ออกแบบและทดสอบ Terraform แก้ปัญหา Kubernetes, Helm และ GitOps เช่น Argo CD หรือ Flux เขียน Go และ TypeScript ใช้ Python ตามความเหมาะสม และฝัง security controls ใน CI/CD ประกาศระบุ **CKA และ CKS เป็นใบรับรองที่ต้องมี**
+- **คุณสมบัติเสริม** AWS Certified Security – Specialty, Google Professional Cloud Security Engineer, Terraform Associate, Policy-as-Code เช่น OPA, การดูแล Istio และพื้นฐานงาน Software หรือ Platform Engineering
+
+| หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
+| --- | --- | --- |
+| Cloud/IaC และการจำกัดสิทธิ์ | **มีบางส่วน** มี Terraform สำหรับ AWS, PR tests สำหรับ Security Group และ Deploy Role แบบจำกัดสิทธิ์ผ่าน STS [[Terraform Plan Review]] · [[Staging Deploy Role]] · [[Jenkins PR CI]] | ยังขาดหลักฐาน production บน GCP และการตรวจ วัดผล แล้วแก้ Cloud misconfiguration อย่างต่อเนื่อง |
+| Kubernetes, Helm และ GitOps | **มีบางส่วน** #51 ทดสอบ kind ด้วย Deployment, readiness, rollout, rollback และ SQLite PVC [[Kubernetes Lab]] | ยังขาดการส่งงานผ่าน Helm ร่วมกับ Argo CD หรือ Flux ผลทดสอบนโยบาย Kubernetes และหลักฐานดูแล Kubernetes ใน production |
+| CI/CD controls และ Security Tooling | **มีหลักฐานด้าน CI/CD** มี Jenkins PR checks, Bandit แบบรายงานผล, Trivy release gate, SBOM และเครื่องมือซ้อมที่เขียนด้วย Python [[Jenkins PR CI]] · [[Release Security]] · [[Staging Live Alert Rehearsal]] | ยังขาดตัวอย่าง Security Tooling ใน Go/TypeScript และการทดสอบ Policy-as-Code ด้วย OPA |
+| Cloud/Container Detection | **มีบางส่วน** #70 วัดเส้นทาง CloudTrail → EventBridge → SQS จากเหตุจริงบน Staging ได้ 29.6 วินาทีและยืนยันกรณีควบคุม [[Staging Live Alert Rehearsal]] | ยังขาดหลักฐาน detection จาก Container runtime และการดูแลกฎแจ้งเตือนต่อเนื่อง |
+
 ## งานต่อยอดที่เสนอ
 
 1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง สำหรับงาน Analyst ให้เก็บ query, timeline, severity, ผลกระทบ และบันทึกส่งต่อ สำหรับสาย CSOC Platform ของ KBTG ให้เก็บผลตรวจการรับและจัดรูปแบบ log ผลกฎทดสอบ เส้นทางจาก Alert ถึงเคส และตัววัดเวลาถึง Alert
-2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]]
+2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]] สำหรับสาย Kubernetes แบบ Agoda ให้ต่อยอด #51 ใน kind ด้วย Helm และ GitOps controller หนึ่งตัว เก็บผล sync, rollback และการตรวจนโยบายหนึ่งข้อกับ manifest ตัวอย่าง
 3. **ถ้าเน้น Governance** เลือก controls ที่มีผลทดสอบจริงจาก [[Threat Model]] แล้วจัดทำตารางข้อกำหนดอ้างอิง หลักฐาน เจ้าของ และรอบทบทวน เป็นหลักฐานใช้ร่วมกันสำหรับ LINE MAN Wongnai เมืองไทยประกันชีวิต และ CDG
 4. **ถ้าเน้น Associate และการรายงานผลแบบ PwC/CDG** ใช้หลักฐาน #33 หรือ #38 เขียน case study ไทยและอังกฤษ สรุปขอบเขต ความเสี่ยง ผลกระทบ วิธีแก้ ผลก่อน–หลัง และสิ่งที่ยังต้องติดตาม ให้ทั้งผู้ตรวจด้านเทคนิคและผู้อ่านทั่วไปใช้ได้
 
