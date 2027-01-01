@@ -2,9 +2,65 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2027-01-01 · ตรวจรับ Portfolio JD Tracker
+
+- รวม `main` ใน [PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73) โดยเก็บประวัติการเพิ่ม JD, ประวัติ Updater, งานวัดประสิทธิภาพ, งานซ้อมกู้ และการเก็บผลผู้ใช้ไว้ครบ ตรวจ 14 ประกาศจาก 9 บริษัท ตารางหลักฐาน ลิงก์ใน Vault และวิธีเพิ่มประกาศตาม [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72) อัปเดตหลักฐานใน [[Portfolio JD Tracker]] จากผลวัดในเครื่องและผลซ้อมบน Staging
+
 ## 2027-01-01 · รวม main ใน PR วัดประสิทธิภาพ
 
 - แก้ conflict ใน [[Session Log]] และ [[Task and Progress]] ของ [PR #78](https://github.com/ronnakrit303/software-support-tracker/pull/78) โดยเก็บรายการวัดประสิทธิภาพ งานซ้อมกู้ และงานเก็บผลผู้ใช้ไว้ครบ เทียบต้นไม้ของแอปและเครื่องมือวัดกับ Head เดิมแล้วตรงกัน ใช้ผลเดิมใน [[Page Performance Benchmark]] และตรวจ Jenkins บน Head หลังรวม `main` ก่อน Merge
+
+## 2026-12-31 · เพิ่ม JD สหกิจ Infrastructure ของ Agoda
+
+- เพิ่ม Agoda Infrastructure Internship BKK สองช่วงสหกิจในปี 2027 ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Python, Bash บน Linux, Docker, Jenkins, Terraform และ kind พร้อมบันทึกช่องว่างด้าน OpenStack, OpenTelemetry และการปรับประสิทธิภาพ เสนอการใช้ kind lab เดิมเพื่อเก็บผลวัดก่อนและหลังแก้คอขวดใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD สหกิจ Data Platform ของ Agoda
+
+- เพิ่ม Agoda Data Platform Intern, DevOps รอบสิงหาคม–ธันวาคม 2027 ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Python Updater, การตรวจและเก็บ Snapshot, Jenkins, Docker, S3 และ kind พร้อมบันทึกช่องว่างด้าน Data Lake และระบบข้อมูลกระจาย เสนอการเพิ่มสรุปผลรายรอบของ Updater ใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD สหกิจ Back-end ของ Agoda
+
+- เพิ่ม Agoda Back-end Internship BKK สองช่วงสหกิจในปี 2027 ใน [[Portfolio JD Tracker]] เทียบหลักฐาน FastAPI, SQLite, CI/CD และการกู้คืน พร้อมบันทึกช่องว่างด้านการวัดผลภายใต้โหลด เสนอการวัดบนข้อมูลจำลองในเครื่องใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD สหกิจ Security Analyst ของ Agoda
+
+- เพิ่ม Agoda Security Analyst Intern รอบมกราคม–พฤษภาคม 2027 แยกจาก Agoda Security Engineer ใน [[Portfolio JD Tracker]] เทียบหลักฐาน L1 triage, Linux/Network, automation และรายงานอังกฤษ พร้อมเก็บช่องว่างด้าน Email Security, EDR และ Awareness อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD Cyber Operate (SOC) ของ Deloitte
+
+- เพิ่มบทบาท Consultant ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Detection, Triage, RCA และรายงานของโปรเจกต์ พร้อมบันทึกช่องว่างด้านการตอบสนองเหตุครบวงจรและการสื่อสารผลให้ลูกค้า อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD สาย SOC Manager ของ B.Grimm
+
+- เพิ่ม Cyber Security Manager / SOC Manager ใน [[Portfolio JD Tracker]] เทียบหลักฐานจาก #39 และ #70 กับการดูแล SIEM/SOAR และบันทึกช่องว่างด้าน KPI หลายรอบ playbook และการเดิน SOC ต่อเนื่อง อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD Cloud และ Platform Security ของ Agoda
+
+- เพิ่ม Agoda Security Engineer ใน [[Portfolio JD Tracker]] แยกประสบการณ์และใบรับรองที่ประกาศกำหนดจากหลักฐาน AWS/Terraform, kind, CI/CD และ Cloud Detection ของโปรเจกต์ บันทึกข้อเสนอ GitOps lab ต่อจาก #51 ใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD สาย CSOC Platform ของ KBTG
+
+- เพิ่ม Cyber Security Analyst Engineer เป็นอีกตำแหน่งของ KBTG ใน [[Portfolio JD Tracker]] เทียบหลักฐาน log, detection และ Alert จาก #39/#70 กับช่องว่างด้าน SIEM onboarding, Case Management และ Dashboard/KPI อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD ของ CDG Group ใน Portfolio
+
+- เพิ่ม Cyber Security Engineer ใน [[Portfolio JD Tracker]] เทียบหลักฐานการประเมินช่องโหว่และความเสี่ยง การสืบสวน และการรายงาน พร้อมบันทึกช่องว่างด้าน Security Assessment และการโยง controls กับมาตรฐาน อัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD ของ PwC ใน Portfolio
+
+- เพิ่ม Cyber Security Associate – Fresh Graduate ใน [[Portfolio JD Tracker]] เพื่อเทียบหลักฐานด้านการปรับปรุงระบบ การจัดการข้อมูลและความเสี่ยง และการสื่อสารไทย–อังกฤษ บันทึกข้อเสนอ case study ที่ใช้ผลตรวจเดิม และอัปเดต [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD ของเมืองไทยประกันชีวิตใน Portfolio
+
+- เพิ่ม IT Security (Red Team / Blue Team) ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Vulnerability Assessment, RCA, Architecture และ Governance พร้อมสรุปช่องว่างและงานที่ใช้หลักฐานร่วมกับตำแหน่งอื่น บันทึกใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เพิ่ม JD ของ KBTG ใน Portfolio
+
+- เพิ่ม KBTG Security Analyst ใน [[Portfolio JD Tracker]] เทียบกับ #39 และ #70 แล้วปรับข้อเสนอ SIEM lab ให้ครอบคลุมการเชื่อมเหตุหลายแหล่งและ triage ตามผลกระทบธุรกิจ บันทึกต่อใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
+## 2026-12-31 · เก็บ JD เพื่อจัดลำดับงาน Portfolio
+
+- บันทึก JD Accenture จากภาพแนบและเก็บผลเทียบ LINE MAN Wongnai ที่ [[Portfolio JD Tracker]] เทียบหลักฐานบน `c6bc5ca` และบันทึกช่องว่าง SIEM/triage กับการติดตามช่องโหว่หลัง Deploy เป็นข้อเสนอต่อยอด ติดตามเอกสารใน [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72)
 
 ## 2026-12-31 · กลับมาเก็บผล Issue #8
 

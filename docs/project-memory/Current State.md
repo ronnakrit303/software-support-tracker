@@ -78,6 +78,8 @@
 
 - [Issue #77](https://github.com/ronnakrit303/software-support-tracker/issues/77) วัด Catalog, Compare และ Planner ก่อน–หลังด้วยโหลดและ SQLite จำลองเดียวกัน พบ CPU ของ Catalog ลดจาก 84.41% เหลือ 74.19% ของหนึ่ง logical CPU ไม่พบ HTTP error ใน 12,000 คำขอ [PR #78](https://github.com/ronnakrit303/software-support-tracker/pull/78) รวม `main` โดยแก้ conflict เฉพาะใน Project Memory ดู [[Page Performance Benchmark]]
 
+- [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72) เก็บ 14 ประกาศจาก 9 บริษัทใน [[Portfolio JD Tracker]] พร้อมหลักฐาน ช่องว่าง และวิธีเพิ่ม JD ถัดไป ตรวจใน [PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
+
 ## รอตัดสินใจ
 
 - AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิด Monitoring ต่อเนื่องหลัง pilot ต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
