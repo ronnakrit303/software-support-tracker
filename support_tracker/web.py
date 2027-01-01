@@ -3,8 +3,8 @@ import os
 import sqlite3
 from collections.abc import Callable
 from contextlib import asynccontextmanager
-from datetime import datetime
-from functools import partial
+from datetime import datetime, timedelta
+from functools import lru_cache, partial
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -19,6 +19,7 @@ from support_tracker.storage import (
     Snapshot,
     database_path,
     initialize,
+    last_updater_completion,
     read_snapshots,
     utc_now,
 )
@@ -33,6 +34,7 @@ from support_tracker.usage import (
 ROOT = Path(__file__).parent
 LOG = logging.getLogger(__name__)
 EMPTY_SNAPSHOT = Snapshot({}, None, False)
+UPDATER_MAX_AGE = timedelta(hours=26)
 STATUS_LABELS = {
     "supported": ("ยังได้รับการสนับสนุน", "Supported"),
     "near_eol": ("ใกล้หมดการสนับสนุน", "Support ends soon"),
@@ -41,10 +43,12 @@ STATUS_LABELS = {
 }
 
 
-def version_picker(snapshots: dict[str, Snapshot]) -> list[dict]:
-    def release_number(cycle: str) -> tuple[int, ...]:
-        return tuple(int(part) for part in cycle.split("."))
+@lru_cache(maxsize=128)
+def ordered_cycles(cycles: tuple[str, ...]) -> tuple[str, ...]:
+    return tuple(sorted(cycles, key=lambda cycle: tuple(map(int, cycle.split("."))), reverse=True))
 
+
+def version_picker(snapshots: dict[str, Snapshot]) -> list[dict]:
     choices = []
     for slug, product in PRODUCTS.items():
         reviewed = product.releases.keys()
@@ -53,8 +57,8 @@ def version_picker(snapshots: dict[str, Snapshot]) -> list[dict]:
             "slug": slug,
             "name": product.name,
             "default": product.default_cycle,
-            "reviewed": sorted(reviewed, key=release_number, reverse=True),
-            "unreviewed": sorted(unreviewed, key=release_number, reverse=True),
+            "reviewed": ordered_cycles(tuple(reviewed)),
+            "unreviewed": ordered_cycles(tuple(unreviewed)),
         })
     return choices
 
@@ -128,15 +132,19 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
     def health() -> JSONResponse:
         try:
             snapshots = read_snapshots(db)
+            updater_completed = last_updater_completion(db)
         except (sqlite3.Error, ValueError):
             return JSONResponse({"status": "unavailable", "database": "unavailable"}, status_code=503)
         now = clock()
+        catalog_snapshots = {slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in PRODUCTS}
         return JSONResponse({
             "status": "ok",
             "database": "readable",
-            "snapshots": {
-                slug: snapshots.get(slug, EMPTY_SNAPSHOT).freshness(now) for slug in CORE_PRODUCTS
-            },
+            "snapshots": {slug: catalog_snapshots[slug] for slug in CORE_PRODUCTS},
+            "catalog_snapshots": catalog_snapshots,
+            "updater_on_schedule": (
+                updater_completed is not None and timedelta(0) <= now - updater_completed < UPDATER_MAX_AGE
+            ),
         })
 
     def render_page(request: Request, view: str) -> HTMLResponse:
@@ -150,6 +158,8 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
         defaults = {slug: PRODUCTS[slug].default_cycle for slug in CORE_PRODUCTS}
         versions = {slug: request.query_params[slug] for slug in PRODUCTS if slug in request.query_params}
         switch_params = versions if lang == "en" else {**versions, "lang": "en"}
+        catalog_url = request.url_for("catalog")
+        planner_url = request.url_for("upgrade_plan")
         language_context = {
             "lang": lang,
             "t": t,
@@ -157,8 +167,8 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
             "timestamp_text": partial(timestamp_text, lang),
             "view": view,
             "home_url": request.url_for("index").include_query_params(**locale),
-            "catalog_url": request.url_for("catalog").include_query_params(**locale),
-            "planner_url": request.url_for("upgrade_plan").include_query_params(**defaults, **locale),
+            "catalog_url": catalog_url.include_query_params(**locale),
+            "planner_url": planner_url.include_query_params(**defaults, **locale),
             "switch_url": request.url_for(route).include_query_params(**switch_params),
         }
         try:
@@ -194,11 +204,12 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 },
             )
 
-        choices = version_picker(snapshots)
+        choices = []
         selected = dict.fromkeys(PRODUCTS, "")
         if not editing:
             selected.update(versions)
         else:
+            choices = version_picker(snapshots)
             if request.query_params.get("selection") != "custom":
                 selected.update(defaults)
             for choice in choices:
@@ -211,7 +222,7 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 selected[removed] = ""
             elif added in PRODUCTS and not selected[added]:
                 selected[added] = PRODUCTS[added].default_cycle
-            language_context["switch_url"] = request.url_for("catalog").include_query_params(**{
+            language_context["switch_url"] = catalog_url.include_query_params(**{
                 **{slug: cycle for slug, cycle in selected.items() if cycle},
                 "selection": "custom",
                 **({"lang": "en"} if lang == "th" else {}),
@@ -221,23 +232,23 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
         now = clock()
         as_of = now.astimezone(BANGKOK).date()
         if not editing:
-            for choice in choices:
-                slug = choice["slug"]
-                cycle = selected[slug]
+            for slug, cycle in versions.items():
                 if not cycle:
                     continue
-                if cycle not in choice["reviewed"] and cycle not in choice["unreviewed"]:
-                    error = t(f"เลือกเวอร์ชัน {choice['name']} จากรายการแล้วลองอีกครั้ง",
-                              f"Choose a {choice['name']} version from the list and try again.")
+                product = PRODUCTS[slug]
+                snapshot = snapshots.get(slug, EMPTY_SNAPSHOT)
+                if cycle not in product.releases and cycle not in snapshot.releases:
+                    error = t(f"เลือกเวอร์ชัน {product.name} จากรายการแล้วลองอีกครั้ง",
+                              f"Choose a {product.name} version from the list and try again.")
                     break
-                rows.append(compare_release(slug, cycle, snapshots.get(slug, EMPTY_SNAPSHOT), now))
+                rows.append(compare_release(slug, cycle, snapshot, now))
             if not rows and not error:
                 error = t("เลือกอย่างน้อยหนึ่งเวอร์ชันเพื่อเปรียบเทียบ", "Choose at least one version to compare.")
         if error:
             rows = []
         query = {**{slug: cycle for slug, cycle in selected.items() if cycle}, **locale}
         if not editing and versions:
-            language_context["catalog_url"] = request.url_for("catalog").include_query_params(selection="custom", **query)
+            language_context["catalog_url"] = catalog_url.include_query_params(selection="custom", **query)
         if view == "compare":
             rows.sort(key=lambda item: STATUS_PRIORITY[item["standard"].status])
 
@@ -250,7 +261,7 @@ def create_app(path: Path | None = None, clock: Callable[[], datetime] = utc_now
                 "selected": selected,
                 "rows": rows,
                 "compare_url": request.url_for("compare").include_query_params(**query),
-                "planner_url": request.url_for("upgrade_plan").include_query_params(
+                "planner_url": planner_url.include_query_params(
                     **(query if any(selected.values()) and not error else {**defaults, **locale})
                 ),
                 "plan": build_upgrade_plan(rows, as_of, lang) if planner and rows else None,

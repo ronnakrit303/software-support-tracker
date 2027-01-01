@@ -2,6 +2,14 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2027-01-01 · ตรวจรับ Portfolio JD Tracker
+
+- รวม `main` ใน [PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73) โดยเก็บประวัติการเพิ่ม JD, ประวัติ Updater, งานวัดประสิทธิภาพ, งานซ้อมกู้ และการเก็บผลผู้ใช้ไว้ครบ ตรวจ 14 ประกาศจาก 9 บริษัท ตารางหลักฐาน ลิงก์ใน Vault และวิธีเพิ่มประกาศตาม [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72) อัปเดตหลักฐานใน [[Portfolio JD Tracker]] จากผลวัดในเครื่องและผลซ้อมบน Staging
+
+## 2027-01-01 · รวม main ใน PR วัดประสิทธิภาพ
+
+- แก้ conflict ใน [[Session Log]] และ [[Task and Progress]] ของ [PR #78](https://github.com/ronnakrit303/software-support-tracker/pull/78) โดยเก็บรายการวัดประสิทธิภาพ งานซ้อมกู้ และงานเก็บผลผู้ใช้ไว้ครบ เทียบต้นไม้ของแอปและเครื่องมือวัดกับ Head เดิมแล้วตรงกัน ใช้ผลเดิมใน [[Page Performance Benchmark]] และตรวจ Jenkins บน Head หลังรวม `main` ก่อน Merge
+
 ## 2026-12-31 · เพิ่ม JD สหกิจ Infrastructure ของ Agoda
 
 - เพิ่ม Agoda Infrastructure Internship BKK สองช่วงสหกิจในปี 2027 ใน [[Portfolio JD Tracker]] เทียบหลักฐาน Python, Bash บน Linux, Docker, Jenkins, Terraform และ kind พร้อมบันทึกช่องว่างด้าน OpenStack, OpenTelemetry และการปรับประสิทธิภาพ เสนอการใช้ kind lab เดิมเพื่อเก็บผลวัดก่อนและหลังแก้คอขวดใน [Draft PR #73](https://github.com/ronnakrit303/software-support-tracker/pull/73)
@@ -53,6 +61,27 @@
 ## 2026-12-31 · เก็บ JD เพื่อจัดลำดับงาน Portfolio
 
 - บันทึก JD Accenture จากภาพแนบและเก็บผลเทียบ LINE MAN Wongnai ที่ [[Portfolio JD Tracker]] เทียบหลักฐานบน `c6bc5ca` และบันทึกช่องว่าง SIEM/triage กับการติดตามช่องโหว่หลัง Deploy เป็นข้อเสนอต่อยอด ติดตามเอกสารใน [Issue #72](https://github.com/ronnakrit303/software-support-tracker/issues/72)
+
+## 2026-12-31 · กลับมาเก็บผล Issue #8
+
+- เปิดตัวนับ Public เดิมเวลา 16:38:55 น. ตามเวลาไทย ใช้ Image จาก Build #9 และตรวจว่า Staging ยังเป็น Container เดิม HTTPS ผ่านและยอดสะสมตั้งต้น 7 ครั้ง ดู [[Public Launch and Measurement]]
+- เพิ่มแบบจับเวลาในเบราว์เซอร์และผลต่างอัตราตอบถูกในเครื่องมือสรุปเดิม ตรวจทั้งสองลำดับและการดาวน์โหลดไฟล์ผลใน Chrome ด้วยข้อมูลทดสอบ Ruff และ pytest 91 กรณีผ่าน เมื่อเจ้าของยืนยันว่าผู้ร่วมทดลองยังไม่พร้อม ให้คง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) เปิดไว้ ผลจับเวลาจริงที่ตรวจในรอบนี้มี 0 คู่ ใช้ [[Paired Timing Study]] เมื่อเริ่มเก็บผล
+
+## 2026-12-31 · ตรวจ Image ที่ Deploy และซ้อมกู้ Backup
+
+- [Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) เทียบ Image ของ Public และ Staging กับ Jenkins Release Build #9 และ CycloneDX SBOM สแกน Archive เดิมด้วยฐาน Trivy วันที่ 31 ธันวาคม พบ 303 รายการและเก็บผลต่างใน [[Deployed Release Inventory]]
+- พบตัวช่วย Backup บน Staging ใช้เกณฑ์สามผลิตภัณฑ์จากรุ่นเดิม ซิงก์ฉบับจาก `main` และเก็บไฟล์เดิมไว้ กู้ S3 Version ใน Container แยกใช้ 3.541 วินาที เทียบ logical SHA-256 และจำนวนแถวครบทั้ง SQLite ถอดสำเนาชั่วคราวแล้ว เก็บ Backup ต้นฉบับและตรวจทั้งสองบริการหลังซ้อม ดู [[Staging Rehearsal]] การเพิ่ม Issue ลง GitHub Project ติดสิทธิ์ CLI
+
+## 2026-12-31 · วัดประสิทธิภาพ Catalog, Compare และ Planner
+
+- วัดก่อน–หลังจาก `bee7892` ด้วย SQLite จำลองเดียวและโหลดตั้งไว้ 200 requests/วินาที ไม่พบ error และตรวจ HTML ตรงกันครบหกแบบ ลดงานเรียงตัวเลือกและ lookup ของเทมเพลต Ruff และ pytest 92 กรณีผ่าน ดูผลรายรอบและความผันผวนของ Planner ใน [[Page Performance Benchmark]] ติดตาม PR ใน [Issue #77](https://github.com/ronnakrit303/software-support-tracker/issues/77) การเพิ่มลง GitHub Project ยังติดสิทธิ์ของ CLI
+
+## 2026-12-31 · ติดตามผล Updater รายรอบ
+
+- เปิด [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) จาก `main` ที่ `c6bc5ca` เพิ่มประวัติ Updater ใน SQLite เดิมและตรวจความสดทุกผลิตภัณฑ์ผ่าน Public Probe เพิ่ม Alarm แยกเมื่อไม่มีรอบจบใน 26 ชั่วโมง พร้อมคู่มือ [[Public Monitoring Plan]]
+- Ruff และ pytest 91 กรณีผ่าน ตรวจรูปแบบและ Validate ของ Terraform ชุด Public Monitoring และ Mock Tests 7 กรณีผ่าน รวมกรณีข้อมูลเก่า การขาดรอบ และการกลับมาทำงาน ผลส่งอีเมลและการปล่อยรุ่นนี้ต้องตรวจบน Public ส่วนการเพิ่ม Issue ลง GitHub Project ถูก GitHub CLI ปฏิเสธเพราะ Token ขาดสิทธิ์ Project
+- Jenkins PR Build #94 ผ่านทั้ง 6 Checks และ [PR #75](https://github.com/ronnakrit303/software-support-tracker/pull/75) Merge ที่ `e05a9dc` Jenkins Release Build #9 จบ `SUCCESS` ตรวจ Image และประวัติ Updater บน Staging ก่อนปล่อย Public แล้วตรวจ Timer, Snapshot และตัวนับ เปิดรอบทดลองตามเวลาที่บันทึกใน [[Public Monitoring Plan]]
+- ยืนยัน Updater รอบ 1 บน Public สำเร็จครบ 10 ผลิตภัณฑ์ ตรวจผล CloudWatch สามคาบและเปิดอีเมลผ่าน SNS เดิม ตรวจ `OK` พร้อม `ActionsEnabled=true` ครบสี่ Alarm และวันหยุดรอบทดลองวันที่ 2 มกราคม 2027 ตาม [[Public Monitoring Plan]]
 
 ## 2026-12-31 · ตรวจรับผลซ้อมแจ้งเตือนใน PR #71
 

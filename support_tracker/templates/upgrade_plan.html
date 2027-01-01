@@ -28,35 +28,35 @@
       <div class="deadline-panel">{{ deadlines(plan, link_rows=true) }}</div>
       <details class="support-details">
         <summary>{{ t('ดูช่วงซัพพอร์ตทั้งหมด รวมซัพพอร์ตขยาย', 'Show all support phases, including extensions') }}</summary>
-        <div class="timeline" style="--today:{{ plan.today }}%;--warning-width:{{ plan.warning_width }}%">
+        <div class="timeline" style="--today:{{ plan['today'] }}%;--warning-width:{{ plan['warning_width'] }}%">
           <div class="timeline-row timeline-axis" aria-hidden="true">
             <span>{{ t('ซอฟต์แวร์ที่เลือก', 'Selected software') }}</span>
             <div class="timeline-scale">
               <span class="timeline-today-label">{{ t('วันนี้', 'Today') }}</span>
-              {% for tick in plan.ticks %}
-              <span class="timeline-tick" style="--left:{{ tick.left }}%">{{ tick.year }}</span>
+              {% for tick in plan['ticks'] %}
+              <span class="timeline-tick" style="--left:{{ tick['left'] }}%">{{ tick['year'] }}</span>
               {% endfor %}
             </div>
           </div>
           {% for item in plan['items'] %}
-          <div class="timeline-row" data-action="{{ item.action }}">
+          <div class="timeline-row" data-action="{{ item['action'] }}">
             <div class="timeline-product">
-              <a href="#plan-{{ item.slug }}">{{ item.name }} <span>{{ item.cycle }}</span></a>
-              <span class="planner-status">{{ item.action_label }}</span>
+              <a href="#plan-{{ item['slug'] }}">{{ item['name'] }} <span>{{ item['cycle'] }}</span></a>
+              <span class="planner-status">{{ item['action_label'] }}</span>
             </div>
             <div class="timeline-track">
               <div class="timeline-marks" aria-hidden="true">
                 <div class="timeline-warning"></div>
-                {% for tick in plan.ticks %}
-                <i class="timeline-gridline" style="--left:{{ tick.left }}%"></i>
+                {% for tick in plan['ticks'] %}
+                <i class="timeline-gridline" style="--left:{{ tick['left'] }}%"></i>
                 {% endfor %}
-                {% for segment in item.segments %}
-                <i class="timeline-bar {{ segment.kind }}"
-                  style="--left:{{ segment.left }}%;--width:{{ segment.width }}%"></i>
+                {% for segment in item['segments'] %}
+                <i class="timeline-bar {{ segment['kind'] }}"
+                  style="--left:{{ segment['left'] }}%;--width:{{ segment['width'] }}%"></i>
                 {% endfor %}
                 <i class="timeline-today"></i>
               </div>
-              {% if not item.segments %}<span class="timeline-empty">{{ t('รอช่วงซัพพอร์ตที่ยืนยันได้', 'Waiting for a confirmed support window') }}</span>{% endif %}
+              {% if not item['segments'] %}<span class="timeline-empty">{{ t('รอช่วงซัพพอร์ตที่ยืนยันได้', 'Waiting for a confirmed support window') }}</span>{% endif %}
             </div>
           </div>
           {% endfor %}
@@ -65,7 +65,7 @@
             <li><span class="security" aria-hidden="true"></span> {{ t('ดูแลความปลอดภัยเป็นหลัก', 'Security maintenance') }}</li>
             <li><span class="extended" aria-hidden="true"></span> {{ t('ซัพพอร์ตขยายตามเงื่อนไข', 'Conditional extended support') }}</li>
             <li><span class="month" aria-hidden="true"></span> {{ t('กำหนดระดับเดือน', 'Month-only deadline') }}</li>
-            <li><span class="warning" aria-hidden="true"></span> {{ t('%s วันข้างหน้า', 'Next %s days') | format(plan.warning_days) }}</li>
+            <li><span class="warning" aria-hidden="true"></span> {{ t('%s วันข้างหน้า', 'Next %s days') | format(plan['warning_days']) }}</li>
           </ul>
         </div>
       </details>
@@ -85,16 +85,16 @@
         </thead>
         <tbody role="rowgroup">
           {% for item in plan['items'] %}
-          <tr id="plan-{{ item.slug }}" data-product="{{ item.slug }}" data-action="{{ item.action }}"
-              data-freshness="{{ item.freshness }}" role="row">
-            <th scope="row" role="rowheader">{{ item.name }} <span>{{ item.cycle }}</span></th>
+          <tr id="plan-{{ item['slug'] }}" data-product="{{ item['slug'] }}" data-action="{{ item['action'] }}"
+              data-freshness="{{ item['freshness'] }}" role="row">
+            <th scope="row" role="rowheader">{{ item['name'] }} <span>{{ item['cycle'] }}</span></th>
             <td role="cell">
-              <strong class="planner-status">{{ item.action_label }}</strong>
-              <p>{{ item.reason }}</p>
-              {% if item.upgrade_url and item.action != 'review' %}
-              <a href="{{ item.upgrade_url }}">{{ t('ตรวจคู่มือก่อนเปลี่ยนรุ่น', 'Review the upgrade documentation') }}</a>
+              <strong class="planner-status">{{ item['action_label'] }}</strong>
+              <p>{{ item['reason'] }}</p>
+              {% if item['upgrade_url'] and item['action'] != 'review' %}
+              <a href="{{ item['upgrade_url'] }}">{{ t('ตรวจคู่มือก่อนเปลี่ยนรุ่น', 'Review the upgrade documentation') }}</a>
               {% endif %}
-              {% if item.snapshot.refresh_failed and item.freshness == 'fresh' %}
+              {% if item['snapshot'].refresh_failed and item['freshness'] == 'fresh' %}
               <p class="planner-note">{{ t('ดึงข้อมูลรอบล่าสุดไม่สำเร็จ กำลังแสดง Snapshot ที่ตรวจผ่านครั้งก่อน',
                                            'The latest refresh failed. Showing the last verified snapshot.') }}</p>
               {% endif %}
@@ -104,48 +104,48 @@
                 <div>
                   <dt>{{ t('สิ้นสุด Security Support มาตรฐาน', 'Standard security support ends') }}</dt>
                   <dd>
-                    {% if item.standard.ends_on %}
-                    <time datetime="{{ item.standard.ends_on }}">{{ date_text(item.standard.ends_on) }}</time>
-                    {% if item.standard.days_to_cutoff is none %}
+                    {% if item['standard'].ends_on %}
+                    <time datetime="{{ item['standard'].ends_on }}">{{ date_text(item['standard'].ends_on) }}</time>
+                    {% if item['standard'].days_to_cutoff is none %}
                     <span class="planner-note">{{ t('แหล่งทางการระบุเฉพาะเดือน', 'The vendor specifies a month only') }}</span>
-                    {% elif item.standard.days_to_cutoff > 0 %}
-                    <span class="planner-note">{{ t('เหลือ %s วัน', '%s days left') | format(item.standard.days_to_cutoff) }}</span>
-                    {% elif item.standard.days_to_cutoff == 0 %}
+                    {% elif item['standard'].days_to_cutoff > 0 %}
+                    <span class="planner-note">{{ t('เหลือ %s วัน', '%s days left') | format(item['standard'].days_to_cutoff) }}</span>
+                    {% elif item['standard'].days_to_cutoff == 0 %}
                     <span class="planner-note">{{ t('วันสุดท้าย', 'Final day') }}</span>
                     {% else %}
-                    <span class="planner-note">{{ t('ผ่านมา %s วัน', '%s days ago') | format(-item.standard.days_to_cutoff) }}</span>
+                    <span class="planner-note">{{ t('ผ่านมา %s วัน', '%s days ago') | format(-item['standard'].days_to_cutoff) }}</span>
                     {% endif %}
                     {% else %}{{ t('รอยืนยันกำหนด', 'Deadline unconfirmed') }}{% endif %}
                   </dd>
                 </div>
-                {% if item.official and item.official.active %}
+                {% if item['official'] and item['official'].active %}
                 <div>
                   <dt>{{ t('สิ้นสุดการซัพพอร์ตทั่วไป', 'Active support ends') }}</dt>
                   <dd>
-                    <time datetime="{{ item.official.active.ends_on }}">{{ date_text(item.official.active.ends_on) }}</time>
+                    <time datetime="{{ item['official'].active.ends_on }}">{{ date_text(item['official'].active.ends_on) }}</time>
                     <span class="planner-note">{{ t('จากนั้นเน้นดูแลความปลอดภัยตามเงื่อนไขผู้ผลิต', 'Security maintenance follows under the vendor policy.') }}</span>
-                    <a href="{{ item.official.active.source_url }}">{{ t('ดูตาราง Release', 'See the release schedule') }}</a>
+                    <a href="{{ item['official'].active.source_url }}">{{ t('ดูตาราง Release', 'See the release schedule') }}</a>
                   </dd>
                 </div>
                 {% endif %}
-                {% if item.extended %}
+                {% if item['extended'] %}
                 <div>
-                  <dt>{{ 'Debian LTS' if item.slug == 'debian' else 'Ubuntu Pro ESM' }}</dt>
+                  <dt>{{ 'Debian LTS' if item['slug'] == 'debian' else 'Ubuntu Pro ESM' }}</dt>
                   <dd>
-                    <time datetime="{{ item.extended.ends_on }}">{{ date_text(item.extended.ends_on) }}</time>
-                    <span class="planner-note">{% if item.slug == 'debian' %}{{ t('ขึ้นกับแพ็กเกจและสถาปัตยกรรมที่รองรับ', 'Coverage depends on the package and architecture.') }}{% else %}{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage.') }}{% endif %}{% if item.extended_beyond_timeline %} {{ t('ช่วงนี้ต่อเลยปลายกราฟ', 'This window continues past the end of the chart.') }}{% endif %}</span>
-                    <a href="{{ item.extended.source_url }}">{% if item.slug == 'debian' %}{{ t('ดูขอบเขต LTS', 'See LTS coverage') }}{% else %}{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}{% endif %}</a>
+                    <time datetime="{{ item['extended'].ends_on }}">{{ date_text(item['extended'].ends_on) }}</time>
+                    <span class="planner-note">{% if item['slug'] == 'debian' %}{{ t('ขึ้นกับแพ็กเกจและสถาปัตยกรรมที่รองรับ', 'Coverage depends on the package and architecture.') }}{% else %}{{ t('ขึ้นกับการเปิดใช้ Ubuntu Pro และขอบเขตแพ็กเกจ', 'Requires Ubuntu Pro and depends on package coverage.') }}{% endif %}{% if item['extended_beyond_timeline'] %} {{ t('ช่วงนี้ต่อเลยปลายกราฟ', 'This window continues past the end of the chart.') }}{% endif %}</span>
+                    <a href="{{ item['extended'].source_url }}">{% if item['slug'] == 'debian' %}{{ t('ดูขอบเขต LTS', 'See LTS coverage') }}{% else %}{{ t('ดูเงื่อนไข ESM', 'See ESM coverage') }}{% endif %}</a>
                   </dd>
                 </div>
                 {% endif %}
-                {% if item.snapshot.last_success_at %}
+                {% if item['snapshot'].last_success_at %}
                 <div>
                   <dt>{{ t('อัปเดต Snapshot ล่าสุด', 'Last successful refresh') }}</dt>
-                  <dd><time datetime="{{ item.snapshot.last_success_at.isoformat() }}">{{ timestamp_text(item.snapshot.last_success_at) }}</time></dd>
+                  <dd><time datetime="{{ item['snapshot'].last_success_at.isoformat() }}">{{ timestamp_text(item['snapshot'].last_success_at) }}</time></dd>
                 </div>
                 {% endif %}
               </dl>
-              <a href="{{ item.official_url }}">{{ t('เอกสารทางการของ %s', 'Official %s documentation') | format(item.name) }}</a>
+              <a href="{{ item['official_url'] }}">{{ t('เอกสารทางการของ %s', 'Official %s documentation') | format(item['name']) }}</a>
             </td>
           </tr>
           {% endfor %}

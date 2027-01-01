@@ -42,6 +42,15 @@ def initialize(path: Path) -> None:
                 CHECK ((releases_json IS NULL) = (last_success_at IS NULL))
             )
         """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS updater_runs (
+                id INTEGER PRIMARY KEY,
+                started_at TEXT NOT NULL,
+                finished_at TEXT,
+                outcomes_json TEXT,
+                CHECK ((finished_at IS NULL) = (outcomes_json IS NULL))
+            )
+        """)
 
 
 def read_snapshots(path: Path) -> dict[str, Snapshot]:
@@ -58,6 +67,44 @@ def read_snapshots(path: Path) -> dict[str, Snapshot]:
         )
         for product, releases, last_success_at, refresh_failed in rows
     }
+
+
+def start_updater_run(path: Path, now: datetime) -> int:
+    with closing(sqlite3.connect(path)) as connection, connection:
+        return connection.execute(
+            "INSERT INTO updater_runs (started_at) VALUES (?) RETURNING id",
+            (now.astimezone(UTC).isoformat(),),
+        ).fetchone()[0]
+
+
+def finish_updater_run(path: Path, run_id: int, now: datetime, outcomes: dict[str, bool]) -> None:
+    with closing(sqlite3.connect(path)) as connection, connection:
+        connection.execute(
+            "UPDATE updater_runs SET finished_at = ?, outcomes_json = ? WHERE id = ?",
+            (now.astimezone(UTC).isoformat(timespec="microseconds"), json.dumps(outcomes), run_id),
+        )
+
+
+def last_updater_completion(path: Path) -> datetime | None:
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
+        latest = connection.execute("SELECT max(finished_at) FROM updater_runs").fetchone()[0]
+    return datetime.fromisoformat(latest) if latest is not None else None
+
+
+def read_updater_history(path: Path) -> list[dict]:
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
+        if not connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'updater_runs'",
+        ).fetchone():
+            return []
+        rows = connection.execute(
+            "SELECT id, started_at, finished_at, outcomes_json FROM updater_runs ORDER BY id DESC LIMIT 30",
+        ).fetchall()
+    return [
+        {"id": run_id, "started_at": start, "finished_at": finish,
+         "products": json.loads(outcomes) if outcomes is not None else None}
+        for run_id, start, finish, outcomes in rows
+    ]
 
 
 def record_refresh(

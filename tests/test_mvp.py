@@ -82,6 +82,8 @@ def test_comparison_with_three_products_and_no_account(tmp_path):
             "status": "ok",
             "database": "readable",
             "snapshots": {slug: "fresh" for slug in CORE_PRODUCTS},
+            "catalog_snapshots": {slug: "fresh" if slug in CORE_PRODUCTS else "unavailable" for slug in PRODUCTS},
+            "updater_on_schedule": False,
         }
 
 
@@ -114,6 +116,22 @@ def test_new_products_with_reviewed_dates_leave_existing_monitoring_intact(tmp_p
         ruby = client.get("/compare", params={"ruby": "1.9.3", "lang": "en"})
         assert ruby.status_code == 200 and 'data-support-status="unknown"' in ruby.text
         assert client.get("/health").json()["snapshots"] == dict.fromkeys(tracked, "fresh")
+
+
+def test_catalog_and_results_see_new_cycles_without_web_restart(tmp_path):
+    db = tmp_path / "live-catalog.sqlite"
+    now = datetime.fromisoformat("2026-12-31T05:00:00Z")
+    seed_all(db, now)
+    compare_url = "/compare?python=98.1"
+    planner_url = "/upgrade-plan?python=98.1"
+    with TestClient(create_app(db, clock=lambda: now)) as client:
+        assert '<option value="98.1"' not in client.get("/catalog").text
+        assert client.get(compare_url).status_code == client.get(planner_url).status_code == 400
+
+        record_refresh(db, "python", now, now, {"98.1": {}, "3.13": {}})
+
+        assert '<option value="98.1"' in client.get("/catalog").text
+        assert client.get(compare_url).status_code == client.get(planner_url).status_code == 200
 
 
 def test_language_switch_carries_versions_through_comparison_and_planner(tmp_path):

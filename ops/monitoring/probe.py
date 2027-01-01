@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import socket
 import ssl
 from http.client import HTTPException, HTTPResponse
@@ -29,7 +30,7 @@ def fetch(address, hostname, context, path):
             return body
 
 
-def evaluate(get):
+def evaluate(get, *, track_updater=False):
     path = "/"
     try:
         get(path)
@@ -49,8 +50,27 @@ def evaluate(get):
             "path": path, "reason": type(error).__name__, "detail": str(error),
         }
 
-    fresh = all(state == "fresh" for state in snapshots.values())
-    return {"WebAvailable": 1, "SnapshotsFresh": int(fresh), "ProbeCompleted": 1}, {"snapshots": snapshots}
+    signals = {"WebAvailable": 1, "ProbeCompleted": 1}
+    detail = {"snapshots": snapshots}
+    if track_updater:
+        # Older web releases report core snapshots only and have no updater signal.
+        on_schedule = health.get("updater_on_schedule")
+        if isinstance(on_schedule, bool):
+            signals["UpdaterOnSchedule"] = int(on_schedule)
+        if "catalog_snapshots" in health:
+            catalog = health["catalog_snapshots"]
+            if (not isinstance(catalog, dict)
+                    or not all(catalog.get(slug) == state for slug, state in snapshots.items())
+                    or not all(
+                        re.fullmatch(r"[a-z0-9-]{1,32}", slug)
+                        and isinstance(state, str) and state in SNAPSHOT_STATES
+                        for slug, state in catalog.items()
+                    )):
+                return signals, {**detail, "path": "/health", "reason": "catalog-snapshot-schema"}
+            snapshots = catalog
+            detail = {"snapshots": snapshots}
+    signals["SnapshotsFresh"] = int(all(state == "fresh" for state in snapshots.values()))
+    return signals, detail
 
 
 def handler(_event, _context):
