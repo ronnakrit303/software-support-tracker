@@ -1,6 +1,6 @@
 # Portfolio JD Tracker
 
-ใช้ประกาศงานเพื่อเทียบกับหลักฐานของ Software Support Tracker และเลือกงานต่อยอด ตรวจเทียบล่าสุดวันที่ 31 ธันวาคม 2026 กับ `main` ที่ `c6bc5ca` หลังปิด [Issue #70](https://github.com/ronnakrit303/software-support-tracker/issues/70)
+ใช้ประกาศงานเพื่อเทียบกับหลักฐานของ Software Support Tracker และเลือกงานต่อยอด ตรวจหลักฐานวันที่ 1 มกราคม 2027 บน `main` ที่ `d051329` รวมผลติดตาม Updater การวัดประสิทธิภาพในเครื่อง และการซ้อมกู้คืนบน Staging
 
 สถานะ **มีหลักฐาน** หมายถึงมีผลที่ตรวจย้อนกลับได้ตามขอบเขตที่ระบุ **มีบางส่วน** หมายถึงครอบคลุมเพียงบางงานหรือเป็นผลจาก lab **ยังไม่มีหลักฐาน** หมายถึงยังไม่พบในโปรเจกต์ ณ วันที่ตรวจ ส่วนปีประสบการณ์และใบรับรองให้ประเมินจากประวัติผู้สมัคร
 
@@ -30,7 +30,7 @@
 
 | หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
 | --- | --- | --- |
-| Secure CI/CD และจัดการช่องโหว่ | **มีหลักฐาน** Bandit แบบรายงานผล, ZAP Passive, Trivy gate และ SBOM มีเคสแก้ finding แล้วสแกนซ้ำ #41 ตรวจ Image ที่รันจริงของ Build #7 ส่วน Build #8 มีผลสแกนตอน Release [[Python SAST]] · [[Passive DAST]] · [[Release Security]] · [[Deployed Release Inventory]] | ตรวจ Image ที่รันจริงอีกครั้งและเทียบผลสแกนกับ SBOM ของ Build #8 พร้อมสถานะ เจ้าของรายการ และกำหนดทบทวน |
+| Secure CI/CD และจัดการช่องโหว่ | **มีหลักฐาน** Bandit แบบรายงานผล, ZAP Passive, Trivy gate และ SBOM มีเคสแก้ finding แล้วสแกนซ้ำ #79 ตรวจ Image ของ Build #9 ที่รันบน Public และ Staging เทียบกับ Jenkins และ SBOM แล้วสแกนซ้ำ [[Python SAST]] · [[Passive DAST]] · [[Release Security]] · [[Deployed Release Inventory]] | ติดตามผลต่างจากการสแกนซ้ำ โดยระบุสถานะ เจ้าของรายการ และรอบทบทวน |
 | Cloud IAM, IaC และ container | **มีบางส่วน** MFA → STS → Deploy Role แบบจำกัดสิทธิ์, Terraform และการซ้อม Kubernetes บน kind [[Staging Deploy Role]] · [[Terraform Plan Review]] · [[Kubernetes Lab]] | ยังขาดหลักฐาน OIDC/SAML federation และการถอนสิทธิ์ รวมถึง WAF/CNAPP ที่วัดผลจากการทดลองจริง [[Enterprise Security Assessment]] |
 | Threat model, มาตรฐาน และ Audit | **มีบางส่วน** #35 เชื่อมความเสี่ยงกับ controls และผลทดสอบ มี runbook และหลักฐานตามรอย Deploy [[Threat Model]] · [[Deployment Security Events]] | ทำตารางเชื่อม control ที่มีหลักฐานกับ NIST SP 800-53 หรือ ISO 27001 พร้อมรอบทบทวน |
 | Monitoring และ Incident Response | **มีบางส่วน** #38 ปิดงานหลังยืนยันผล Availability pilot และ #70 ส่ง Alert จริงบน Staging พร้อม triage [[Public Monitoring Plan]] · [[Staging Live Alert Rehearsal]] | เพิ่มหลักฐานสืบค้นใน SIEM และการเดินระบบตอบสนองต่อเนื่อง |
@@ -76,7 +76,7 @@
 
 | หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
 | --- | --- | --- |
-| Vulnerability assessment และ remediation | **มีบางส่วน** #33 มีการตรวจ Image แก้ finding แล้วสแกนซ้ำ #37 มี ZAP Passive และตรวจ header หลังแก้ #41 มีการเทียบ Image ที่รันจริงกับ SBOM [[Release Security]] · [[Passive DAST]] · [[Deployed Release Inventory]] | ยังไม่มีหลักฐานการรับผิดชอบ pentest หรือ Red Team ระดับองค์กร และยังต้องยืนยันผลติดตามช่องโหว่หลัง Deploy ของ Build #8 |
+| Vulnerability assessment และ remediation | **มีบางส่วน** #33 มีการตรวจ Image แก้ finding แล้วสแกนซ้ำ #37 มี ZAP Passive และตรวจ header หลังแก้ #79 เทียบ Image ที่รันจริงของ Build #9 กับ SBOM และตรวจผลต่างหลังสแกนซ้ำ [[Release Security]] · [[Passive DAST]] · [[Deployed Release Inventory]] | ยังไม่มีหลักฐานการรับผิดชอบ pentest หรือ Red Team ระดับองค์กร |
 | Incident investigation และ RCA | **มีบางส่วน** #38 มี timeline, RCA และผลยืนยันหลังแก้เหตุ Availability ส่วน #70 มีการยืนยัน Alert ด้านสิทธิ์และ triage บน Staging [[Public Probe Incident 2026-12-30]] · [[Staging Live Alert Rehearsal]] | ยังขาดเคสสืบสวนข้ามแหล่งข้อมูลและผลซ้อมตอบสนองเหตุ Security ที่แสดงเหตุผลในการตัดสินใจ |
 | Security architecture และ Network Controls | **มีบางส่วน** มี threat model, AWS Security Group, TLS/HTTPS และ Deploy Role แบบจำกัดสิทธิ์ ส่วน WAF มีเอกสารประเมินทางเลือก [[Architecture]] · [[Threat Model]] · [[Staging Deploy Role]] · [[Enterprise Security Assessment]] | ยังไม่มีผลทดสอบการทำงานของ WAF, IPS หรือ VPN |
 | Governance และการประเมินทางเลือก | **มีบางส่วน** #35 โยงความเสี่ยงกับ controls และผลทดสอบ #40 เปรียบเทียบทางเลือกและค่าใช้จ่าย [[Threat Model]] · [[Enterprise Security Assessment]] | ยังขาดการโยง control กับข้อกำหนดที่เลือกจาก ISO 27001, NIST หรือ CIS พร้อมเจ้าของและรอบทบทวน |
@@ -153,7 +153,7 @@
 | --- | --- | --- |
 | Back-end, URL routes และข้อมูล | **มีหลักฐาน** FastAPI ให้บริการหน้าเว็บและ `/health` ส่วน Updater ตรวจข้อมูลก่อนเก็บ Snapshot ลง SQLite และเว็บใช้ Snapshot ล่าสุดที่บันทึกไว้เมื่อดึงข้อมูลไม่สำเร็จ [[Architecture]] · [[Lifecycle Rules]] | ทำตัวอย่างอธิบายการตรวจ input และเส้นทางอ่าน/เขียนข้อมูลของหนึ่ง feature พร้อมผลทดสอบ integration ที่รันซ้ำได้ |
 | CI/CD และวงจรการปล่อย | **มีหลักฐาน** มี GitHub PR, Jenkins checks, Docker Image, S3/SSM Deploy และการตรวจ HTTPS กับ `/health` หลังปล่อย [[Jenkins PR CI]] · [[Staging Rehearsal]] · [[Public Launch and Measurement]] | เลือกหนึ่ง feature แล้วโยง Requirement → PR → Test → Deploy → ผลตรวจเป็น case study |
-| Fault tolerance และการขยายโหลด | **มีบางส่วน** ซ้อม Upstream Timeout, Rollback และ Restore SQLite บน Staging และตรวจข้อมูลคงเดิมหลังเปลี่ยน Pod ใน kind [[Staging Rehearsal]] · [[Kubernetes Lab]] | ยังขาดผลวัด throughput, p95 latency และ error rate ภายใต้โหลดที่กำหนด รวมถึงหลักฐานปล่อยรุ่นโดยไม่มี downtime |
+| Fault tolerance และการขยายโหลด | **มีบางส่วน** ซ้อม Upstream Timeout, Rollback และ Restore SQLite บน Staging ตรวจข้อมูลหลังเปลี่ยน Pod ใน kind และวัด p95, error rate, CPU และ RAM ของสามหน้าในเครื่องด้วย SQLite และโหลดเดิม [[Staging Rehearsal]] · [[Kubernetes Lab]] · [[Page Performance Benchmark]] | ยังขาดผลวัดขณะ Updater พบปัญหาภายใต้โหลดเดียวกัน และหลักฐานการขยายระบบหรือปล่อยรุ่นโดยไม่มี downtime |
 | ภาษาและ data stack | **มีบางส่วน** มี Python/FastAPI, SQLite และ Git/Jenkins ที่ใช้งานจริง [[Architecture]] · [[Jenkins PR CI]] | ยังขาดหลักฐานลงมือกับ Scala/C#/Java, Kafka/Spark หรือ data platform ที่ระบุในประกาศ |
 
 ## Agoda · Data Platform Intern, DevOps (Cooperative Internship 2027)
@@ -167,9 +167,9 @@
 
 | หัวข้อ | สถานะและหลักฐานของโปรเจกต์ | ช่องว่างหรือหลักฐานถัดไป |
 | --- | --- | --- |
-| Data Pipeline และคุณภาพข้อมูล | **มีหลักฐาน** Updater ใช้ Python ดึงข้อมูล Lifecycle จาก endoflife.date ตรวจข้อมูลก่อนเขียน SQLite และเว็บอ่าน Snapshot ล่าสุดที่ตรวจผ่านเมื่อดึงข้อมูลไม่ได้ [[Architecture]] · [[Lifecycle Rules]] | ยังขาดผลทดสอบ streaming หรือ distributed pipeline และรายงานคุณภาพข้อมูลแยกตามรอบนำเข้า |
-| Data Applications และ Data Experience | **มีบางส่วน** หน้า Catalog, Compare และ Planner ช่วยให้ผู้ใช้ค้นและเปรียบเทียบข้อมูล Lifecycle ได้เอง เคยตรวจความสดของ Snapshot ใน Public Monitoring pilot [[Architecture]] · [[Public Monitoring Plan]] | ยังขาดมุมมองที่แสดงผลนำเข้าและเหตุขัดข้องรายรอบให้ผู้ดูแลตรวจสอบ |
-| DevOps และการปล่อยระบบ | **มีหลักฐาน** ใช้ Jenkins และ Docker ใน CI/CD ซ้อมสำรองและกู้คืน SQLite ผ่าน S3 บน Staging และตรวจ rollout, rollback กับข้อมูลคงอยู่หลังเปลี่ยน Pod ใน kind [[Jenkins PR CI]] · [[Staging Rehearsal]] · [[Kubernetes Lab]] | หลักฐาน Kubernetes อยู่ใน lab และ S3 ใช้สำหรับ Backup กับ Release Artifacts |
+| Data Pipeline และคุณภาพข้อมูล | **มีหลักฐาน** Updater ใช้ Python ดึงข้อมูล Lifecycle จาก endoflife.date ตรวจข้อมูลก่อนเขียน SQLite เก็บเวลาและผลรายผลิตภัณฑ์ของแต่ละรอบ และใช้ Snapshot ล่าสุดที่ตรวจผ่านเมื่อดึงข้อมูลไม่ได้ [[Architecture]] · [[Lifecycle Rules]] · [[Public Monitoring Plan]] | ยังขาดผลทดสอบ streaming หรือ distributed pipeline |
+| Data Applications และ Data Experience | **มีบางส่วน** หน้า Catalog, Compare และ Planner ให้ผู้ใช้ค้นและเปรียบเทียบข้อมูล Lifecycle ได้เอง ผู้ดูแลตรวจประวัติ Updater ผ่าน CLI และ Public Monitoring pilot ตรวจความสดกับรอบที่ขาด [[Architecture]] · [[Public Monitoring Plan]] | ยังขาดหน้าเว็บสำหรับดูผลนำเข้าและเหตุขัดข้องรายรอบ |
+| DevOps และการปล่อยระบบ | **มีหลักฐาน** ใช้ Jenkins และ Docker ใน CI/CD เทียบ Image ที่รันกับ Jenkins และ SBOM ซ้อมกู้ SQLite จาก S3 บน Staging และตรวจ rollout, rollback กับข้อมูลคงอยู่หลังเปลี่ยน Pod ใน kind [[Jenkins PR CI]] · [[Deployed Release Inventory]] · [[Staging Rehearsal]] · [[Kubernetes Lab]] | หลักฐาน Kubernetes อยู่ใน lab และ S3 ใช้สำหรับ Backup กับ Release Artifacts |
 | Data Lake Operations | **ยังขาดหลักฐาน** | ยังไม่มีผลดูแล Data Lake หรือระบบข้อมูลกระจายด้วย Kafka, Hadoop, Spark, Elasticsearch, Hive หรือ Iceberg |
 
 ## Agoda · Infrastructure Internship BKK (Cooperative Internship 2027)
@@ -185,7 +185,7 @@
 | Python, Linux/Bash, Git และ Docker | **มีหลักฐาน** มี Python Updater, Bash สำหรับ Bootstrap และงาน Staging บน Linux, Git PR และ Dockerfile ที่ใช้สร้าง Image ของแอป [[Architecture]] · [[Container Verification]] · [[Staging Rehearsal]] | Dockerfile ของแอปมี Build Stage เดียว ยังไม่มีตัวอย่าง Multi-stage ที่วัดผลและอธิบายข้อแลกเปลี่ยนได้ |
 | CI/CD และ Provisioning | **มีหลักฐาน** มี Jenkinsfile สำหรับ CI/CD, Terraform สำหรับ AWS Staging และการซ้อม Deploy, Rollback และกู้ข้อมูลผ่าน S3/SSM [[Jenkins PR CI]] · [[Terraform Plan Review]] · [[Staging Rehearsal]] | หลักฐาน Pipeline อยู่บน Jenkins ส่วน OpenStack และการจัดเตรียม Bare Metal ยังไม่มีหลักฐานในโปรเจกต์ |
 | Kubernetes และความทนทาน | **มีบางส่วน** #51 ซ้อม readiness, rollout และ rollback บน kind หนึ่ง Node และยืนยันว่า SQLite บน PVC คงเดิมหลังเปลี่ยน Pod [[Kubernetes Lab]] | ยังขาดหลักฐาน Custom Operator, การดูแลหลาย Cluster และการทดสอบความพร้อมใช้งานเมื่อ Node ขัดข้อง |
-| Observability และ Performance Tuning | **มีบางส่วน** Public Monitoring pilot ตรวจ HTTPS, ความสดของ Snapshot และกรณี Probe ไม่ส่งสัญญาณ ส่วน kind lab บันทึกเวลา rollout และ rollback [[Public Monitoring Plan]] · [[Kubernetes Lab]] | ยังขาด OpenTelemetry Trace และผลวัดก่อนกับหลังแก้คอขวดภายใต้โหลดเดียวกัน |
+| Observability และ Performance Tuning | **มีบางส่วน** Public Monitoring pilot ตรวจ HTTPS, ความสดของ Snapshot, รอบ Updater ที่ขาด และกรณี Probe ไม่ส่งสัญญาณ วัดคอขวดหน้าเว็บก่อน–หลังในเครื่อง และวัด rollout กับ rollback ใน kind [[Public Monitoring Plan]] · [[Page Performance Benchmark]] · [[Kubernetes Lab]] | ยังขาด OpenTelemetry Trace และผลวัดก่อน–หลังใน Kubernetes ภายใต้โหลดเดียวกัน |
 
 ## B.Grimm · Cyber Security Manager / SOC Manager
 
@@ -221,12 +221,14 @@
 ## งานต่อยอดที่เสนอ
 
 1. **ถ้าเน้น SOC และหลักฐานที่ใช้ร่วมกันได้** ทำ SIEM lab หนึ่งเคส ใช้เหตุ CloudTrail ที่ปกปิดข้อมูลร่วมกับ log ตัวอย่างอีกแหล่ง สำหรับงาน Analyst ให้เก็บ query, timeline, severity, ผลกระทบ และบันทึกส่งต่อ สำหรับสาย CSOC Platform ให้เก็บผลรับและจัดรูปแบบ log ผลกฎทดสอบ และเส้นทางจาก Alert ถึงเคส สำหรับสาย SOC Manager ของ B.Grimm ให้ซ้อมเคสเดิมหลายรอบเพื่อวัดเวลาตรวจพบ เวลาส่ง Alert และเวลาตอบสนองแยกกัน พร้อมจำนวนตัวอย่างและผลบวกลวง
-2. **ถ้าเน้น Platform Security** ยืนยัน Image ที่รันจริงของ Build #8 แล้วสแกนซ้ำและทบทวน findings จาก #41 ต่อใน [[Deployed Release Inventory]] สำหรับสาย Kubernetes แบบ Agoda ให้ต่อยอด #51 ใน kind ด้วย Helm และ GitOps controller หนึ่งตัว เก็บผล sync, rollback และการตรวจนโยบายหนึ่งข้อกับ manifest ตัวอย่าง
+2. **ถ้าเน้น Platform Security** ใช้ผลเทียบ Image และการสแกนซ้ำของ Build #9 ใน [[Deployed Release Inventory]] จัดลำดับและติดตาม findings ที่พบ สำหรับสาย Kubernetes แบบ Agoda ให้ต่อยอด #51 ใน kind ด้วย Helm และ GitOps controller หนึ่งตัว เก็บผล sync, rollback และการตรวจนโยบายหนึ่งข้อกับ manifest ตัวอย่าง
 3. **ถ้าเน้น Governance** เลือก controls ที่มีผลทดสอบจริงจาก [[Threat Model]] แล้วจัดทำตารางข้อกำหนดอ้างอิง หลักฐาน เจ้าของ และรอบทบทวน เป็นหลักฐานใช้ร่วมกันสำหรับ LINE MAN Wongnai เมืองไทยประกันชีวิต และ CDG
 4. **ถ้าเน้นงานที่ปรึกษาและการรายงานผล** ใช้หลักฐาน #33, #38 หรือ #70 เขียน case study ไทยและอังกฤษ สรุปขอบเขต ความเสี่ยง ผลกระทบ วิธีแก้ ผลก่อน–หลัง และสิ่งที่ยังต้องติดตาม สำหรับ Deloitte ให้เพิ่มสรุปเหตุสำหรับลูกค้าจำลอง พร้อม action items และเกณฑ์ตรวจยืนยันหลังแก้
 5. **ถ้าเน้นสหกิจ Security Analyst ของ Agoda** ใช้หลักฐาน #70 ทำบันทึก L1 triage ภาษาอังกฤษหนึ่งหน้า แล้วเสริมตัวอย่างวิเคราะห์อีเมลจำลองอีกหนึ่งเคสพร้อมวิธีรายงาน เพื่อแสดงทั้งการอ่านหลักฐานและการสื่อสารให้ผู้ใช้เข้าใจ
-6. **ถ้าเน้นสหกิจ Back-end ของ Agoda** วัด throughput, p95 latency และ error rate ของหน้า Catalog ในเครื่องด้วย SQLite fixture เทียบรอบปกติกับรอบจำลอง Upstream Timeout ใน Updater ระบุโหลด ข้อมูลที่ใช้ และพฤติกรรมเมื่อเว็บใช้ Snapshot เดิม
-7. **ถ้าเน้นสหกิจ Data Platform ของ Agoda** เพิ่มสรุปผลรายรอบให้ Updater เพื่อดูจำนวนรายการที่ผ่านและไม่ผ่านการตรวจ ผลการดึงข้อมูล และอายุ Snapshot แสดงผลในตารางสำหรับตรวจสอบย้อนหลัง ใช้ fixture ทดสอบกรณีข้อมูลถูกต้อง ข้อมูลไม่ผ่านการตรวจ และ Upstream Timeout พร้อมยืนยันว่าเว็บยังอ่าน Snapshot ล่าสุดที่ผ่านการตรวจเมื่ออัปเดตล้มเหลว
-8. **ถ้าเน้นสหกิจ Infrastructure ของ Agoda** ใช้ [[Kubernetes Lab]] และโหลดหน้า Catalog จากข้อ 6 เพิ่ม OpenTelemetry Trace สำหรับหนึ่งเส้นทาง ใช้ Trace และ CPU/RAM ของ Pod หาคอขวดหนึ่งจุด แล้วเทียบ p95 latency, error rate และการใช้ทรัพยากรก่อนกับหลังปรับด้วย fixture และโหลดชุดเดียวกัน
+6. **ถ้าเน้นสหกิจ Back-end ของ Agoda** ต่อยอด [[Page Performance Benchmark]] โดยเทียบรอบปกติกับรอบจำลอง Upstream Timeout ใน Updater ใช้โหลดและ SQLite ชุดเดียวกัน พร้อมตรวจพฤติกรรมเมื่อเว็บใช้ Snapshot เดิม
+7. **ถ้าเน้นสหกิจ Data Platform ของ Agoda** ใช้ประวัติ Updater ที่มีอยู่ใน [[Public Monitoring Plan]] ทำมุมมองสำหรับผู้ดูแลเพื่อเทียบผลดึงข้อมูลรายรอบกับอายุ Snapshot และใช้ fixture ตรวจการแสดงผลกรณีข้อมูลผ่าน ไม่ผ่าน และ Upstream Timeout
+8. **ถ้าเน้นสหกิจ Infrastructure ของ Agoda** ใช้ [[Kubernetes Lab]] และชุดโหลดจาก [[Page Performance Benchmark]] เพิ่ม OpenTelemetry Trace สำหรับหนึ่งเส้นทาง ใช้ Trace และ CPU/RAM ของ Pod หาคอขวดหนึ่งจุด แล้วเทียบ p95 latency, error rate และการใช้ทรัพยากรก่อนกับหลังปรับด้วย fixture และโหลดชุดเดียวกัน
+
+## วิธีเพิ่มประกาศ
 
 เมื่อได้รับ JD ถัดไป ให้เพิ่มบริษัท ตำแหน่ง และแหล่งที่มา สรุปหน้าที่และคุณสมบัติหลัก/เสริม แล้วเติมตารางที่โยงกับหลักฐานและขอบเขตของผล แยกช่องว่างที่หลาย JD ต้องการร่วมกันเพื่อใช้จัดลำดับงาน
