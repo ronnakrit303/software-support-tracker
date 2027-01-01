@@ -2,6 +2,10 @@
 
 เพิ่มรายการใหม่ด้านบนเมื่อ Session มีผลต่อสถานะโปรเจกต์ แต่ละรายการระบุผลที่ตรวจได้ งานค้าง และวิธีรับช่วง
 
+## 2027-01-01 · รวม main ใน PR วัดประสิทธิภาพ
+
+- แก้ conflict ใน [[Session Log]] และ [[Task and Progress]] ของ [PR #78](https://github.com/ronnakrit303/software-support-tracker/pull/78) โดยเก็บรายการวัดประสิทธิภาพ งานซ้อมกู้ และงานเก็บผลผู้ใช้ไว้ครบ เทียบต้นไม้ของแอปและเครื่องมือวัดกับ Head เดิมแล้วตรงกัน ใช้ผลเดิมใน [[Page Performance Benchmark]] และตรวจ Jenkins บน Head หลังรวม `main` ก่อน Merge
+
 ## 2026-12-31 · กลับมาเก็บผล Issue #8
 
 - เปิดตัวนับ Public เดิมเวลา 16:38:55 น. ตามเวลาไทย ใช้ Image จาก Build #9 และตรวจว่า Staging ยังเป็น Container เดิม HTTPS ผ่านและยอดสะสมตั้งต้น 7 ครั้ง ดู [[Public Launch and Measurement]]
@@ -11,6 +15,10 @@
 
 - [Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) เทียบ Image ของ Public และ Staging กับ Jenkins Release Build #9 และ CycloneDX SBOM สแกน Archive เดิมด้วยฐาน Trivy วันที่ 31 ธันวาคม พบ 303 รายการและเก็บผลต่างใน [[Deployed Release Inventory]]
 - พบตัวช่วย Backup บน Staging ใช้เกณฑ์สามผลิตภัณฑ์จากรุ่นเดิม ซิงก์ฉบับจาก `main` และเก็บไฟล์เดิมไว้ กู้ S3 Version ใน Container แยกใช้ 3.541 วินาที เทียบ logical SHA-256 และจำนวนแถวครบทั้ง SQLite ถอดสำเนาชั่วคราวแล้ว เก็บ Backup ต้นฉบับและตรวจทั้งสองบริการหลังซ้อม ดู [[Staging Rehearsal]] การเพิ่ม Issue ลง GitHub Project ติดสิทธิ์ CLI
+
+## 2026-12-31 · วัดประสิทธิภาพ Catalog, Compare และ Planner
+
+- วัดก่อน–หลังจาก `bee7892` ด้วย SQLite จำลองเดียวและโหลดตั้งไว้ 200 requests/วินาที ไม่พบ error และตรวจ HTML ตรงกันครบหกแบบ ลดงานเรียงตัวเลือกและ lookup ของเทมเพลต Ruff และ pytest 92 กรณีผ่าน ดูผลรายรอบและความผันผวนของ Planner ใน [[Page Performance Benchmark]] ติดตาม PR ใน [Issue #77](https://github.com/ronnakrit303/software-support-tracker/issues/77) การเพิ่มลง GitHub Project ยังติดสิทธิ์ของ CLI
 
 ## 2026-12-31 · ติดตามผล Updater รายรอบ
 

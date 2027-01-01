@@ -49,16 +49,17 @@
         <p class="picker-empty"{% if selected.values() | select | list %} hidden{% endif %}>{{ t('เพิ่มซอฟต์แวร์อย่างน้อยหนึ่งรายการเพื่อเปรียบเทียบ', 'Add at least one product to compare versions.') }}</p>
         <div class="picker">
           {% for choice in choices if selected[choice.slug] %}
+          {%- set active_cycle = selected[choice.slug] %}
           <div class="picker-row" data-product="{{ choice.slug }}">
             <label for="{{ choice.slug }}">{{ choice.name }}</label>
             <select id="{{ choice.slug }}" name="{{ choice.slug }}">
               {% for cycle in choice.reviewed %}
-              <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
+              <option value="{{ cycle }}"{% if cycle == active_cycle %} selected{% endif %}>{{ cycle }}</option>
               {% endfor %}
               {% if choice.unreviewed %}
               <optgroup label="{{ t('รุ่นที่ยังไม่ได้ยืนยันวันที่', 'Versions with unconfirmed dates') }}">
                 {% for cycle in choice.unreviewed %}
-                <option value="{{ cycle }}"{% if cycle == selected[choice.slug] %} selected{% endif %}>{{ cycle }}</option>
+                <option value="{{ cycle }}"{% if cycle == active_cycle %} selected{% endif %}>{{ cycle }}</option>
                 {% endfor %}
               </optgroup>
               {% endif %}
