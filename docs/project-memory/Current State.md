@@ -1,6 +1,6 @@
 # Current State
 
-อัปเดต 2026-12-31 เขตเวลา Asia/Bangkok
+อัปเดต 2027-01-01 เขตเวลา Asia/Bangkok
 
 ## ยืนยันแล้ว
 
@@ -74,16 +74,19 @@
 
 - [PR #75](https://github.com/ronnakrit303/software-support-tracker/pull/75) Merge แล้วและ Deploy Jenkins Release Build #9 ที่ `e05a9dc` บน Staging และ Public ยืนยันประวัติ Updater, Snapshot สดครบ 10 ผลิตภัณฑ์ และ Timer ทำงาน CloudWatch รับผลครบสามคาบก่อนเปิดอีเมลแจ้งเตือนทั้งสี่ Alarm ของ [Issue #74](https://github.com/ronnakrit303/software-support-tracker/issues/74) รอบทดลองสิ้นสุด 2 มกราคม 2027 เวลา 11:35:32 น. ตามเวลาไทย ดู [[Public Monitoring Plan]]
 
+- [Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) ยืนยัน Image ของ Public/Staging ตรงกับ Jenkins Build #9 และ SBOM 117 components สแกนซ้ำด้วยฐาน Trivy วันที่ 31 ธันวาคมพบ 303 รายการ เทียบกับ 297 เดิม กู้ Backup ใน Container แยกบน Staging ใช้ 3.541 วินาที ยืนยันครบ 10 Snapshots, 260 รุ่น และประวัติ Updater 1 แถว ดู [[Deployed Release Inventory]] และ [[Staging Rehearsal]]
+
+- [Issue #77](https://github.com/ronnakrit303/software-support-tracker/issues/77) วัด Catalog, Compare และ Planner ก่อน–หลังด้วยโหลดและ SQLite จำลองเดียวกัน พบ CPU ของ Catalog ลดจาก 84.41% เหลือ 74.19% ของหนึ่ง logical CPU ไม่พบ HTTP error ใน 12,000 คำขอ [PR #78](https://github.com/ronnakrit303/software-support-tracker/pull/78) รวม `main` โดยแก้ conflict เฉพาะใน Project Memory ดู [[Page Performance Benchmark]]
+
 ## รอตัดสินใจ
 
-- [Issue #77](https://github.com/ronnakrit303/software-support-tracker/issues/77) วัด Catalog, Compare และ Planner ก่อน–หลังด้วยโหลดและ SQLite จำลองเดียวกัน พบ CPU ของ Catalog ลดจาก 84.41% เหลือ 74.19% ของหนึ่ง logical CPU ไม่พบ HTTP error ใน 12,000 คำขอ ผลวัดและโค้ดอยู่ใน PR สำหรับตรวจ ดู [[Page Performance Benchmark]]
 - AWS Free เดิมหมดอายุวันที่ 7 มกราคม 2027 ตามเวลาไทย การเปิด Monitoring ต่อเนื่องหลัง pilot ต้องทบทวนแผนบัญชีและงบ ดู [[Public Monitoring Plan]]
-- เจ้าของขอพักการเก็บผลผู้ใช้จริงไว้ก่อน [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) จึงยังเปิดอยู่
+- เจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) แล้ว เปิดตัวนับ Public เวลา 16:38:55 น. วันที่ 31 ธันวาคม 2026 ตามเวลาไทย จากยอดตั้งต้น 7 ครั้ง แบบจับเวลาและวิธีให้คะแนนพร้อม อยู่ระหว่างรอผู้ร่วมทดลอง ดู [[Paired Timing Study]] และ [[Public Launch and Measurement]]
 
 ## ขั้นถัดไป
 
 ใช้ [README](../../README.md) เป็นจุดเริ่มต้นสำหรับดู Portfolio และตามไปยังหลักฐานใน [[Enterprise Security Assessment]]
 
-เมื่อเจ้าของให้กลับมาเก็บผล [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้ใช้ [[Paired Timing Study]] และวิธี Export ใน [[Public Launch and Measurement]] ระหว่างนี้ใช้ `/health` สำหรับตรวจบริการ
+เมื่อมีผู้ร่วมทดลอง [Issue #8](https://github.com/ronnakrit303/software-support-tracker/issues/8) ให้เก็บผลสองวิธีตาม [[Paired Timing Study]] และตัดยอดตาม [[Public Launch and Measurement]] ใช้ `/health` สำหรับตรวจบริการระหว่างเก็บยอด
 
 หากรอบจับเวลาคร่อมการปล่อย UI จาก PR #26 ให้บันทึกเวอร์ชัน UI ที่ผู้เข้าร่วมแต่ละรอบใช้กำกับผล

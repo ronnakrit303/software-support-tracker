@@ -65,6 +65,9 @@ def test_study_uses_only_correct_pairs_and_reports_attempts_by_order():
     assert report["attempted_pairs"] == 3
     assert report["correct_pairs"] == 2
     assert report["docs_incorrect_or_incomplete"] == 1
+    assert report["docs_accuracy_percent"] == 66.7
+    assert report["tracker_accuracy_percent"] == 100.0
+    assert report["accuracy_difference_pp"] == 33.3
     assert report["order_counts"] == {"docs-first": 1, "tracker-first": 2}
     assert report["docs_median_seconds"] == 50
     assert report["tracker_median_seconds"] == 20
@@ -74,6 +77,8 @@ def test_study_uses_only_correct_pairs_and_reports_attempts_by_order():
 def test_unmeasured_study_does_not_report_a_time_or_percent():
     report = summarize_study(StringIO(HEADER))
     assert report["attempted_pairs"] == report["correct_pairs"] == 0
+    assert report["docs_accuracy_percent"] is report["tracker_accuracy_percent"] is None
+    assert report["accuracy_difference_pp"] is None
     assert report["docs_median_seconds"] is None
     assert report["median_paired_reduction_percent"] is None
 

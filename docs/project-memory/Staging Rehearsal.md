@@ -92,6 +92,24 @@ SHA-256 ของ Archive คือ `0ad41b2354e94bcbbd7bbbc4c8211e0ae895b9fe817
 
 เบราว์เซอร์รอบแรกพบ URL แบบ HTTP บนหน้า HTTPS จึงเพิ่มตัวเลือก Compose `SUPPORT_TRACKER_FORWARDED_ALLOW_IPS` และตั้งค่าใน `/opt/software-support-tracker/staging.env` เฉพาะ Docker gateway ที่ Uvicorn เห็นจริง พอร์ตของแอปยัง bind ที่ loopback ใช้ Image เดิมหลังเริ่ม Container ใหม่ หากสร้างเครือข่าย Staging ใหม่หรือเขียน `staging.env` ใหม่หลัง Bootstrap ให้ตรวจ gateway และ URL ของ assets ผ่าน HTTPS อีกครั้ง การใช้ forwarded headers ที่เชื่อถือได้ให้ดู [Caddy reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 
+## ซ้อมกู้ Backup ของ Build #9 · 31 ธันวาคม 2026
+
+[Issue #79](https://github.com/ronnakrit303/software-support-tracker/issues/79) พบว่า `sqlite_tools.py` บน Staging ยังยอมรับเฉพาะ Snapshot สามผลิตภัณฑ์ ทั้งที่ฐานจริงมีครบสิบ ซิงก์ตัวช่วยจาก `main` เฉพาะ Staging หลังเทียบความต่างและตรวจ fingerprint ผ่าน พร้อมเก็บไฟล์ก่อนซิงก์ที่ `/opt/software-support-tracker/sqlite_tools.py.pre-issue79` จากนั้นรัน Online Backup ผ่านสคริปต์เดิมและยืนยันว่าต้นฉบับอยู่ใน S3 แบบมี Version
+
+กู้จาก S3 ด้วย Object Version ที่ระบุไปยังโฟลเดอร์แยกบน EBS ของ Staging ใช้ Image ที่รันจริงของ Build #9 เปิด Container ชั่วคราวที่ loopback ตรวจ SHA-256 ของไฟล์ `PRAGMA integrity_check`, `/health` และการอ่านหน้า Compare แล้วจึงเทียบจำนวนแถวและ SHA-256 ของ SQLite logical dump ทุกตาราง
+
+| ช่วง | เวลาที่วัดได้ |
+| --- | ---: |
+| ดาวน์โหลด Backup จาก S3 | 0.938 วินาที |
+| ตรวจ SHA-256 และตั้งสิทธิ์ไฟล์ | 0.007 วินาที |
+| เริ่ม Container จน `/health` ผ่าน | 2.504 วินาที |
+| ตรวจ Compare, integrity และข้อมูล | 0.090 วินาที |
+| **รวมตั้งแต่เริ่มดาวน์โหลดจนตรวจเสร็จ** | **3.541 วินาที** |
+
+ผลกู้ครบ **10 Snapshots, 260 release cycles และประวัติ Updater 1 แถว** ตรงกับ SQLite ต้นทางก่อนและหลังซ้อม ผลนี้วัดการกู้บนเครื่อง Staging ที่มี Image พร้อม ขอบเขตคือฐาน `lifecycle.sqlite3` และการตรวจบริการที่กู้ได้ เก็บหลักฐานที่ `data/reassess-build9-recovery/restore-result.json`
+
+ถอด Container, โฟลเดอร์ชั่วคราว และ S3 Version ของสำเนาที่ใช้กู้แล้ว ยืนยันว่า Backup เดิมยังอยู่ Web Container ของ Staging และ Public ใช้ Image เดิมและตอบ HTTPS หลังซ้อม ดูผลเทียบ Image และสแกนใน [[Deployed Release Inventory]]
+
 - Image ID `sha256:4187a5fb982475f3da3aed29a9ae8ca080ef97f6c78ba5b1270dd0e3f9142f38`
 - SHA-256 ของ Archive `bfe1224c9371b9859c6d85102acac4e2dbf9bbf2533ac4647c7a7f875c7e8d6f`
 - หลักฐาน S3, SSM และ Chrome อยู่ใน `data/staging-pr60/` ดูผลตรวจรับใน [PR #62](https://github.com/ronnakrit303/software-support-tracker/pull/62) และผลหลังอนุมัติปล่อย Image เดียวกันใน [[Public Launch and Measurement]]
